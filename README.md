@@ -24,4 +24,6 @@ Modelo: **Padrão dos Simuladores v6 (23/11/2026)**. A explicação completa das
 
 Os resultados são estimativas, não previsões.
 
-Cópia de 08/12/2026. As páginas no Claude continuam sendo atualizadas pelas tarefas agendadas; esta cópia no GitHub não se atualiza sozinha.
+Site: https://pcg-juninho.github.io/simuladores/
+
+Atualização automática (desde 08/12/2026): as tarefas agendadas que atualizam as páginas no Claude também enviam cada atualização para este repositório, e o site acompanha em 1 a 2 minutos.
