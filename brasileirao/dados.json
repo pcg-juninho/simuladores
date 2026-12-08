@@ -1,0 +1,2040 @@
+{
+ "data_base": "02/12/2026",
+ "rodada_base": "37ª",
+ "nota_base": "9 dos 10 jogos da 38ª rodada (02/12) já incluídos: Athletico-PR 1x1 São Paulo, Bahia 2x2 Atlético-MG, Cruzeiro 3x2 Internacional, Flamengo 0x0 Chapecoense, Grêmio 1x0 Mirassol, Palmeiras 1x1 Coritiba, Remo 0x3 Corinthians, Santos 4x0 Botafogo e Vasco 3x0 Vitória. Falta Bragantino x Fluminense, ainda sem placar confirmado pela fonte; segue como pendente. Últimos 10 jogos dos demais clubes ainda com o recorte após a 37ª.",
+ "fonte": "valorfinal.com.br",
+ "classificacao": {
+  "Flamengo": {
+   "P": 82,
+   "J": 38,
+   "V": 24,
+   "GP": 76,
+   "GC": 33
+  },
+  "Palmeiras": {
+   "P": 75,
+   "J": 38,
+   "V": 21,
+   "GP": 65,
+   "GC": 30
+  },
+  "Cruzeiro": {
+   "P": 72,
+   "J": 38,
+   "V": 22,
+   "GP": 63,
+   "GC": 52
+  },
+  "Fluminense": {
+   "P": 63,
+   "J": 37,
+   "V": 18,
+   "GP": 57,
+   "GC": 43
+  },
+  "Athletico-PR": {
+   "P": 58,
+   "J": 38,
+   "V": 16,
+   "GP": 57,
+   "GC": 51
+  },
+  "Bahia": {
+   "P": 58,
+   "J": 38,
+   "V": 15,
+   "GP": 54,
+   "GC": 49
+  },
+  "Santos": {
+   "P": 56,
+   "J": 38,
+   "V": 15,
+   "GP": 58,
+   "GC": 53
+  },
+  "Vasco": {
+   "P": 53,
+   "J": 38,
+   "V": 15,
+   "GP": 52,
+   "GC": 52
+  },
+  "Atlético-MG": {
+   "P": 53,
+   "J": 38,
+   "V": 14,
+   "GP": 47,
+   "GC": 45
+  },
+  "Bragantino": {
+   "P": 50,
+   "J": 37,
+   "V": 14,
+   "GP": 46,
+   "GC": 42
+  },
+  "São Paulo": {
+   "P": 49,
+   "J": 38,
+   "V": 13,
+   "GP": 44,
+   "GC": 43
+  },
+  "Corinthians": {
+   "P": 47,
+   "J": 38,
+   "V": 12,
+   "GP": 47,
+   "GC": 44
+  },
+  "Coritiba": {
+   "P": 47,
+   "J": 38,
+   "V": 12,
+   "GP": 44,
+   "GC": 55
+  },
+  "Vitória": {
+   "P": 44,
+   "J": 38,
+   "V": 12,
+   "GP": 44,
+   "GC": 60
+  },
+  "Grêmio": {
+   "P": 44,
+   "J": 38,
+   "V": 11,
+   "GP": 42,
+   "GC": 50
+  },
+  "Mirassol": {
+   "P": 44,
+   "J": 38,
+   "V": 11,
+   "GP": 42,
+   "GC": 50
+  },
+  "Botafogo": {
+   "P": 43,
+   "J": 38,
+   "V": 11,
+   "GP": 48,
+   "GC": 64
+  },
+  "Internacional": {
+   "P": 41,
+   "J": 38,
+   "V": 10,
+   "GP": 44,
+   "GC": 52
+  },
+  "Remo": {
+   "P": 32,
+   "J": 38,
+   "V": 7,
+   "GP": 42,
+   "GC": 67
+  },
+  "Chapecoense": {
+   "P": 25,
+   "J": 38,
+   "V": 5,
+   "GP": 37,
+   "GC": 74
+  }
+ },
+ "ultimos10": {
+  "Cruzeiro": {
+   "P": 27,
+   "GP": 21,
+   "GC": 11
+  },
+  "Flamengo": {
+   "P": 24,
+   "GP": 23,
+   "GC": 11
+  },
+  "Vasco": {
+   "P": 19,
+   "GP": 18,
+   "GC": 10
+  },
+  "Fluminense": {
+   "P": 18,
+   "GP": 16,
+   "GC": 8
+  },
+  "Palmeiras": {
+   "P": 18,
+   "GP": 17,
+   "GC": 8
+  },
+  "Mirassol": {
+   "P": 15,
+   "GP": 11,
+   "GC": 7
+  },
+  "Santos": {
+   "P": 15,
+   "GP": 13,
+   "GC": 13
+  },
+  "Bragantino": {
+   "P": 14,
+   "GP": 13,
+   "GC": 11
+  },
+  "Internacional": {
+   "P": 13,
+   "GP": 12,
+   "GC": 14
+  },
+  "Atlético-MG": {
+   "P": 10,
+   "GP": 7,
+   "GC": 11
+  },
+  "Grêmio": {
+   "P": 13,
+   "GP": 11,
+   "GC": 12
+  },
+  "Corinthians": {
+   "P": 12,
+   "GP": 16,
+   "GC": 15
+  },
+  "São Paulo": {
+   "P": 12,
+   "GP": 11,
+   "GC": 12
+  },
+  "Vitória": {
+   "P": 11,
+   "GP": 17,
+   "GC": 18
+  },
+  "Athletico-PR": {
+   "P": 11,
+   "GP": 15,
+   "GC": 19
+  },
+  "Bahia": {
+   "P": 11,
+   "GP": 10,
+   "GC": 14
+  },
+  "Remo": {
+   "P": 9,
+   "GP": 11,
+   "GC": 19
+  },
+  "Botafogo": {
+   "P": 8,
+   "GP": 7,
+   "GC": 17
+  },
+  "Coritiba": {
+   "P": 8,
+   "GP": 6,
+   "GC": 16
+  },
+  "Chapecoense": {
+   "P": 6,
+   "GP": 8,
+   "GC": 21
+  }
+ },
+ "casa": {
+  "Flamengo": {
+   "P": 46,
+   "J": 19,
+   "GP": 37,
+   "GC": 14
+  },
+  "Palmeiras": {
+   "P": 44,
+   "J": 19,
+   "GP": 38,
+   "GC": 13
+  },
+  "Fluminense": {
+   "P": 42,
+   "J": 19,
+   "GP": 32,
+   "GC": 18
+  },
+  "Cruzeiro": {
+   "P": 40,
+   "J": 19,
+   "GP": 35,
+   "GC": 21
+  },
+  "São Paulo": {
+   "P": 37,
+   "J": 19,
+   "GP": 28,
+   "GC": 15
+  },
+  "Atlético-MG": {
+   "P": 36,
+   "J": 19,
+   "GP": 28,
+   "GC": 21
+  },
+  "Vitória": {
+   "P": 35,
+   "J": 19,
+   "GP": 27,
+   "GC": 20
+  },
+  "Athletico-PR": {
+   "P": 36,
+   "J": 19,
+   "GP": 33,
+   "GC": 21
+  },
+  "Bragantino": {
+   "P": 33,
+   "J": 18,
+   "GP": 30,
+   "GC": 18
+  },
+  "Mirassol": {
+   "P": 31,
+   "J": 19,
+   "GP": 27,
+   "GC": 22
+  },
+  "Vasco": {
+   "P": 33,
+   "J": 19,
+   "GP": 30,
+   "GC": 25
+  },
+  "Grêmio": {
+   "P": 33,
+   "J": 19,
+   "GP": 28,
+   "GC": 21
+  },
+  "Bahia": {
+   "P": 31,
+   "J": 19,
+   "GP": 28,
+   "GC": 22
+  },
+  "Corinthians": {
+   "P": 28,
+   "J": 19,
+   "GP": 25,
+   "GC": 18
+  },
+  "Botafogo": {
+   "P": 28,
+   "J": 19,
+   "GP": 29,
+   "GC": 25
+  },
+  "Internacional": {
+   "P": 26,
+   "J": 19,
+   "GP": 25,
+   "GC": 22
+  },
+  "Santos": {
+   "P": 28,
+   "J": 19,
+   "GP": 27,
+   "GC": 23
+  },
+  "Coritiba": {
+   "P": 24,
+   "J": 19,
+   "GP": 24,
+   "GC": 24
+  },
+  "Remo": {
+   "P": 22,
+   "J": 19,
+   "GP": 24,
+   "GC": 25
+  },
+  "Chapecoense": {
+   "P": 17,
+   "J": 19,
+   "GP": 26,
+   "GC": 40
+  }
+ },
+ "fora": {
+  "Flamengo": {
+   "P": 36,
+   "J": 19,
+   "GP": 39,
+   "GC": 19
+  },
+  "Cruzeiro": {
+   "P": 32,
+   "J": 19,
+   "GP": 28,
+   "GC": 31
+  },
+  "Palmeiras": {
+   "P": 31,
+   "J": 19,
+   "GP": 27,
+   "GC": 17
+  },
+  "Santos": {
+   "P": 28,
+   "J": 19,
+   "GP": 31,
+   "GC": 30
+  },
+  "Bahia": {
+   "P": 27,
+   "J": 19,
+   "GP": 26,
+   "GC": 27
+  },
+  "Athletico-PR": {
+   "P": 22,
+   "J": 19,
+   "GP": 24,
+   "GC": 30
+  },
+  "Coritiba": {
+   "P": 23,
+   "J": 19,
+   "GP": 20,
+   "GC": 31
+  },
+  "Fluminense": {
+   "P": 21,
+   "J": 18,
+   "GP": 25,
+   "GC": 25
+  },
+  "Vasco": {
+   "P": 20,
+   "J": 19,
+   "GP": 22,
+   "GC": 27
+  },
+  "Bragantino": {
+   "P": 17,
+   "J": 19,
+   "GP": 16,
+   "GC": 24
+  },
+  "Atlético-MG": {
+   "P": 17,
+   "J": 19,
+   "GP": 19,
+   "GC": 24
+  },
+  "Corinthians": {
+   "P": 19,
+   "J": 19,
+   "GP": 22,
+   "GC": 26
+  },
+  "Botafogo": {
+   "P": 15,
+   "J": 19,
+   "GP": 19,
+   "GC": 39
+  },
+  "Internacional": {
+   "P": 15,
+   "J": 19,
+   "GP": 19,
+   "GC": 30
+  },
+  "Mirassol": {
+   "P": 13,
+   "J": 19,
+   "GP": 15,
+   "GC": 28
+  },
+  "São Paulo": {
+   "P": 12,
+   "J": 19,
+   "GP": 16,
+   "GC": 28
+  },
+  "Grêmio": {
+   "P": 11,
+   "J": 19,
+   "GP": 14,
+   "GC": 29
+  },
+  "Remo": {
+   "P": 10,
+   "J": 19,
+   "GP": 18,
+   "GC": 42
+  },
+  "Vitória": {
+   "P": 9,
+   "J": 19,
+   "GP": 17,
+   "GC": 40
+  },
+  "Chapecoense": {
+   "P": 8,
+   "J": 19,
+   "GP": 11,
+   "GC": 34
+  }
+ },
+ "turno1": {
+  "Palmeiras": {
+   "P": 44,
+   "J": 19,
+   "GP": 33,
+   "GC": 14
+  },
+  "Flamengo": {
+   "P": 40,
+   "J": 19,
+   "GP": 37,
+   "GC": 16
+  },
+  "Athletico-PR": {
+   "P": 33,
+   "J": 19,
+   "GP": 26,
+   "GC": 19
+  },
+  "Fluminense": {
+   "P": 32,
+   "J": 19,
+   "GP": 29,
+   "GC": 24
+  },
+  "Bragantino": {
+   "P": 30,
+   "J": 19,
+   "GP": 26,
+   "GC": 20
+  },
+  "Bahia": {
+   "P": 30,
+   "J": 19,
+   "GP": 28,
+   "GC": 24
+  },
+  "Corinthians": {
+   "P": 27,
+   "J": 19,
+   "GP": 21,
+   "GC": 19
+  },
+  "Cruzeiro": {
+   "P": 27,
+   "J": 19,
+   "GP": 26,
+   "GC": 29
+  },
+  "Botafogo": {
+   "P": 26,
+   "J": 19,
+   "GP": 33,
+   "GC": 32
+  },
+  "Coritiba": {
+   "P": 26,
+   "J": 19,
+   "GP": 25,
+   "GC": 27
+  },
+  "Vitória": {
+   "P": 26,
+   "J": 19,
+   "GP": 22,
+   "GC": 25
+  },
+  "São Paulo": {
+   "P": 25,
+   "J": 19,
+   "GP": 24,
+   "GC": 22
+  },
+  "Atlético-MG": {
+   "P": 25,
+   "J": 19,
+   "GP": 23,
+   "GC": 24
+  },
+  "Internacional": {
+   "P": 21,
+   "J": 19,
+   "GP": 22,
+   "GC": 24
+  },
+  "Santos": {
+   "P": 21,
+   "J": 19,
+   "GP": 27,
+   "GC": 31
+  },
+  "Grêmio": {
+   "P": 21,
+   "J": 19,
+   "GP": 21,
+   "GC": 25
+  },
+  "Vasco": {
+   "P": 20,
+   "J": 19,
+   "GP": 22,
+   "GC": 30
+  },
+  "Mirassol": {
+   "P": 19,
+   "J": 19,
+   "GP": 20,
+   "GC": 27
+  },
+  "Remo": {
+   "P": 18,
+   "J": 19,
+   "GP": 21,
+   "GC": 32
+  },
+  "Chapecoense": {
+   "P": 9,
+   "J": 19,
+   "GP": 17,
+   "GC": 39
+  }
+ },
+ "jogos_restantes": [
+  {
+   "rodada": 38,
+   "mandante": "Bragantino",
+   "visitante": "Fluminense"
+  }
+ ],
+ "confrontos": [
+  {
+   "mandante": "Internacional",
+   "visitante": "Vitória",
+   "geral": {
+    "J": 46,
+    "V": 18,
+    "E": 11,
+    "D": 17
+   },
+   "casa": {
+    "J": 22,
+    "V": 12,
+    "E": 7,
+    "D": 3
+   },
+   "recentes": [
+    "A2-0",
+    "A1-0",
+    "H1-0",
+    "H3-1",
+    "A2-1",
+    "H1-3",
+    "A0-1",
+    "H2-1",
+    "A2-3",
+    "A1-0"
+   ],
+   "decisivos": [
+    {
+     "ano": 2018,
+     "competicao": "Copa do Brasil",
+     "fase": "4ª fase",
+     "vencedor": "A"
+    },
+    {
+     "ano": 2021,
+     "competicao": "Copa do Brasil",
+     "fase": "3ª fase",
+     "vencedor": "A"
+    }
+   ],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Botafogo",
+   "visitante": "São Paulo",
+   "geral": {
+    "J": 114,
+    "V": 41,
+    "E": 29,
+    "D": 44
+   },
+   "casa": null,
+   "recentes": [
+    "A1-1",
+    "A1-0",
+    "H2-2",
+    "H2-1",
+    "A1-1",
+    "H0-0",
+    "A2-2",
+    "A0-0",
+    "H2-1",
+    "A0-1"
+   ],
+   "decisivos": [
+    {
+     "ano": 1962,
+     "competicao": "Rio-São Paulo",
+     "fase": "final",
+     "vencedor": "H"
+    },
+    {
+     "ano": 1966,
+     "competicao": "Rio-São Paulo",
+     "fase": "final",
+     "vencedor": "H"
+    },
+    {
+     "ano": 1981,
+     "competicao": "Brasileirão",
+     "fase": "semifinal",
+     "vencedor": "A"
+    },
+    {
+     "ano": 1994,
+     "competicao": "Recopa",
+     "fase": "final",
+     "vencedor": "A"
+    },
+    {
+     "ano": 1996,
+     "competicao": "Copa Master Conmebol",
+     "fase": "semifinal",
+     "vencedor": "A"
+    },
+    {
+     "ano": 1998,
+     "competicao": "Rio-São Paulo",
+     "fase": "final",
+     "vencedor": "H"
+    },
+    {
+     "ano": 1999,
+     "competicao": "Copa do Brasil",
+     "fase": "oitavas",
+     "vencedor": "H"
+    },
+    {
+     "ano": 2001,
+     "competicao": "Rio-São Paulo",
+     "fase": "final",
+     "vencedor": "A"
+    },
+    {
+     "ano": 2024,
+     "competicao": "Libertadores",
+     "fase": "quartas",
+     "vencedor": "H"
+    }
+   ],
+   "rivalidade": "rivalidade_interestadual"
+  },
+  {
+   "mandante": "Santos",
+   "visitante": "Grêmio",
+   "geral": {
+    "J": 90,
+    "V": 35,
+    "E": 26,
+    "D": 29
+   },
+   "casa": {
+    "J": 48,
+    "V": 28,
+    "E": 15,
+    "D": 5
+   },
+   "recentes": [
+    "A3-2",
+    "H1-1",
+    "A1-0",
+    "H2-1",
+    "A1-0",
+    "H1-0",
+    "A2-2",
+    "A3-3",
+    "H4-1",
+    "A1-1"
+   ],
+   "decisivos": [
+    {
+     "ano": 2007,
+     "competicao": "Libertadores",
+     "fase": "semifinal",
+     "vencedor": "A"
+    },
+    {
+     "ano": 2010,
+     "competicao": "Copa do Brasil",
+     "fase": "semifinal",
+     "vencedor": "H"
+    },
+    {
+     "ano": 2013,
+     "competicao": "Copa do Brasil",
+     "fase": "oitavas",
+     "vencedor": "A"
+    },
+    {
+     "ano": 2014,
+     "competicao": "Copa do Brasil",
+     "fase": "oitavas",
+     "vencedor": "H"
+    },
+    {
+     "ano": 2020,
+     "competicao": "Libertadores",
+     "fase": "quartas",
+     "vencedor": "H"
+    }
+   ],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Atlético-MG",
+   "visitante": "Corinthians",
+   "geral": {
+    "J": 90,
+    "V": 29,
+    "E": 23,
+    "D": 38
+   },
+   "casa": {
+    "J": 46,
+    "V": 19,
+    "E": 11,
+    "D": 16
+   },
+   "recentes": [
+    "A1-0",
+    "A1-0",
+    "H0-0",
+    "H2-1",
+    "A0-0",
+    "A1-1",
+    "H0-1",
+    "A2-0",
+    "H2-0",
+    "A0-1"
+   ],
+   "decisivos": [
+    {
+     "ano": 1990,
+     "competicao": "Brasileirão",
+     "fase": "quartas",
+     "vencedor": "A"
+    },
+    {
+     "ano": 1994,
+     "competicao": "Brasileirão",
+     "fase": "semifinal",
+     "vencedor": "A"
+    },
+    {
+     "ano": 1997,
+     "competicao": "Copa do Brasil",
+     "fase": "oitavas",
+     "vencedor": "A"
+    },
+    {
+     "ano": 1999,
+     "competicao": "Brasileirão",
+     "fase": "final",
+     "vencedor": "A"
+    },
+    {
+     "ano": 2000,
+     "competicao": "Libertadores",
+     "fase": "quartas",
+     "vencedor": "A"
+    },
+    {
+     "ano": 2002,
+     "competicao": "Brasileirão",
+     "fase": "quartas",
+     "vencedor": "A"
+    },
+    {
+     "ano": 2014,
+     "competicao": "Copa do Brasil",
+     "fase": "quartas",
+     "vencedor": "H"
+    },
+    {
+     "ano": 2023,
+     "competicao": "Copa do Brasil",
+     "fase": "oitavas",
+     "vencedor": "A"
+    }
+   ],
+   "rivalidade": "rivalidade_interestadual"
+  },
+  {
+   "mandante": "Chapecoense",
+   "visitante": "Palmeiras",
+   "geral": {
+    "J": 17,
+    "V": 5,
+    "E": 3,
+    "D": 9
+   },
+   "casa": {
+    "J": 8,
+    "V": 4,
+    "E": 1,
+    "D": 3
+   },
+   "recentes": [
+    "A1-0",
+    "H0-2",
+    "A3-1",
+    "A1-0",
+    "H1-2",
+    "H1-2",
+    "A0-0",
+    "A0-2",
+    "H1-0",
+    "A1-0"
+   ],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "São Paulo",
+   "visitante": "Remo",
+   "geral": {
+    "J": 9,
+    "V": 6,
+    "E": 2,
+    "D": 1
+   },
+   "casa": null,
+   "recentes": [
+    "A1-0",
+    "A1-1",
+    "H3-0",
+    "A0-1",
+    "H2-0",
+    "A0-2"
+   ],
+   "decisivos": [
+    {
+     "ano": 1995,
+     "competicao": "Copa do Brasil",
+     "fase": "mata-mata",
+     "vencedor": "H"
+    }
+   ],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Fluminense",
+   "visitante": "Cruzeiro",
+   "geral": {
+    "J": 80,
+    "V": 32,
+    "E": 22,
+    "D": 26
+   },
+   "casa": {
+    "J": 43,
+    "V": 20,
+    "E": 13,
+    "D": 10
+   },
+   "recentes": [
+    "A1-1",
+    "A0-0",
+    "H0-2",
+    "H1-0",
+    "A2-0",
+    "H1-0",
+    "A0-2",
+    "A0-3",
+    "H2-1",
+    "A0-0"
+   ],
+   "decisivos": [
+    {
+     "ano": 2022,
+     "competicao": "Copa do Brasil",
+     "fase": "oitavas",
+     "vencedor": "H"
+    },
+    {
+     "ano": 2019,
+     "competicao": "Copa do Brasil",
+     "fase": "oitavas",
+     "vencedor": "A"
+    }
+   ],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Botafogo",
+   "visitante": "Bahia",
+   "geral": {
+    "J": 77,
+    "V": 26,
+    "E": 23,
+    "D": 28
+   },
+   "casa": {
+    "J": 28,
+    "V": 11,
+    "E": 10,
+    "D": 7
+   },
+   "recentes": [
+    "A2-1",
+    "H2-1",
+    "A1-0",
+    "A0-0",
+    "A1-0",
+    "H1-1",
+    "H1-2",
+    "H3-0",
+    "A1-2",
+    "A1-0"
+   ],
+   "decisivos": [
+    {
+     "ano": 1963,
+     "competicao": "Taça Brasil",
+     "fase": "semifinal",
+     "vencedor": "A"
+    },
+    {
+     "ano": 1990,
+     "competicao": "Copa do Brasil",
+     "fase": "oitavas",
+     "vencedor": "A"
+    },
+    {
+     "ano": 2018,
+     "competicao": "Sul-Americana",
+     "fase": "oitavas",
+     "vencedor": "A"
+    },
+    {
+     "ano": 2024,
+     "competicao": "Copa do Brasil",
+     "fase": "oitavas",
+     "vencedor": "A"
+    }
+   ],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Coritiba",
+   "visitante": "Flamengo",
+   "geral": {
+    "J": 61,
+    "V": 19,
+    "E": 11,
+    "D": 31
+   },
+   "casa": {
+    "J": 30,
+    "V": 15,
+    "E": 4,
+    "D": 11
+   },
+   "recentes": [
+    "A3-0",
+    "H2-3",
+    "A3-0",
+    "H1-0",
+    "A2-0",
+    "A2-0",
+    "H0-1",
+    "A3-1",
+    "H0-1",
+    "H1-0"
+   ],
+   "decisivos": [
+    {
+     "ano": 1973,
+     "competicao": "Torneio do Povo",
+     "fase": "final",
+     "vencedor": "H"
+    },
+    {
+     "ano": 1980,
+     "competicao": "Brasileirão",
+     "fase": "semifinal",
+     "vencedor": "A"
+    },
+    {
+     "ano": 1996,
+     "competicao": "Copa do Brasil",
+     "fase": "mata-mata",
+     "vencedor": "A"
+    },
+    {
+     "ano": 2001,
+     "competicao": "Copa do Brasil",
+     "fase": "quartas",
+     "vencedor": "H"
+    },
+    {
+     "ano": 2021,
+     "competicao": "Copa do Brasil",
+     "fase": "3ª fase",
+     "vencedor": "A"
+    }
+   ],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Vitória",
+   "visitante": "Santos",
+   "geral": {
+    "J": 44,
+    "V": 12,
+    "E": 8,
+    "D": 24
+   },
+   "casa": {
+    "J": 21,
+    "V": 11,
+    "E": 2,
+    "D": 8
+   },
+   "recentes": [
+    "A3-1",
+    "A0-1",
+    "H0-1",
+    "H0-1",
+    "A5-2",
+    "A2-2",
+    "H0-2",
+    "A3-2",
+    "H2-3",
+    "H0-1"
+   ],
+   "decisivos": [
+    {
+     "ano": 2010,
+     "competicao": "Copa do Brasil",
+     "fase": "final",
+     "vencedor": "A"
+    }
+   ],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Corinthians",
+   "visitante": "Grêmio",
+   "geral": {
+    "J": 98,
+    "V": 33,
+    "E": 30,
+    "D": 35
+   },
+   "casa": {
+    "J": 48,
+    "V": 19,
+    "E": 18,
+    "D": 11
+   },
+   "recentes": [
+    "A1-3",
+    "H2-0",
+    "A1-1",
+    "A0-3",
+    "A0-0",
+    "H0-0",
+    "H2-2",
+    "A0-1",
+    "H4-4",
+    "H1-1"
+   ],
+   "decisivos": [
+    {
+     "ano": 1982,
+     "competicao": "Brasileirão",
+     "fase": "semifinal",
+     "vencedor": "A"
+    },
+    {
+     "ano": 1986,
+     "competicao": "Brasileirão",
+     "fase": "oitavas",
+     "vencedor": "H"
+    },
+    {
+     "ano": 1991,
+     "competicao": "Copa do Brasil",
+     "fase": "quartas",
+     "vencedor": "A"
+    },
+    {
+     "ano": 1994,
+     "competicao": "Copa do Brasil",
+     "fase": "oitavas",
+     "vencedor": "A"
+    },
+    {
+     "ano": 1995,
+     "competicao": "Copa do Brasil",
+     "fase": "final",
+     "vencedor": "H"
+    },
+    {
+     "ano": 1996,
+     "competicao": "Libertadores",
+     "fase": "quartas",
+     "vencedor": "A"
+    },
+    {
+     "ano": 1997,
+     "competicao": "Copa do Brasil",
+     "fase": "semifinal",
+     "vencedor": "A"
+    },
+    {
+     "ano": 1998,
+     "competicao": "Brasileirão",
+     "fase": "quartas",
+     "vencedor": "H"
+    },
+    {
+     "ano": 2001,
+     "competicao": "Copa do Brasil",
+     "fase": "final",
+     "vencedor": "A"
+    },
+    {
+     "ano": 2013,
+     "competicao": "Copa do Brasil",
+     "fase": "quartas",
+     "vencedor": "A"
+    },
+    {
+     "ano": 2024,
+     "competicao": "Copa do Brasil",
+     "fase": "oitavas",
+     "vencedor": "H"
+    }
+   ],
+   "rivalidade": "rivalidade_interestadual"
+  },
+  {
+   "mandante": "Internacional",
+   "visitante": "Bragantino",
+   "geral": {
+    "J": 23,
+    "V": 10,
+    "E": 9,
+    "D": 4
+   },
+   "casa": {
+    "J": 12,
+    "V": 6,
+    "E": 5,
+    "D": 1
+   },
+   "recentes": [
+    "A3-1",
+    "H3-1",
+    "A1-3",
+    "H4-1",
+    "A2-2",
+    "H1-0",
+    "A0-0",
+    "H0-0",
+    "A0-2",
+    "A1-0"
+   ],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Mirassol",
+   "visitante": "Athletico-PR",
+   "geral": {
+    "J": 1,
+    "V": 0,
+    "E": 0,
+    "D": 1
+   },
+   "casa": null,
+   "recentes": [
+    "A1-0"
+   ],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Atlético-MG",
+   "visitante": "Vasco",
+   "geral": {
+    "J": 85,
+    "V": 32,
+    "E": 21,
+    "D": 32
+   },
+   "casa": null,
+   "recentes": [
+    "A0-1",
+    "H5-0",
+    "A1-1",
+    "A2-0",
+    "A1-1",
+    "H2-1",
+    "H2-0",
+    "A1-0",
+    "H1-2",
+    "A3-2"
+   ],
+   "decisivos": [
+    {
+     "ano": 1994,
+     "competicao": "Copa do Brasil",
+     "fase": "quartas",
+     "vencedor": "A"
+    },
+    {
+     "ano": 1995,
+     "competicao": "Copa do Brasil",
+     "fase": "quartas",
+     "vencedor": "A"
+    },
+    {
+     "ano": 2024,
+     "competicao": "Copa do Brasil",
+     "fase": "semifinal",
+     "vencedor": "H"
+    }
+   ],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Athletico-PR",
+   "visitante": "São Paulo",
+   "geral": {
+    "J": 77,
+    "V": 24,
+    "E": 24,
+    "D": 29
+   },
+   "casa": {
+    "J": 38,
+    "V": 18,
+    "E": 14,
+    "D": 6
+   },
+   "recentes": [
+    "A1-2",
+    "H1-0",
+    "A2-1",
+    "A2-1",
+    "H1-2",
+    "H1-1",
+    "A2-1",
+    "H1-0",
+    "A4-0",
+    "A0-0"
+   ],
+   "decisivos": [
+    {
+     "ano": 1983,
+     "competicao": "Brasileirão",
+     "fase": "quartas",
+     "vencedor": "H"
+    },
+    {
+     "ano": 1999,
+     "competicao": "Seletiva Libertadores",
+     "fase": "semifinal",
+     "vencedor": "H"
+    },
+    {
+     "ano": 2001,
+     "competicao": "Brasileirão",
+     "fase": "quartas",
+     "vencedor": "H"
+    },
+    {
+     "ano": 2005,
+     "competicao": "Libertadores",
+     "fase": "final",
+     "vencedor": "A"
+    },
+    {
+     "ano": 2008,
+     "competicao": "Sul-Americana",
+     "fase": "mata-mata",
+     "vencedor": "H"
+    },
+    {
+     "ano": 2018,
+     "competicao": "Copa do Brasil",
+     "fase": "oitavas",
+     "vencedor": "H"
+    },
+    {
+     "ano": 2025,
+     "competicao": "Copa do Brasil",
+     "fase": "oitavas",
+     "vencedor": "H"
+    }
+   ],
+   "rivalidade": "rivalidade_interestadual"
+  },
+  {
+   "mandante": "Bahia",
+   "visitante": "Atlético-MG",
+   "geral": {
+    "J": 62,
+    "V": 17,
+    "E": 20,
+    "D": 25
+   },
+   "casa": {
+    "J": 31,
+    "V": 11,
+    "E": 13,
+    "D": 7
+   },
+   "recentes": [
+    "A1-1",
+    "A3-0",
+    "H2-1",
+    "H3-0",
+    "A1-1",
+    "H4-1",
+    "A1-0",
+    "H2-3",
+    "H2-1",
+    "A2-0"
+   ],
+   "decisivos": [
+    {
+     "ano": 2021,
+     "competicao": "Copa do Brasil",
+     "fase": "oitavas",
+     "vencedor": "A"
+    }
+   ],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Bragantino",
+   "visitante": "Fluminense",
+   "geral": {
+    "J": 23,
+    "V": 7,
+    "E": 7,
+    "D": 9
+   },
+   "casa": {
+    "J": 10,
+    "V": 6,
+    "E": 2,
+    "D": 2
+   },
+   "recentes": [
+    "A1-1",
+    "H4-2",
+    "A2-1",
+    "H0-1",
+    "A2-2",
+    "H1-0",
+    "A2-1",
+    "H0-1",
+    "A2-1",
+    "A2-1"
+   ],
+   "decisivos": [
+    {
+     "ano": 1991,
+     "competicao": "Brasileirão",
+     "fase": "semifinal",
+     "vencedor": "H"
+    },
+    {
+     "ano": 2021,
+     "competicao": "Copa do Brasil",
+     "fase": "3ª fase",
+     "vencedor": "A"
+    }
+   ],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Cruzeiro",
+   "visitante": "Internacional",
+   "geral": {
+    "J": 90,
+    "V": 31,
+    "E": 26,
+    "D": 33
+   },
+   "casa": {
+    "J": 34,
+    "V": 18,
+    "E": 13,
+    "D": 3
+   },
+   "recentes": [
+    "A1-2",
+    "H2-1",
+    "A3-0",
+    "H0-0",
+    "A1-0",
+    "H1-2",
+    "A0-0",
+    "H1-1",
+    "A3-0",
+    "H0-1"
+   ],
+   "decisivos": [
+    {
+     "ano": 1962,
+     "competicao": "Taça Brasil",
+     "fase": "mata-mata",
+     "vencedor": "A"
+    },
+    {
+     "ano": 1975,
+     "competicao": "Brasileirão",
+     "fase": "final",
+     "vencedor": "A"
+    },
+    {
+     "ano": 1976,
+     "competicao": "Libertadores",
+     "fase": "grupo",
+     "vencedor": "H"
+    },
+    {
+     "ano": 2019,
+     "competicao": "Copa do Brasil",
+     "fase": "semifinal",
+     "vencedor": "A"
+    }
+   ],
+   "rivalidade": "rivalidade_interestadual"
+  },
+  {
+   "mandante": "Flamengo",
+   "visitante": "Chapecoense",
+   "geral": {
+    "J": 17,
+    "V": 12,
+    "E": 3,
+    "D": 2
+   },
+   "casa": {
+    "J": 8,
+    "V": 7,
+    "E": 1,
+    "D": 0
+   },
+   "recentes": [
+    "A0-4",
+    "A2-2",
+    "H2-1",
+    "A0-1",
+    "H2-1",
+    "H2-0",
+    "A3-2",
+    "A0-1",
+    "H4-0",
+    "A0-0"
+   ],
+   "decisivos": [
+    {
+     "ano": 2017,
+     "competicao": "Sul-Americana",
+     "fase": "oitavas",
+     "vencedor": "H"
+    }
+   ],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Grêmio",
+   "visitante": "Mirassol",
+   "geral": {
+    "J": 4,
+    "V": 0,
+    "E": 0,
+    "D": 4
+   },
+   "casa": {
+    "J": 1,
+    "V": 0,
+    "E": 0,
+    "D": 1
+   },
+   "recentes": [
+    "A2-1",
+    "H0-1",
+    "A4-1",
+    "A3-2"
+   ],
+   "decisivos": [
+    {
+     "ano": 2022,
+     "competicao": "Copa do Brasil",
+     "fase": "1ª fase",
+     "vencedor": "A"
+    }
+   ],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Palmeiras",
+   "visitante": "Coritiba",
+   "geral": {
+    "J": 66,
+    "V": 28,
+    "E": 17,
+    "D": 21
+   },
+   "casa": null,
+   "recentes": [
+    "A1-3",
+    "A0-2",
+    "H3-1",
+    "H4-0",
+    "A0-2",
+    "A1-0",
+    "H1-3",
+    "H1-0",
+    "A1-0",
+    "H2-1"
+   ],
+   "decisivos": [
+    {
+     "ano": 1997,
+     "competicao": "Copa do Brasil",
+     "fase": "oitavas",
+     "vencedor": "H"
+    },
+    {
+     "ano": 2011,
+     "competicao": "Copa do Brasil",
+     "fase": "quartas",
+     "vencedor": "A"
+    },
+    {
+     "ano": 2012,
+     "competicao": "Copa do Brasil",
+     "fase": "final",
+     "vencedor": "H"
+    }
+   ],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Remo",
+   "visitante": "Corinthians",
+   "geral": {
+    "J": 9,
+    "V": 3,
+    "E": 3,
+    "D": 3
+   },
+   "casa": {
+    "J": 5,
+    "V": 3,
+    "E": 2,
+    "D": 0
+   },
+   "recentes": [
+    "A3-0",
+    "A2-0",
+    "H2-0",
+    "H1-1",
+    "A0-0",
+    "H1-0",
+    "A3-0",
+    "H1-0",
+    "H2-2"
+   ],
+   "decisivos": [
+    {
+     "ano": 1996,
+     "competicao": "Copa do Brasil",
+     "fase": "mata-mata",
+     "vencedor": "A"
+    },
+    {
+     "ano": 2023,
+     "competicao": "Copa do Brasil",
+     "fase": "3ª fase",
+     "vencedor": "A"
+    }
+   ],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Santos",
+   "visitante": "Botafogo",
+   "geral": {
+    "J": 118,
+    "V": 46,
+    "E": 33,
+    "D": 39
+   },
+   "casa": null,
+   "recentes": [
+    "A2-1",
+    "A2-2",
+    "H0-1",
+    "A1-1",
+    "H2-2",
+    "A3-0",
+    "H2-0",
+    "H2-1",
+    "A0-0",
+    "H4-1"
+   ],
+   "decisivos": [
+    {
+     "ano": 1962,
+     "competicao": "Taça Brasil",
+     "fase": "final",
+     "vencedor": "H"
+    },
+    {
+     "ano": 1963,
+     "competicao": "Libertadores",
+     "fase": "semifinal",
+     "vencedor": "H"
+    },
+    {
+     "ano": 1995,
+     "competicao": "Brasileirão",
+     "fase": "final",
+     "vencedor": "A"
+    },
+    {
+     "ano": 2014,
+     "competicao": "Copa do Brasil",
+     "fase": "quartas",
+     "vencedor": "H"
+    }
+   ],
+   "rivalidade": "rivalidade_interestadual"
+  },
+  {
+   "mandante": "Vasco",
+   "visitante": "Vitória",
+   "geral": {
+    "J": 55,
+    "V": 20,
+    "E": 12,
+    "D": 23
+   },
+   "casa": null,
+   "recentes": [
+    "A0-2",
+    "H1-0",
+    "A1-0",
+    "H4-3",
+    "A2-1",
+    "A0-1",
+    "H2-1",
+    "H0-3",
+    "A0-1",
+    "A1-0"
+   ],
+   "decisivos": [
+    {
+     "ano": 1989,
+     "competicao": "Copa do Brasil",
+     "fase": "oitavas",
+     "vencedor": "A"
+    },
+    {
+     "ano": 2009,
+     "competicao": "Copa do Brasil",
+     "fase": "quartas",
+     "vencedor": "H"
+    },
+    {
+     "ano": 2010,
+     "competicao": "Copa do Brasil",
+     "fase": "quartas",
+     "vencedor": "A"
+    },
+    {
+     "ano": 2017,
+     "competicao": "Copa do Brasil",
+     "fase": "3ª fase",
+     "vencedor": "A"
+    },
+    {
+     "ano": 2026,
+     "competicao": "Copa do Brasil",
+     "fase": "quartas",
+     "vencedor": "H"
+    }
+   ],
+   "rivalidade": "nenhuma"
+  }
+ ],
+ "confrontos_fonte": "Pesquisa de 23/11/2026 (Gazeta Esportiva/ogol, Lance, Wikipedia pt, fbref, sites dos clubes e jornais). V/E/D do ponto de vista do mandante do jogo que falta.",
+ "historico_previsoes": [
+  {
+   "rodada": 36,
+   "mandante": "Internacional",
+   "visitante": "Vitória",
+   "p_mandante": 47.8,
+   "p_empate": 26.3,
+   "p_visitante": 25.9,
+   "registrado_em": "23/11/2026",
+   "placar": "2x5"
+  },
+  {
+   "rodada": 36,
+   "mandante": "Botafogo",
+   "visitante": "São Paulo",
+   "p_mandante": 39.5,
+   "p_empate": 28.8,
+   "p_visitante": 31.6,
+   "registrado_em": "23/11/2026",
+   "placar": "1x1"
+  },
+  {
+   "rodada": 36,
+   "mandante": "Santos",
+   "visitante": "Grêmio",
+   "p_mandante": 62.7,
+   "p_empate": 21.8,
+   "p_visitante": 15.6,
+   "registrado_em": "23/11/2026",
+   "placar": "0x2"
+  },
+  {
+   "rodada": 36,
+   "mandante": "Atlético-MG",
+   "visitante": "Corinthians",
+   "p_mandante": 54.3,
+   "p_empate": 24.3,
+   "p_visitante": 21.3,
+   "registrado_em": "23/11/2026",
+   "placar": "1x1"
+  },
+  {
+   "rodada": 37,
+   "mandante": "Chapecoense",
+   "visitante": "Palmeiras",
+   "p_mandante": 3.7,
+   "p_empate": 10.5,
+   "p_visitante": 85.8,
+   "registrado_em": "23/11/2026",
+   "placar": "3x0"
+  },
+  {
+   "rodada": 37,
+   "mandante": "São Paulo",
+   "visitante": "Remo",
+   "p_mandante": 62.1,
+   "p_empate": 22.6,
+   "p_visitante": 15.3,
+   "registrado_em": "23/11/2026",
+   "placar": "3x1"
+  },
+  {
+   "rodada": 37,
+   "mandante": "Fluminense",
+   "visitante": "Cruzeiro",
+   "p_mandante": 59.0,
+   "p_empate": 21.0,
+   "p_visitante": 20.0,
+   "registrado_em": "23/11/2026",
+   "placar": "0x1"
+  },
+  {
+   "rodada": 37,
+   "mandante": "Botafogo",
+   "visitante": "Bahia",
+   "p_mandante": 38.8,
+   "p_empate": 26.2,
+   "p_visitante": 34.9,
+   "registrado_em": "23/11/2026",
+   "placar": "1x2"
+  },
+  {
+   "rodada": 37,
+   "mandante": "Coritiba",
+   "visitante": "Flamengo",
+   "p_mandante": 10.8,
+   "p_empate": 18.6,
+   "p_visitante": 70.7,
+   "registrado_em": "23/11/2026",
+   "placar": "2x2"
+  },
+  {
+   "rodada": 37,
+   "mandante": "Vitória",
+   "visitante": "Santos",
+   "p_mandante": 29.7,
+   "p_empate": 26.1,
+   "p_visitante": 44.2,
+   "registrado_em": "23/11/2026",
+   "placar": "2x3"
+  },
+  {
+   "rodada": 37,
+   "mandante": "Corinthians",
+   "visitante": "Grêmio",
+   "p_mandante": 46.5,
+   "p_empate": 27.6,
+   "p_visitante": 26.0,
+   "registrado_em": "23/11/2026",
+   "placar": "3x1"
+  },
+  {
+   "rodada": 37,
+   "mandante": "Internacional",
+   "visitante": "Bragantino",
+   "p_mandante": 44.9,
+   "p_empate": 27.4,
+   "p_visitante": 27.7,
+   "registrado_em": "23/11/2026",
+   "placar": "1x0"
+  },
+  {
+   "rodada": 37,
+   "mandante": "Mirassol",
+   "visitante": "Athletico-PR",
+   "p_mandante": 38.1,
+   "p_empate": 26.5,
+   "p_visitante": 35.4,
+   "registrado_em": "23/11/2026",
+   "placar": "3x0"
+  },
+  {
+   "rodada": 37,
+   "mandante": "Atlético-MG",
+   "visitante": "Vasco",
+   "p_mandante": 53.1,
+   "p_empate": 25.6,
+   "p_visitante": 21.3,
+   "registrado_em": "23/11/2026",
+   "placar": "0x2"
+  },
+  {
+   "rodada": 38,
+   "mandante": "Athletico-PR",
+   "visitante": "São Paulo",
+   "p_mandante": 58.0,
+   "p_empate": 23.5,
+   "p_visitante": 18.4,
+   "registrado_em": "26/11/2026",
+   "placar": "1x1"
+  },
+  {
+   "rodada": 38,
+   "mandante": "Bahia",
+   "visitante": "Atlético-MG",
+   "p_mandante": 34.8,
+   "p_empate": 29.4,
+   "p_visitante": 35.9,
+   "registrado_em": "26/11/2026",
+   "placar": "2x2"
+  },
+  {
+   "rodada": 38,
+   "mandante": "Bragantino",
+   "visitante": "Fluminense",
+   "p_mandante": 33.1,
+   "p_empate": 28.0,
+   "p_visitante": 38.9,
+   "registrado_em": "26/11/2026",
+   "placar": null
+  },
+  {
+   "rodada": 38,
+   "mandante": "Cruzeiro",
+   "visitante": "Internacional",
+   "p_mandante": 51.3,
+   "p_empate": 23.6,
+   "p_visitante": 25.1,
+   "registrado_em": "26/11/2026",
+   "placar": "3x2"
+  },
+  {
+   "rodada": 38,
+   "mandante": "Flamengo",
+   "visitante": "Chapecoense",
+   "p_mandante": 88.4,
+   "p_empate": 8.6,
+   "p_visitante": 3.0,
+   "registrado_em": "26/11/2026",
+   "placar": "0x0"
+  },
+  {
+   "rodada": 38,
+   "mandante": "Grêmio",
+   "visitante": "Mirassol",
+   "p_mandante": 38.0,
+   "p_empate": 29.6,
+   "p_visitante": 32.4,
+   "registrado_em": "26/11/2026",
+   "placar": "1x0"
+  },
+  {
+   "rodada": 38,
+   "mandante": "Palmeiras",
+   "visitante": "Coritiba",
+   "p_mandante": 79.5,
+   "p_empate": 14.3,
+   "p_visitante": 6.3,
+   "registrado_em": "26/11/2026",
+   "placar": "1x1"
+  },
+  {
+   "rodada": 38,
+   "mandante": "Remo",
+   "visitante": "Corinthians",
+   "p_mandante": 24.3,
+   "p_empate": 25.2,
+   "p_visitante": 50.4,
+   "registrado_em": "26/11/2026",
+   "placar": "0x3"
+  },
+  {
+   "rodada": 38,
+   "mandante": "Santos",
+   "visitante": "Botafogo",
+   "p_mandante": 49.5,
+   "p_empate": 24.7,
+   "p_visitante": 25.8,
+   "registrado_em": "26/11/2026",
+   "placar": "4x0"
+  },
+  {
+   "rodada": 38,
+   "mandante": "Vasco",
+   "visitante": "Vitória",
+   "p_mandante": 54.8,
+   "p_empate": 23.2,
+   "p_visitante": 22.0,
+   "registrado_em": "26/11/2026",
+   "placar": "3x0"
+  }
+ ]
+}

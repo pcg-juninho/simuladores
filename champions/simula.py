@@ -1,0 +1,1077 @@
+#!/usr/bin/env python3
+"""
+Simulação da fase de liga da UEFA Champions League 2026-27  (v6 (23/11/2026) — PADRÃO DOS SIMULADORES v6)
+
+USO:  python3 ucl.py dados.json pasta_saida [sorteios_por_jogo=10000]
+
+dados.json:
+  data_base, rodada_base, nota_base, fonte,
+  classificacao: {clube: {J,V,E,D,GP,GC,P,GPF,VF}}  # tabela atual (36 clubes); GPF = gols marcados fora, VF = vitórias fora
+  resultados: [{rodada, data, mandante, visitante, gm, gv}]   # jogos já disputados (conferência e calibração)
+  historico_previsoes: [{rodada, data, mandante, visitante, p_mandante, p_empate, p_visitante, gravado_em, modelo,
+                         gm, gv}]  # previsões gravadas ANTES dos jogos; o script acrescenta a próxima rodada
+                                   # e preenche gm/gv a partir de "resultados" (ATENÇÃO: regrava o dados.json)
+  pote: {clube: 1..4}, pais: {clube: "ENG"...}        # pote do sorteio e país (força de base)
+  jogos_restantes: [{rodada, data, mandante, visitante}]
+O script confere J + jogos restantes = 8 para todos.
+
+MODELO
+- Força de base (antes dos jogos): pote do sorteio (reflete o coeficiente UEFA dos últimos 5 anos) + força da liga
+  nacional, em escala log: pote 1 +0,30, 2 +0,10, 3 −0,05, 4 −0,22; Inglaterra +0,12, Espanha +0,08,
+  Alemanha/Itália +0,05, França 0, Portugal −0,02, Holanda −0,04, Bélgica −0,06, Turquia −0,07, Ucrânia −0,08,
+  Noruega/Rep. Tcheca/Grécia −0,10, Áustria −0,12, Eslováquia/Azerbaijão −0,18.
+- Fase na Champions (força mantida da v1): gols pró e contra por jogo na competição, mesclados à força de base com peso J/(J+6)
+  (com 4 jogos, 40% fase e 60% base). Atualizado a cada jogo simulado.
+- Gols esperados: média de gols da competição (puxada 50% para 1,45) × ataque × defesa do adversário, mando ×1,12 /
+  visitante ÷1,12; acima de 2,5 gols esperados só metade do excesso conta. Gols ~ Poisson.
+- Motivação (v6), recalculada antes de cada rodada pela tabela: quem ainda briga por vaga (top 8 ou top 24) tem
+  ataque ×1,06 e defesa ×0,94 (+6%); quem já está eliminado (não alcança mais o 24º) tem ataque ×0,95 e defesa
+  ×1,05 (−5%; antes −12%); quem já tem o top 8 garantido NÃO sofre redução (1º a 8º ainda define o lado da chave e
+  o mando no jogo de volta), nem quem já tem o playoff garantido sem chance de top 8.
+- TABELA FINAL PROJETADA (v6) = MÉDIA de 10 000 fases de liga sorteadas rodada a rodada: "Final proj." mostra os
+  pontos médios (1 casa decimal) e a posição pela ordem da média de pontos (desempate pela posição média). Cartões e
+  o mata-mata com base "Projeção" seguem essa ordem.
+- Jogo a jogo (só informação de cada jogo e botões "projeção" do Simulador): cada jogo sorteado 10 000 vezes; o
+  resultado mais frequente com o placar mais frequente desse resultado alimenta a fase dos times nas rodadas seguintes.
+- Confronto direto (pedido do Juninho): mesmo cálculo do painel do Brasileirão — histórico oficial entre os dois
+  clubes (geral 30%, na casa do mandante 20%, últimos jogos 30%, mata-matas/finais 20%), puxado para o
+  equilíbrio quando há poucos jogos; clubes que nunca se enfrentaram ficam neutros. Gols esperados do mandante
+  × exp(e) e do visitante × exp(−e). v6: o efeito total do confronto direto (vantagem + rivalidade) no gol esperado
+  de cada time fica limitado a ±5%. Fica em "confrontos" no dados.json (fixo; jogos já disputados são ignorados).
+- Fase final (mata-mata), simulada a partir de cada uma das 10 000 fases de liga: playoff 9º×24º, 10º×23º,
+  11º×22º, 12º×21º, 13º×20º, 14º×19º, 15º×18º, 16º×17º; oitavas 1º×(16/17), 2º×(15/18), 3º×(14/19), 4º×(13/20),
+  5º×(12/21), 6º×(11/22), 7º×(10/23), 8º×(9/24); quartas 1/8×4/5 e 2/7×3/6; semifinais entre esses lados; final
+  em campo neutro. Confrontos de ida e volta (melhor campanha decide em casa), prorrogação com 1/3 dos gols
+  esperados e pênaltis 50%. O sorteio real dos cruzamentos não é reproduzido (chave fixa simplificada). Força no
+  mata-mata = força ao fim da fase de liga, sem motivação nem confronto direto.
+- Classificação (v6, Regulamento da UEFA Champions League 2026/27, art. 18, em vigor desde 29/07/2026): pontos;
+  saldo de gols; gols marcados; gols marcados fora de casa; vitórias; vitórias fora de casa (persistindo, sorteio
+  no modelo). Gols e vitórias fora são acumulados em cada sorteio e no Simulador da página. Top 8 vai às oitavas,
+  9º–24º aos playoffs, 25º–36º eliminados.
+- Calibração (v6): as probabilidades (mandante/empate/visitante) dos jogos da próxima rodada são gravadas em
+  "historico_previsoes" antes dos jogos; com resultados, Brier médio = média de Σ(p − resultado)² nas 3 saídas
+  (chutar 1/3 para tudo dá 0,667), mostrado em "Como a simulação funciona".
+"""
+import json, sys, os, csv, math
+from datetime import datetime, timezone, timedelta
+import numpy as np
+
+POTE = {1: 0.30, 2: 0.10, 3: -0.05, 4: -0.22}
+LIGA = {"ENG": .12, "ESP": .08, "GER": .05, "ITA": .05, "FRA": 0, "POR": -.02, "NED": -.04, "BEL": -.06, "TUR": -.07,
+        "UKR": -.08, "NOR": -.10, "CZE": -.10, "GRE": -.10, "AUT": -.12, "SVK": -.18, "AZE": -.18}
+CASA = 1.12; MU_REF = 1.45; K_FASE = 6; LAMBDA_SOFT = 2.5; SEED = 2026
+MOT_ALTO = (1.06, 0.94); MOT_ELIM = (0.95, 1.05); H2H_MAX = 0.05; VERSAO = "v6 (23/11/2026)"
+FAIXAS = {"top8": 8, "top24": 24}
+
+
+PESO_FASE = {"final": 3.0, "semifinal": 2.5, "quartas": 2.0, "grupo": 1.0}
+RIVAL_R = {"classico_local": 0.25, "rivalidade_interestadual": 0.15}
+
+
+def confronto(c):
+    """Devolve (vantagem e do mandante, fator de rivalidade r, resumo para a página)."""
+    if not c:
+        return 0.0, 0.0, None
+    sc = lambda v, e, n, k: (v + 0.5 * e + 0.5 * k) / (n + k)
+    g = c["geral"]; s_g = sc(g["V"], g["E"], g["J"], 10)
+    cs = c.get("casa"); s_c = sc(cs["V"], cs["E"], cs["J"], 6) if cs and cs["J"] else s_g
+    num = den = 0.0; v = e_ = d = 0
+    for i, r in enumerate(c.get("recentes", [])):
+        quem, pl = r[0], r[1:]; a, b = (int(x) for x in pl.split("-"))
+        gm, gv = (a, b) if quem == "H" else (b, a)
+        res = 1.0 if gm > gv else 0.5 if gm == gv else 0.0
+        v += res == 1.0; e_ += res == 0.5; d += res == 0.0
+        w = 0.935 ** i; num += w * res; den += w
+    s_r = (num + 1.5) / (den + 3)
+    dn = dd = 0.0; dv = dl = 0
+    for x in c.get("decisivos", []):
+        f = x["fase"].lower(); w = next((p for k, p in PESO_FASE.items() if k in f), 1.5)
+        w *= 1.5 if x["ano"] >= 2015 else 0.6 if x["ano"] < 1990 else 1.0
+        dn += w * (x["vencedor"] == "H"); dd += w; dv += x["vencedor"] == "H"; dl += x["vencedor"] == "A"
+    s_d = (dn + 1.0) / (dd + 2)
+    e = 0.30 * (s_g - .5) + 0.20 * (s_c - .5) + 0.30 * (s_r - .5) + 0.20 * (s_d - .5)
+    r = RIVAL_R.get(c.get("rivalidade"), 0.0)
+    resumo = dict(geral=f'{g["V"]}V {g["E"]}E {g["D"]}D', jogos=g["J"],
+                  casa=(f'{cs["V"]}V {cs["E"]}E {cs["D"]}D' if cs and cs["J"] else None),
+                  recentes=f"{v}V {e_}E {d}D", n_recentes=v + e_ + d,
+                  decisivos=f"{dv} x {dl}" if (dv + dl) else None, n_decisivos=dv + dl,
+                  rivalidade=c.get("rivalidade", "nenhuma"),
+                  vantagem=round(float(np.clip(np.exp(e) - 1, -H2H_MAX, H2H_MAX)) * 100, 1))
+    return e, r, resumo
+
+
+def ajusta_confronto(lh, la, e, r):
+    """Vantagem histórica + rivalidade; o efeito total em cada gol esperado fica limitado a ±H2H_MAX (v6)."""
+    lh0, la0 = lh, la
+    lh, la = lh * np.exp(e), la * np.exp(-e)
+    if r:
+        gm = np.sqrt(lh * la); lh, la = lh ** (1 - r) * gm ** r, la ** (1 - r) * gm ** r
+    lh = lh0 * np.clip(lh / lh0, 1 - H2H_MAX, 1 + H2H_MAX); la = la0 * np.clip(la / la0, 1 - H2H_MAX, 1 + H2H_MAX)
+    return lh, la
+
+
+
+def suave(l):
+    return np.where(l > LAMBDA_SOFT, LAMBDA_SOFT + (l - LAMBDA_SOFT) * 0.5, l)
+
+
+def disputa(P, rem):
+    maxp = P + 3 * rem
+    podem_passar = (maxp[..., None, :] >= P[..., :, None]).sum(-1) - 1
+    ja_acima = (P[..., None, :] > maxp[..., :, None]).sum(-1)
+    em = {f: (ja_acima < k) & (podem_passar >= k) for f, k in FAIXAS.items()}
+    elim = ja_acima >= FAIXAS["top24"]
+    nivel = np.where(em["top24"] | em["top8"], 2, np.where(elim, 0, 1))
+    return em, nivel, ja_acima, podem_passar
+
+
+def rotulo(em, ac, pp, t):
+    if em["top8"][t] and em["top24"][t]: return "Top 8 / Playoff"
+    if em["top8"][t]: return "Top 8"
+    if em["top24"][t]: return "Vaga no playoff"
+    if pp[t] < 8: return "Top 8 garantido"
+    if ac[t] >= 24: return "Eliminado"
+    return "Playoff garantido"
+
+
+def main():
+    dp, out = sys.argv[1], sys.argv[2]
+    N = int(sys.argv[3]) if len(sys.argv) > 3 else 10000
+    os.makedirs(out, exist_ok=True)
+    d = json.load(open(dp, encoding="utf-8"))
+    cl = d["classificacao"]; clubes = sorted(cl); n = len(clubes); idx = {c: i for i, c in enumerate(clubes)}
+    jr = sorted(d["jogos_restantes"], key=lambda j: j["rodada"])
+    rest = {c: 0 for c in clubes}
+    for j in jr:
+        for k in ("mandante", "visitante"):
+            if j[k] not in rest: sys.exit(f"ERRO: clube desconhecido: {j[k]}")
+            rest[j[k]] += 1
+    erros = {c: cl[c]["J"] + rest[c] for c in clubes if cl[c]["J"] + rest[c] != 8}
+    if erros: sys.exit(f"ERRO: J + restantes != 8: {erros}")
+    if not jr: sys.exit("ERRO: fase de liga encerrada")
+    rodadas = sorted({j["rodada"] for j in jr})
+    g = lambda k: np.array([cl[c][k] for c in clubes], dtype=float)
+    falta = [c for c in clubes if "GPF" not in cl[c] or "VF" not in cl[c]]
+    if falta: sys.exit(f"ERRO: faltam GPF/VF (gols e vitórias fora) em: {falta}")
+    base = {k: g(k) for k in ("P", "J", "V", "GP", "GC", "GPF", "VF")}
+    r0 = np.array([POTE[d["pote"][c]] + LIGA.get(d["pais"][c], -0.12) for c in clubes])
+    mu_obs = base["GP"].sum() / max(base["J"].sum(), 1)
+    mu = 0.5 * mu_obs + 0.5 * MU_REF
+
+    def forcas(S):
+        J = S["J"]; w = J / (J + K_FASE)
+        ao = np.maximum(S["GP"] / np.maximum(J, 1) / mu, 0.25); do = np.maximum(S["GC"] / np.maximum(J, 1) / mu, 0.25)
+        att = np.exp(r0 * (1 - w)) * ao ** w; dfn = np.exp(-r0 * (1 - w)) * do ** w
+        return att, dfn
+
+    def motiva(att, dfn, nivel):
+        fa = np.where(nivel == 2, MOT_ALTO[0], np.where(nivel == 0, MOT_ELIM[0], 1.0))
+        fd = np.where(nivel == 2, MOT_ALTO[1], np.where(nivel == 0, MOT_ELIM[1], 1.0))
+        return att * fa, dfn * fd
+
+    def aplica(S, h, a, gh, ga):
+        ph = np.where(gh > ga, 3, np.where(gh == ga, 1, 0)); pa = np.where(ga > gh, 3, np.where(gh == ga, 1, 0))
+        for t, gp, gc, p in ((h, gh, ga, ph), (a, ga, gh, pa)):
+            S["P"][..., t] += p; S["J"][..., t] += 1; S["V"][..., t] += (p == 3)
+            S["GP"][..., t] += gp; S["GC"][..., t] += gc
+        S["GPF"][..., a] += ga; S["VF"][..., a] += (pa == 3)
+
+    def snapshot(S):
+        SG = S["GP"] - S["GC"]
+        o = sorted(range(n), key=lambda t: (-S["P"][t], -SG[t], -S["GP"][t], -S["GPF"][t], -S["V"][t], -S["VF"][t], clubes[t]))
+        res = []
+        for i, t in enumerate(o):
+            P, J, V = int(S["P"][t]), int(S["J"][t]), int(S["V"][t]); E = P - 3 * V
+            res.append(dict(pos=i + 1, clube=clubes[t], P=P, J=J, V=V, E=E, D=J - V - E,
+                            GP=int(S["GP"][t]), GC=int(S["GC"][t]), SG=int(SG[t]), GPF=int(S["GPF"][t]), VF=int(S["VF"][t])))
+        return res
+
+    conf = {(c["mandante"], c["visitante"]): c for c in d.get("confrontos", [])}
+    cf = [confronto(conf.get((j["mandante"], j["visitante"]))) for j in jr]
+    rem = {r: np.array([sum(1 for j in jr if j["rodada"] >= r and c in (j["mandante"], j["visitante"])) for c in clubes], float)
+           for r in rodadas}
+    em0, _, ac0, pp0 = disputa(base["P"].copy(), rem[rodadas[0]])
+    briga = {c: rotulo(em0, ac0, pp0, t) for t, c in enumerate(clubes)}
+    NIV = {2: "briga por vaga (+6%)", 1: "normal", 0: "eliminado (−5%)"}
+
+    # ---- jogo a jogo
+    st = {k: v.copy() for k, v in base.items()}
+    evol = {str(rodadas[0] - 1): snapshot(st)}; jogos = []
+    for r in rodadas:
+        att, dfn = forcas(st); emj, niv, ac, pp = disputa(st["P"], rem[r]); att, dfn = motiva(att, dfn, niv)
+        res = []
+        for gi, j in enumerate(jr):
+            if j["rodada"] != r: continue
+            h, a = idx[j["mandante"]], idx[j["visitante"]]
+            lh, la = ajusta_confronto(mu * CASA * att[h] * dfn[a], mu / CASA * att[a] * dfn[h], cf[gi][0], cf[gi][1])
+            lh, la = float(suave(lh)), float(suave(la))
+            rng = np.random.default_rng([SEED, gi]); gh = rng.poisson(lh, N); ga = rng.poisson(la, N)
+            vm, e_, vv = int((gh > ga).sum()), int((gh == ga).sum()), int((gh < ga).sum())
+            k = int(np.argmax([vm, e_, vv])); m = (gh > ga) if k == 0 else (gh == ga) if k == 1 else (gh < ga)
+            cnt = np.bincount(np.minimum(gh[m], 15) * 16 + np.minimum(ga[m], 15), minlength=256); sh, sa = divmod(int(cnt.argmax()), 16)
+            jogos.append(dict(rodada=r, data=j.get("data", ""), mandante=j["mandante"], visitante=j["visitante"],
+                              xg_mandante=round(lh, 2), xg_visitante=round(la, 2),
+                              sim_vit_mandante=vm, sim_empates=e_, sim_vit_visitante=vv,
+                              p_mandante=round(vm / N * 100, 1), p_empate=round(e_ / N * 100, 1), p_visitante=round(vv / N * 100, 1),
+                              resultado=["Mandante", "Empate", "Visitante"][k], placar_projetado=f"{sh}x{sa}", vezes_placar=int(cnt.max()),
+                              briga_mandante=rotulo(emj, ac, pp, h), briga_visitante=rotulo(emj, ac, pp, a),
+                              motiv_mandante=NIV[int(niv[h])], motiv_visitante=NIV[int(niv[a])], confronto=cf[gi][2]))
+            res.append((h, a, sh, sa))
+        for h, a, sh, sa in res: aplica(st, h, a, sh, sa)
+        evol[str(r)] = snapshot(st)
+
+    # ---- chances
+    rng = np.random.default_rng(SEED)
+    S = {k: np.tile(v, (N, 1)) for k, v in base.items()}
+    for r in rodadas:
+        att, dfn = forcas(S); _, niv, _, _ = disputa(S["P"], rem[r]); att, dfn = motiva(att, dfn, niv)
+        dr = []
+        for gi, j in enumerate(jr):
+            if j["rodada"] != r: continue
+            h, a = idx[j["mandante"]], idx[j["visitante"]]
+            lh, la = ajusta_confronto(mu * CASA * att[:, h] * dfn[:, a], mu / CASA * att[:, a] * dfn[:, h], cf[gi][0], cf[gi][1])
+            dr.append((h, a, rng.poisson(suave(lh)), rng.poisson(suave(la))))
+        for h, a, gh, ga in dr: aplica(S, h, a, gh, ga)
+    I = lambda k, hi: np.clip(S[k], 0, hi).astype(np.int64)
+    key = I("P", 24)
+    for k_, b_ in ((np.clip(S["GP"] - S["GC"] + 200, 0, 400).astype(np.int64), 401), (I("GP", 127), 128), (I("GPF", 63), 64),
+                   (I("V", 8), 9), (I("VF", 4), 5), (rng.integers(0, 100, size=(N, n)), 100)):
+        key = key * b_ + k_
+    order = np.argsort(-key, axis=1); ranks = np.empty_like(order); ranks[np.arange(N)[:, None], order] = np.arange(n)[None, :]
+    prob = np.stack([np.bincount(ranks[:, t], minlength=n) for t in range(n)]) / N
+    pos_med = (prob * np.arange(1, n + 1)[None, :]).sum(1); pts_med = S["P"].mean(0)
+
+    # ---- fase final (mata-mata) em cada uma das N fases de liga
+    attK, dfnK = forcas(S); R = np.arange(N)
+    def jogo(h, a, neutro=False, fator=1.0):
+        c1 = 1.0 if neutro else CASA
+        lh = suave(mu * c1 * attK[R, h] * dfnK[R, a]) * fator; la = suave(mu / c1 * attK[R, a] * dfnK[R, h]) * fator
+        return rng.poisson(lh), rng.poisson(la)
+    def ida_volta(hi, lo):          # hi = melhor campanha, decide em casa
+        g1l, g1h = jogo(lo, hi); g2h, g2l = jogo(hi, lo)
+        dh = g1h + g2h - g1l - g2l
+        eh, el = jogo(hi, lo, fator=1/3); dh2 = dh + np.where(dh == 0, eh - el, 0)
+        pen = rng.random(N) < 0.5
+        win_hi = (dh2 > 0) | ((dh2 == 0) & pen)
+        return np.where(win_hi, hi, lo)
+    def unico(x, y):
+        gx, gy = jogo(x, y, neutro=True); ex, ey = jogo(x, y, neutro=True, fator=1/3)
+        d_ = gx - gy; d2 = d_ + np.where(d_ == 0, ex - ey, 0); pen = rng.random(N) < 0.5
+        return np.where((d2 > 0) | ((d2 == 0) & pen), x, y)
+    P_ = lambda k: order[:, k - 1]       # time na posição k em cada simulação
+    rk = ranks                          # posição (0-based) de cada time em cada sim
+    def melhor(x, y): return np.where(rk[R, x] < rk[R, y], x, y), np.where(rk[R, x] < rk[R, y], y, x)
+    po = {s_: ida_volta(P_(s_), P_(33 - s_)) for s_ in range(9, 17)}   # 9x24 ... 16x17
+    r16 = {}
+    for top, s_ in zip(range(1, 9), [16, 15, 14, 13, 12, 11, 10, 9]):
+        r16[top] = ida_volta(P_(top), po[s_])
+    def tie(x, y):
+        a_, b_ = melhor(x, y); return ida_volta(a_, b_)
+    qf = {1: tie(r16[1], r16[8]), 2: tie(r16[4], r16[5]), 3: tie(r16[2], r16[7]), 4: tie(r16[3], r16[6])}
+    sf = {1: tie(qf[1], qf[2]), 2: tie(qf[3], qf[4])}
+    campeao = unico(sf[1], sf[2])
+    def conta(arrs):
+        m = np.zeros(n)
+        for a_ in arrs: m += np.bincount(a_, minlength=n)
+        return m / N
+    ko = dict(oitavas=conta([P_(k) for k in range(1, 9)] + list(po.values())),
+              quartas=conta(list(r16.values())), semi=conta(list(qf.values())), final=conta(list(sf.values())), campeao=conta([campeao]))
+
+    # v6: tabela final projetada = média das N fases de liga (pontos médios; desempate pela posição média)
+    med = {k: S[k].mean(0) for k in ("V", "GP", "GC", "GPF", "VF")}
+    ordem = sorted(range(n), key=lambda t: (-round(float(pts_med[t]), 6), float(pos_med[t]), clubes[t]))
+    tabela = []
+    for i, t in enumerate(ordem):
+        c = clubes[t]; pm = round(float(pts_med[t]), 1)
+        tabela.append(dict(pos=i + 1, clube=c, P_atual=int(base["P"][t]), P_final=pm, ganhos=round(pm - base["P"][t], 1),
+                           J=8, V=round(float(med["V"][t]), 1), GP=round(float(med["GP"][t]), 1), GC=round(float(med["GC"][t]), 1),
+                           SG=round(float(med["GP"][t] - med["GC"][t]), 1), GPF=round(float(med["GPF"][t]), 1),
+                           VF=round(float(med["VF"][t]), 1), briga=briga[c],
+                           pote=d["pote"][c], pais=d["pais"][c],
+                           pts_medio=round(float(pts_med[t]), 1), pos_media=round(float(pos_med[t]), 1),
+                           prob_top8=round(float(prob[t, :8].sum()) * 100, 1), prob_playoff=round(float(prob[t, 8:24].sum()) * 100, 1),
+                           prob_elim=round(float(prob[t, 24:].sum()) * 100, 1), prob_1=round(float(prob[t, 0]) * 100, 1),
+                           probs_pos=[round(float(x) * 100, 1) for x in prob[t]],
+                           ko_oitavas=round(float(ko["oitavas"][t]) * 100, 1), ko_quartas=round(float(ko["quartas"][t]) * 100, 1),
+                           ko_semi=round(float(ko["semi"][t]) * 100, 1), ko_final=round(float(ko["final"][t]) * 100, 1),
+                           ko_campeao=round(float(ko["campeao"][t]) * 100, 1)))
+    with open(os.path.join(out, "tabela_projecao_media.csv"), "w", newline="", encoding="utf-8") as f:
+        cols = ["pos", "clube", "briga", "P_atual", "P_final", "V", "GP", "GC", "SG", "GPF", "VF", "pts_medio", "pos_media",
+                "prob_top8", "prob_playoff", "prob_elim"]
+        w = csv.writer(f); w.writerow(cols); [w.writerow([r[k] for k in cols]) for r in tabela]
+    with open(os.path.join(out, "jogos_restantes.csv"), "w", newline="", encoding="utf-8") as f:
+        cols = list(jogos[0].keys()); w = csv.writer(f); w.writerow(cols); [w.writerow([r[k] for k in cols]) for r in jogos]
+    # ---- calibração (v6): grava previsões da próxima rodada antes dos jogos; Brier com os resultados disponíveis
+    hist = d.setdefault("historico_previsoes", [])
+    hk = lambda x: (int(x["rodada"]), x["mandante"], x["visitante"])
+    ja = {hk(x) for x in hist}
+    hoje = datetime.now(timezone(timedelta(hours=-3))).strftime("%d/%m/%Y")
+    novos = 0
+    for j in jogos:
+        if j["rodada"] == rodadas[0] and hk(j) not in ja:
+            hist.append(dict(rodada=j["rodada"], data=j["data"], mandante=j["mandante"], visitante=j["visitante"],
+                             p_mandante=j["p_mandante"], p_empate=j["p_empate"], p_visitante=j["p_visitante"],
+                             gravado_em=hoje, modelo=VERSAO, gm=None, gv=None)); novos += 1
+    resd = {hk(x): x for x in d.get("resultados", [])}
+    for x in hist:
+        r_ = resd.get(hk(x))
+        if r_ is not None and x.get("gm") is None: x["gm"], x["gv"] = r_["gm"], r_["gv"]
+    bs = []
+    for x in hist:
+        if x.get("gm") is None: continue
+        o = (1, 0, 0) if x["gm"] > x["gv"] else (0, 1, 0) if x["gm"] == x["gv"] else (0, 0, 1)
+        p = (x["p_mandante"] / 100, x["p_empate"] / 100, x["p_visitante"] / 100)
+        bs.append(sum((pi - oi) ** 2 for pi, oi in zip(p, o)))
+    pend = [x for x in hist if x.get("gm") is None]
+    calib = dict(n=len(bs), brier=round(sum(bs) / len(bs), 3) if bs else None, gravados=len(hist), pendentes=len(pend),
+                 rodadas_pend=sorted({int(x["rodada"]) for x in pend}), gravado_em=(pend[0]["gravado_em"] if pend else None))
+    json.dump(d, open(dp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"historico_previsoes: +{novos} gravados, {len(hist)} no total, {len(bs)} com resultado")
+
+    resumo = dict(data_base=d["data_base"], rodada_base=d["rodada_base"], lider=tabela[0]["clube"],
+                  top8=[r["clube"] for r in tabela[:8]], eliminados=[r["clube"] for r in tabela[24:]],
+                  tabela=[(r["pos"], r["clube"], r["P_final"]) for r in tabela])
+    json.dump(resumo, open(os.path.join(out, "resumo.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    agora = datetime.now(timezone(timedelta(hours=-3))).strftime("%d/%m/%Y %H:%M")
+    D = dict(meta=dict(data_base=d["data_base"], rodada_base=d["rodada_base"], nota=d.get("nota_base", ""), fonte=d.get("fonte", ""),
+                       N=N, gerado=agora, mu=round(mu, 3), casa=CASA, versao=VERSAO, calib=calib), tabela=tabela, jogos=jogos, evol=evol,
+             forca={c: [round(float(fa), 4), round(float(fd), 4)] for c, fa, fd in zip(clubes, *forcas(st))})
+    html = TEMPLATE.replace("__DATA__", json.dumps(D, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
+    open(os.path.join(out, "ucl_simulacao.html"), "w", encoding="utf-8").write(html)
+    print(json.dumps(resumo, ensure_ascii=False)[:600])
+
+
+TEMPLATE = r'''<title>Simulador da Champions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: painel de placar — barra de filtros fixa no topo, cartões de resumo, gráficos em grade, tabela e jogos abaixo */
+:root {
+  --bg:#f3f5f2; --surface:#ffffff; --fg:#14211b; --muted:#5d6b64; --line:#dbe2dd; --faint:#c9d3cd;
+  --accent:#0f7a4a; --gold:#b8860b; --g6:#1f63c6; --z4:#c2362b; --heat:15,122,74; --sel:#e8f3ec;
+  --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif; --body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg:#0e1612; --surface:#15201a; --fg:#e6eee9; --muted:#93a39a; --line:#26342c; --faint:#33443a;
+  --accent:#3fbf7f; --gold:#e0b53e; --g6:#6aa2f0; --z4:#f0756a; --heat:63,191,127; --sel:#1d3326; color-scheme:dark } }
+:root[data-theme="dark"] { --bg:#0e1612; --surface:#15201a; --fg:#e6eee9; --muted:#93a39a; --line:#26342c; --faint:#33443a;
+  --accent:#3fbf7f; --gold:#e0b53e; --g6:#6aa2f0; --z4:#f0756a; --heat:63,191,127; --sel:#1d3326; color-scheme:dark }
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { background:var(--bg); color:var(--fg); font-family:var(--body); line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); padding-block:24px 48px }
+body::before { content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--bg) }
+.wrap { max-width:1120px; margin:0 auto; display:grid; gap:24px }
+h1,h2,h3 { font-family:var(--display); font-weight:700; letter-spacing:.01em; text-wrap:balance; margin:0 }
+h1 { font-size:clamp(2rem,6vw,3.2rem); line-height:1 }
+h2 { font-size:1.4rem; text-transform:uppercase }
+h3 { font-size:1.1rem; text-transform:uppercase; color:var(--muted) }
+.eyebrow { font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); font-weight:600 }
+header { display:grid; gap:8px }
+.sub { color:var(--muted); margin:0; max-width:75ch; font-size:.9rem }
+.filters { position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--bg); padding-block:10px;
+  display:flex; flex-wrap:wrap; gap:12px; align-items:end; border-bottom:1px solid var(--line) }
+.filters label { display:grid; gap:4px; font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600 }
+.filters select, .filters button { font:inherit; font-size:.95rem; text-transform:none; letter-spacing:0; color:var(--fg); background:var(--surface);
+  border:1px solid var(--line); border-radius:8px; padding:8px 10px; min-width:0 }
+.filters label { flex:1 1 150px; max-width:260px }
+.filters select { width:100% }
+@media (max-width:520px) { .state { display:none } .filters { gap:8px } }
+.filters button { cursor:pointer }
+.filters button:hover { border-color:var(--accent) }
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+.state { font-size:.85rem; color:var(--muted); margin-left:auto }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr)); gap:12px }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 16px; display:grid; gap:4px; min-width:0; align-content:start }
+.card .lbl { font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:600 }
+.card .big { font-family:var(--display); font-size:2rem; line-height:1.05; font-weight:700 }
+.card .small { font-size:.85rem; color:var(--muted) }
+.card.gold .big { color:var(--gold) } .card.blue .lbl { color:var(--g6) } .card.red .lbl { color:var(--z4) }
+.grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr)); gap:16px }
+.panel { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 16px; display:grid; gap:10px; min-width:0; align-content:start }
+.chart { position:relative; min-height:200px; min-width:0 }
+.chart svg { display:block; width:100%; height:auto; overflow:visible }
+.chart text { fill:var(--muted); font-size:11px; font-family:var(--body) }
+.tip { position:absolute; pointer-events:none; background:var(--surface); border:1px solid var(--line); box-shadow:0 4px 16px rgba(0,0,0,.15);
+  border-radius:8px; padding:6px 10px; font-size:.78rem; white-space:nowrap; z-index:3 }
+.legend { display:flex; flex-wrap:wrap; gap:14px; font-size:.78rem; color:var(--muted) }
+.legend span::before { content:""; display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; vertical-align:-1px; background:var(--c) }
+.tbl-wrap { overflow-x:auto; background:var(--surface); border:1px solid var(--line); border-radius:10px }
+table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums }
+th { font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600; text-align:right; padding:10px; border-bottom:1px solid var(--line); white-space:nowrap }
+th.l { text-align:left }
+td { padding:7px 10px; border-bottom:1px solid var(--line); white-space:nowrap; text-align:right }
+td.l { text-align:left }
+tr:last-child td { border-bottom:0 }
+tbody tr { cursor:pointer }
+tbody tr:hover { background:var(--sel) }
+tr.sel { background:var(--sel) } tr.sel td.club { color:var(--accent) }
+td.pos { font-family:var(--display); font-size:1.1rem; font-weight:700; width:3ch; text-align:center; border-left:4px solid transparent }
+td.club { font-weight:600; text-align:left }
+td.strong { font-weight:700 }
+td.muted { color:var(--muted) }
+tr.z-tit td.pos { border-left-color:var(--gold); color:var(--gold) }
+tr.z-g6 td.pos { border-left-color:var(--g6) }
+tr.z-z4 td.pos { border-left-color:var(--z4); color:var(--z4) }
+.up { color:var(--accent) } .down { color:var(--z4) }
+table.heat td, table.heat th { padding:5px 3px; text-align:center; font-size:.72rem }
+table.heat td.club { text-align:left; padding-left:10px; position:sticky; left:0; background:var(--surface) }
+td.hm { background:rgba(var(--heat),var(--a)); min-width:28px }
+td.hm.cur { box-shadow:inset 0 0 0 2px var(--fg) }
+table.heat td.pos { font-size:.95rem }
+table.heat td.club { padding-right:10px }
+.rods { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; align-items:start }
+.rod { display:grid; gap:8px; min-width:0; align-content:start }
+.rod ul { list-style:none; margin:0; padding:0; display:grid; gap:8px }
+.rod li { background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:10px 12px; display:grid; gap:6px }
+.rod li.hl { border-color:var(--accent) }
+.teams { display:grid; grid-template-columns:1fr auto 1fr; gap:8px; font-weight:600; font-size:.9rem; align-items:center }
+.teams span:last-child { text-align:right }
+.teams .w { color:var(--accent) }
+.teams .me { text-decoration:underline; text-underline-offset:3px }
+.sc { font-family:var(--display); font-size:1.1rem }
+.bar { display:flex; height:18px; border-radius:4px; overflow:hidden; font-size:.68rem; font-weight:600 }
+.bar i { font-style:normal; display:flex; align-items:center; justify-content:center; color:#fff; overflow:hidden }
+.bm { background:var(--accent) } .be { background:var(--muted) } .bv { background:var(--g6) }
+.cnt { font-size:.72rem; color:var(--muted); font-variant-numeric:tabular-nums }
+.empty { color:var(--muted); font-size:.9rem; margin:0 }
+.method { color:var(--muted); font-size:.85rem; max-width:78ch; display:grid; gap:6px }
+.method p { margin:0 }
+
+.tabs { display:flex; gap:4px; flex-wrap:wrap }
+.tab { font:inherit; font-family:var(--display); font-size:1.05rem; font-weight:700; text-transform:uppercase; letter-spacing:.03em; cursor:pointer;
+  background:transparent; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:6px 16px }
+.tab[aria-selected="true"] { background:var(--accent); border-color:var(--accent); color:var(--surface) }
+.view { display:grid; gap:24px }
+.sim-grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:16px; align-items:start }
+@media (max-width:880px) { .sim-grid { grid-template-columns:minmax(0,1fr) } }
+.sim-side { display:grid; gap:12px }
+.sim-tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center }
+.btn { font:inherit; font-size:.85rem; cursor:pointer; color:var(--fg); background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:6px 10px }
+.btn:hover { border-color:var(--accent) }
+.btn.pri { background:var(--accent); border-color:var(--accent); color:var(--surface) }
+.sim-games { display:grid; gap:14px }
+.sim-games h3 { margin-top:4px }
+.game { background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:10px 12px; display:grid; gap:8px }
+.game.done { border-color:var(--accent) }
+.game.me { box-shadow:inset 3px 0 0 var(--accent) }
+.game .row { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:8px; align-items:center; font-weight:600; font-size:.9rem }
+.game .row > span:last-child { text-align:right }
+.score { display:flex; align-items:center; gap:6px }
+.score input { width:2.8em; font:inherit; font-family:var(--display); font-size:1.2rem; text-align:center; padding:4px 0; color:var(--fg);
+  background:var(--bg); border:1px solid var(--line); border-radius:6px; -moz-appearance:textfield }
+.score input::-webkit-outer-spin-button, .score input::-webkit-inner-spin-button { -webkit-appearance:none; margin:0 }
+.quick { display:flex; gap:6px; flex-wrap:wrap; align-items:center }
+.quick .btn { padding:3px 8px; font-size:.75rem }
+.quick .hint { font-size:.72rem; color:var(--muted); margin-left:auto }
+.mini-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px }
+.mini-cards .card { padding:10px 12px }
+.mini-cards .card .big { font-size:1.3rem }
+@media (max-width:520px) { .mini-cards { grid-template-columns:minmax(0,1fr) } }
+
+.quick .opt { font:inherit; cursor:pointer; display:grid; gap:1px; justify-items:center; flex:1 1 0; min-width:0;
+  background:var(--bg); color:var(--fg); border:1px solid var(--line); border-radius:8px; padding:5px 8px; font-size:.78rem }
+.quick .opt .on { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:.72rem }
+.quick .opt .pc { font-size:.9rem }
+.quick .opt .pc { font-weight:700; font-variant-numeric:tabular-nums }
+.quick .opt:hover { border-color:var(--accent) }
+.quick .opt[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:var(--surface) }
+.quick .hint { flex-basis:100%; margin-left:0 }
+
+.cl { display:inline-flex; align-items:center; gap:7px; min-width:0; max-width:100% }
+.cl .nm { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.game .cl .nm { white-space:normal; line-height:1.2 }
+@media (max-width:520px) { .score input { width:2.3em } .game .row { gap:6px }
+  .game .cl { flex-direction:column; align-items:flex-start; gap:3px } .game .cl .badge { order:-1 }
+  .game .row > span:last-child .cl { align-items:flex-end } }
+.badge { display:inline-grid; place-items:center; flex:none; width:26px; height:26px; border-radius:50%; font:800 8.5px/1 var(--body);
+  letter-spacing:.02em; border:1px solid rgba(0,0,0,.3); box-shadow:0 0 0 1px var(--line);
+  text-shadow:0 0 2px var(--sh),0 0 2px var(--sh),0 0 3px var(--sh) }
+
+.chip { display:inline-block; font-size:.7rem; font-weight:600; padding:2px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); white-space:nowrap }
+.chip.tit { color:var(--gold); border-color:var(--gold) } .chip.z4 { color:var(--z4); border-color:var(--z4) }
+.chip.g6 { color:var(--g6); border-color:var(--g6) } .chip.camp { background:var(--gold); border-color:var(--gold); color:var(--surface) }
+.chip.reb { background:var(--z4); border-color:var(--z4); color:var(--surface) }
+.jlist { display:grid; gap:6px }
+.jlist h3 { margin-top:8px }
+.jrow { display:grid; grid-template-columns:minmax(0,1fr) minmax(120px,1.1fr) minmax(0,1fr); gap:10px; align-items:center; padding:8px 0; border-bottom:1px solid var(--line) }
+.jrow:last-child { border-bottom:0 }
+.jrow .side { display:grid; gap:3px; min-width:0; justify-items:start } .jrow .side.r { justify-items:end; text-align:right }
+.jrow .mid { display:grid; gap:4px; justify-items:center }
+.jrow .sc { font-family:var(--display); font-size:1.15rem; font-weight:700 }
+.jrow .bar { width:100% }
+.jrow .w .nm { color:var(--accent) }
+.jrow.me { background:var(--sel); border-radius:6px; padding-inline:8px }
+@media (max-width:560px) { .jrow { grid-template-columns:minmax(0,1fr) minmax(96px,.9fr) minmax(0,1fr); gap:6px } .jrow .chip { font-size:.62rem; padding:1px 6px }
+  .jrow .cl { flex-direction:column; align-items:flex-start; gap:3px } .jrow .cl .badge { order:-1 } .jrow .side.r .cl { align-items:flex-end }
+  .jrow .cl .nm { white-space:normal; font-size:.82rem; line-height:1.15 } .jrow .bar { font-size:.58rem } }
+details.method summary { cursor:pointer; font-family:var(--display); font-weight:700; text-transform:uppercase; font-size:1.05rem; color:var(--muted) }
+details.method[open] summary { margin-bottom:6px }
+.clist { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center }
+.clist .cl .nm, .card .big .cl .nm { white-space:normal; overflow-wrap:anywhere }
+.card { overflow:hidden }
+.card .big .cl { gap:10px } .card .big .badge { width:34px; height:34px; font-size:11px }
+.quick .opt .on { display:inline-flex; align-items:center; gap:5px; justify-content:center }
+.quick .opt .on .badge { width:18px; height:18px; font-size:6.5px; box-shadow:none }
+.quick .opt .on > span:last-child { min-width:0; overflow:hidden; text-overflow:ellipsis }
+.h2h { grid-column:1 / -1; font-size:.72rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:center; text-align:center }
+.chip.riv { color:var(--accent); border-color:var(--accent) }
+
+.bracket { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; align-items:start }
+@media (max-width:980px) { .bracket { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media (max-width:560px) { .bracket { grid-template-columns:minmax(0,1fr) } }
+@media (max-width:560px) { #ko-cards { grid-template-columns:minmax(0,1fr) } }
+.bcol { display:grid; gap:8px; min-width:0; align-content:start }
+.bcol h3 { font-size:.95rem }
+.tie { border:1px solid var(--line); border-radius:8px; background:var(--surface); display:grid; overflow:hidden }
+.tie button { all:unset; cursor:pointer; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px; align-items:center; padding:6px 8px; font-size:.82rem }
+.tie button + button { border-top:1px solid var(--line) }
+.tie button:hover { background:var(--sel) }
+.tie button[disabled] { cursor:default } .tie button[disabled]:hover { background:transparent }
+.tie button.win { font-weight:700; color:var(--accent) }
+.tie button.pick { box-shadow:inset 3px 0 0 var(--gold) }
+.tie button .pp { font-variant-numeric:tabular-nums; color:var(--muted); font-weight:600 }
+.tie button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px }
+.tie .cl .nm { white-space:normal }
+.tie .sd { font-size:.68rem; color:var(--muted); margin-right:2px }
+.campeao { border:2px solid var(--gold); border-radius:10px; padding:10px; display:grid; gap:6px; justify-items:start }
+@media (prefers-reduced-motion: no-preference) { .chart rect, .chart path { transition:opacity .2s } }
+</style>
+<script type="application/json" id="br-data">__DATA__</script>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">UEFA Champions League 2026-27 · fase de liga · média de 10.000 simulações</div>
+    <h1>Champions League: fase de liga</h1>
+    <p class="sub" id="base-txt"></p>
+  </header>
+
+  <div class="filters" role="search">
+    <label for="f-time">Time<select id="f-time"><option value="">Todos os times</option></select></label>
+    <label for="f-rod">Rodada<select id="f-rod"><option value="">Todas as rodadas</option></select></label>
+    <button type="button" id="f-reset">Limpar filtros</button>
+    <span class="state" id="f-state"></span>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Seções">
+    <button type="button" class="tab" role="tab" id="tab-proj" aria-controls="v-proj" aria-selected="true">Tabela e projeção</button>
+    <button type="button" class="tab" role="tab" id="tab-sim" aria-controls="v-sim" aria-selected="false">Simulador</button>
+    <button type="button" class="tab" role="tab" id="tab-ko" aria-controls="v-ko" aria-selected="false">Mata-mata</button>
+  </div>
+
+  <div class="view" id="v-proj" role="tabpanel" aria-labelledby="tab-proj">
+    <div class="cards" id="cards"></div>
+
+    <section class="panel" id="p-tabela">
+      <h2>Tabela</h2>
+      <p class="sub" id="s-tabela"></p>
+      <div class="legend"><span style="--c:var(--gold)">Líder</span><span style="--c:var(--g6)">Top 8 (direto às oitavas)</span><span style="--c:var(--muted)">9º–24º (playoff)</span><span style="--c:var(--z4)">25º–36º (eliminado)</span></div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>#</th><th class="l">Clube</th><th>Pts</th><th>J</th><th>V-E-D</th><th>SG</th><th class="l">Briga por</th><th>Final proj.</th><th>Top 8</th><th>Playoff</th><th>Fora</th></tr></thead>
+        <tbody id="tb"></tbody>
+      </table></div>
+      <p class="sub">"Final proj." são os pontos médios ao fim da 8ª rodada em 10.000 fases de liga sorteadas e a posição pela ordem dessa média (empate na média: decide a posição média). Top 8, Playoff (9º–24º) e Fora (25º–36º) são as chances em 10.000 fases de liga sorteadas. Clique num time para filtrar.</p>
+    </section>
+
+
+    <section class="panel" id="p-jogos">
+      <h2 id="t-jogos">Jogos que faltam</h2>
+      <div class="legend"><span style="--c:var(--accent)">Vitória do mandante</span><span style="--c:var(--muted)">Empate</span><span style="--c:var(--g6)">Vitória do visitante</span><span style="--c:transparent">Placar: resultado que mais saiu em 10.000 sorteios</span></div>
+      <div id="jogos" class="jlist"></div>
+    </section>
+  </div>
+
+  <div class="view" id="v-sim" role="tabpanel" aria-labelledby="tab-sim" hidden>
+    <section class="panel" id="p-sim-head">
+      <h2>Simulador: escolha os resultados</h2>
+      <p class="sub">Clique no resultado de cada jogo (a porcentagem é a chance na simulação) ou digite o placar, e veja a tabela final mudar na hora. "Sortear resultados" sorteia todos os jogos restantes pelas chances de cada um; a cada clique sai uma fase de liga diferente. Clique de novo na mesma opção para limpar o palpite. Jogos sem palpite ficam de fora. O que você preenche fica salvo só neste navegador.</p>
+      <div class="sim-tools">
+        <button type="button" class="btn pri" id="sim-fill-empty">Completar vazios com a projeção</button>
+        <button type="button" class="btn" id="sim-fill-all" title="Cada clique sorteia de novo todos os jogos restantes, pelas chances de cada jogo">Sortear resultados</button>
+        <button type="button" class="btn" id="sim-clear">Limpar tudo</button>
+        <span class="sub" id="sim-count"></span>
+      </div>
+    </section>
+    <div class="sim-grid">
+      <div class="sim-games" id="sim-games"></div>
+      <div class="sim-side">
+        <div class="mini-cards" id="sim-cards"></div>
+        <section class="panel">
+          <h2>Sua tabela</h2>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>#</th><th class="l">Clube</th><th>Pts</th><th>J</th><th>V-E-D</th><th>SG</th><th>Mov.</th></tr></thead>
+            <tbody id="tb-sim"></tbody>
+          </table></div>
+          <p class="sub">"Mov." compara com a posição na tabela atual. Desempate (regulamento 2026/27, art. 18): pontos, saldo, gols marcados, gols marcados fora, vitórias, vitórias fora.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="view" id="v-ko" role="tabpanel" aria-labelledby="tab-ko" hidden>
+    <div class="cards" id="ko-cards"></div>
+    <section class="panel">
+      <h2>Chave do mata-mata</h2>
+      <p class="sub">Cruzamentos montados a partir da sua tabela do simulador (quando a fase de liga terminar, da classificação final). Só a primeira rodada vem preenchida: clique em quem avança em cada confronto (clique de novo para desfazer), ou use os botões para completar com o favorito de cada confronto ou sortear tudo pelas chances. A porcentagem é a chance de cada time avançar. Ida e volta até a semifinal, com a melhor campanha decidindo em casa; final em jogo único. A chave usa cruzamentos fixos (o sorteio real dos lados não é reproduzido).</p>
+      <div class="sim-tools">
+        <button type="button" class="btn pri" id="ko-fill-empty">Completar vazios com a projeção</button>
+        <button type="button" class="btn" id="ko-sorteia" title="Cada clique sorteia de novo todos os confrontos, pelas chances de cada um">Sortear resultados</button>
+        <button type="button" class="btn" id="ko-clear">Limpar tudo</button>
+        <span class="sub" id="ko-aviso"></span>
+      </div>
+      <div class="bracket" id="bracket"></div>
+    </section>
+    <section class="panel">
+      <h2>Chance de chegar a cada fase</h2>
+      <p class="sub">Em 10.000 simulações completas: fase de liga e, a partir dela, o mata-mata inteiro.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th class="l">Clube</th><th>Top 8</th><th>Oitavas</th><th>Quartas</th><th>Semi</th><th>Final</th><th>Campeão</th></tr></thead>
+        <tbody id="tb-ko"></tbody>
+      </table></div>
+    </section>
+  </div>
+
+  <details class="method" id="metodo">
+    <summary>Como a simulação funciona</summary>
+    <p id="m1"></p>
+    <p>Tabela projetada: é a média das 10.000 fases de liga sorteadas. "Final proj." mostra os pontos médios de cada time (com uma casa decimal) e a posição pela ordem dessa média; se dois times empatam na média, fica à frente quem tem a melhor posição média. Os cartões e a chave do mata-mata com base "Projeção" seguem essa ordem. O placar que aparece em cada jogo é só o resultado mais frequente daquele jogo (também usado nos botões de projeção do Simulador), não entra na tabela projetada.</p>
+    <p>Força de cada time: uma base que vem do pote do sorteio (que reflete o coeficiente UEFA dos últimos 5 anos) e da força da liga do país, mesclada com o desempenho nesta Champions (gols feitos e sofridos por jogo). Com 4 jogos disputados, a fase na competição vale 40% e a base 60%; esse peso cresce a cada rodada.</p>
+    <p>Motivação: antes de cada rodada, o modelo vê pela tabela o que cada time ainda disputa. Quem briga por vaga (top 8 ou top 24) joga com ataque 6% maior e defesa 6% mais firme; quem já está eliminado joga com ataque 5% menor e defesa 5% mais vulnerável. Quem já garantiu o top 8 não sofre redução, porque a posição de 1º a 8º ainda define o lado da chave e o mando no jogo de volta.</p>
+    <p>Confronto direto: cada jogo leva em conta o histórico oficial entre os dois clubes (retrospecto geral, em casa, últimos jogos e mata-matas e finais europeias, com decisões recentes valendo mais). O efeito total no gol esperado de cada time fica limitado a 5% para mais ou para menos. Clubes que nunca se enfrentaram ficam neutros. Mata-mata: a partir de cada uma das 10.000 fases de liga sorteadas, o modelo joga o playoff, oitavas, quartas, semifinal e final, com a força de cada time ao fim da fase de liga.</p>
+    <p>Classificação e desempate, conforme o Regulamento da UEFA Champions League 2026/27 (art. 18, em vigor desde 29/07/2026): pontos; saldo de gols; gols marcados; gols marcados fora de casa; vitórias; vitórias fora de casa. Gols e vitórias fora são contados em cada sorteio e no Simulador; se ainda assim houver empate, o modelo sorteia. Top 8 vai direto às oitavas, 9º a 24º disputam os playoffs, 25º a 36º estão fora.</p>
+    <p id="m-calib"></p>
+    <p>É uma estimativa estatística, não uma previsão: lesões, escalações, viagens e rodízio de elenco por causa das ligas nacionais não entram no modelo.</p>
+    <p id="m-versao" class="cnt"></p>
+  </details>
+</div>
+<script>
+(function () {
+  const D = JSON.parse(document.getElementById('br-data').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const st = { time: '', rod: '' };
+  const $ = (id) => document.getElementById(id);
+  const ptn = (x) => Number(x).toLocaleString('pt-BR');
+  const pct = (p) => p === 0 ? '—' : p < 0.1 ? '<0,1%' : (p > 99.9 && p < 100) ? '>99,9%' : p.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+  const zona = (p) => p === 1 ? 'z-tit' : p <= 8 ? 'z-g6' : p >= 25 ? 'z-z4' : '';
+  const zcor = (p) => p === 1 ? 'var(--gold)' : p <= 8 ? 'var(--g6)' : p >= 25 ? 'var(--z4)' : 'var(--muted)';
+  const final = Object.fromEntries(D.tabela.map((r) => [r.clube, r]));
+  const rodKeys = Object.keys(D.evol).map(Number).sort((a, b) => a - b);
+  const baseR = rodKeys[0], lastR = rodKeys[rodKeys.length - 1];
+  const clubes = D.tabela.map((r) => r.clube).slice().sort((a, b) => a.localeCompare(b, 'pt-BR'));
+
+  function el(tag, attrs, parent, text) {
+    const e = tag === 'svg' || ['g','rect','line','path','text','circle','title'].includes(tag) ? document.createElementNS(NS, tag) : document.createElement(tag);
+    for (const k in (attrs || {})) { if (k === 'style') e.setAttribute('style', attrs[k]); else e.setAttribute(k, attrs[k]); }
+    if (text !== undefined) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function tipper(box) {
+    let t = box.querySelector('.tip'); if (!t) { t = el('div', { class: 'tip' }, box); }
+    t.hidden = true;
+    return {
+      show(ev, txt) { const r = box.getBoundingClientRect(); t.textContent = txt; t.hidden = false;
+        const x = ev.clientX - r.left + 12, y = ev.clientY - r.top + 12;
+        t.style.left = Math.max(0, Math.min(x, r.width - t.offsetWidth)) + 'px'; t.style.top = y + 'px'; },
+      hide() { t.hidden = true; }
+    };
+  }
+  function textW(svg, s) { const t = el('text', {}, svg, s); const w = t.getComputedTextLength(); t.remove(); return w || s.length * 6.5; }
+  function niceTicks(lo, hi, n) {
+    const step0 = (hi - lo) / n, mag = Math.pow(10, Math.floor(Math.log10(step0))), r = step0 / mag;
+    const step = (r >= 5 ? 10 : r >= 2 ? 5 : r >= 1 ? 2 : 1) * mag; const out = [];
+    for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(Math.round(v * 100) / 100);
+    return out;
+  }
+
+
+  // ---- selos dos clubes (padrão da camisa titular e sigla; não são os escudos oficiais)
+  const hoops = (a, b) => `repeating-linear-gradient(180deg,${a} 0 4.33px,${b} 4.33px 8.66px)`;
+  const listras = (a, b) => `repeating-linear-gradient(90deg,${a} 0 4.33px,${b} 4.33px 8.66px)`;
+  const tri = (a, b) => `repeating-linear-gradient(90deg,${a} 0 4px,#fff 4px 5.2px,${b} 5.2px 9.2px,#fff 9.2px 10.4px)`;
+  const faixa = (bg, ...cs) => { let s = `linear-gradient(180deg,${bg} 0 14%`, p = 14; for (const c of cs) { s += `,${c} ${p}% ${p + 12}%`; p += 12; } return s + `,${bg} ${p}%)`; };
+  // [sigla, fundo (padrão da camisa titular), cor da sigla, contorno da sigla]
+  const half = (a, b) => `linear-gradient(90deg,${a} 0 50%,${b} 50%)`;
+  // [sigla, fundo (padrão da camisa titular), cor da sigla, contorno da sigla]
+  const SELO = {
+    'Paris Saint-Germain': ['PSG', 'linear-gradient(90deg,#0B1F4B 0 36%,#E30613 36% 64%,#0B1F4B 64%)', '#fff', '#0B1F4B'],
+    'Real Madrid': ['RMA', '#fff', '#1B3B8C', '#fff'], 'Arsenal': ['ARS', '#DB0007', '#fff', '#7a0000'],
+    'Como': ['COM', '#1A4B9C', '#fff', '#0d254e'], 'Barcelona': ['BAR', listras('#A50044', '#004D98'), '#fff', '#111'],
+    'Aston Villa': ['AVL', '#670E36', '#95BFE5', '#2a0516'], 'Manchester City': ['MCI', '#6CABDD', '#1C2C5B', '#6CABDD'],
+    'Liverpool': ['LIV', '#C8102E', '#fff', '#6b0818'], 'Club Brugge': ['BRU', listras('#0A0A0A', '#0057B8'), '#fff', '#000'],
+    'Sporting CP': ['SCP', hoops('#00A651', '#fff'), '#fff', '#00552a'], 'Real Betis': ['BET', listras('#00954C', '#fff'), '#fff', '#00552a'],
+    'Borussia Dortmund': ['BVB', '#FDE100', '#111', '#FDE100'], 'Bayern Munich': ['FCB', '#DC052D', '#fff', '#7a0318'],
+    'Stuttgart': ['VFB', faixa('#fff', '#E32219'), '#E32219', '#fff', 1], 'Inter Milan': ['INT', listras('#0068A8', '#111'), '#fff', '#000'],
+    'LASK': ['LAS', listras('#111', '#fff'), '#fff', '#111'], 'Manchester United': ['MUN', '#DA291C', '#fff', '#7a1610'],
+    'Galatasaray': ['GAL', half('#A90432', '#FDB912'), '#fff', '#5a0219'], 'Fenerbahce': ['FEN', listras('#002D72', '#FFED00'), '#fff', '#001a42'],
+    'Roma': ['ROM', '#8E1F2F', '#F0BC42', '#4a0f18'], 'Shakhtar Donetsk': ['SHK', listras('#F26522', '#111'), '#fff', '#111'],
+    'Viking': ['VIK', '#00205B', '#fff', '#00102e'], 'Atletico Madrid': ['ATM', listras('#CB3524', '#fff'), '#fff', '#6e1c13'],
+    'PSV Eindhoven': ['PSV', listras('#E30613', '#fff'), '#fff', '#7a0309'], 'Bodo/Glimt': ['BOD', '#FFE500', '#111', '#FFE500'],
+    'Porto': ['POR', listras('#0A3C8C', '#fff'), '#fff', '#051e46'], 'Napoli': ['NAP', '#12A0D7', '#fff', '#09506b'],
+    'Villarreal': ['VIL', '#FFE667', '#005187', '#FFE667'], 'AEK Athens': ['AEK', '#FFD700', '#111', '#FFD700'],
+    'RB Leipzig': ['RBL', '#fff', '#DD0741', '#fff'], 'Sabah': ['SAB', '#0A2A66', '#fff', '#051533'],
+    'Feyenoord': ['FEY', half('#fff', '#E2001A'), '#111', '#fff'], 'Lens': ['RCL', listras('#FFD100', '#E30613'), '#fff', '#7a0309'],
+    'Slavia Prague': ['SLA', half('#E30613', '#fff'), '#111', '#fff'], 'Lille': ['LIL', '#E01E13', '#fff', '#701009'],
+    'Slovan Bratislava': ['SLO', '#6CABDD', '#0B1F4B', '#6CABDD']
+  };
+  function selo(c) {
+    const s = SELO[c] || [c.slice(0, 3).toUpperCase(), '#888', '#fff', '#333'];
+    return el('span', { class: 'badge', 'aria-hidden': 'true', title: c, style: `background:${s[1]};color:${s[2]};--sh:${s[3]}${s[4] ? ';padding-top:7px' : ''}` }, null, s[0]);
+  }
+  function nome(parent, c, direita) {
+    const w = el('span', { class: 'cl' }, parent);
+    if (!direita) w.appendChild(selo(c));
+    el('span', { class: 'nm' }, w, c);
+    if (direita) w.appendChild(selo(c));
+    return parent;
+  }
+  const cel = (tr, c) => nome(el('td', { class: 'club' }, tr), c);
+  function lista(parent, cs) { const w = el('div', { class: 'clist' }, parent); for (const c of cs) nome(w, c); return w; }
+
+  // ---- estado inicial: filtros
+  for (const c of clubes) el('option', { value: c }, $('f-time'), c);
+  for (const r of [...new Set(D.jogos.map((j) => j.rodada))]) el('option', { value: String(r) }, $('f-rod'), r + 'ª rodada');
+  function lerHash() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    const c = clubes.find((x) => x.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-') === h);
+    st.time = c || '';
+  }
+  const slug = (c) => c.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  try { lerHash(); } catch (e) {}
+  $('f-time').onchange = () => { st.time = $('f-time').value; try { history.replaceState(null, '', st.time ? '#' + slug(st.time) : location.pathname + location.search); } catch (e) {} render(); };
+  $('f-rod').onchange = () => { st.rod = $('f-rod').value; render(); };
+  $('f-reset').onclick = () => { st.time = ''; st.rod = ''; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} render(); };
+  window.addEventListener('hashchange', () => { lerHash(); render(); });
+  const setTime = (c) => { st.time = st.time === c ? '' : c; $('f-time').value = st.time; $('f-time').onchange(); };
+
+  const M = D.meta;
+  $('base-txt').textContent = `Base: classificação de ${M.data_base}, após a ${M.rodada_base} rodada${M.nota ? ' (' + M.nota + ')' : ''}. Cada um dos ${D.jogos.length} jogos restantes foi sorteado ${ptn(M.N)} vezes, rodada a rodada. Fonte: ${M.fonte}. Atualizado em ${M.gerado} (Brasília).`;
+  $('m1').textContent = `As rodadas são simuladas em ordem, ${ptn(M.N)} vezes: em cada fase de liga sorteada, os gols de cada jogo seguem uma distribuição de Poisson e a fase dos times é atualizada antes da rodada seguinte. Média de gols usada: ${M.mu.toLocaleString('pt-BR')} por time por jogo, com 12% a mais para o mandante.`;
+  const dec = (x, n = 1) => Number(x).toLocaleString('pt-BR', { minimumFractionDigits: n, maximumFractionDigits: n });
+  const C = M.calib || {};
+  $('m-calib').textContent = C.n ? `Acerto do modelo até agora: ${C.n} jogos, Brier ${dec(C.brier, 3)} (quanto menor, melhor; chutar 1/3 para tudo dá 0,667).` + (C.pendentes ? ` Previsões de mais ${C.pendentes} jogos já gravadas antes de serem disputados.` : '')
+    : `Acerto do modelo: as chances dos ${C.pendentes || 0} jogos da ${(C.rodadas_pend || []).join('ª, ')}ª rodada foram gravadas em ${C.gravado_em || M.gerado.slice(0, 10)}, antes dos jogos. Quando houver resultados, aparece aqui o Brier médio (quanto menor, melhor; chutar 1/3 para tudo dá 0,667).`;
+  $('m-versao').textContent = `Modelo ${M.versao || ''}.`;
+
+  // ---- briga por
+  const CHIP = { 'Top 8': 'g6', 'Top 8 / Playoff': 'tit', 'Vaga no playoff': 'z4', 'Top 8 garantido': 'camp', 'Eliminado': 'reb', 'Playoff garantido': '' };
+  const chip = (parent, txt) => el('span', { class: 'chip ' + (CHIP[txt] ?? '') }, parent, txt);
+  const baseTab = D.evol[baseR];
+  const posFinal = Object.fromEntries(D.tabela.map((r) => [r.clube, r.pos]));
+
+  // ---- cartões
+  function cards() {
+    const box = $('cards'); box.replaceChildren();
+    const card = (cls, lbl, big, small) => { const c = el('div', { class: 'card ' + cls }, box); el('div', { class: 'lbl' }, c, lbl); if (big !== null) el('div', { class: 'big' }, c, big); if (small) el('div', { class: 'small' }, c, small); return c; };
+    if (!st.time) {
+      const lid = D.tabela[0];
+      const c0 = card('gold', 'Líder projetado', null, `${dec(lid.P_final)} pontos em média · ${pct(lid.prob_1)} de chance de terminar em 1º`);
+      const bg = el('div', { class: 'big' }); nome(bg, lid.clube); c0.insertBefore(bg, c0.lastChild);
+      lista(card('blue', 'Top 8 projetado', null, null), D.tabela.slice(0, 8).map((r) => r.clube));
+      lista(card('red', 'Eliminados projetados', null, null), D.tabela.slice(24).map((r) => r.clube));
+    } else {
+      const f = final[st.time], b = baseTab.find((x) => x.clube === st.time);
+      const c1 = card(f.pos === 1 ? 'gold' : '', 'Hoje → fim (média)', `${b.pos}º → ${f.pos}º`, `${b.P} → ${dec(f.P_final)} pontos em média`);
+      const c2 = card('', 'Briga por', null, null); const d2 = el('div', { class: 'clist' }, c2); nome(d2, st.time); chip(d2, f.briga);
+      card('', 'Chance de terminar em 1º', pct(f.prob_1), `Pote ${f.pote} · ${f.pais}`);
+      card('blue', 'Chance de top 8', pct(f.prob_top8), `Posição média: ${f.pos_media.toLocaleString('pt-BR')}º`);
+      card('red', 'Chance de eliminação', pct(f.prob_elim), `Playoff (9º–24º): ${pct(f.prob_playoff)}`);
+    }
+  }
+
+  // ---- tabela (atual + projeção)
+  function tabelaPrincipal() {
+    $('s-tabela').textContent = `Classificação real de ${M.data_base}, com a projeção até o fim da fase de liga ao lado.`;
+    const tb = $('tb'); tb.replaceChildren();
+    for (const r of baseTab) {
+      const f = final[r.clube];
+      const tr = el('tr', { class: zona(r.pos) + (st.time === r.clube ? ' sel' : '') }, tb);
+      el('td', { class: 'pos' }, tr, r.pos); cel(tr, r.clube);
+      el('td', { class: 'strong' }, tr, r.P); el('td', {}, tr, r.J); el('td', {}, tr, `${r.V}-${r.E}-${r.D}`);
+      el('td', {}, tr, r.SG > 0 ? '+' + r.SG : r.SG);
+      chip(el('td', { class: 'l' }, tr), f.briga);
+      const mov = r.pos - f.pos;
+      const tdp = el('td', {}, tr); el('span', { class: 'strong' }, tdp, dec(f.P_final) + ' · ' + f.pos + 'º ');
+      el('span', { class: mov > 0 ? 'up' : mov < 0 ? 'down' : 'muted' }, tdp, mov > 0 ? '▲' + mov : mov < 0 ? '▼' + (-mov) : '');
+      el('td', {}, tr, pct(f.prob_top8)); el('td', {}, tr, pct(f.prob_playoff)); el('td', {}, tr, pct(f.prob_elim));
+      tr.addEventListener('click', () => setTime(r.clube));
+    }
+  }
+
+  // ---- chance de cada posição (ordem da tabela de hoje)
+  function heat() {
+    const hh = $('hh'); hh.replaceChildren(); const tr0 = el('tr', {}, hh);
+    el('th', {}, tr0, '#'); el('th', { class: 'l' }, tr0, 'Clube'); el('th', {}, tr0, 'Pts');
+    for (let i = 1; i <= 20; i++) el('th', { style: `color:${i === 1 || i <= 6 || i >= 17 ? zcor(i) : 'var(--muted)'}` }, tr0, i + 'º');
+    const hb = $('hb'); hb.replaceChildren();
+    for (const r of baseTab) {
+      const f = final[r.clube];
+      const tr = el('tr', { class: zona(r.pos) + (st.time === r.clube ? ' sel' : '') }, hb);
+      el('td', { class: 'pos' }, tr, r.pos); cel(tr, r.clube); el('td', { class: 'strong' }, tr, r.P);
+      f.probs_pos.forEach((p, i) => el('td', { class: 'hm' + (i + 1 === r.pos ? ' cur' : ''), style: `--a:${Math.min(p / 60, 1).toFixed(2)}`, title: `${r.clube} em ${i + 1}º: ${pct(p)}` }, tr, p < 0.5 ? '' : Math.round(p)));
+      tr.addEventListener('click', () => setTime(r.clube));
+    }
+  }
+
+  function textoConfronto(j) {
+    const cf = j.confronto; if (!cf) return '';
+    if (!cf.jogos) return 'Primeiro confronto oficial entre os dois · peso do confronto: neutro';
+    const p = [`Histórico (${j.mandante}): ${cf.jogos} jogos, ${cf.geral}`];
+    if (cf.casa) p.push(`em casa ${cf.casa}`);
+    if (cf.n_recentes) p.push(`últimos ${cf.n_recentes}: ${cf.recentes}`);
+    if (cf.decisivos) p.push(`mata-matas ${cf.decisivos}`);
+    const v = cf.vantagem, quem = v > 0 ? j.mandante : j.visitante;
+    p.push(Math.abs(v) < 1 ? 'peso do confronto: neutro' : `peso do confronto: ${quem} +${Math.abs(v).toLocaleString('pt-BR')}% de gols esperados`);
+    return p.join(' · ');
+  }
+
+  // ---- jogos que faltam (compacto)
+  function jogos() {
+    const box = $('jogos'); box.replaceChildren();
+    const lista = D.jogos.filter((j) => (!st.rod || String(j.rodada) === st.rod) && (!st.time || j.mandante === st.time || j.visitante === st.time));
+    $('t-jogos').textContent = st.time ? `Jogos que faltam: ${st.time}` : 'Jogos que faltam';
+    if (!lista.length) { el('p', { class: 'empty' }, box, 'Nenhum jogo restante para este filtro.'); return; }
+    let rod = null;
+    for (const j of lista) {
+      if (j.rodada !== rod) { rod = j.rodada; el('h3', {}, box, `${rod}ª rodada`); }
+      const me = st.time && (j.mandante === st.time || j.visitante === st.time);
+      const row = el('div', { class: 'jrow' + (me ? ' me' : '') }, box);
+      const a = el('div', { class: 'side' + (j.resultado === 'Mandante' ? ' w' : '') }, row);
+      nome(a, j.mandante); chip(a, j.briga_mandante);
+      const mid = el('div', { class: 'mid' }, row);
+      el('div', { class: 'sc' }, mid, j.placar_projetado.replace('x', ' × '));
+      const b = el('div', { class: 'bar', role: 'img', 'aria-label': `Mandante ${Math.round(j.p_mandante)}%, empate ${Math.round(j.p_empate)}%, visitante ${Math.round(j.p_visitante)}%` }, mid);
+      [['bm', j.p_mandante], ['be', j.p_empate], ['bv', j.p_visitante]].forEach(([c, p]) => el('i', { class: c, style: `width:${p}%` }, b, p >= 12 ? Math.round(p) + '%' : ''));
+      const v = el('div', { class: 'side r' + (j.resultado === 'Visitante' ? ' w' : '') }, row);
+      nome(v, j.visitante, true); chip(v, j.briga_visitante);
+      const cf = j.confronto;
+      if (cf) {
+        const h = el('div', { class: 'h2h' }, row);
+        if (cf.rivalidade !== 'nenhuma') el('span', { class: 'chip riv' }, h, cf.rivalidade === 'classico_local' ? 'Clássico' : 'Rivalidade');
+        el('span', {}, h, textoConfronto(j));
+      }
+    }
+  }
+
+  // ---- abas
+  let aba = 'proj';
+  try { aba = ['sim', 'ko'].includes(localStorage.getItem('ucl-aba')) ? localStorage.getItem('ucl-aba') : 'proj'; } catch (e) {}
+  function setAba(a) {
+    aba = a; try { localStorage.setItem('ucl-aba', a); } catch (e) {}
+    for (const k of ['proj', 'sim', 'ko']) { $('v-' + k).hidden = k !== a; $('tab-' + k).setAttribute('aria-selected', String(k === a)); }
+    render();
+  }
+  for (const k of ['proj', 'sim', 'ko']) $('tab-' + k).addEventListener('click', () => setAba(k));
+
+  // ---- simulador
+  const SKEY = 'ucl-sim:' + M.data_base + ':' + D.jogos.length;
+  const gid = (j) => j.rodada + '|' + j.mandante + '|' + j.visitante;
+  let sim = {};
+  try { sim = JSON.parse(localStorage.getItem(SKEY) || '{}') || {}; } catch (e) { sim = {}; }
+  const salvar = () => { try { localStorage.setItem(SKEY, JSON.stringify(sim)); } catch (e) {} };
+  const valido = (v) => v && Number.isInteger(v[0]) && Number.isInteger(v[1]) && v[0] >= 0 && v[1] >= 0;
+  const proj = (j) => j.placar_projetado.split('x').map(Number);
+  $('sim-fill-empty').onclick = () => { for (const j of D.jogos) if (!valido(sim[gid(j)])) sim[gid(j)] = proj(j); salvar(); simJogos(); simTabela(); };
+  // Sorteio: primeiro o resultado pelas chances do jogo, depois um placar compatível pelos gols esperados.
+  const poisR = (l) => { const L = Math.exp(-l); let k = 0, p = 1; do { k++; p *= Math.random(); } while (p > L && k < 12); return k - 1; };
+  function sorteia(j) {
+    const u = Math.random() * (j.p_mandante + j.p_empate + j.p_visitante);
+    const r = u < j.p_mandante ? 'm' : u < j.p_mandante + j.p_empate ? 'e' : 'v';
+    for (let t = 0; t < 500; t++) {
+      const g = [poisR(j.xg_mandante), poisR(j.xg_visitante)];
+      if ((r === 'm' && g[0] > g[1]) || (r === 'v' && g[0] < g[1]) || (r === 'e' && g[0] === g[1])) return g;
+    }
+    return r === 'm' ? [1, 0] : r === 'v' ? [0, 1] : [1, 1];
+  }
+  $('sim-fill-all').onclick = () => { for (const j of D.jogos) sim[gid(j)] = sorteia(j); salvar(); simJogos(); simTabela(); };
+  $('sim-clear').onclick = () => { sim = {}; salvar(); simJogos(); simTabela(); };
+
+  function calcSim() {
+    const m = {}; for (const r of baseTab) m[r.clube] = { ...r };
+    for (const j of D.jogos) {
+      const v = sim[gid(j)]; if (!valido(v)) continue;
+      const h = m[j.mandante], a = m[j.visitante], [gh, ga] = v;
+      h.J++; a.J++; h.GP += gh; h.GC += ga; a.GP += ga; a.GC += gh; a.GPF += ga;
+      if (gh > ga) { h.P += 3; h.V++; a.D++; } else if (gh < ga) { a.P += 3; a.V++; a.VF++; h.D++; } else { h.P++; a.P++; h.E++; a.E++; }
+    }
+    const arr = Object.values(m).map((r) => ({ ...r, SG: r.GP - r.GC }));
+    arr.sort((x, y) => y.P - x.P || y.SG - x.SG || y.GP - x.GP || y.GPF - x.GPF || y.V - x.V || y.VF - x.VF || x.clube.localeCompare(y.clube, 'pt-BR'));
+    arr.forEach((r, i) => { r.pos = i + 1; });
+    return arr;
+  }
+  function simTabela() {
+    const t = calcSim(); const bpos = Object.fromEntries(baseTab.map((r) => [r.clube, r.pos]));
+    const n = D.jogos.filter((j) => valido(sim[gid(j)])).length;
+    $('sim-count').textContent = `${n} de ${D.jogos.length} jogos preenchidos`;
+    const cb = $('sim-cards'); cb.replaceChildren();
+    const mk = (cls, lbl) => { const c = el('div', { class: 'card ' + cls }, cb); el('div', { class: 'lbl' }, c, lbl); return c; };
+    const cl = mk('gold', 'Líder'); const bl = el('div', { class: 'big' }, cl); nome(bl, t[0].clube); el('div', { class: 'small' }, cl, t[0].P + ' pontos');
+    lista(mk('blue', 'Top 8'), t.slice(0, 8).map((r) => r.clube));
+    lista(mk('red', 'Fora (25º–36º)'), t.slice(24).map((r) => r.clube));
+    const tb = $('tb-sim'); tb.replaceChildren();
+    for (const r of t) {
+      const tr = el('tr', { class: zona(r.pos) + (st.time === r.clube ? ' sel' : '') }, tb); const mov = bpos[r.clube] - r.pos;
+      el('td', { class: 'pos' }, tr, r.pos); cel(tr, r.clube); el('td', { class: 'strong' }, tr, r.P);
+      el('td', {}, tr, r.J); el('td', {}, tr, `${r.V}-${r.E}-${r.D}`); el('td', {}, tr, r.SG > 0 ? '+' + r.SG : r.SG);
+      el('td', { class: mov > 0 ? 'up' : mov < 0 ? 'down' : 'muted' }, tr, mov > 0 ? '▲' + mov : mov < 0 ? '▼' + (-mov) : '–');
+      tr.addEventListener('click', () => setTime(r.clube));
+    }
+  }
+  function simJogos() {
+    const box = $('sim-games'); box.replaceChildren();
+    const rf = st.rod;
+    const lista = D.jogos.filter((j) => (!rf || String(j.rodada) === rf) && (!st.time || j.mandante === st.time || j.visitante === st.time));
+    if (!lista.length) { el('p', { class: 'empty' }, box, 'Nenhum jogo restante para este filtro.'); return; }
+    let rodAtual = null;
+    for (const j of lista) {
+      if (j.rodada !== rodAtual) { rodAtual = j.rodada; el('h3', {}, box, `${j.rodada}ª rodada`); }
+      const id = gid(j), v = sim[id];
+      const card = el('div', { class: 'game' + (valido(v) ? ' done' : '') + (st.time && (j.mandante === st.time || j.visitante === st.time) ? ' me' : '') }, box);
+      const row = el('div', { class: 'row' }, card);
+      nome(el('span', {}, row), j.mandante);
+      const sc = el('div', { class: 'score' }, row);
+      const mkIn = (k, lbl) => { const i = el('input', { type: 'number', inputmode: 'numeric', min: '0', max: '20', id: 'g-' + k + '-' + id.replace(/[^a-zA-Z0-9]/g, '_'), 'aria-label': lbl }, sc); i.value = v && Number.isInteger(v[k]) ? v[k] : ''; return i; };
+      const ih = mkIn(0, 'Gols do ' + j.mandante); el('span', { class: 'sub' }, sc, '×'); const ia = mkIn(1, 'Gols do ' + j.visitante);
+      nome(el('span', {}, row), j.visitante, true);
+      const upd = () => {
+        const a = ih.value === '' ? null : Math.max(0, Math.min(20, parseInt(ih.value, 10))), b = ia.value === '' ? null : Math.max(0, Math.min(20, parseInt(ia.value, 10)));
+        if (a === null && b === null) delete sim[id]; else sim[id] = [a, b];
+        card.classList.toggle('done', valido(sim[id])); salvar(); simTabela();
+      };
+      ih.addEventListener('input', upd); ia.addEventListener('input', upd);
+      const q = el('div', { class: 'quick' }, card);
+      const pj = proj(j), pjRes = pj[0] > pj[1] ? 'm' : pj[0] < pj[1] ? 'v' : 'e';
+      const placarDe = (r) => r === pjRes ? pj : r === 'm' ? [1, 0] : r === 'v' ? [0, 1] : [1, 1];
+      const resAtual = () => { const v = sim[id]; return valido(v) ? (v[0] > v[1] ? 'm' : v[0] < v[1] ? 'v' : 'e') : null; };
+      const opts = [['m', j.mandante, j.p_mandante], ['e', 'Empate', j.p_empate], ['v', j.visitante, j.p_visitante]];
+      const bts = {};
+      const marca = () => { const r = resAtual(); for (const k in bts) bts[k].setAttribute('aria-pressed', String(k === r)); };
+      for (const [k, nome, p] of opts) {
+        const b = el('button', { type: 'button', class: 'opt', 'aria-pressed': 'false', title: 'Clique de novo para limpar o palpite' }, q);
+        const on = el('span', { class: 'on' }, b); if (k !== 'e') on.appendChild(selo(nome)); el('span', {}, on, nome); el('span', { class: 'pc' }, b, pct(p));
+        b.addEventListener('click', () => {
+          if (resAtual() === k) { ih.value = ''; ia.value = ''; } else { const [a, c] = placarDe(k); ih.value = a; ia.value = c; }
+          upd(); marca();
+        });
+        bts[k] = b;
+      }
+      ih.addEventListener('input', marca); ia.addEventListener('input', marca);
+      marca();
+      el('span', { class: 'hint' }, q, `Projeção: ${j.placar_projetado.replace('x', ' × ')}` + (j.confronto ? ' · ' + textoConfronto(j) : ''));
+    }
+  }
+
+
+  // ---- mata-mata
+  const FK = D.forca, MU = M.mu, CS = M.casa;
+  const pois = (l) => { const p = []; let v = Math.exp(-l); for (let k = 0; k <= 12; k++) { p.push(v); v = v * l / (k + 1); } return p; };
+  const conv = (a, b) => { const r = new Array(a.length + b.length - 1).fill(0); a.forEach((x, i) => b.forEach((y, j) => { r[i + j] += x * y; })); return r; };
+  const soft = (l) => l > 2.5 ? 2.5 + (l - 2.5) / 2 : l;
+  const lam = (x, y, c, f = 1) => soft(MU * c * FK[x][0] * FK[y][1]) * f;
+  function difDist(gx, gy) { let w = 0, e = 0, l = 0; gx.forEach((p, i) => gy.forEach((q, j) => { if (i > j) w += p * q; else if (i === j) e += p * q; else l += p * q; })); return [w, e, l]; }
+  function pAvanca(hi, lo) {             // hi decide em casa
+    const gh = conv(pois(lam(hi, lo, 1 / CS)), pois(lam(hi, lo, CS))), gl = conv(pois(lam(lo, hi, CS)), pois(lam(lo, hi, 1 / CS)));
+    const [w, e] = difDist(gh, gl); const [we, ee] = difDist(pois(lam(hi, lo, CS, 1 / 3)), pois(lam(lo, hi, 1 / CS, 1 / 3)));
+    return w + e * (we + ee * 0.5);
+  }
+  function pFinal(x, y) {
+    const [w, e] = difDist(pois(lam(x, y, 1)), pois(lam(y, x, 1))); const [we, ee] = difDist(pois(lam(x, y, 1, 1 / 3)), pois(lam(y, x, 1, 1 / 3)));
+    return w + e * (we + ee * 0.5);
+  }
+  const KKEY = 'ucl-ko:' + M.data_base;
+  let picks = {}; try { picks = JSON.parse(localStorage.getItem(KKEY) || '{}') || {}; } catch (e) {}
+  const salvaK = () => { try { localStorage.setItem(KKEY, JSON.stringify(picks)); } catch (e) {} };
+  let koModo = null;                       // 'proj' = completa vazios com o favorito; 'sorteio' = sorteia tudo
+  $('ko-clear').onclick = () => { picks = {}; salvaK(); koRender(); };
+  $('ko-fill-empty').onclick = () => { koModo = 'proj'; koRender(); };
+  $('ko-sorteia').onclick = () => { picks = {}; koModo = 'sorteio'; koRender(); };
+  function koRender() {
+    let base, aviso = '';
+    if (!D.jogos.length) base = D.tabela.map((r) => r.clube);
+    else {
+      const n = D.jogos.filter((j) => valido(sim[gid(j)])).length;
+      base = calcSim().map((r) => r.clube);
+      aviso = n < D.jogos.length ? `Base: sua tabela do simulador, com ${n} de ${D.jogos.length} jogos preenchidos (os vazios ficam de fora). Preencha ou sorteie na aba Simulador.` : 'Base: sua tabela do simulador, com todos os jogos preenchidos.';
+    }
+    $('ko-aviso').textContent = aviso;
+    const pos = Object.fromEntries(base.map((c, i) => [c, i + 1]));
+    const box = $('bracket'); box.replaceChildren();
+    const col = (titulo) => { const c = el('div', { class: 'bcol' }, box); el('h3', {}, c, titulo); return c; };
+    function tie(colEl, id, a, b, final) {
+      const card = el('div', { class: 'tie' }, colEl);
+      if (!a || !b) {
+        for (const tm of (a ? [a, null] : b ? [b, null] : [null, null])) {
+          const bt = el('button', { type: 'button', disabled: 'true', style: 'cursor:default' }, card);
+          const nmw = el('span', {}, bt);
+          if (tm) { el('span', { class: 'sd' }, nmw, pos[tm] + 'º '); nome(nmw, tm); } else el('span', { class: 'sd' }, nmw, 'A definir');
+          el('span', { class: 'pp' }, bt, '');
+        }
+        return null;
+      }
+      const [hi, lo] = final ? [a, b] : (pos[a] < pos[b] ? [a, b] : [b, a]);
+      const ph = final ? pFinal(hi, lo) : pAvanca(hi, lo);
+      let pk = picks[id];
+      if (pk !== hi && pk !== lo) {
+        pk = koModo === 'proj' ? (ph >= 0.5 ? hi : lo) : koModo === 'sorteio' ? (Math.random() < ph ? hi : lo) : null;
+        if (pk) picks[id] = pk; else delete picks[id];
+      }
+      for (const [tm, p] of [[hi, ph], [lo, 1 - ph]]) {
+        const bt = el('button', { type: 'button', class: pk === tm ? 'win pick' : '', title: 'Clique para escolher quem avança' }, card);
+        const nmw = el('span', {}, bt); el('span', { class: 'sd' }, nmw, pos[tm] + 'º '); nome(nmw, tm);
+        el('span', { class: 'pp' }, bt, Math.round(p * 100) + '%');
+        bt.addEventListener('click', () => { if (picks[id] === tm) delete picks[id]; else picks[id] = tm; salvaK(); koRender(); });
+        if (st.time === tm) bt.style.background = 'var(--sel)';
+      }
+      return pk || null;
+    }
+    const P = (k) => base[k - 1];
+    const c1 = col('Playoff'); const po = {};
+    for (let s = 9; s <= 16; s++) po[s] = tie(c1, 'po' + s, P(s), P(33 - s));
+    const c2 = col('Oitavas'); const r16 = {};
+    [16, 15, 14, 13, 12, 11, 10, 9].forEach((s, i) => { r16[i + 1] = tie(c2, 'r16-' + (i + 1), P(i + 1), po[s]); });
+    const c3 = col('Quartas');
+    const qf = [tie(c3, 'qf1', r16[1], r16[8]), tie(c3, 'qf2', r16[4], r16[5]), tie(c3, 'qf3', r16[2], r16[7]), tie(c3, 'qf4', r16[3], r16[6])];
+    const c4 = col('Semifinais');
+    const sf = [tie(c4, 'sf1', qf[0], qf[1]), tie(c4, 'sf2', qf[2], qf[3])];
+    const c5 = col('Final');
+    const camp = tie(c5, 'final', sf[0], sf[1], true);
+    if (koModo) { koModo = null; salvaK(); }
+    const cc = el('div', { class: 'campeao' }, c5); el('div', { class: 'lbl' }, cc, 'Campeão nesta chave');
+    if (camp) nome(el('div', { class: 'big' }, cc), camp); else el('div', { class: 'small' }, cc, 'A definir');
+    // cartões e tabela de chances
+    const kc = $('ko-cards'); kc.replaceChildren();
+    const fav = D.tabela.slice().sort((a, b) => b.ko_campeao - a.ko_campeao);
+    const card = (cls, lbl) => { const c = el('div', { class: 'card ' + cls }, kc); el('div', { class: 'lbl' }, c, lbl); return c; };
+    if (!st.time) {
+      const c = card('gold', 'Favorito ao título'); nome(el('div', { class: 'big' }, c), fav[0].clube); el('div', { class: 'small' }, c, `${pct(fav[0].ko_campeao)} de chance`);
+      lista(card('', 'Próximos favoritos'), fav.slice(1, 6).map((r) => r.clube));
+    } else {
+      const r = final[st.time];
+      for (const [l, k] of [['Chance de chegar às oitavas', 'ko_oitavas'], ['Chance de quartas', 'ko_quartas'], ['Chance de semifinal', 'ko_semi'], ['Chance de final', 'ko_final'], ['Chance de título', 'ko_campeao']]) {
+        const c = card(k === 'ko_campeao' ? 'gold' : '', l); el('div', { class: 'big' }, c, pct(r[k]));
+      }
+    }
+    const tb = $('tb-ko'); tb.replaceChildren();
+    for (const r of fav) {
+      if (r.ko_oitavas < 0.05 && st.time !== r.clube) continue;
+      const tr = el('tr', { class: st.time === r.clube ? 'sel' : '' }, tb); cel(tr, r.clube);
+      ['prob_top8', 'ko_oitavas', 'ko_quartas', 'ko_semi', 'ko_final', 'ko_campeao'].forEach((k) => el('td', { class: k === 'ko_campeao' ? 'strong' : '' }, tr, pct(r[k])));
+      tr.addEventListener('click', () => setTime(r.clube));
+    }
+  }
+
+  function render() {
+    $('f-time').value = st.time; $('f-rod').value = st.rod;
+    $('f-state').textContent = (st.time || 'Todos os times') + ' · ' + (st.rod ? st.rod + 'ª rodada' : 'todas as rodadas');
+    if (aba === 'proj') { cards(); tabelaPrincipal(); jogos(); }
+    else if (aba === 'sim') { simJogos(); simTabela(); }
+    else koRender();
+  }
+  setAba(aba);
+  let rt, lastW = 0; new ResizeObserver((ents) => { const w = Math.round(ents[0].contentRect.width); if (w === lastW) return; lastW = w; clearTimeout(rt); rt = setTimeout(() => {}, 120); }).observe(document.querySelector('.wrap'));
+})();
+</script>
+'''
+
+if __name__ == "__main__":
+    main()

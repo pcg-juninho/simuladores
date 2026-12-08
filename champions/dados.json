@@ -1,0 +1,3563 @@
+{
+ "competicao": "UEFA Champions League 2026-27 — fase de liga",
+ "data_base": "25/11/2026",
+ "rodada_base": "5ª rodada",
+ "nota_base": "90 jogos: rodadas 1–5 completas, conferidas em 26/11/2026; a 6ª rodada é em 08 e 09/12/2026",
+ "fonte": "uefa.com (resultados jogo a jogo), 365Scores (tabela); resultados de 25/11 conferidos em Sporting Tribune, 365Scores e Blueprint",
+ "classificacao": {
+  "Real Madrid": {
+   "J": 5,
+   "V": 5,
+   "E": 0,
+   "D": 0,
+   "GP": 18,
+   "GC": 8,
+   "P": 15,
+   "GPF": 7,
+   "VF": 2
+  },
+  "Paris Saint-Germain": {
+   "J": 5,
+   "V": 4,
+   "E": 1,
+   "D": 0,
+   "GP": 22,
+   "GC": 7,
+   "P": 13,
+   "GPF": 10,
+   "VF": 2
+  },
+  "Como": {
+   "J": 5,
+   "V": 4,
+   "E": 0,
+   "D": 1,
+   "GP": 20,
+   "GC": 6,
+   "P": 12,
+   "GPF": 11,
+   "VF": 1
+  },
+  "Real Betis": {
+   "J": 5,
+   "V": 4,
+   "E": 0,
+   "D": 1,
+   "GP": 10,
+   "GC": 6,
+   "P": 12,
+   "GPF": 6,
+   "VF": 2
+  },
+  "Arsenal": {
+   "J": 5,
+   "V": 3,
+   "E": 2,
+   "D": 0,
+   "GP": 9,
+   "GC": 4,
+   "P": 11,
+   "GPF": 5,
+   "VF": 2
+  },
+  "Manchester City": {
+   "J": 5,
+   "V": 3,
+   "E": 1,
+   "D": 1,
+   "GP": 14,
+   "GC": 9,
+   "P": 10,
+   "GPF": 5,
+   "VF": 2
+  },
+  "Borussia Dortmund": {
+   "J": 5,
+   "V": 3,
+   "E": 1,
+   "D": 1,
+   "GP": 8,
+   "GC": 6,
+   "P": 10,
+   "GPF": 3,
+   "VF": 1
+  },
+  "Barcelona": {
+   "J": 5,
+   "V": 4,
+   "E": 0,
+   "D": 1,
+   "GP": 18,
+   "GC": 7,
+   "P": 12,
+   "GPF": 10,
+   "VF": 2
+  },
+  "Aston Villa": {
+   "J": 5,
+   "V": 3,
+   "E": 0,
+   "D": 2,
+   "GP": 12,
+   "GC": 7,
+   "P": 9,
+   "GPF": 3,
+   "VF": 1
+  },
+  "Liverpool": {
+   "J": 5,
+   "V": 4,
+   "E": 0,
+   "D": 1,
+   "GP": 17,
+   "GC": 10,
+   "P": 12,
+   "GPF": 11,
+   "VF": 2
+  },
+  "Club Brugge": {
+   "J": 5,
+   "V": 3,
+   "E": 0,
+   "D": 2,
+   "GP": 11,
+   "GC": 10,
+   "P": 9,
+   "GPF": 6,
+   "VF": 2
+  },
+  "Sporting CP": {
+   "J": 5,
+   "V": 3,
+   "E": 1,
+   "D": 1,
+   "GP": 10,
+   "GC": 6,
+   "P": 10,
+   "GPF": 3,
+   "VF": 2
+  },
+  "Galatasaray": {
+   "J": 5,
+   "V": 3,
+   "E": 0,
+   "D": 2,
+   "GP": 9,
+   "GC": 9,
+   "P": 9,
+   "GPF": 5,
+   "VF": 1
+  },
+  "Bayern Munich": {
+   "J": 5,
+   "V": 2,
+   "E": 2,
+   "D": 1,
+   "GP": 13,
+   "GC": 7,
+   "P": 8,
+   "GPF": 6,
+   "VF": 1
+  },
+  "Stuttgart": {
+   "J": 5,
+   "V": 2,
+   "E": 1,
+   "D": 2,
+   "GP": 7,
+   "GC": 6,
+   "P": 7,
+   "GPF": 3,
+   "VF": 1
+  },
+  "Bodo/Glimt": {
+   "J": 5,
+   "V": 2,
+   "E": 1,
+   "D": 2,
+   "GP": 5,
+   "GC": 9,
+   "P": 7,
+   "GPF": 3,
+   "VF": 0
+  },
+  "Inter Milan": {
+   "J": 5,
+   "V": 3,
+   "E": 0,
+   "D": 2,
+   "GP": 10,
+   "GC": 6,
+   "P": 9,
+   "GPF": 4,
+   "VF": 1
+  },
+  "LASK": {
+   "J": 5,
+   "V": 2,
+   "E": 0,
+   "D": 3,
+   "GP": 10,
+   "GC": 10,
+   "P": 6,
+   "GPF": 3,
+   "VF": 1
+  },
+  "Manchester United": {
+   "J": 5,
+   "V": 2,
+   "E": 1,
+   "D": 2,
+   "GP": 10,
+   "GC": 10,
+   "P": 7,
+   "GPF": 3,
+   "VF": 0
+  },
+  "Porto": {
+   "J": 5,
+   "V": 2,
+   "E": 0,
+   "D": 3,
+   "GP": 7,
+   "GC": 7,
+   "P": 6,
+   "GPF": 3,
+   "VF": 1
+  },
+  "RB Leipzig": {
+   "J": 5,
+   "V": 2,
+   "E": 0,
+   "D": 3,
+   "GP": 8,
+   "GC": 12,
+   "P": 6,
+   "GPF": 2,
+   "VF": 0
+  },
+  "Fenerbahce": {
+   "J": 5,
+   "V": 2,
+   "E": 2,
+   "D": 1,
+   "GP": 7,
+   "GC": 11,
+   "P": 8,
+   "GPF": 1,
+   "VF": 1
+  },
+  "Roma": {
+   "J": 5,
+   "V": 1,
+   "E": 2,
+   "D": 2,
+   "GP": 12,
+   "GC": 10,
+   "P": 5,
+   "GPF": 5,
+   "VF": 0
+  },
+  "Shakhtar Donetsk": {
+   "J": 5,
+   "V": 1,
+   "E": 1,
+   "D": 3,
+   "GP": 4,
+   "GC": 5,
+   "P": 4,
+   "GPF": 1,
+   "VF": 0
+  },
+  "Viking": {
+   "J": 5,
+   "V": 1,
+   "E": 1,
+   "D": 3,
+   "GP": 9,
+   "GC": 12,
+   "P": 4,
+   "GPF": 2,
+   "VF": 0
+  },
+  "Atletico Madrid": {
+   "J": 5,
+   "V": 2,
+   "E": 1,
+   "D": 2,
+   "GP": 6,
+   "GC": 5,
+   "P": 7,
+   "GPF": 2,
+   "VF": 0
+  },
+  "Napoli": {
+   "J": 5,
+   "V": 1,
+   "E": 1,
+   "D": 3,
+   "GP": 8,
+   "GC": 13,
+   "P": 4,
+   "GPF": 4,
+   "VF": 0
+  },
+  "PSV Eindhoven": {
+   "J": 5,
+   "V": 1,
+   "E": 1,
+   "D": 3,
+   "GP": 4,
+   "GC": 9,
+   "P": 4,
+   "GPF": 2,
+   "VF": 1
+  },
+  "Villarreal": {
+   "J": 5,
+   "V": 2,
+   "E": 0,
+   "D": 3,
+   "GP": 9,
+   "GC": 14,
+   "P": 6,
+   "GPF": 6,
+   "VF": 1
+  },
+  "Sabah": {
+   "J": 5,
+   "V": 1,
+   "E": 0,
+   "D": 4,
+   "GP": 5,
+   "GC": 14,
+   "P": 3,
+   "GPF": 1,
+   "VF": 0
+  },
+  "AEK Athens": {
+   "J": 5,
+   "V": 1,
+   "E": 0,
+   "D": 4,
+   "GP": 5,
+   "GC": 12,
+   "P": 3,
+   "GPF": 2,
+   "VF": 0
+  },
+  "Feyenoord": {
+   "J": 5,
+   "V": 1,
+   "E": 0,
+   "D": 4,
+   "GP": 4,
+   "GC": 12,
+   "P": 3,
+   "GPF": 1,
+   "VF": 0
+  },
+  "Lens": {
+   "J": 5,
+   "V": 1,
+   "E": 0,
+   "D": 4,
+   "GP": 5,
+   "GC": 19,
+   "P": 3,
+   "GPF": 4,
+   "VF": 1
+  },
+  "Slavia Prague": {
+   "J": 5,
+   "V": 0,
+   "E": 1,
+   "D": 4,
+   "GP": 5,
+   "GC": 10,
+   "P": 1,
+   "GPF": 2,
+   "VF": 0
+  },
+  "Lille": {
+   "J": 5,
+   "V": 1,
+   "E": 1,
+   "D": 3,
+   "GP": 6,
+   "GC": 11,
+   "P": 4,
+   "GPF": 0,
+   "VF": 0
+  },
+  "Slovan Bratislava": {
+   "J": 5,
+   "V": 0,
+   "E": 0,
+   "D": 5,
+   "GP": 1,
+   "GC": 19,
+   "P": 0,
+   "GPF": 1,
+   "VF": 0
+  }
+ },
+ "resultados": [
+  {
+   "rodada": 1,
+   "data": "08/09/2026",
+   "mandante": "AEK Athens",
+   "visitante": "LASK",
+   "gm": 1,
+   "gv": 0
+  },
+  {
+   "rodada": 1,
+   "data": "08/09/2026",
+   "mandante": "Club Brugge",
+   "visitante": "Aston Villa",
+   "gm": 2,
+   "gv": 3
+  },
+  {
+   "rodada": 1,
+   "data": "08/09/2026",
+   "mandante": "Borussia Dortmund",
+   "visitante": "Villarreal",
+   "gm": 3,
+   "gv": 2
+  },
+  {
+   "rodada": 1,
+   "data": "08/09/2026",
+   "mandante": "Porto",
+   "visitante": "Manchester City",
+   "gm": 0,
+   "gv": 2
+  },
+  {
+   "rodada": 1,
+   "data": "08/09/2026",
+   "mandante": "Lille",
+   "visitante": "Real Betis",
+   "gm": 2,
+   "gv": 3
+  },
+  {
+   "rodada": 1,
+   "data": "08/09/2026",
+   "mandante": "Real Madrid",
+   "visitante": "Inter Milan",
+   "gm": 2,
+   "gv": 1
+  },
+  {
+   "rodada": 1,
+   "data": "09/09/2026",
+   "mandante": "Barcelona",
+   "visitante": "Feyenoord",
+   "gm": 5,
+   "gv": 1
+  },
+  {
+   "rodada": 1,
+   "data": "09/09/2026",
+   "mandante": "Stuttgart",
+   "visitante": "Viking",
+   "gm": 3,
+   "gv": 1
+  },
+  {
+   "rodada": 1,
+   "data": "09/09/2026",
+   "mandante": "Liverpool",
+   "visitante": "Atletico Madrid",
+   "gm": 2,
+   "gv": 1
+  },
+  {
+   "rodada": 1,
+   "data": "09/09/2026",
+   "mandante": "Paris Saint-Germain",
+   "visitante": "Slovan Bratislava",
+   "gm": 6,
+   "gv": 1
+  },
+  {
+   "rodada": 1,
+   "data": "09/09/2026",
+   "mandante": "Sporting CP",
+   "visitante": "Galatasaray",
+   "gm": 3,
+   "gv": 1
+  },
+  {
+   "rodada": 1,
+   "data": "09/09/2026",
+   "mandante": "Napoli",
+   "visitante": "Arsenal",
+   "gm": 0,
+   "gv": 1
+  },
+  {
+   "rodada": 1,
+   "data": "10/09/2026",
+   "mandante": "Fenerbahce",
+   "visitante": "Roma",
+   "gm": 1,
+   "gv": 1
+  },
+  {
+   "rodada": 1,
+   "data": "10/09/2026",
+   "mandante": "PSV Eindhoven",
+   "visitante": "Shakhtar Donetsk",
+   "gm": 1,
+   "gv": 1
+  },
+  {
+   "rodada": 1,
+   "data": "10/09/2026",
+   "mandante": "Como",
+   "visitante": "RB Leipzig",
+   "gm": 4,
+   "gv": 1
+  },
+  {
+   "rodada": 1,
+   "data": "10/09/2026",
+   "mandante": "Bayern Munich",
+   "visitante": "Bodo/Glimt",
+   "gm": 5,
+   "gv": 0
+  },
+  {
+   "rodada": 1,
+   "data": "10/09/2026",
+   "mandante": "Manchester United",
+   "visitante": "Sabah",
+   "gm": 4,
+   "gv": 0
+  },
+  {
+   "rodada": 1,
+   "data": "10/09/2026",
+   "mandante": "Slavia Prague",
+   "visitante": "Lens",
+   "gm": 2,
+   "gv": 3
+  },
+  {
+   "rodada": 2,
+   "data": "13/10/2026",
+   "mandante": "Lens",
+   "visitante": "Sporting CP",
+   "gm": 0,
+   "gv": 2
+  },
+  {
+   "rodada": 2,
+   "data": "13/10/2026",
+   "mandante": "Sabah",
+   "visitante": "Slavia Prague",
+   "gm": 2,
+   "gv": 0
+  },
+  {
+   "rodada": 2,
+   "data": "13/10/2026",
+   "mandante": "Arsenal",
+   "visitante": "Lille",
+   "gm": 3,
+   "gv": 0
+  },
+  {
+   "rodada": 2,
+   "data": "13/10/2026",
+   "mandante": "Atletico Madrid",
+   "visitante": "Manchester United",
+   "gm": 2,
+   "gv": 0
+  },
+  {
+   "rodada": 2,
+   "data": "13/10/2026",
+   "mandante": "Inter Milan",
+   "visitante": "Club Brugge",
+   "gm": 3,
+   "gv": 4
+  },
+  {
+   "rodada": 2,
+   "data": "13/10/2026",
+   "mandante": "Galatasaray",
+   "visitante": "Barcelona",
+   "gm": 1,
+   "gv": 4
+  },
+  {
+   "rodada": 2,
+   "data": "13/10/2026",
+   "mandante": "RB Leipzig",
+   "visitante": "PSV Eindhoven",
+   "gm": 1,
+   "gv": 0
+  },
+  {
+   "rodada": 2,
+   "data": "13/10/2026",
+   "mandante": "Viking",
+   "visitante": "Bayern Munich",
+   "gm": 3,
+   "gv": 3
+  },
+  {
+   "rodada": 2,
+   "data": "13/10/2026",
+   "mandante": "Villarreal",
+   "visitante": "Napoli",
+   "gm": 3,
+   "gv": 1
+  },
+  {
+   "rodada": 2,
+   "data": "14/10/2026",
+   "mandante": "Feyenoord",
+   "visitante": "Como",
+   "gm": 3,
+   "gv": 2
+  },
+  {
+   "rodada": 2,
+   "data": "14/10/2026",
+   "mandante": "LASK",
+   "visitante": "Liverpool",
+   "gm": 3,
+   "gv": 6
+  },
+  {
+   "rodada": 2,
+   "data": "14/10/2026",
+   "mandante": "Roma",
+   "visitante": "Real Madrid",
+   "gm": 3,
+   "gv": 4
+  },
+  {
+   "rodada": 2,
+   "data": "14/10/2026",
+   "mandante": "Aston Villa",
+   "visitante": "Fenerbahce",
+   "gm": 6,
+   "gv": 0
+  },
+  {
+   "rodada": 2,
+   "data": "14/10/2026",
+   "mandante": "Shakhtar Donetsk",
+   "visitante": "AEK Athens",
+   "gm": 3,
+   "gv": 1
+  },
+  {
+   "rodada": 2,
+   "data": "14/10/2026",
+   "mandante": "Bodo/Glimt",
+   "visitante": "Borussia Dortmund",
+   "gm": 1,
+   "gv": 0
+  },
+  {
+   "rodada": 2,
+   "data": "14/10/2026",
+   "mandante": "Manchester City",
+   "visitante": "Paris Saint-Germain",
+   "gm": 2,
+   "gv": 4
+  },
+  {
+   "rodada": 2,
+   "data": "14/10/2026",
+   "mandante": "Real Betis",
+   "visitante": "Porto",
+   "gm": 3,
+   "gv": 2
+  },
+  {
+   "rodada": 2,
+   "data": "14/10/2026",
+   "mandante": "Slovan Bratislava",
+   "visitante": "Stuttgart",
+   "gm": 0,
+   "gv": 3
+  },
+  {
+   "rodada": 3,
+   "data": "20/10/2026",
+   "mandante": "Fenerbahce",
+   "visitante": "Slavia Prague",
+   "gm": 2,
+   "gv": 2
+  },
+  {
+   "rodada": 3,
+   "data": "20/10/2026",
+   "mandante": "Sabah",
+   "visitante": "Borussia Dortmund",
+   "gm": 1,
+   "gv": 2
+  },
+  {
+   "rodada": 3,
+   "data": "20/10/2026",
+   "mandante": "Roma",
+   "visitante": "Slovan Bratislava",
+   "gm": 4,
+   "gv": 0
+  },
+  {
+   "rodada": 3,
+   "data": "20/10/2026",
+   "mandante": "Porto",
+   "visitante": "PSV Eindhoven",
+   "gm": 0,
+   "gv": 1
+  },
+  {
+   "rodada": 3,
+   "data": "20/10/2026",
+   "mandante": "Liverpool",
+   "visitante": "Villarreal",
+   "gm": 4,
+   "gv": 3
+  },
+  {
+   "rodada": 3,
+   "data": "20/10/2026",
+   "mandante": "Manchester City",
+   "visitante": "AEK Athens",
+   "gm": 5,
+   "gv": 1
+  },
+  {
+   "rodada": 3,
+   "data": "20/10/2026",
+   "mandante": "Paris Saint-Germain",
+   "visitante": "Barcelona",
+   "gm": 4,
+   "gv": 2
+  },
+  {
+   "rodada": 3,
+   "data": "20/10/2026",
+   "mandante": "Napoli",
+   "visitante": "Bodo/Glimt",
+   "gm": 4,
+   "gv": 3
+  },
+  {
+   "rodada": 3,
+   "data": "20/10/2026",
+   "mandante": "Stuttgart",
+   "visitante": "Atletico Madrid",
+   "gm": 1,
+   "gv": 1
+  },
+  {
+   "rodada": 3,
+   "data": "21/10/2026",
+   "mandante": "Como",
+   "visitante": "Manchester United",
+   "gm": 4,
+   "gv": 1
+  },
+  {
+   "rodada": 3,
+   "data": "21/10/2026",
+   "mandante": "Lille",
+   "visitante": "Galatasaray",
+   "gm": 2,
+   "gv": 4
+  },
+  {
+   "rodada": 3,
+   "data": "21/10/2026",
+   "mandante": "Aston Villa",
+   "visitante": "Viking",
+   "gm": 3,
+   "gv": 1
+  },
+  {
+   "rodada": 3,
+   "data": "21/10/2026",
+   "mandante": "Club Brugge",
+   "visitante": "Lens",
+   "gm": 3,
+   "gv": 0
+  },
+  {
+   "rodada": 3,
+   "data": "21/10/2026",
+   "mandante": "Bayern Munich",
+   "visitante": "Arsenal",
+   "gm": 2,
+   "gv": 2
+  },
+  {
+   "rodada": 3,
+   "data": "21/10/2026",
+   "mandante": "Inter Milan",
+   "visitante": "Shakhtar Donetsk",
+   "gm": 1,
+   "gv": 0
+  },
+  {
+   "rodada": 3,
+   "data": "21/10/2026",
+   "mandante": "Real Madrid",
+   "visitante": "RB Leipzig",
+   "gm": 4,
+   "gv": 1
+  },
+  {
+   "rodada": 3,
+   "data": "21/10/2026",
+   "mandante": "Real Betis",
+   "visitante": "Feyenoord",
+   "gm": 1,
+   "gv": 0
+  },
+  {
+   "rodada": 3,
+   "data": "21/10/2026",
+   "mandante": "Sporting CP",
+   "visitante": "LASK",
+   "gm": 2,
+   "gv": 3
+  },
+  {
+   "rodada": 4,
+   "data": "03/11/2026",
+   "mandante": "Shakhtar Donetsk",
+   "visitante": "Sporting CP",
+   "gm": 0,
+   "gv": 1
+  },
+  {
+   "rodada": 4,
+   "data": "03/11/2026",
+   "mandante": "Galatasaray",
+   "visitante": "Stuttgart",
+   "gm": 2,
+   "gv": 0
+  },
+  {
+   "rodada": 4,
+   "data": "03/11/2026",
+   "mandante": "Atletico Madrid",
+   "visitante": "Bayern Munich",
+   "gm": 0,
+   "gv": 2
+  },
+  {
+   "rodada": 4,
+   "data": "03/11/2026",
+   "mandante": "Barcelona",
+   "visitante": "Aston Villa",
+   "gm": 3,
+   "gv": 0
+  },
+  {
+   "rodada": 4,
+   "data": "03/11/2026",
+   "mandante": "Feyenoord",
+   "visitante": "Inter Milan",
+   "gm": 0,
+   "gv": 3
+  },
+  {
+   "rodada": 4,
+   "data": "03/11/2026",
+   "mandante": "Bodo/Glimt",
+   "visitante": "Lille",
+   "gm": 0,
+   "gv": 0
+  },
+  {
+   "rodada": 4,
+   "data": "03/11/2026",
+   "mandante": "LASK",
+   "visitante": "Slovan Bratislava",
+   "gm": 4,
+   "gv": 0
+  },
+  {
+   "rodada": 4,
+   "data": "03/11/2026",
+   "mandante": "Manchester United",
+   "visitante": "Roma",
+   "gm": 3,
+   "gv": 2
+  },
+  {
+   "rodada": 4,
+   "data": "03/11/2026",
+   "mandante": "Villarreal",
+   "visitante": "Paris Saint-Germain",
+   "gm": 0,
+   "gv": 6
+  },
+  {
+   "rodada": 4,
+   "data": "04/11/2026",
+   "mandante": "AEK Athens",
+   "visitante": "Real Madrid",
+   "gm": 2,
+   "gv": 3
+  },
+  {
+   "rodada": 4,
+   "data": "04/11/2026",
+   "mandante": "Fenerbahce",
+   "visitante": "Liverpool",
+   "gm": 3,
+   "gv": 2
+  },
+  {
+   "rodada": 4,
+   "data": "04/11/2026",
+   "mandante": "Borussia Dortmund",
+   "visitante": "Real Betis",
+   "gm": 2,
+   "gv": 1
+  },
+  {
+   "rodada": 4,
+   "data": "04/11/2026",
+   "mandante": "Porto",
+   "visitante": "Napoli",
+   "gm": 4,
+   "gv": 1
+  },
+  {
+   "rodada": 4,
+   "data": "04/11/2026",
+   "mandante": "PSV Eindhoven",
+   "visitante": "Club Brugge",
+   "gm": 1,
+   "gv": 2
+  },
+  {
+   "rodada": 4,
+   "data": "04/11/2026",
+   "mandante": "RB Leipzig",
+   "visitante": "Manchester City",
+   "gm": 2,
+   "gv": 3
+  },
+  {
+   "rodada": 4,
+   "data": "04/11/2026",
+   "mandante": "Lens",
+   "visitante": "Como",
+   "gm": 1,
+   "gv": 9
+  },
+  {
+   "rodada": 4,
+   "data": "04/11/2026",
+   "mandante": "Slavia Prague",
+   "visitante": "Arsenal",
+   "gm": 1,
+   "gv": 2
+  },
+  {
+   "rodada": 4,
+   "data": "04/11/2026",
+   "mandante": "Viking",
+   "visitante": "Sabah",
+   "gm": 4,
+   "gv": 1
+  },
+  {
+   "rodada": 5,
+   "data": "24/11/2026",
+   "mandante": "Arsenal",
+   "visitante": "Borussia Dortmund",
+   "gm": 1,
+   "gv": 1
+  },
+  {
+   "rodada": 5,
+   "data": "24/11/2026",
+   "mandante": "Galatasaray",
+   "visitante": "Aston Villa",
+   "gm": 1,
+   "gv": 0
+  },
+  {
+   "rodada": 5,
+   "data": "24/11/2026",
+   "mandante": "Bodo/Glimt",
+   "visitante": "LASK",
+   "gm": 1,
+   "gv": 0
+  },
+  {
+   "rodada": 5,
+   "data": "24/11/2026",
+   "mandante": "RB Leipzig",
+   "visitante": "Lens",
+   "gm": 3,
+   "gv": 1
+  },
+  {
+   "rodada": 5,
+   "data": "24/11/2026",
+   "mandante": "Como",
+   "visitante": "AEK Athens",
+   "gm": 1,
+   "gv": 0
+  },
+  {
+   "rodada": 5,
+   "data": "24/11/2026",
+   "mandante": "Manchester City",
+   "visitante": "Napoli",
+   "gm": 2,
+   "gv": 2
+  },
+  {
+   "rodada": 5,
+   "data": "24/11/2026",
+   "mandante": "Real Madrid",
+   "visitante": "PSV Eindhoven",
+   "gm": 5,
+   "gv": 1
+  },
+  {
+   "rodada": 5,
+   "data": "24/11/2026",
+   "mandante": "Feyenoord",
+   "visitante": "Porto",
+   "gm": 0,
+   "gv": 1
+  },
+  {
+   "rodada": 5,
+   "data": "24/11/2026",
+   "mandante": "Slovan Bratislava",
+   "visitante": "Real Betis",
+   "gm": 0,
+   "gv": 2
+  },
+  {
+   "rodada": 5,
+   "data": "25/11/2026",
+   "mandante": "Atletico Madrid",
+   "visitante": "Viking",
+   "gm": 2,
+   "gv": 0
+  },
+  {
+   "rodada": 5,
+   "data": "25/11/2026",
+   "mandante": "Club Brugge",
+   "visitante": "Liverpool",
+   "gm": 0,
+   "gv": 3
+  },
+  {
+   "rodada": 5,
+   "data": "25/11/2026",
+   "mandante": "Lille",
+   "visitante": "Bayern Munich",
+   "gm": 2,
+   "gv": 1
+  },
+  {
+   "rodada": 5,
+   "data": "25/11/2026",
+   "mandante": "Paris Saint-Germain",
+   "visitante": "Roma",
+   "gm": 2,
+   "gv": 2
+  },
+  {
+   "rodada": 5,
+   "data": "25/11/2026",
+   "mandante": "Inter Milan",
+   "visitante": "Stuttgart",
+   "gm": 2,
+   "gv": 0
+  },
+  {
+   "rodada": 5,
+   "data": "25/11/2026",
+   "mandante": "Sporting CP",
+   "visitante": "Manchester United",
+   "gm": 2,
+   "gv": 2
+  },
+  {
+   "rodada": 5,
+   "data": "25/11/2026",
+   "mandante": "Sabah",
+   "visitante": "Barcelona",
+   "gm": 1,
+   "gv": 4
+  },
+  {
+   "rodada": 5,
+   "data": "25/11/2026",
+   "mandante": "Shakhtar Donetsk",
+   "visitante": "Fenerbahce",
+   "gm": 0,
+   "gv": 1
+  },
+  {
+   "rodada": 5,
+   "data": "25/11/2026",
+   "mandante": "Slavia Prague",
+   "visitante": "Villarreal",
+   "gm": 0,
+   "gv": 1
+  }
+ ],
+ "pote": {
+  "Paris Saint-Germain": 1,
+  "Bayern Munich": 1,
+  "Real Madrid": 1,
+  "Liverpool": 1,
+  "Inter Milan": 1,
+  "Manchester City": 1,
+  "Arsenal": 1,
+  "Barcelona": 1,
+  "Atletico Madrid": 1,
+  "Borussia Dortmund": 2,
+  "Roma": 2,
+  "Sporting CP": 2,
+  "Aston Villa": 2,
+  "Porto": 2,
+  "Manchester United": 2,
+  "Club Brugge": 2,
+  "Real Betis": 2,
+  "PSV Eindhoven": 2,
+  "Feyenoord": 3,
+  "Lille": 3,
+  "Bodo/Glimt": 3,
+  "Napoli": 3,
+  "RB Leipzig": 3,
+  "Villarreal": 3,
+  "Fenerbahce": 3,
+  "Shakhtar Donetsk": 3,
+  "Galatasaray": 3,
+  "Slavia Prague": 4,
+  "Slovan Bratislava": 4,
+  "Stuttgart": 4,
+  "AEK Athens": 4,
+  "LASK": 4,
+  "Como": 4,
+  "Lens": 4,
+  "Viking": 4,
+  "Sabah": 4
+ },
+ "pais": {
+  "Paris Saint-Germain": "FRA",
+  "Bayern Munich": "GER",
+  "Real Madrid": "ESP",
+  "Liverpool": "ENG",
+  "Inter Milan": "ITA",
+  "Manchester City": "ENG",
+  "Arsenal": "ENG",
+  "Barcelona": "ESP",
+  "Atletico Madrid": "ESP",
+  "Borussia Dortmund": "GER",
+  "Roma": "ITA",
+  "Sporting CP": "POR",
+  "Aston Villa": "ENG",
+  "Porto": "POR",
+  "Manchester United": "ENG",
+  "Club Brugge": "BEL",
+  "Real Betis": "ESP",
+  "PSV Eindhoven": "NED",
+  "Feyenoord": "NED",
+  "Lille": "FRA",
+  "Bodo/Glimt": "NOR",
+  "Napoli": "ITA",
+  "RB Leipzig": "GER",
+  "Villarreal": "ESP",
+  "Fenerbahce": "TUR",
+  "Shakhtar Donetsk": "UKR",
+  "Galatasaray": "TUR",
+  "Slavia Prague": "CZE",
+  "Slovan Bratislava": "SVK",
+  "Stuttgart": "GER",
+  "AEK Athens": "GRE",
+  "LASK": "AUT",
+  "Como": "ITA",
+  "Lens": "FRA",
+  "Viking": "NOR",
+  "Sabah": "AZE"
+ },
+ "jogos_restantes": [
+  {
+   "rodada": 6,
+   "data": "08/12/2026",
+   "mandante": "AEK Athens",
+   "visitante": "Galatasaray"
+  },
+  {
+   "rodada": 6,
+   "data": "08/12/2026",
+   "mandante": "Aston Villa",
+   "visitante": "Paris Saint-Germain"
+  },
+  {
+   "rodada": 6,
+   "data": "08/12/2026",
+   "mandante": "Barcelona",
+   "visitante": "Manchester City"
+  },
+  {
+   "rodada": 6,
+   "data": "08/12/2026",
+   "mandante": "Bayern Munich",
+   "visitante": "Slavia Prague"
+  },
+  {
+   "rodada": 6,
+   "data": "08/12/2026",
+   "mandante": "Manchester United",
+   "visitante": "RB Leipzig"
+  },
+  {
+   "rodada": 6,
+   "data": "08/12/2026",
+   "mandante": "Napoli",
+   "visitante": "Club Brugge"
+  },
+  {
+   "rodada": 6,
+   "data": "08/12/2026",
+   "mandante": "Roma",
+   "visitante": "Sporting CP"
+  },
+  {
+   "rodada": 6,
+   "data": "08/12/2026",
+   "mandante": "Villarreal",
+   "visitante": "Sabah"
+  },
+  {
+   "rodada": 6,
+   "data": "08/12/2026",
+   "mandante": "Viking",
+   "visitante": "Feyenoord"
+  },
+  {
+   "rodada": 6,
+   "data": "09/12/2026",
+   "mandante": "Arsenal",
+   "visitante": "Real Madrid"
+  },
+  {
+   "rodada": 6,
+   "data": "09/12/2026",
+   "mandante": "Borussia Dortmund",
+   "visitante": "Inter Milan"
+  },
+  {
+   "rodada": 6,
+   "data": "09/12/2026",
+   "mandante": "Real Betis",
+   "visitante": "Como"
+  },
+  {
+   "rodada": 6,
+   "data": "09/12/2026",
+   "mandante": "LASK",
+   "visitante": "Fenerbahce"
+  },
+  {
+   "rodada": 6,
+   "data": "09/12/2026",
+   "mandante": "Lens",
+   "visitante": "Bodo/Glimt"
+  },
+  {
+   "rodada": 6,
+   "data": "09/12/2026",
+   "mandante": "Liverpool",
+   "visitante": "Porto"
+  },
+  {
+   "rodada": 6,
+   "data": "09/12/2026",
+   "mandante": "PSV Eindhoven",
+   "visitante": "Atletico Madrid"
+  },
+  {
+   "rodada": 6,
+   "data": "09/12/2026",
+   "mandante": "Stuttgart",
+   "visitante": "Lille"
+  },
+  {
+   "rodada": 6,
+   "data": "09/12/2026",
+   "mandante": "Slovan Bratislava",
+   "visitante": "Shakhtar Donetsk"
+  },
+  {
+   "rodada": 7,
+   "data": "19/01/2027",
+   "mandante": "AEK Athens",
+   "visitante": "Roma"
+  },
+  {
+   "rodada": 7,
+   "data": "19/01/2027",
+   "mandante": "Aston Villa",
+   "visitante": "Borussia Dortmund"
+  },
+  {
+   "rodada": 7,
+   "data": "19/01/2027",
+   "mandante": "Bodo/Glimt",
+   "visitante": "Atletico Madrid"
+  },
+  {
+   "rodada": 7,
+   "data": "19/01/2027",
+   "mandante": "Porto",
+   "visitante": "Slavia Prague"
+  },
+  {
+   "rodada": 7,
+   "data": "19/01/2027",
+   "mandante": "Real Madrid",
+   "visitante": "LASK"
+  },
+  {
+   "rodada": 7,
+   "data": "19/01/2027",
+   "mandante": "Galatasaray",
+   "visitante": "Feyenoord"
+  },
+  {
+   "rodada": 7,
+   "data": "19/01/2027",
+   "mandante": "Inter Milan",
+   "visitante": "Liverpool"
+  },
+  {
+   "rodada": 7,
+   "data": "19/01/2027",
+   "mandante": "Lille",
+   "visitante": "Slovan Bratislava"
+  },
+  {
+   "rodada": 7,
+   "data": "19/01/2027",
+   "mandante": "Stuttgart",
+   "visitante": "Club Brugge"
+  },
+  {
+   "rodada": 7,
+   "data": "20/01/2027",
+   "mandante": "Como",
+   "visitante": "Paris Saint-Germain"
+  },
+  {
+   "rodada": 7,
+   "data": "20/01/2027",
+   "mandante": "Lens",
+   "visitante": "Manchester City"
+  },
+  {
+   "rodada": 7,
+   "data": "20/01/2027",
+   "mandante": "RB Leipzig",
+   "visitante": "Shakhtar Donetsk"
+  },
+  {
+   "rodada": 7,
+   "data": "20/01/2027",
+   "mandante": "Manchester United",
+   "visitante": "Bayern Munich"
+  },
+  {
+   "rodada": 7,
+   "data": "20/01/2027",
+   "mandante": "Real Betis",
+   "visitante": "Arsenal"
+  },
+  {
+   "rodada": 7,
+   "data": "20/01/2027",
+   "mandante": "Sabah",
+   "visitante": "Napoli"
+  },
+  {
+   "rodada": 7,
+   "data": "20/01/2027",
+   "mandante": "Sporting CP",
+   "visitante": "Barcelona"
+  },
+  {
+   "rodada": 7,
+   "data": "20/01/2027",
+   "mandante": "Viking",
+   "visitante": "PSV Eindhoven"
+  },
+  {
+   "rodada": 7,
+   "data": "20/01/2027",
+   "mandante": "Fenerbahce",
+   "visitante": "Villarreal"
+  },
+  {
+   "rodada": 8,
+   "data": "27/01/2027",
+   "mandante": "Borussia Dortmund",
+   "visitante": "AEK Athens"
+  },
+  {
+   "rodada": 8,
+   "data": "27/01/2027",
+   "mandante": "Arsenal",
+   "visitante": "Sabah"
+  },
+  {
+   "rodada": 8,
+   "data": "27/01/2027",
+   "mandante": "Atletico Madrid",
+   "visitante": "Fenerbahce"
+  },
+  {
+   "rodada": 8,
+   "data": "27/01/2027",
+   "mandante": "Barcelona",
+   "visitante": "Como"
+  },
+  {
+   "rodada": 8,
+   "data": "27/01/2027",
+   "mandante": "Bayern Munich",
+   "visitante": "Real Betis"
+  },
+  {
+   "rodada": 8,
+   "data": "27/01/2027",
+   "mandante": "Club Brugge",
+   "visitante": "Bodo/Glimt"
+  },
+  {
+   "rodada": 8,
+   "data": "27/01/2027",
+   "mandante": "Feyenoord",
+   "visitante": "RB Leipzig"
+  },
+  {
+   "rodada": 8,
+   "data": "27/01/2027",
+   "mandante": "LASK",
+   "visitante": "Porto"
+  },
+  {
+   "rodada": 8,
+   "data": "27/01/2027",
+   "mandante": "Liverpool",
+   "visitante": "Lens"
+  },
+  {
+   "rodada": 8,
+   "data": "27/01/2027",
+   "mandante": "Manchester City",
+   "visitante": "Sporting CP"
+  },
+  {
+   "rodada": 8,
+   "data": "27/01/2027",
+   "mandante": "Napoli",
+   "visitante": "Viking"
+  },
+  {
+   "rodada": 8,
+   "data": "27/01/2027",
+   "mandante": "Paris Saint-Germain",
+   "visitante": "Galatasaray"
+  },
+  {
+   "rodada": 8,
+   "data": "27/01/2027",
+   "mandante": "PSV Eindhoven",
+   "visitante": "Stuttgart"
+  },
+  {
+   "rodada": 8,
+   "data": "27/01/2027",
+   "mandante": "Shakhtar Donetsk",
+   "visitante": "Real Madrid"
+  },
+  {
+   "rodada": 8,
+   "data": "27/01/2027",
+   "mandante": "Roma",
+   "visitante": "Lille"
+  },
+  {
+   "rodada": 8,
+   "data": "27/01/2027",
+   "mandante": "Slavia Prague",
+   "visitante": "Aston Villa"
+  },
+  {
+   "rodada": 8,
+   "data": "27/01/2027",
+   "mandante": "Slovan Bratislava",
+   "visitante": "Inter Milan"
+  },
+  {
+   "rodada": 8,
+   "data": "27/01/2027",
+   "mandante": "Villarreal",
+   "visitante": "Manchester United"
+  }
+ ],
+ "confrontos": [
+  {
+   "mandante": "AEK Athens",
+   "visitante": "Galatasaray",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "AEK Athens",
+   "visitante": "Roma",
+   "geral": {
+    "J": 2,
+    "V": 0,
+    "E": 2,
+    "D": 0
+   },
+   "casa": {
+    "J": 1,
+    "V": 0,
+    "E": 1,
+    "D": 0
+   },
+   "recentes": [
+    "A1-1",
+    "H0-0"
+   ],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Arsenal",
+   "visitante": "Borussia Dortmund",
+   "geral": {
+    "J": 8,
+    "V": 4,
+    "E": 1,
+    "D": 3
+   },
+   "casa": {
+    "J": 4,
+    "V": 3,
+    "E": 0,
+    "D": 1
+   },
+   "recentes": [
+    "H2-0",
+    "A2-0",
+    "A0-1",
+    "H1-2",
+    "H2-1",
+    "A1-1",
+    "A2-1",
+    "H2-0"
+   ],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Arsenal",
+   "visitante": "Real Madrid",
+   "geral": {
+    "J": 4,
+    "V": 3,
+    "E": 1,
+    "D": 0
+   },
+   "casa": {
+    "J": 2,
+    "V": 1,
+    "E": 1,
+    "D": 0
+   },
+   "recentes": [
+    "A1-2",
+    "H3-0",
+    "H0-0",
+    "A0-1"
+   ],
+   "decisivos": [
+    {
+     "ano": 2006,
+     "competicao": "Champions League",
+     "fase": "oitavas",
+     "vencedor": "H"
+    },
+    {
+     "ano": 2025,
+     "competicao": "Champions League",
+     "fase": "quartas",
+     "vencedor": "H"
+    }
+   ],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Arsenal",
+   "visitante": "Sabah",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Aston Villa",
+   "visitante": "Borussia Dortmund",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Aston Villa",
+   "visitante": "Paris Saint-Germain",
+   "geral": {
+    "J": 2,
+    "V": 1,
+    "E": 0,
+    "D": 1
+   },
+   "casa": {
+    "J": 1,
+    "V": 1,
+    "E": 0,
+    "D": 0
+   },
+   "recentes": [
+    "H3-2",
+    "A3-1"
+   ],
+   "decisivos": [
+    {
+     "ano": 2025,
+     "competicao": "Champions League",
+     "fase": "quartas",
+     "vencedor": "A"
+    }
+   ],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Atletico Madrid",
+   "visitante": "Fenerbahce",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Atletico Madrid",
+   "visitante": "Viking",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Barcelona",
+   "visitante": "Como",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Barcelona",
+   "visitante": "Manchester City",
+   "geral": {
+    "J": 6,
+    "V": 5,
+    "E": 0,
+    "D": 1
+   },
+   "casa": {
+    "J": 3,
+    "V": 3,
+    "E": 0,
+    "D": 0
+   },
+   "recentes": [
+    "A3-1",
+    "H4-0",
+    "H1-0",
+    "A1-2",
+    "H2-1",
+    "A0-2"
+   ],
+   "decisivos": [
+    {
+     "ano": 2014,
+     "competicao": "Champions League",
+     "fase": "oitavas",
+     "vencedor": "H"
+    },
+    {
+     "ano": 2015,
+     "competicao": "Champions League",
+     "fase": "oitavas",
+     "vencedor": "H"
+    }
+   ],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Bayern Munich",
+   "visitante": "Real Betis",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Bayern Munich",
+   "visitante": "Slavia Prague",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Bodo/Glimt",
+   "visitante": "Atletico Madrid",
+   "geral": {
+    "J": 1,
+    "V": 1,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [
+    "A1-2"
+   ],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Bodo/Glimt",
+   "visitante": "LASK",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Borussia Dortmund",
+   "visitante": "AEK Athens",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Borussia Dortmund",
+   "visitante": "Inter Milan",
+   "geral": {
+    "J": 7,
+    "V": 2,
+    "E": 1,
+    "D": 4
+   },
+   "casa": {
+    "J": 4,
+    "V": 1,
+    "E": 1,
+    "D": 2
+   },
+   "recentes": [
+    "H0-2",
+    "H3-2",
+    "A2-0",
+    "A1-2",
+    "H1-3",
+    "A2-0",
+    "H2-2"
+   ],
+   "decisivos": [
+    {
+     "ano": 1964,
+     "competicao": "Taça dos Campeões",
+     "fase": "semifinal",
+     "vencedor": "A"
+    },
+    {
+     "ano": 1994,
+     "competicao": "Copa da UEFA",
+     "fase": "quartas",
+     "vencedor": "A"
+    }
+   ],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Club Brugge",
+   "visitante": "Bodo/Glimt",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Club Brugge",
+   "visitante": "Liverpool",
+   "geral": {
+    "J": 3,
+    "V": 0,
+    "E": 1,
+    "D": 2
+   },
+   "casa": {
+    "J": 1,
+    "V": 0,
+    "E": 1,
+    "D": 0
+   },
+   "recentes": [
+    "A1-0",
+    "H1-1",
+    "A3-2"
+   ],
+   "decisivos": [
+    {
+     "ano": 1978,
+     "competicao": "Taça dos Campeões",
+     "fase": "final",
+     "vencedor": "A"
+    },
+    {
+     "ano": 1976,
+     "competicao": "Copa da UEFA",
+     "fase": "final",
+     "vencedor": "A"
+    }
+   ],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Como",
+   "visitante": "AEK Athens",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Como",
+   "visitante": "Paris Saint-Germain",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Fenerbahce",
+   "visitante": "Villarreal",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Feyenoord",
+   "visitante": "Porto",
+   "geral": {
+    "J": 4,
+    "V": 1,
+    "E": 1,
+    "D": 2
+   },
+   "casa": {
+    "J": 2,
+    "V": 1,
+    "E": 1,
+    "D": 0
+   },
+   "recentes": [
+    "A3-2",
+    "H2-0",
+    "H0-0",
+    "A1-0"
+   ],
+   "decisivos": [
+    {
+     "ano": 1993,
+     "competicao": "Champions League",
+     "fase": "2ª fase",
+     "vencedor": "A"
+    }
+   ],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Feyenoord",
+   "visitante": "RB Leipzig",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Galatasaray",
+   "visitante": "Aston Villa",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Galatasaray",
+   "visitante": "Feyenoord",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Inter Milan",
+   "visitante": "Liverpool",
+   "geral": {
+    "J": 7,
+    "V": 2,
+    "E": 0,
+    "D": 5
+   },
+   "casa": {
+    "J": 4,
+    "V": 1,
+    "E": 0,
+    "D": 3
+   },
+   "recentes": [
+    "H0-1",
+    "A0-1",
+    "H0-2",
+    "H0-1",
+    "A2-0",
+    "H3-0",
+    "A3-1"
+   ],
+   "decisivos": [
+    {
+     "ano": 1965,
+     "competicao": "Taça dos Campeões",
+     "fase": "semifinal",
+     "vencedor": "H"
+    },
+    {
+     "ano": 2008,
+     "competicao": "Champions League",
+     "fase": "oitavas",
+     "vencedor": "A"
+    },
+    {
+     "ano": 2022,
+     "competicao": "Champions League",
+     "fase": "oitavas",
+     "vencedor": "A"
+    }
+   ],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Inter Milan",
+   "visitante": "Stuttgart",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "LASK",
+   "visitante": "Fenerbahce",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "LASK",
+   "visitante": "Porto",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Lens",
+   "visitante": "Bodo/Glimt",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Lens",
+   "visitante": "Manchester City",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Lille",
+   "visitante": "Bayern Munich",
+   "geral": {
+    "J": 2,
+    "V": 0,
+    "E": 0,
+    "D": 2
+   },
+   "casa": {
+    "J": 1,
+    "V": 0,
+    "E": 0,
+    "D": 1
+   },
+   "recentes": [
+    "A6-1",
+    "H0-1"
+   ],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Lille",
+   "visitante": "Slovan Bratislava",
+   "geral": {
+    "J": 2,
+    "V": 1,
+    "E": 1,
+    "D": 0
+   },
+   "casa": {
+    "J": 1,
+    "V": 1,
+    "E": 0,
+    "D": 0
+   },
+   "recentes": [
+    "A1-1",
+    "H2-1"
+   ],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Liverpool",
+   "visitante": "Lens",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Liverpool",
+   "visitante": "Porto",
+   "geral": {
+    "J": 10,
+    "V": 7,
+    "E": 3,
+    "D": 0
+   },
+   "casa": {
+    "J": 5,
+    "V": 4,
+    "E": 1,
+    "D": 0
+   },
+   "recentes": [
+    "H2-0",
+    "A1-5",
+    "A1-4",
+    "H2-0",
+    "H0-0",
+    "A0-5",
+    "H4-1",
+    "A1-1"
+   ],
+   "decisivos": [
+    {
+     "ano": 2001,
+     "competicao": "Copa da UEFA",
+     "fase": "quartas",
+     "vencedor": "H"
+    },
+    {
+     "ano": 2018,
+     "competicao": "Champions League",
+     "fase": "oitavas",
+     "vencedor": "H"
+    },
+    {
+     "ano": 2019,
+     "competicao": "Champions League",
+     "fase": "quartas",
+     "vencedor": "H"
+    }
+   ],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Manchester City",
+   "visitante": "Napoli",
+   "geral": {
+    "J": 5,
+    "V": 3,
+    "E": 1,
+    "D": 1
+   },
+   "casa": {
+    "J": 3,
+    "V": 2,
+    "E": 1,
+    "D": 0
+   },
+   "recentes": [
+    "H2-0",
+    "A2-4",
+    "H2-1",
+    "A2-1",
+    "H1-1"
+   ],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Manchester City",
+   "visitante": "Sporting CP",
+   "geral": {
+    "J": 5,
+    "V": 2,
+    "E": 1,
+    "D": 2
+   },
+   "casa": {
+    "J": 2,
+    "V": 1,
+    "E": 1,
+    "D": 0
+   },
+   "recentes": [
+    "A4-1",
+    "H0-0",
+    "A0-5",
+    "H3-2",
+    "A1-0"
+   ],
+   "decisivos": [
+    {
+     "ano": 2012,
+     "competicao": "Liga Europa",
+     "fase": "oitavas",
+     "vencedor": "A"
+    },
+    {
+     "ano": 2022,
+     "competicao": "Champions League",
+     "fase": "oitavas",
+     "vencedor": "H"
+    }
+   ],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Manchester United",
+   "visitante": "Bayern Munich",
+   "geral": {
+    "J": 13,
+    "V": 2,
+    "E": 5,
+    "D": 6
+   },
+   "casa": {
+    "J": 6,
+    "V": 1,
+    "E": 3,
+    "D": 2
+   },
+   "recentes": [
+    "H0-1",
+    "A4-3",
+    "A3-1",
+    "H1-1",
+    "H3-2",
+    "A2-1",
+    "H0-0",
+    "A1-1"
+   ],
+   "decisivos": [
+    {
+     "ano": 1999,
+     "competicao": "Champions League",
+     "fase": "final",
+     "vencedor": "H"
+    },
+    {
+     "ano": 2001,
+     "competicao": "Champions League",
+     "fase": "quartas",
+     "vencedor": "A"
+    },
+    {
+     "ano": 2010,
+     "competicao": "Champions League",
+     "fase": "quartas",
+     "vencedor": "A"
+    },
+    {
+     "ano": 2014,
+     "competicao": "Champions League",
+     "fase": "quartas",
+     "vencedor": "A"
+    }
+   ],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Manchester United",
+   "visitante": "RB Leipzig",
+   "geral": {
+    "J": 2,
+    "V": 1,
+    "E": 0,
+    "D": 1
+   },
+   "casa": {
+    "J": 1,
+    "V": 1,
+    "E": 0,
+    "D": 0
+   },
+   "recentes": [
+    "A3-2",
+    "H5-0"
+   ],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Napoli",
+   "visitante": "Club Brugge",
+   "geral": {
+    "J": 2,
+    "V": 2,
+    "E": 0,
+    "D": 0
+   },
+   "casa": {
+    "J": 1,
+    "V": 1,
+    "E": 0,
+    "D": 0
+   },
+   "recentes": [
+    "A0-1",
+    "H5-0"
+   ],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Napoli",
+   "visitante": "Viking",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "PSV Eindhoven",
+   "visitante": "Atletico Madrid",
+   "geral": {
+    "J": 7,
+    "V": 0,
+    "E": 2,
+    "D": 5
+   },
+   "casa": {
+    "J": 4,
+    "V": 0,
+    "E": 1,
+    "D": 3
+   },
+   "recentes": [
+    "H2-3",
+    "A2-0",
+    "H0-1",
+    "A0-0",
+    "H0-0",
+    "A2-1",
+    "H0-3"
+   ],
+   "decisivos": [
+    {
+     "ano": 2016,
+     "competicao": "Champions League",
+     "fase": "oitavas",
+     "vencedor": "A"
+    }
+   ],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "PSV Eindhoven",
+   "visitante": "Stuttgart",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Paris Saint-Germain",
+   "visitante": "Galatasaray",
+   "geral": {
+    "J": 4,
+    "V": 3,
+    "E": 0,
+    "D": 1
+   },
+   "casa": {
+    "J": 2,
+    "V": 2,
+    "E": 0,
+    "D": 0
+   },
+   "recentes": [
+    "H5-0",
+    "A0-1",
+    "H2-0",
+    "A1-0"
+   ],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Paris Saint-Germain",
+   "visitante": "Roma",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Porto",
+   "visitante": "Slavia Prague",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "RB Leipzig",
+   "visitante": "Lens",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "RB Leipzig",
+   "visitante": "Shakhtar Donetsk",
+   "geral": {
+    "J": 2,
+    "V": 1,
+    "E": 0,
+    "D": 1
+   },
+   "casa": {
+    "J": 1,
+    "V": 0,
+    "E": 0,
+    "D": 1
+   },
+   "recentes": [
+    "A0-4",
+    "H1-4"
+   ],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Real Betis",
+   "visitante": "Arsenal",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Real Betis",
+   "visitante": "Como",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Real Madrid",
+   "visitante": "LASK",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Real Madrid",
+   "visitante": "PSV Eindhoven",
+   "geral": {
+    "J": 8,
+    "V": 3,
+    "E": 4,
+    "D": 1
+   },
+   "casa": {
+    "J": 4,
+    "V": 3,
+    "E": 1,
+    "D": 0
+   },
+   "recentes": [
+    "H2-1",
+    "A1-1",
+    "A0-0",
+    "H1-1",
+    "A2-0",
+    "H3-1",
+    "H2-1",
+    "A0-0"
+   ],
+   "decisivos": [
+    {
+     "ano": 1989,
+     "competicao": "Taça dos Campeões",
+     "fase": "quartas",
+     "vencedor": "H"
+    },
+    {
+     "ano": 1988,
+     "competicao": "Taça dos Campeões",
+     "fase": "semifinal",
+     "vencedor": "A"
+    },
+    {
+     "ano": 1971,
+     "competicao": "Copa da UEFA",
+     "fase": "2ª fase",
+     "vencedor": "A"
+    },
+    {
+     "ano": 1971,
+     "competicao": "Recopa",
+     "fase": "semifinal",
+     "vencedor": "H"
+    }
+   ],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Roma",
+   "visitante": "Lille",
+   "geral": {
+    "J": 1,
+    "V": 0,
+    "E": 0,
+    "D": 1
+   },
+   "casa": {
+    "J": 1,
+    "V": 0,
+    "E": 0,
+    "D": 1
+   },
+   "recentes": [
+    "H0-1"
+   ],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Roma",
+   "visitante": "Sporting CP",
+   "geral": {
+    "J": 2,
+    "V": 1,
+    "E": 1,
+    "D": 0
+   },
+   "casa": {
+    "J": 1,
+    "V": 1,
+    "E": 0,
+    "D": 0
+   },
+   "recentes": [
+    "A2-2",
+    "H2-1"
+   ],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Sabah",
+   "visitante": "Barcelona",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Sabah",
+   "visitante": "Napoli",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Shakhtar Donetsk",
+   "visitante": "Fenerbahce",
+   "geral": {
+    "J": 2,
+    "V": 1,
+    "E": 1,
+    "D": 0
+   },
+   "casa": {
+    "J": 1,
+    "V": 1,
+    "E": 0,
+    "D": 0
+   },
+   "recentes": [
+    "H3-0",
+    "A0-0"
+   ],
+   "decisivos": [
+    {
+     "ano": 2015,
+     "competicao": "Champions League",
+     "fase": "pré-eliminatória",
+     "vencedor": "H"
+    }
+   ],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Shakhtar Donetsk",
+   "visitante": "Real Madrid",
+   "geral": {
+    "J": 8,
+    "V": 2,
+    "E": 1,
+    "D": 5
+   },
+   "casa": {
+    "J": 4,
+    "V": 1,
+    "E": 1,
+    "D": 2
+   },
+   "recentes": [
+    "H1-1",
+    "A2-1",
+    "A2-1",
+    "H0-5",
+    "H2-0",
+    "A2-3",
+    "H3-4",
+    "A4-0"
+   ],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Slavia Prague",
+   "visitante": "Aston Villa",
+   "geral": {
+    "J": 1,
+    "V": 0,
+    "E": 0,
+    "D": 1
+   },
+   "casa": {
+    "J": 1,
+    "V": 0,
+    "E": 0,
+    "D": 1
+   },
+   "recentes": [
+    "H0-1"
+   ],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Slavia Prague",
+   "visitante": "Villarreal",
+   "geral": {
+    "J": 2,
+    "V": 0,
+    "E": 1,
+    "D": 1
+   },
+   "casa": {
+    "J": 1,
+    "V": 0,
+    "E": 0,
+    "D": 1
+   },
+   "recentes": [
+    "H0-2",
+    "A2-2"
+   ],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Slovan Bratislava",
+   "visitante": "Inter Milan",
+   "geral": {
+    "J": 2,
+    "V": 1,
+    "E": 0,
+    "D": 1
+   },
+   "casa": {
+    "J": 1,
+    "V": 1,
+    "E": 0,
+    "D": 0
+   },
+   "recentes": [
+    "H2-1",
+    "A2-0"
+   ],
+   "decisivos": [
+    {
+     "ano": 1982,
+     "competicao": "Recopa",
+     "fase": "1ª fase",
+     "vencedor": "A"
+    }
+   ],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Slovan Bratislava",
+   "visitante": "Real Betis",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Slovan Bratislava",
+   "visitante": "Shakhtar Donetsk",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Sporting CP",
+   "visitante": "Barcelona",
+   "geral": {
+    "J": 6,
+    "V": 1,
+    "E": 0,
+    "D": 5
+   },
+   "casa": {
+    "J": 3,
+    "V": 1,
+    "E": 0,
+    "D": 2
+   },
+   "recentes": [
+    "A2-0",
+    "H0-1",
+    "H2-5",
+    "A3-1",
+    "H2-1",
+    "A1-0"
+   ],
+   "decisivos": [
+    {
+     "ano": 1986,
+     "competicao": "Copa da UEFA",
+     "fase": "2ª fase",
+     "vencedor": "A"
+    }
+   ],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Sporting CP",
+   "visitante": "Manchester United",
+   "geral": {
+    "J": 4,
+    "V": 1,
+    "E": 0,
+    "D": 3
+   },
+   "casa": {
+    "J": 2,
+    "V": 1,
+    "E": 0,
+    "D": 1
+   },
+   "recentes": [
+    "A2-1",
+    "H0-1",
+    "H5-0",
+    "A4-1"
+   ],
+   "decisivos": [
+    {
+     "ano": 1964,
+     "competicao": "Recopa",
+     "fase": "quartas",
+     "vencedor": "H"
+    }
+   ],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Stuttgart",
+   "visitante": "Club Brugge",
+   "geral": {
+    "J": 4,
+    "V": 2,
+    "E": 1,
+    "D": 1
+   },
+   "casa": {
+    "J": 2,
+    "V": 1,
+    "E": 1,
+    "D": 0
+   },
+   "recentes": [
+    "H1-0",
+    "A1-2",
+    "A3-2",
+    "H1-1"
+   ],
+   "decisivos": [
+    {
+     "ano": 1998,
+     "competicao": "Copa da UEFA",
+     "fase": "2ª fase",
+     "vencedor": "A"
+    },
+    {
+     "ano": 2002,
+     "competicao": "Copa da UEFA",
+     "fase": "3ª fase",
+     "vencedor": "H"
+    }
+   ],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Stuttgart",
+   "visitante": "Lille",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Viking",
+   "visitante": "Feyenoord",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Viking",
+   "visitante": "PSV Eindhoven",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Villarreal",
+   "visitante": "Manchester United",
+   "geral": {
+    "J": 7,
+    "V": 0,
+    "E": 5,
+    "D": 2
+   },
+   "casa": {
+    "J": 3,
+    "V": 0,
+    "E": 2,
+    "D": 1
+   },
+   "recentes": [
+    "H0-2",
+    "A2-1",
+    "H1-1",
+    "H0-0",
+    "A0-0",
+    "A0-0",
+    "H0-0"
+   ],
+   "decisivos": [
+    {
+     "ano": 2021,
+     "competicao": "Liga Europa",
+     "fase": "final",
+     "vencedor": "H"
+    }
+   ],
+   "rivalidade": "nenhuma"
+  },
+  {
+   "mandante": "Villarreal",
+   "visitante": "Sabah",
+   "geral": {
+    "J": 0,
+    "V": 0,
+    "E": 0,
+    "D": 0
+   },
+   "casa": null,
+   "recentes": [],
+   "decisivos": [],
+   "rivalidade": "nenhuma"
+  }
+ ],
+ "confrontos_fonte": "Pesquisa de 23/11/2026 (uefa.com, fbref, worldfootball, DFB Datencenter, lfchistory, Wikipedia). Só jogos oficiais; V/E/D do ponto de vista do mandante do jogo que falta.",
+ "historico_previsoes": [
+  {
+   "rodada": 5,
+   "data": "24/11/2026",
+   "mandante": "Arsenal",
+   "visitante": "Borussia Dortmund",
+   "p_mandante": 67.2,
+   "p_empate": 19.4,
+   "p_visitante": 13.5,
+   "gravado_em": "23/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": 1,
+   "gv": 1
+  },
+  {
+   "rodada": 5,
+   "data": "24/11/2026",
+   "mandante": "Galatasaray",
+   "visitante": "Aston Villa",
+   "p_mandante": 23.3,
+   "p_empate": 18.2,
+   "p_visitante": 58.5,
+   "gravado_em": "23/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": 1,
+   "gv": 0
+  },
+  {
+   "rodada": 5,
+   "data": "24/11/2026",
+   "mandante": "Bodo/Glimt",
+   "visitante": "LASK",
+   "p_mandante": 43.6,
+   "p_empate": 21.8,
+   "p_visitante": 34.6,
+   "gravado_em": "23/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": 1,
+   "gv": 0
+  },
+  {
+   "rodada": 5,
+   "data": "24/11/2026",
+   "mandante": "RB Leipzig",
+   "visitante": "Lens",
+   "p_mandante": 64.6,
+   "p_empate": 17.2,
+   "p_visitante": 18.2,
+   "gravado_em": "23/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": 3,
+   "gv": 1
+  },
+  {
+   "rodada": 5,
+   "data": "24/11/2026",
+   "mandante": "Como",
+   "visitante": "AEK Athens",
+   "p_mandante": 76.9,
+   "p_empate": 12.8,
+   "p_visitante": 10.3,
+   "gravado_em": "23/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": 1,
+   "gv": 0
+  },
+  {
+   "rodada": 5,
+   "data": "24/11/2026",
+   "mandante": "Manchester City",
+   "visitante": "Napoli",
+   "p_mandante": 77.9,
+   "p_empate": 12.7,
+   "p_visitante": 9.4,
+   "gravado_em": "23/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": 2,
+   "gv": 2
+  },
+  {
+   "rodada": 5,
+   "data": "24/11/2026",
+   "mandante": "Real Madrid",
+   "visitante": "PSV Eindhoven",
+   "p_mandante": 73.3,
+   "p_empate": 16.1,
+   "p_visitante": 10.6,
+   "gravado_em": "23/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": 5,
+   "gv": 1
+  },
+  {
+   "rodada": 5,
+   "data": "24/11/2026",
+   "mandante": "Feyenoord",
+   "visitante": "Porto",
+   "p_mandante": 25.1,
+   "p_empate": 21.7,
+   "p_visitante": 53.2,
+   "gravado_em": "23/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": 0,
+   "gv": 1
+  },
+  {
+   "rodada": 5,
+   "data": "24/11/2026",
+   "mandante": "Slovan Bratislava",
+   "visitante": "Real Betis",
+   "p_mandante": 7.0,
+   "p_empate": 11.5,
+   "p_visitante": 81.5,
+   "gravado_em": "23/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": 0,
+   "gv": 2
+  },
+  {
+   "rodada": 5,
+   "data": "25/11/2026",
+   "mandante": "Atletico Madrid",
+   "visitante": "Viking",
+   "p_mandante": 72.5,
+   "p_empate": 15.8,
+   "p_visitante": 11.7,
+   "gravado_em": "23/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": 2,
+   "gv": 0
+  },
+  {
+   "rodada": 5,
+   "data": "25/11/2026",
+   "mandante": "Club Brugge",
+   "visitante": "Liverpool",
+   "p_mandante": 31.0,
+   "p_empate": 18.8,
+   "p_visitante": 50.3,
+   "gravado_em": "23/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": 0,
+   "gv": 3
+  },
+  {
+   "rodada": 5,
+   "data": "25/11/2026",
+   "mandante": "Lille",
+   "visitante": "Bayern Munich",
+   "p_mandante": 11.7,
+   "p_empate": 15.2,
+   "p_visitante": 73.1,
+   "gravado_em": "23/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": 2,
+   "gv": 1
+  },
+  {
+   "rodada": 5,
+   "data": "25/11/2026",
+   "mandante": "Paris Saint-Germain",
+   "visitante": "Roma",
+   "p_mandante": 68.9,
+   "p_empate": 15.8,
+   "p_visitante": 15.3,
+   "gravado_em": "23/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": 2,
+   "gv": 2
+  },
+  {
+   "rodada": 5,
+   "data": "25/11/2026",
+   "mandante": "Inter Milan",
+   "visitante": "Stuttgart",
+   "p_mandante": 63.6,
+   "p_empate": 18.8,
+   "p_visitante": 17.6,
+   "gravado_em": "23/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": 2,
+   "gv": 0
+  },
+  {
+   "rodada": 5,
+   "data": "25/11/2026",
+   "mandante": "Sporting CP",
+   "visitante": "Manchester United",
+   "p_mandante": 49.9,
+   "p_empate": 21.5,
+   "p_visitante": 28.6,
+   "gravado_em": "23/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": 2,
+   "gv": 2
+  },
+  {
+   "rodada": 5,
+   "data": "25/11/2026",
+   "mandante": "Sabah",
+   "visitante": "Barcelona",
+   "p_mandante": 7.6,
+   "p_empate": 11.7,
+   "p_visitante": 80.7,
+   "gravado_em": "23/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": 1,
+   "gv": 4
+  },
+  {
+   "rodada": 5,
+   "data": "25/11/2026",
+   "mandante": "Shakhtar Donetsk",
+   "visitante": "Fenerbahce",
+   "p_mandante": 55.8,
+   "p_empate": 22.3,
+   "p_visitante": 21.9,
+   "gravado_em": "23/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": 0,
+   "gv": 1
+  },
+  {
+   "rodada": 5,
+   "data": "25/11/2026",
+   "mandante": "Slavia Prague",
+   "visitante": "Villarreal",
+   "p_mandante": 28.7,
+   "p_empate": 19.3,
+   "p_visitante": 52.1,
+   "gravado_em": "23/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": 0,
+   "gv": 1
+  },
+  {
+   "rodada": 6,
+   "data": "08/12/2026",
+   "mandante": "AEK Athens",
+   "visitante": "Galatasaray",
+   "p_mandante": 25.8,
+   "p_empate": 21.5,
+   "p_visitante": 52.7,
+   "gravado_em": "26/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "rodada": 6,
+   "data": "08/12/2026",
+   "mandante": "Aston Villa",
+   "visitante": "Paris Saint-Germain",
+   "p_mandante": 32.0,
+   "p_empate": 19.5,
+   "p_visitante": 48.5,
+   "gravado_em": "26/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "rodada": 6,
+   "data": "08/12/2026",
+   "mandante": "Barcelona",
+   "visitante": "Manchester City",
+   "p_mandante": 59.4,
+   "p_empate": 17.4,
+   "p_visitante": 23.2,
+   "gravado_em": "26/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "rodada": 6,
+   "data": "08/12/2026",
+   "mandante": "Bayern Munich",
+   "visitante": "Slavia Prague",
+   "p_mandante": 82.5,
+   "p_empate": 11.1,
+   "p_visitante": 6.5,
+   "gravado_em": "26/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "rodada": 6,
+   "data": "08/12/2026",
+   "mandante": "Manchester United",
+   "visitante": "RB Leipzig",
+   "p_mandante": 65.1,
+   "p_empate": 17.7,
+   "p_visitante": 17.2,
+   "gravado_em": "26/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "rodada": 6,
+   "data": "08/12/2026",
+   "mandante": "Napoli",
+   "visitante": "Club Brugge",
+   "p_mandante": 40.7,
+   "p_empate": 20.2,
+   "p_visitante": 39.1,
+   "gravado_em": "26/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "rodada": 6,
+   "data": "08/12/2026",
+   "mandante": "Roma",
+   "visitante": "Sporting CP",
+   "p_mandante": 49.0,
+   "p_empate": 20.6,
+   "p_visitante": 30.4,
+   "gravado_em": "26/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "rodada": 6,
+   "data": "08/12/2026",
+   "mandante": "Villarreal",
+   "visitante": "Sabah",
+   "p_mandante": 71.3,
+   "p_empate": 14.7,
+   "p_visitante": 14.0,
+   "gravado_em": "26/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "rodada": 6,
+   "data": "08/12/2026",
+   "mandante": "Viking",
+   "visitante": "Feyenoord",
+   "p_mandante": 51.7,
+   "p_empate": 20.8,
+   "p_visitante": 27.5,
+   "gravado_em": "26/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "rodada": 6,
+   "data": "09/12/2026",
+   "mandante": "Arsenal",
+   "visitante": "Real Madrid",
+   "p_mandante": 52.2,
+   "p_empate": 21.2,
+   "p_visitante": 26.6,
+   "gravado_em": "26/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "rodada": 6,
+   "data": "09/12/2026",
+   "mandante": "Borussia Dortmund",
+   "visitante": "Inter Milan",
+   "p_mandante": 31.4,
+   "p_empate": 24.7,
+   "p_visitante": 43.9,
+   "gravado_em": "26/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "rodada": 6,
+   "data": "09/12/2026",
+   "mandante": "Real Betis",
+   "visitante": "Como",
+   "p_mandante": 51.1,
+   "p_empate": 20.8,
+   "p_visitante": 28.1,
+   "gravado_em": "26/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "rodada": 6,
+   "data": "09/12/2026",
+   "mandante": "LASK",
+   "visitante": "Fenerbahce",
+   "p_mandante": 46.3,
+   "p_empate": 21.5,
+   "p_visitante": 32.2,
+   "gravado_em": "26/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "rodada": 6,
+   "data": "09/12/2026",
+   "mandante": "Lens",
+   "visitante": "Bodo/Glimt",
+   "p_mandante": 32.7,
+   "p_empate": 22.9,
+   "p_visitante": 44.4,
+   "gravado_em": "26/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "rodada": 6,
+   "data": "09/12/2026",
+   "mandante": "Liverpool",
+   "visitante": "Porto",
+   "p_mandante": 71.5,
+   "p_empate": 15.3,
+   "p_visitante": 13.2,
+   "gravado_em": "26/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "rodada": 6,
+   "data": "09/12/2026",
+   "mandante": "PSV Eindhoven",
+   "visitante": "Atletico Madrid",
+   "p_mandante": 18.9,
+   "p_empate": 24.3,
+   "p_visitante": 56.8,
+   "gravado_em": "26/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "rodada": 6,
+   "data": "09/12/2026",
+   "mandante": "Stuttgart",
+   "visitante": "Lille",
+   "p_mandante": 52.1,
+   "p_empate": 22.7,
+   "p_visitante": 25.2,
+   "gravado_em": "26/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "rodada": 6,
+   "data": "09/12/2026",
+   "mandante": "Slovan Bratislava",
+   "visitante": "Shakhtar Donetsk",
+   "p_mandante": 13.9,
+   "p_empate": 21.7,
+   "p_visitante": 64.5,
+   "gravado_em": "26/11/2026",
+   "modelo": "v6 (23/11/2026)",
+   "gm": null,
+   "gv": null
+  }
+ ]
+}

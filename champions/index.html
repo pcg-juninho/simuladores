@@ -1,0 +1,733 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Simulador da Champions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: painel de placar — barra de filtros fixa no topo, cartões de resumo, gráficos em grade, tabela e jogos abaixo */
+:root {
+  --bg:#f3f5f2; --surface:#ffffff; --fg:#14211b; --muted:#5d6b64; --line:#dbe2dd; --faint:#c9d3cd;
+  --accent:#0f7a4a; --gold:#b8860b; --g6:#1f63c6; --z4:#c2362b; --heat:15,122,74; --sel:#e8f3ec;
+  --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif; --body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg:#0e1612; --surface:#15201a; --fg:#e6eee9; --muted:#93a39a; --line:#26342c; --faint:#33443a;
+  --accent:#3fbf7f; --gold:#e0b53e; --g6:#6aa2f0; --z4:#f0756a; --heat:63,191,127; --sel:#1d3326; color-scheme:dark } }
+:root[data-theme="dark"] { --bg:#0e1612; --surface:#15201a; --fg:#e6eee9; --muted:#93a39a; --line:#26342c; --faint:#33443a;
+  --accent:#3fbf7f; --gold:#e0b53e; --g6:#6aa2f0; --z4:#f0756a; --heat:63,191,127; --sel:#1d3326; color-scheme:dark }
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { background:var(--bg); color:var(--fg); font-family:var(--body); line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); padding-block:24px 48px }
+body::before { content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--bg) }
+.wrap { max-width:1120px; margin:0 auto; display:grid; gap:24px }
+h1,h2,h3 { font-family:var(--display); font-weight:700; letter-spacing:.01em; text-wrap:balance; margin:0 }
+h1 { font-size:clamp(2rem,6vw,3.2rem); line-height:1 }
+h2 { font-size:1.4rem; text-transform:uppercase }
+h3 { font-size:1.1rem; text-transform:uppercase; color:var(--muted) }
+.eyebrow { font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); font-weight:600 }
+header { display:grid; gap:8px }
+.sub { color:var(--muted); margin:0; max-width:75ch; font-size:.9rem }
+.filters { position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--bg); padding-block:10px;
+  display:flex; flex-wrap:wrap; gap:12px; align-items:end; border-bottom:1px solid var(--line) }
+.filters label { display:grid; gap:4px; font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600 }
+.filters select, .filters button { font:inherit; font-size:.95rem; text-transform:none; letter-spacing:0; color:var(--fg); background:var(--surface);
+  border:1px solid var(--line); border-radius:8px; padding:8px 10px; min-width:0 }
+.filters label { flex:1 1 150px; max-width:260px }
+.filters select { width:100% }
+@media (max-width:520px) { .state { display:none } .filters { gap:8px } }
+.filters button { cursor:pointer }
+.filters button:hover { border-color:var(--accent) }
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+.state { font-size:.85rem; color:var(--muted); margin-left:auto }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr)); gap:12px }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 16px; display:grid; gap:4px; min-width:0; align-content:start }
+.card .lbl { font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:600 }
+.card .big { font-family:var(--display); font-size:2rem; line-height:1.05; font-weight:700 }
+.card .small { font-size:.85rem; color:var(--muted) }
+.card.gold .big { color:var(--gold) } .card.blue .lbl { color:var(--g6) } .card.red .lbl { color:var(--z4) }
+.grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr)); gap:16px }
+.panel { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 16px; display:grid; gap:10px; min-width:0; align-content:start }
+.chart { position:relative; min-height:200px; min-width:0 }
+.chart svg { display:block; width:100%; height:auto; overflow:visible }
+.chart text { fill:var(--muted); font-size:11px; font-family:var(--body) }
+.tip { position:absolute; pointer-events:none; background:var(--surface); border:1px solid var(--line); box-shadow:0 4px 16px rgba(0,0,0,.15);
+  border-radius:8px; padding:6px 10px; font-size:.78rem; white-space:nowrap; z-index:3 }
+.legend { display:flex; flex-wrap:wrap; gap:14px; font-size:.78rem; color:var(--muted) }
+.legend span::before { content:""; display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; vertical-align:-1px; background:var(--c) }
+.tbl-wrap { overflow-x:auto; background:var(--surface); border:1px solid var(--line); border-radius:10px }
+table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums }
+th { font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600; text-align:right; padding:10px; border-bottom:1px solid var(--line); white-space:nowrap }
+th.l { text-align:left }
+td { padding:7px 10px; border-bottom:1px solid var(--line); white-space:nowrap; text-align:right }
+td.l { text-align:left }
+tr:last-child td { border-bottom:0 }
+tbody tr { cursor:pointer }
+tbody tr:hover { background:var(--sel) }
+tr.sel { background:var(--sel) } tr.sel td.club { color:var(--accent) }
+td.pos { font-family:var(--display); font-size:1.1rem; font-weight:700; width:3ch; text-align:center; border-left:4px solid transparent }
+td.club { font-weight:600; text-align:left }
+td.strong { font-weight:700 }
+td.muted { color:var(--muted) }
+tr.z-tit td.pos { border-left-color:var(--gold); color:var(--gold) }
+tr.z-g6 td.pos { border-left-color:var(--g6) }
+tr.z-z4 td.pos { border-left-color:var(--z4); color:var(--z4) }
+.up { color:var(--accent) } .down { color:var(--z4) }
+table.heat td, table.heat th { padding:5px 3px; text-align:center; font-size:.72rem }
+table.heat td.club { text-align:left; padding-left:10px; position:sticky; left:0; background:var(--surface) }
+td.hm { background:rgba(var(--heat),var(--a)); min-width:28px }
+td.hm.cur { box-shadow:inset 0 0 0 2px var(--fg) }
+table.heat td.pos { font-size:.95rem }
+table.heat td.club { padding-right:10px }
+.rods { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; align-items:start }
+.rod { display:grid; gap:8px; min-width:0; align-content:start }
+.rod ul { list-style:none; margin:0; padding:0; display:grid; gap:8px }
+.rod li { background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:10px 12px; display:grid; gap:6px }
+.rod li.hl { border-color:var(--accent) }
+.teams { display:grid; grid-template-columns:1fr auto 1fr; gap:8px; font-weight:600; font-size:.9rem; align-items:center }
+.teams span:last-child { text-align:right }
+.teams .w { color:var(--accent) }
+.teams .me { text-decoration:underline; text-underline-offset:3px }
+.sc { font-family:var(--display); font-size:1.1rem }
+.bar { display:flex; height:18px; border-radius:4px; overflow:hidden; font-size:.68rem; font-weight:600 }
+.bar i { font-style:normal; display:flex; align-items:center; justify-content:center; color:#fff; overflow:hidden }
+.bm { background:var(--accent) } .be { background:var(--muted) } .bv { background:var(--g6) }
+.cnt { font-size:.72rem; color:var(--muted); font-variant-numeric:tabular-nums }
+.empty { color:var(--muted); font-size:.9rem; margin:0 }
+.method { color:var(--muted); font-size:.85rem; max-width:78ch; display:grid; gap:6px }
+.method p { margin:0 }
+
+.tabs { display:flex; gap:4px; flex-wrap:wrap }
+.tab { font:inherit; font-family:var(--display); font-size:1.05rem; font-weight:700; text-transform:uppercase; letter-spacing:.03em; cursor:pointer;
+  background:transparent; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:6px 16px }
+.tab[aria-selected="true"] { background:var(--accent); border-color:var(--accent); color:var(--surface) }
+.view { display:grid; gap:24px }
+.sim-grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:16px; align-items:start }
+@media (max-width:880px) { .sim-grid { grid-template-columns:minmax(0,1fr) } }
+.sim-side { display:grid; gap:12px }
+.sim-tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center }
+.btn { font:inherit; font-size:.85rem; cursor:pointer; color:var(--fg); background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:6px 10px }
+.btn:hover { border-color:var(--accent) }
+.btn.pri { background:var(--accent); border-color:var(--accent); color:var(--surface) }
+.sim-games { display:grid; gap:14px }
+.sim-games h3 { margin-top:4px }
+.game { background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:10px 12px; display:grid; gap:8px }
+.game.done { border-color:var(--accent) }
+.game.me { box-shadow:inset 3px 0 0 var(--accent) }
+.game .row { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:8px; align-items:center; font-weight:600; font-size:.9rem }
+.game .row > span:last-child { text-align:right }
+.score { display:flex; align-items:center; gap:6px }
+.score input { width:2.8em; font:inherit; font-family:var(--display); font-size:1.2rem; text-align:center; padding:4px 0; color:var(--fg);
+  background:var(--bg); border:1px solid var(--line); border-radius:6px; -moz-appearance:textfield }
+.score input::-webkit-outer-spin-button, .score input::-webkit-inner-spin-button { -webkit-appearance:none; margin:0 }
+.quick { display:flex; gap:6px; flex-wrap:wrap; align-items:center }
+.quick .btn { padding:3px 8px; font-size:.75rem }
+.quick .hint { font-size:.72rem; color:var(--muted); margin-left:auto }
+.mini-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px }
+.mini-cards .card { padding:10px 12px }
+.mini-cards .card .big { font-size:1.3rem }
+@media (max-width:520px) { .mini-cards { grid-template-columns:minmax(0,1fr) } }
+
+.quick .opt { font:inherit; cursor:pointer; display:grid; gap:1px; justify-items:center; flex:1 1 0; min-width:0;
+  background:var(--bg); color:var(--fg); border:1px solid var(--line); border-radius:8px; padding:5px 8px; font-size:.78rem }
+.quick .opt .on { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:.72rem }
+.quick .opt .pc { font-size:.9rem }
+.quick .opt .pc { font-weight:700; font-variant-numeric:tabular-nums }
+.quick .opt:hover { border-color:var(--accent) }
+.quick .opt[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:var(--surface) }
+.quick .hint { flex-basis:100%; margin-left:0 }
+
+.cl { display:inline-flex; align-items:center; gap:7px; min-width:0; max-width:100% }
+.cl .nm { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.game .cl .nm { white-space:normal; line-height:1.2 }
+@media (max-width:520px) { .score input { width:2.3em } .game .row { gap:6px }
+  .game .cl { flex-direction:column; align-items:flex-start; gap:3px } .game .cl .badge { order:-1 }
+  .game .row > span:last-child .cl { align-items:flex-end } }
+.badge { display:inline-grid; place-items:center; flex:none; width:26px; height:26px; border-radius:50%; font:800 8.5px/1 var(--body);
+  letter-spacing:.02em; border:1px solid rgba(0,0,0,.3); box-shadow:0 0 0 1px var(--line);
+  text-shadow:0 0 2px var(--sh),0 0 2px var(--sh),0 0 3px var(--sh) }
+
+.chip { display:inline-block; font-size:.7rem; font-weight:600; padding:2px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); white-space:nowrap }
+.chip.tit { color:var(--gold); border-color:var(--gold) } .chip.z4 { color:var(--z4); border-color:var(--z4) }
+.chip.g6 { color:var(--g6); border-color:var(--g6) } .chip.camp { background:var(--gold); border-color:var(--gold); color:var(--surface) }
+.chip.reb { background:var(--z4); border-color:var(--z4); color:var(--surface) }
+.jlist { display:grid; gap:6px }
+.jlist h3 { margin-top:8px }
+.jrow { display:grid; grid-template-columns:minmax(0,1fr) minmax(120px,1.1fr) minmax(0,1fr); gap:10px; align-items:center; padding:8px 0; border-bottom:1px solid var(--line) }
+.jrow:last-child { border-bottom:0 }
+.jrow .side { display:grid; gap:3px; min-width:0; justify-items:start } .jrow .side.r { justify-items:end; text-align:right }
+.jrow .mid { display:grid; gap:4px; justify-items:center }
+.jrow .sc { font-family:var(--display); font-size:1.15rem; font-weight:700 }
+.jrow .bar { width:100% }
+.jrow .w .nm { color:var(--accent) }
+.jrow.me { background:var(--sel); border-radius:6px; padding-inline:8px }
+@media (max-width:560px) { .jrow { grid-template-columns:minmax(0,1fr) minmax(96px,.9fr) minmax(0,1fr); gap:6px } .jrow .chip { font-size:.62rem; padding:1px 6px }
+  .jrow .cl { flex-direction:column; align-items:flex-start; gap:3px } .jrow .cl .badge { order:-1 } .jrow .side.r .cl { align-items:flex-end }
+  .jrow .cl .nm { white-space:normal; font-size:.82rem; line-height:1.15 } .jrow .bar { font-size:.58rem } }
+details.method summary { cursor:pointer; font-family:var(--display); font-weight:700; text-transform:uppercase; font-size:1.05rem; color:var(--muted) }
+details.method[open] summary { margin-bottom:6px }
+.clist { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center }
+.clist .cl .nm, .card .big .cl .nm { white-space:normal; overflow-wrap:anywhere }
+.card { overflow:hidden }
+.card .big .cl { gap:10px } .card .big .badge { width:34px; height:34px; font-size:11px }
+.quick .opt .on { display:inline-flex; align-items:center; gap:5px; justify-content:center }
+.quick .opt .on .badge { width:18px; height:18px; font-size:6.5px; box-shadow:none }
+.quick .opt .on > span:last-child { min-width:0; overflow:hidden; text-overflow:ellipsis }
+.h2h { grid-column:1 / -1; font-size:.72rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:center; text-align:center }
+.chip.riv { color:var(--accent); border-color:var(--accent) }
+
+.bracket { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; align-items:start }
+@media (max-width:980px) { .bracket { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media (max-width:560px) { .bracket { grid-template-columns:minmax(0,1fr) } }
+@media (max-width:560px) { #ko-cards { grid-template-columns:minmax(0,1fr) } }
+.bcol { display:grid; gap:8px; min-width:0; align-content:start }
+.bcol h3 { font-size:.95rem }
+.tie { border:1px solid var(--line); border-radius:8px; background:var(--surface); display:grid; overflow:hidden }
+.tie button { all:unset; cursor:pointer; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px; align-items:center; padding:6px 8px; font-size:.82rem }
+.tie button + button { border-top:1px solid var(--line) }
+.tie button:hover { background:var(--sel) }
+.tie button[disabled] { cursor:default } .tie button[disabled]:hover { background:transparent }
+.tie button.win { font-weight:700; color:var(--accent) }
+.tie button.pick { box-shadow:inset 3px 0 0 var(--gold) }
+.tie button .pp { font-variant-numeric:tabular-nums; color:var(--muted); font-weight:600 }
+.tie button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px }
+.tie .cl .nm { white-space:normal }
+.tie .sd { font-size:.68rem; color:var(--muted); margin-right:2px }
+.campeao { border:2px solid var(--gold); border-radius:10px; padding:10px; display:grid; gap:6px; justify-items:start }
+@media (prefers-reduced-motion: no-preference) { .chart rect, .chart path { transition:opacity .2s } }
+</style>
+<script type="application/json" id="br-data">{"meta":{"data_base":"25/11/2026","rodada_base":"5ª rodada","nota":"90 jogos: rodadas 1–5 completas, conferidas em 26/11/2026; a 6ª rodada é em 08 e 09/12/2026","fonte":"uefa.com (resultados jogo a jogo), 365Scores (tabela); resultados de 25/11 conferidos em Sporting Tribune, 365Scores e Blueprint","N":10000,"gerado":"26/11/2026 08:09","mu":1.664,"casa":1.12,"versao":"v6 (23/11/2026)","calib":{"n":18,"brier":0.57,"gravados":36,"pendentes":18,"rodadas_pend":[6],"gravado_em":"26/11/2026"}},"tabela":[{"pos":1,"clube":"Real Madrid","P_atual":15,"P_final":20.5,"ganhos":5.5,"J":8,"V":6.6,"GP":24.7,"GC":12.2,"SG":12.5,"GPF":10.4,"VF":2.9,"briga":"Top 8","pote":1,"pais":"ESP","pts_medio":20.5,"pos_media":2.4,"prob_top8":98.7,"prob_playoff":1.3,"prob_elim":0.0,"prob_1":44.4,"probs_pos":[44.4,22.1,13.1,8.8,5.5,2.6,1.3,0.9,0.5,0.4,0.2,0.1,0.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"ko_oitavas":99.6,"ko_quartas":74.9,"ko_semi":45.4,"ko_final":24.6,"ko_campeao":12.5},{"pos":2,"clube":"Paris Saint-Germain","P_atual":13,"P_final":18.7,"ganhos":5.7,"J":8,"V":5.7,"GP":29.9,"GC":12.1,"SG":17.8,"GPF":14.8,"VF":3.0,"briga":"Top 8 / Playoff","pote":1,"pais":"FRA","pts_medio":18.7,"pos_media":3.7,"prob_top8":93.6,"prob_playoff":6.4,"prob_elim":0.0,"prob_1":23.4,"probs_pos":[23.4,22.4,15.9,8.5,8.5,7.3,5.1,2.5,1.2,1.2,1.1,0.9,0.9,0.5,0.4,0.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"ko_oitavas":98.9,"ko_quartas":74.1,"ko_semi":46.1,"ko_final":26.4,"ko_campeao":13.9},{"pos":3,"clube":"Liverpool","P_atual":12,"P_final":18.4,"ganhos":6.4,"J":8,"V":6.0,"GP":25.7,"GC":14.0,"SG":11.7,"GPF":12.9,"VF":2.4,"briga":"Top 8 / Playoff","pote":1,"pais":"ENG","pts_medio":18.4,"pos_media":4.2,"prob_top8":91.4,"prob_playoff":8.6,"prob_elim":0.0,"prob_1":11.3,"probs_pos":[11.3,17.3,18.9,17.6,11.1,6.3,5.1,3.8,3.1,2.1,1.4,0.7,0.4,0.3,0.2,0.1,0.2,0.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"ko_oitavas":98.2,"ko_quartas":69.6,"ko_semi":40.1,"ko_final":20.8,"ko_campeao":10.6},{"pos":4,"clube":"Barcelona","P_atual":12,"P_final":17.9,"ganhos":5.9,"J":8,"V":5.8,"GP":25.8,"GC":11.7,"SG":14.1,"GPF":12.3,"VF":2.6,"briga":"Top 8 / Playoff","pote":1,"pais":"ESP","pts_medio":17.9,"pos_media":4.7,"prob_top8":86.0,"prob_playoff":14.0,"prob_elim":0.0,"prob_1":13.0,"probs_pos":[13.0,17.3,16.2,14.1,9.2,6.4,5.6,4.4,3.5,2.7,1.9,1.3,1.1,0.9,0.9,0.5,0.5,0.3,0.2,0.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"ko_oitavas":97.2,"ko_quartas":71.4,"ko_semi":44.6,"ko_final":26.0,"ko_campeao":14.3},{"pos":5,"clube":"Arsenal","P_atual":11,"P_final":17.0,"ganhos":6.0,"J":8,"V":4.8,"GP":15.8,"GC":7.3,"SG":8.5,"GPF":6.5,"VF":2.4,"briga":"Top 8 / Playoff","pote":1,"pais":"ENG","pts_medio":17.0,"pos_media":6.5,"prob_top8":73.5,"prob_playoff":26.5,"prob_elim":0.0,"prob_1":4.4,"probs_pos":[4.4,8.8,9.5,10.6,13.8,12.8,8.2,5.6,5.1,5.1,5.4,3.5,2.7,1.5,0.8,0.6,0.7,0.4,0.4,0.2,0.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"ko_oitavas":94.4,"ko_quartas":67.6,"ko_semi":41.5,"ko_final":24.9,"ko_campeao":14.6},{"pos":6,"clube":"Real Betis","P_atual":12,"P_final":15.8,"ganhos":3.8,"J":8,"V":5.0,"GP":14.8,"GC":11.4,"SG":3.4,"GPF":7.3,"VF":2.2,"briga":"Top 8 / Playoff","pote":2,"pais":"ESP","pts_medio":15.8,"pos_media":9.4,"prob_top8":45.6,"prob_playoff":54.4,"prob_elim":0.0,"prob_1":0.9,"probs_pos":[0.9,2.9,5.2,7.8,9.8,6.9,5.6,6.5,8.7,8.1,6.8,5.1,3.9,3.5,3.8,4.2,3.8,3.0,2.3,1.0,0.3,0.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"ko_oitavas":78.8,"ko_quartas":35.9,"ko_semi":13.8,"ko_final":5.4,"ko_campeao":2.1},{"pos":7,"clube":"Manchester City","P_atual":10,"P_final":15.3,"ganhos":5.3,"J":8,"V":4.6,"GP":21.3,"GC":14.2,"SG":7.1,"GPF":9.8,"VF":3.0,"briga":"Top 8 / Playoff","pote":1,"pais":"ENG","pts_medio":15.3,"pos_media":9.3,"prob_top8":52.9,"prob_playoff":47.0,"prob_elim":0.1,"prob_1":0.6,"probs_pos":[0.6,2.8,5.3,4.8,5.9,10.2,12.9,10.3,6.4,5.0,5.3,5.9,6.2,4.9,3.5,2.6,1.4,1.3,1.3,1.1,1.0,0.8,0.4,0.2,0.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"ko_oitavas":86.8,"ko_quartas":51.3,"ko_semi":25.6,"ko_final":12.4,"ko_campeao":5.7},{"pos":8,"clube":"Como","P_atual":12,"P_final":14.9,"ganhos":2.9,"J":8,"V":4.8,"GP":25.2,"GC":13.5,"SG":11.6,"GPF":14.1,"VF":1.5,"briga":"Top 8 / Playoff","pote":4,"pais":"ITA","pts_medio":14.9,"pos_media":9.5,"prob_top8":44.4,"prob_playoff":55.6,"prob_elim":0.0,"prob_1":1.9,"probs_pos":[1.9,3.9,5.5,6.1,5.6,6.5,7.4,7.4,8.1,6.7,5.3,5.1,5.8,5.9,5.3,5.4,4.0,2.8,1.0,0.3,0.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"ko_oitavas":77.5,"ko_quartas":31.8,"ko_semi":9.9,"ko_final":3.2,"ko_campeao":1.2},{"pos":9,"clube":"Inter Milan","P_atual":9,"P_final":14.7,"ganhos":5.7,"J":8,"V":4.7,"GP":16.7,"GC":9.8,"SG":6.9,"GPF":8.7,"VF":2.3,"briga":"Top 8 / Playoff","pote":1,"pais":"ITA","pts_medio":14.7,"pos_media":10.6,"prob_top8":37.6,"prob_playoff":62.1,"prob_elim":0.3,"prob_1":0.1,"probs_pos":[0.1,0.6,3.1,6.0,6.2,5.7,7.3,8.5,8.6,8.2,7.0,5.4,5.1,5.6,5.1,4.8,3.8,3.2,1.9,1.3,0.8,0.6,0.4,0.2,0.1,0.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"ko_oitavas":83.0,"ko_quartas":46.5,"ko_semi":24.2,"ko_final":12.4,"ko_campeao":6.1},{"pos":10,"clube":"Borussia Dortmund","P_atual":10,"P_final":14.6,"ganhos":4.6,"J":8,"V":4.3,"GP":13.3,"GC":10.4,"SG":2.9,"GPF":4.3,"VF":1.3,"briga":"Top 8 / Playoff","pote":2,"pais":"GER","pts_medio":14.6,"pos_media":11.7,"prob_top8":32.4,"prob_playoff":67.3,"prob_elim":0.3,"prob_1":0.0,"probs_pos":[0.0,0.7,2.0,3.2,4.2,6.3,7.8,8.2,6.5,5.4,5.0,6.1,7.1,7.8,6.8,6.0,4.5,2.7,2.1,2.1,2.0,1.5,0.9,0.6,0.2,0.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"ko_oitavas":71.9,"ko_quartas":29.4,"ko_semi":10.5,"ko_final":4.0,"ko_campeao":1.5},{"pos":11,"clube":"Aston Villa","P_atual":9,"P_final":14.4,"ganhos":5.4,"J":8,"V":4.6,"GP":18.6,"GC":11.5,"SG":7.1,"GPF":5.7,"VF":1.8,"briga":"Top 8 / Playoff","pote":2,"pais":"ENG","pts_medio":14.4,"pos_media":11.1,"prob_top8":34.1,"prob_playoff":65.2,"prob_elim":0.7,"prob_1":0.0,"probs_pos":[0.0,0.7,3.0,5.0,5.1,5.5,6.7,8.1,8.1,8.5,6.7,5.9,5.2,5.3,5.1,4.6,4.5,3.5,2.5,1.6,1.2,1.2,0.8,0.4,0.4,0.2,0.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"ko_oitavas":78.5,"ko_quartas":39.2,"ko_semi":17.1,"ko_final":7.4,"ko_campeao":3.0},{"pos":12,"clube":"Bayern Munich","P_atual":8,"P_final":14.3,"ganhos":6.3,"J":8,"V":3.9,"GP":20.5,"GC":10.7,"SG":9.8,"GPF":8.2,"VF":1.5,"briga":"Top 8 / Playoff","pote":1,"pais":"GER","pts_medio":14.3,"pos_media":11.2,"prob_top8":33.8,"prob_playoff":65.0,"prob_elim":1.2,"prob_1":0.0,"probs_pos":[0.0,0.1,0.5,3.2,7.4,10.2,6.5,5.9,8.3,8.8,8.8,7.6,5.4,3.3,2.8,3.5,4.1,3.8,3.0,2.2,1.3,0.9,0.5,0.6,0.5,0.3,0.2,0.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"ko_oitavas":83.9,"ko_quartas":49.9,"ko_semi":27.0,"ko_final":13.7,"ko_campeao":6.9},{"pos":13,"clube":"Club Brugge","P_atual":9,"P_final":13.7,"ganhos":4.7,"J":8,"V":4.3,"GP":16.8,"GC":15.0,"SG":1.8,"GPF":9.5,"VF":2.7,"briga":"Top 8 / Playoff","pote":2,"pais":"BEL","pts_medio":13.7,"pos_media":14.0,"prob_top8":18.0,"prob_playoff":77.4,"prob_elim":4.6,"prob_1":0.0,"probs_pos":[0.0,0.1,0.5,1.9,3.4,3.6,3.6,5.0,6.9,7.9,6.8,5.4,4.5,5.2,5.8,5.7,5.6,5.5,5.1,3.7,2.6,2.4,2.4,2.1,2.1,1.6,0.6,0.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"ko_oitavas":57.5,"ko_quartas":18.3,"ko_semi":5.6,"ko_final":1.4,"ko_campeao":0.4},{"pos":14,"clube":"Galatasaray","P_atual":9,"P_final":13.4,"ganhos":4.4,"J":8,"V":4.3,"GP":14.5,"GC":14.5,"SG":-0.0,"GPF":8.2,"VF":1.6,"briga":"Top 8 / Playoff","pote":3,"pais":"TUR","pts_medio":13.4,"pos_media":14.7,"prob_top8":10.2,"prob_playoff":85.5,"prob_elim":4.2,"prob_1":0.0,"probs_pos":[0.0,0.1,0.4,1.2,1.8,1.6,1.9,3.2,5.7,7.5,8.8,7.0,4.7,4.4,6.0,7.3,7.9,7.2,5.4,3.5,2.8,2.4,2.3,2.4,2.1,1.4,0.5,0.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"ko_oitavas":45.0,"ko_quartas":10.4,"ko_semi":2.4,"ko_final":0.5,"ko_campeao":0.2},{"pos":15,"clube":"Atletico Madrid","P_atual":7,"P_final":13.1,"ganhos":6.1,"J":8,"V":3.8,"GP":11.6,"GC":7.6,"SG":4.0,"GPF":5.3,"VF":1.1,"briga":"Top 8 / Playoff","pote":1,"pais":"ESP","pts_medio":13.1,"pos_media":14.6,"prob_top8":15.4,"prob_playoff":79.4,"prob_elim":5.1,"prob_1":0.0,"probs_pos":[0.0,0.0,0.0,0.0,0.5,2.6,5.5,6.9,5.6,4.6,5.3,7.7,8.6,7.7,6.3,4.8,4.1,4.3,4.1,4.5,4.0,3.4,2.5,1.7,1.4,1.2,1.1,0.8,0.4,0.2,0.0,0.0,0.0,0.0,0.0,0.0],"ko_oitavas":72.0,"ko_quartas":36.0,"ko_semi":17.9,"ko_final":8.9,"ko_campeao":4.3},{"pos":16,"clube":"Sporting CP","P_atual":10,"P_final":12.8,"ganhos":2.8,"J":8,"V":3.7,"GP":14.5,"GC":12.9,"SG":1.6,"GPF":6.0,"VF":2.5,"briga":"Top 8 / Playoff","pote":2,"pais":"POR","pts_medio":12.8,"pos_media":15.7,"prob_top8":13.2,"prob_playoff":84.8,"prob_elim":2.0,"prob_1":0.0,"probs_pos":[0.0,0.4,0.9,1.0,1.2,2.7,3.2,3.6,3.3,3.1,3.7,5.0,6.3,6.7,6.6,6.1,4.9,4.8,5.6,6.3,6.8,6.8,5.3,3.4,1.5,0.4,0.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"ko_oitavas":53.9,"ko_quartas":17.0,"ko_semi":5.7,"ko_final":1.6,"ko_campeao":0.5},{"pos":17,"clube":"Stuttgart","P_atual":7,"P_final":11.8,"ganhos":4.8,"J":8,"V":3.4,"GP":12.0,"GC":9.9,"SG":2.1,"GPF":4.3,"VF":1.4,"briga":"Top 8 / Playoff","pote":4,"pais":"GER","pts_medio":11.8,"pos_media":17.6,"prob_top8":7.4,"prob_playoff":78.6,"prob_elim":14.0,"prob_1":0.0,"probs_pos":[0.0,0.0,0.0,0.0,0.1,1.1,2.6,3.4,3.0,2.5,2.9,5.5,6.6,6.2,5.6,4.6,4.5,4.7,5.9,6.9,6.2,5.5,4.3,3.6,2.7,2.8,2.9,2.7,2.0,0.8,0.1,0.0,0.0,0.0,0.0,0.0],"ko_oitavas":40.2,"ko_quartas":9.7,"ko_semi":2.7,"ko_final":0.8,"ko_campeao":0.2},{"pos":18,"clube":"Manchester United","P_atual":7,"P_final":11.6,"ganhos":4.6,"J":8,"V":3.3,"GP":16.4,"GC":15.6,"SG":0.8,"GPF":5.2,"VF":0.4,"briga":"Top 8 / Playoff","pote":2,"pais":"ENG","pts_medio":11.6,"pos_media":18.2,"prob_top8":6.7,"prob_playoff":77.2,"prob_elim":16.0,"prob_1":0.0,"probs_pos":[0.0,0.0,0.0,0.0,0.2,1.1,2.5,2.9,1.8,2.0,2.8,4.4,5.7,6.1,6.6,5.1,4.6,4.1,4.9,6.2,6.7,6.3,5.5,4.5,3.3,3.5,3.3,2.8,1.9,0.8,0.2,0.1,0.0,0.0,0.0,0.0],"ko_oitavas":47.8,"ko_quartas":16.1,"ko_semi":5.5,"ko_final":1.5,"ko_campeao":0.5},{"pos":19,"clube":"Fenerbahce","P_atual":8,"P_final":11.1,"ganhos":3.1,"J":8,"V":2.8,"GP":11.5,"GC":17.3,"SG":-5.8,"GPF":3.5,"VF":1.4,"briga":"Top 8 / Playoff","pote":3,"pais":"TUR","pts_medio":11.1,"pos_media":20.7,"prob_top8":2.1,"prob_playoff":67.7,"prob_elim":30.3,"prob_1":0.0,"probs_pos":[0.0,0.0,0.0,0.1,0.2,0.6,0.7,0.4,0.5,1.3,2.4,3.4,4.1,3.7,2.7,2.5,3.3,5.3,6.5,8.1,8.2,6.6,4.4,4.7,5.9,7.0,7.2,5.7,3.5,1.0,0.2,0.0,0.0,0.0,0.0,0.0],"ko_oitavas":20.2,"ko_quartas":2.8,"ko_semi":0.4,"ko_final":0.1,"ko_campeao":0.0},{"pos":20,"clube":"Villarreal","P_atual":6,"P_final":11.0,"ganhos":5.0,"J":8,"V":3.5,"GP":15.7,"GC":19.3,"SG":-3.6,"GPF":8.0,"VF":1.4,"briga":"Top 8 / Playoff","pote":3,"pais":"ESP","pts_medio":11.0,"pos_media":20.6,"prob_top8":0.5,"prob_playoff":70.9,"prob_elim":28.6,"prob_1":0.0,"probs_pos":[0.0,0.0,0.0,0.0,0.0,0.0,0.1,0.4,1.3,2.4,3.1,2.7,2.2,2.8,3.8,4.6,5.9,7.5,7.1,5.6,4.3,4.4,6.1,7.1,7.1,6.9,4.2,3.0,2.5,2.5,1.5,0.6,0.2,0.0,0.0,0.0],"ko_oitavas":27.6,"ko_quartas":5.4,"ko_semi":1.1,"ko_final":0.2,"ko_campeao":0.1},{"pos":21,"clube":"Roma","P_atual":5,"P_final":10.8,"ganhos":5.8,"J":8,"V":2.7,"GP":19.0,"GC":14.2,"SG":4.8,"GPF":7.5,"VF":0.7,"briga":"Top 8 / Playoff","pote":2,"pais":"ITA","pts_medio":10.8,"pos_media":19.4,"prob_top8":0.3,"prob_playoff":78.3,"prob_elim":21.4,"prob_1":0.0,"probs_pos":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.3,1.0,3.2,4.9,5.0,4.1,2.9,3.5,5.5,6.9,8.0,8.1,7.2,5.2,4.3,4.1,4.6,5.2,4.3,3.4,2.5,1.8,1.8,1.4,0.8,0.3,0.1,0.0,0.0],"ko_oitavas":46.0,"ko_quartas":15.2,"ko_semi":5.5,"ko_final":2.2,"ko_campeao":0.8},{"pos":22,"clube":"Porto","P_atual":6,"P_final":10.4,"ganhos":4.4,"J":8,"V":3.3,"GP":12.4,"GC":12.2,"SG":0.2,"GPF":6.1,"VF":1.6,"briga":"Top 8 / Playoff","pote":2,"pais":"POR","pts_medio":10.4,"pos_media":21.0,"prob_top8":0.6,"prob_playoff":71.2,"prob_elim":28.2,"prob_1":0.0,"probs_pos":[0.0,0.0,0.0,0.0,0.0,0.0,0.1,0.5,1.1,1.3,1.3,1.2,1.9,2.6,3.5,5.0,6.9,8.1,6.4,5.1,5.7,6.4,7.0,7.6,7.8,5.5,4.4,3.9,2.9,2.2,1.0,0.5,0.1,0.0,0.0,0.0],"ko_oitavas":33.6,"ko_quartas":8.7,"ko_semi":2.9,"ko_final":0.8,"ko_campeao":0.2},{"pos":23,"clube":"Bodo/Glimt","P_atual":7,"P_final":10.2,"ganhos":3.2,"J":8,"V":2.9,"GP":8.9,"GC":14.4,"SG":-5.5,"GPF":6.0,"VF":0.6,"briga":"Top 8 / Playoff","pote":3,"pais":"NOR","pts_medio":10.2,"pos_media":22.6,"prob_top8":1.1,"prob_playoff":57.6,"prob_elim":41.3,"prob_1":0.0,"probs_pos":[0.0,0.0,0.0,0.0,0.0,0.1,0.3,0.8,0.8,0.7,0.8,1.6,1.8,2.1,2.6,3.1,3.6,3.1,3.6,5.0,6.4,6.9,7.3,8.2,7.5,6.8,6.9,6.9,6.5,4.4,1.8,0.4,0.0,0.0,0.0,0.0],"ko_oitavas":15.2,"ko_quartas":2.2,"ko_semi":0.4,"ko_final":0.1,"ko_campeao":0.0},{"pos":24,"clube":"RB Leipzig","P_atual":6,"P_final":9.9,"ganhos":3.9,"J":8,"V":3.1,"GP":12.7,"GC":17.3,"SG":-4.6,"GPF":5.3,"VF":0.7,"briga":"Top 8 / Playoff","pote":3,"pais":"GER","pts_medio":9.9,"pos_media":23.2,"prob_top8":0.2,"prob_playoff":54.2,"prob_elim":45.6,"prob_1":0.0,"probs_pos":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.1,0.5,0.9,1.4,1.2,1.0,1.4,1.8,3.1,3.8,4.8,6.1,4.7,4.0,5.1,6.7,7.8,8.9,7.9,6.2,4.9,5.4,6.0,4.2,1.8,0.3,0.0,0.0,0.0],"ko_oitavas":18.7,"ko_quartas":3.3,"ko_semi":0.7,"ko_final":0.1,"ko_campeao":0.1},{"pos":25,"clube":"LASK","P_atual":6,"P_final":9.2,"ganhos":3.2,"J":8,"V":2.9,"GP":14.7,"GC":16.9,"SG":-2.1,"GPF":4.1,"VF":1.1,"briga":"Top 8 / Playoff","pote":4,"pais":"AUT","pts_medio":9.2,"pos_media":23.8,"prob_top8":0.2,"prob_playoff":49.3,"prob_elim":50.5,"prob_1":0.0,"probs_pos":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.2,0.4,0.4,0.4,0.7,0.7,1.2,1.6,2.9,3.7,4.2,4.0,3.5,4.5,5.7,7.1,8.2,8.9,7.9,7.2,7.2,8.2,6.8,3.2,1.0,0.1,0.0,0.0,0.0],"ko_oitavas":12.5,"ko_quartas":1.7,"ko_semi":0.3,"ko_final":0.1,"ko_campeao":0.0},{"pos":26,"clube":"Napoli","P_atual":4,"P_final":9.2,"ganhos":5.2,"J":8,"V":2.5,"GP":14.8,"GC":18.1,"SG":-3.3,"GPF":6.3,"VF":0.6,"briga":"Top 8 / Playoff","pote":3,"pais":"ITA","pts_medio":9.2,"pos_media":24.0,"prob_top8":0.0,"prob_playoff":52.1,"prob_elim":47.9,"prob_1":0.0,"probs_pos":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.1,0.7,1.7,2.9,3.5,2.8,2.4,2.0,3.2,5.5,7.0,6.9,7.1,6.3,5.5,6.0,6.8,7.3,6.3,4.7,3.7,3.7,2.9,1.0,0.1,0.0],"ko_oitavas":18.9,"ko_quartas":3.9,"ko_semi":1.1,"ko_final":0.2,"ko_campeao":0.1},{"pos":27,"clube":"Lille","P_atual":4,"P_final":8.3,"ganhos":4.3,"J":8,"V":2.3,"GP":11.3,"GC":15.9,"SG":-4.7,"GPF":2.5,"VF":0.5,"briga":"Top 8 / Playoff","pote":3,"pais":"FRA","pts_medio":8.3,"pos_media":26.0,"prob_top8":0.0,"prob_playoff":32.0,"prob_elim":68.0,"prob_1":0.0,"probs_pos":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.1,0.2,0.6,1.0,1.1,1.0,1.0,1.1,1.9,3.0,3.9,5.5,6.2,5.5,5.4,7.0,10.0,13.6,13.1,8.7,4.6,3.1,1.8,0.6,0.1,0.0],"ko_oitavas":9.6,"ko_quartas":1.8,"ko_semi":0.4,"ko_final":0.1,"ko_campeao":0.0},{"pos":28,"clube":"Viking","P_atual":4,"P_final":8.2,"ganhos":4.2,"J":8,"V":2.2,"GP":14.3,"GC":17.3,"SG":-3.0,"GPF":3.6,"VF":0.2,"briga":"Top 8 / Playoff","pote":4,"pais":"NOR","pts_medio":8.2,"pos_media":25.8,"prob_top8":0.0,"prob_playoff":37.5,"prob_elim":62.5,"prob_1":0.0,"probs_pos":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.1,0.3,0.8,1.4,1.8,1.2,1.2,1.2,2.5,4.1,5.6,5.8,6.1,5.5,5.3,6.9,7.9,8.4,8.6,6.9,6.4,6.2,4.4,1.4,0.2,0.0],"ko_oitavas":9.4,"ko_quartas":1.2,"ko_semi":0.2,"ko_final":0.0,"ko_campeao":0.0},{"pos":29,"clube":"Shakhtar Donetsk","P_atual":4,"P_final":8.2,"ganhos":4.2,"J":8,"V":2.2,"GP":8.1,"GC":9.2,"SG":-1.1,"GPF":4.1,"VF":1.0,"briga":"Top 8 / Playoff","pote":3,"pais":"UKR","pts_medio":8.2,"pos_media":25.5,"prob_top8":0.0,"prob_playoff":36.9,"prob_elim":63.1,"prob_1":0.0,"probs_pos":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.1,0.3,0.8,1.4,1.5,1.0,1.1,1.6,3.0,4.5,6.1,5.8,5.2,4.5,5.5,7.6,10.1,10.2,8.3,7.1,6.3,4.9,2.2,0.7,0.1,0.0],"ko_oitavas":13.4,"ko_quartas":3.1,"ko_semi":0.9,"ko_final":0.3,"ko_campeao":0.1},{"pos":30,"clube":"PSV Eindhoven","P_atual":4,"P_final":7.3,"ganhos":3.3,"J":8,"V":1.9,"GP":7.5,"GC":13.6,"SG":-6.2,"GPF":3.4,"VF":1.3,"briga":"Top 8 / Playoff","pote":2,"pais":"NED","pts_medio":7.3,"pos_media":27.8,"prob_top8":0.0,"prob_playoff":21.2,"prob_elim":78.8,"prob_1":0.0,"probs_pos":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.1,0.2,0.6,0.8,0.8,0.7,0.7,1.2,2.3,2.3,3.0,3.9,4.6,4.6,5.2,7.2,9.4,9.7,10.8,11.8,10.8,6.9,2.1,0.3,0.0],"ko_oitavas":7.1,"ko_quartas":1.2,"ko_semi":0.2,"ko_final":0.0,"ko_campeao":0.0},{"pos":31,"clube":"Feyenoord","P_atual":3,"P_final":5.8,"ganhos":2.8,"J":8,"V":1.7,"GP":8.0,"GC":18.2,"SG":-10.2,"GPF":3.5,"VF":0.4,"briga":"Top 8 / Playoff","pote":3,"pais":"NED","pts_medio":5.8,"pos_media":30.3,"prob_top8":0.0,"prob_playoff":8.3,"prob_elim":91.7,"prob_1":0.0,"probs_pos":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.2,0.4,0.5,0.4,0.4,0.6,0.9,1.8,2.9,3.6,3.8,3.8,4.1,6.5,10.4,12.7,14.2,16.5,12.4,3.6,0.2],"ko_oitavas":1.9,"ko_quartas":0.2,"ko_semi":0.0,"ko_final":0.0,"ko_campeao":0.0},{"pos":32,"clube":"AEK Athens","P_atual":3,"P_final":5.1,"ganhos":2.1,"J":8,"V":1.5,"GP":8.4,"GC":19.2,"SG":-10.8,"GPF":2.8,"VF":0.1,"briga":"Top 8 / Playoff","pote":4,"pais":"GRE","pts_medio":5.1,"pos_media":31.4,"prob_top8":0.0,"prob_playoff":3.5,"prob_elim":96.5,"prob_1":0.0,"probs_pos":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.1,0.1,0.2,0.1,0.2,0.1,0.3,0.4,0.9,1.1,1.8,2.1,2.2,2.6,5.2,9.5,13.4,17.3,19.6,17.2,5.4,0.3],"ko_oitavas":0.6,"ko_quartas":0.1,"ko_semi":0.0,"ko_final":0.0,"ko_campeao":0.0},{"pos":33,"clube":"Lens","P_atual":3,"P_final":4.9,"ganhos":1.9,"J":8,"V":1.5,"GP":8.5,"GC":27.9,"SG":-19.3,"GPF":4.9,"VF":1.0,"briga":"Top 8 / Playoff","pote":4,"pais":"FRA","pts_medio":4.9,"pos_media":32.4,"prob_top8":0.0,"prob_playoff":1.1,"prob_elim":99.0,"prob_1":0.0,"probs_pos":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.1,0.1,0.0,0.0,0.1,0.2,0.6,1.3,1.8,1.7,1.3,2.2,6.4,12.3,14.4,14.5,28.0,13.7,1.4],"ko_oitavas":0.1,"ko_quartas":0.0,"ko_semi":0.0,"ko_final":0.0,"ko_campeao":0.0},{"pos":34,"clube":"Sabah","P_atual":3,"P_final":4.7,"ganhos":1.7,"J":8,"V":1.4,"GP":8.2,"GC":22.3,"SG":-14.1,"GPF":2.8,"VF":0.2,"briga":"Top 8 / Playoff","pote":4,"pais":"AZE","pts_medio":4.7,"pos_media":32.2,"prob_top8":0.0,"prob_playoff":1.6,"prob_elim":98.3,"prob_1":0.0,"probs_pos":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.1,0.1,0.0,0.2,0.3,1.0,1.3,1.3,1.5,1.6,3.6,7.1,11.5,13.1,20.4,26.7,9.7,0.6],"ko_oitavas":0.2,"ko_quartas":0.0,"ko_semi":0.0,"ko_final":0.0,"ko_campeao":0.0},{"pos":35,"clube":"Slavia Prague","P_atual":1,"P_final":2.3,"ganhos":1.3,"J":8,"V":0.3,"GP":7.5,"GC":18.1,"SG":-10.6,"GPF":3.7,"VF":0.2,"briga":"Top 8 / Playoff","pote":4,"pais":"CZE","pts_medio":2.3,"pos_media":34.4,"prob_top8":0.0,"prob_playoff":0.2,"prob_elim":99.8,"prob_1":0.0,"probs_pos":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.1,0.0,0.1,0.2,0.5,0.7,1.0,1.4,3.3,6.5,8.0,6.0,54.5,17.7],"ko_oitavas":0.1,"ko_quartas":0.0,"ko_semi":0.0,"ko_final":0.0,"ko_campeao":0.0},{"pos":36,"clube":"Slovan Bratislava","P_atual":0,"P_final":1.1,"ganhos":1.1,"J":8,"V":0.2,"GP":2.8,"GC":26.7,"SG":-23.8,"GPF":1.7,"VF":0.1,"briga":"Vaga no playoff","pote":4,"pais":"SVK","pts_medio":1.1,"pos_media":35.6,"prob_top8":0.0,"prob_playoff":0.0,"prob_elim":100.0,"prob_1":0.0,"probs_pos":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.1,0.3,0.6,0.6,0.8,1.6,3.7,12.4,79.8],"ko_oitavas":0.0,"ko_quartas":0.0,"ko_semi":0.0,"ko_final":0.0,"ko_campeao":0.0}],"jogos":[{"rodada":6,"data":"08/12/2026","mandante":"AEK Athens","visitante":"Galatasaray","xg_mandante":1.37,"xg_visitante":2.02,"sim_vit_mandante":2580,"sim_empates":2148,"sim_vit_visitante":5272,"p_mandante":25.8,"p_empate":21.5,"p_visitante":52.7,"resultado":"Visitante","placar_projetado":"1x2","vezes_placar":982,"briga_mandante":"Top 8 / Playoff","briga_visitante":"Top 8 / Playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":0.0}},{"rodada":6,"data":"08/12/2026","mandante":"Aston Villa","visitante":"Paris Saint-Germain","xg_mandante":1.86,"xg_visitante":2.32,"sim_vit_mandante":3198,"sim_empates":1951,"sim_vit_visitante":4851,"p_mandante":32.0,"p_empate":19.5,"p_visitante":48.5,"resultado":"Visitante","placar_projetado":"1x2","vezes_placar":781,"briga_mandante":"Top 8 / Playoff","briga_visitante":"Top 8 / Playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"1V 0E 1D","jogos":2,"casa":"1V 0E 0D","recentes":"1V 0E 1D","n_recentes":2,"decisivos":"0 x 1","n_decisivos":1,"rivalidade":"nenhuma","vantagem":-4.3}},{"rodada":6,"data":"08/12/2026","mandante":"Barcelona","visitante":"Manchester City","xg_mandante":2.65,"xg_visitante":1.68,"sim_vit_mandante":5938,"sim_empates":1744,"sim_vit_visitante":2318,"p_mandante":59.4,"p_empate":17.4,"p_visitante":23.2,"resultado":"Mandante","placar_projetado":"2x1","vezes_placar":807,"briga_mandante":"Top 8 / Playoff","briga_visitante":"Top 8 / Playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"5V 0E 1D","jogos":6,"casa":"3V 0E 0D","recentes":"5V 0E 1D","n_recentes":6,"decisivos":"2 x 0","n_decisivos":2,"rivalidade":"nenhuma","vantagem":5.0}},{"rodada":6,"data":"08/12/2026","mandante":"Bayern Munich","visitante":"Slavia Prague","xg_mandante":3.03,"xg_visitante":0.75,"sim_vit_mandante":8250,"sim_empates":1105,"sim_vit_visitante":645,"p_mandante":82.5,"p_empate":11.1,"p_visitante":6.5,"resultado":"Mandante","placar_projetado":"2x0","vezes_placar":1074,"briga_mandante":"Top 8 / Playoff","briga_visitante":"Top 8 / Playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":0.0}},{"rodada":6,"data":"08/12/2026","mandante":"Manchester United","visitante":"RB Leipzig","xg_mandante":2.61,"xg_visitante":1.39,"sim_vit_mandante":6508,"sim_empates":1772,"sim_vit_visitante":1720,"p_mandante":65.1,"p_empate":17.7,"p_visitante":17.2,"resultado":"Mandante","placar_projetado":"2x1","vezes_placar":906,"briga_mandante":"Top 8 / Playoff","briga_visitante":"Top 8 / Playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"1V 0E 1D","jogos":2,"casa":"1V 0E 0D","recentes":"1V 0E 1D","n_recentes":2,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":1.2}},{"rodada":6,"data":"08/12/2026","mandante":"Napoli","visitante":"Club Brugge","xg_mandante":2.04,"xg_visitante":2.0,"sim_vit_mandante":4069,"sim_empates":2016,"sim_vit_visitante":3915,"p_mandante":40.7,"p_empate":20.2,"p_visitante":39.1,"resultado":"Mandante","placar_projetado":"2x1","vezes_placar":802,"briga_mandante":"Top 8 / Playoff","briga_visitante":"Top 8 / Playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"2V 0E 0D","jogos":2,"casa":"1V 0E 0D","recentes":"2V 0E 0D","n_recentes":2,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":5.0}},{"rodada":6,"data":"08/12/2026","mandante":"Roma","visitante":"Sporting CP","xg_mandante":2.06,"xg_visitante":1.6,"sim_vit_mandante":4896,"sim_empates":2061,"sim_vit_visitante":3043,"p_mandante":49.0,"p_empate":20.6,"p_visitante":30.4,"resultado":"Mandante","placar_projetado":"2x1","vezes_placar":893,"briga_mandante":"Top 8 / Playoff","briga_visitante":"Top 8 / Playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"1V 1E 0D","jogos":2,"casa":"1V 0E 0D","recentes":"1V 1E 0D","n_recentes":2,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":5.0}},{"rodada":6,"data":"08/12/2026","mandante":"Villarreal","visitante":"Sabah","xg_mandante":2.79,"xg_visitante":1.18,"sim_vit_mandante":7130,"sim_empates":1473,"sim_vit_visitante":1397,"p_mandante":71.3,"p_empate":14.7,"p_visitante":14.0,"resultado":"Mandante","placar_projetado":"2x1","vezes_placar":888,"briga_mandante":"Top 8 / Playoff","briga_visitante":"Top 8 / Playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":0.0}},{"rodada":6,"data":"08/12/2026","mandante":"Viking","visitante":"Feyenoord","xg_mandante":2.01,"xg_visitante":1.42,"sim_vit_mandante":5171,"sim_empates":2083,"sim_vit_visitante":2746,"p_mandante":51.7,"p_empate":20.8,"p_visitante":27.5,"resultado":"Mandante","placar_projetado":"2x1","vezes_placar":967,"briga_mandante":"Top 8 / Playoff","briga_visitante":"Top 8 / Playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":0.0}},{"rodada":6,"data":"09/12/2026","mandante":"Arsenal","visitante":"Real Madrid","xg_mandante":2.03,"xg_visitante":1.4,"sim_vit_mandante":5219,"sim_empates":2124,"sim_vit_visitante":2657,"p_mandante":52.2,"p_empate":21.2,"p_visitante":26.6,"resultado":"Mandante","placar_projetado":"2x1","vezes_placar":940,"briga_mandante":"Top 8 / Playoff","briga_visitante":"Top 8","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"3V 1E 0D","jogos":4,"casa":"1V 1E 0D","recentes":"3V 1E 0D","n_recentes":4,"decisivos":"2 x 0","n_decisivos":2,"rivalidade":"nenhuma","vantagem":5.0}},{"rodada":6,"data":"09/12/2026","mandante":"Borussia Dortmund","visitante":"Inter Milan","xg_mandante":1.34,"xg_visitante":1.62,"sim_vit_mandante":3142,"sim_empates":2467,"sim_vit_visitante":4391,"p_mandante":31.4,"p_empate":24.7,"p_visitante":43.9,"resultado":"Visitante","placar_projetado":"1x2","vezes_placar":926,"briga_mandante":"Top 8 / Playoff","briga_visitante":"Top 8 / Playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"2V 1E 4D","jogos":7,"casa":"1V 1E 2D","recentes":"2V 1E 4D","n_recentes":7,"decisivos":"0 x 2","n_decisivos":2,"rivalidade":"nenhuma","vantagem":-5.0}},{"rodada":6,"data":"09/12/2026","mandante":"Real Betis","visitante":"Como","xg_mandante":2.11,"xg_visitante":1.57,"sim_vit_mandante":5112,"sim_empates":2077,"sim_vit_visitante":2811,"p_mandante":51.1,"p_empate":20.8,"p_visitante":28.1,"resultado":"Mandante","placar_projetado":"2x1","vezes_placar":926,"briga_mandante":"Top 8 / Playoff","briga_visitante":"Top 8 / Playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":0.0}},{"rodada":6,"data":"09/12/2026","mandante":"LASK","visitante":"Fenerbahce","xg_mandante":2.03,"xg_visitante":1.68,"sim_vit_mandante":4632,"sim_empates":2151,"sim_vit_visitante":3217,"p_mandante":46.3,"p_empate":21.5,"p_visitante":32.2,"resultado":"Mandante","placar_projetado":"2x1","vezes_placar":855,"briga_mandante":"Top 8 / Playoff","briga_visitante":"Top 8 / Playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":0.0}},{"rodada":6,"data":"09/12/2026","mandante":"Lens","visitante":"Bodo/Glimt","xg_mandante":1.47,"xg_visitante":1.78,"sim_vit_mandante":3267,"sim_empates":2289,"sim_vit_visitante":4444,"p_mandante":32.7,"p_empate":22.9,"p_visitante":44.4,"resultado":"Visitante","placar_projetado":"1x2","vezes_placar":904,"briga_mandante":"Top 8 / Playoff","briga_visitante":"Top 8 / Playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":0.0}},{"rodada":6,"data":"09/12/2026","mandante":"Liverpool","visitante":"Porto","xg_mandante":2.75,"xg_visitante":1.17,"sim_vit_mandante":7149,"sim_empates":1535,"sim_vit_visitante":1316,"p_mandante":71.5,"p_empate":15.3,"p_visitante":13.2,"resultado":"Mandante","placar_projetado":"2x1","vezes_placar":886,"briga_mandante":"Top 8 / Playoff","briga_visitante":"Top 8 / Playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"7V 3E 0D","jogos":10,"casa":"4V 1E 0D","recentes":"6V 2E 0D","n_recentes":8,"decisivos":"3 x 0","n_decisivos":3,"rivalidade":"nenhuma","vantagem":5.0}},{"rodada":6,"data":"09/12/2026","mandante":"PSV Eindhoven","visitante":"Atletico Madrid","xg_mandante":0.84,"xg_visitante":1.65,"sim_vit_mandante":1891,"sim_empates":2429,"sim_vit_visitante":5680,"p_mandante":18.9,"p_empate":24.3,"p_visitante":56.8,"resultado":"Visitante","placar_projetado":"0x1","vezes_placar":1328,"briga_mandante":"Top 8 / Playoff","briga_visitante":"Top 8 / Playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"0V 2E 5D","jogos":7,"casa":"0V 1E 3D","recentes":"0V 2E 5D","n_recentes":7,"decisivos":"0 x 1","n_decisivos":1,"rivalidade":"nenhuma","vantagem":-5.0}},{"rodada":6,"data":"09/12/2026","mandante":"Stuttgart","visitante":"Lille","xg_mandante":1.83,"xg_visitante":1.17,"sim_vit_mandante":5210,"sim_empates":2269,"sim_vit_visitante":2521,"p_mandante":52.1,"p_empate":22.7,"p_visitante":25.2,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":948,"briga_mandante":"Top 8 / Playoff","briga_visitante":"Top 8 / Playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":0.0}},{"rodada":6,"data":"09/12/2026","mandante":"Slovan Bratislava","visitante":"Shakhtar Donetsk","xg_mandante":0.68,"xg_visitante":1.79,"sim_vit_mandante":1386,"sim_empates":2169,"sim_vit_visitante":6445,"p_mandante":13.9,"p_empate":21.7,"p_visitante":64.5,"resultado":"Visitante","placar_projetado":"0x1","vezes_placar":1511,"briga_mandante":"Vaga no playoff","briga_visitante":"Top 8 / Playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":0.0}},{"rodada":7,"data":"19/01/2027","mandante":"AEK Athens","visitante":"Roma","xg_mandante":1.19,"xg_visitante":2.56,"sim_vit_mandante":1585,"sim_empates":1741,"sim_vit_visitante":6674,"p_mandante":15.8,"p_empate":17.4,"p_visitante":66.7,"resultado":"Visitante","placar_projetado":"1x2","vezes_placar":894,"briga_mandante":"Vaga no playoff","briga_visitante":"Top 8 / Playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"0V 2E 0D","jogos":2,"casa":"0V 1E 0D","recentes":"0V 2E 0D","n_recentes":2,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":0.0}},{"rodada":7,"data":"19/01/2027","mandante":"Aston Villa","visitante":"Borussia Dortmund","xg_mandante":1.96,"xg_visitante":1.29,"sim_vit_mandante":5366,"sim_empates":2182,"sim_vit_visitante":2452,"p_mandante":53.7,"p_empate":21.8,"p_visitante":24.5,"resultado":"Mandante","placar_projetado":"2x1","vezes_placar":971,"briga_mandante":"Top 8 / Playoff","briga_visitante":"Top 8 / Playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":0.0}},{"rodada":7,"data":"19/01/2027","mandante":"Bodo/Glimt","visitante":"Atletico Madrid","xg_mandante":0.89,"xg_visitante":1.54,"sim_vit_mandante":2226,"sim_empates":2657,"sim_vit_visitante":5117,"p_mandante":22.3,"p_empate":26.6,"p_visitante":51.2,"resultado":"Visitante","placar_projetado":"0x1","vezes_placar":1313,"briga_mandante":"Top 8 / Playoff","briga_visitante":"Top 8 / Playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"1V 0E 0D","jogos":1,"casa":null,"recentes":"1V 0E 0D","n_recentes":1,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":5.0}},{"rodada":7,"data":"19/01/2027","mandante":"Porto","visitante":"Slavia Prague","xg_mandante":2.23,"xg_visitante":0.81,"sim_vit_mandante":6998,"sim_empates":1825,"sim_vit_visitante":1177,"p_mandante":70.0,"p_empate":18.2,"p_visitante":11.8,"resultado":"Mandante","placar_projetado":"2x0","vezes_placar":1190,"briga_mandante":"Top 8 / Playoff","briga_visitante":"Vaga no playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":0.0}},{"rodada":7,"data":"19/01/2027","mandante":"Real Madrid","visitante":"LASK","xg_mandante":3.18,"xg_visitante":1.13,"sim_vit_mandante":7746,"sim_empates":1282,"sim_vit_visitante":972,"p_mandante":77.5,"p_empate":12.8,"p_visitante":9.7,"resultado":"Mandante","placar_projetado":"3x1","vezes_placar":809,"briga_mandante":"Top 8","briga_visitante":"Top 8 / Playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":0.0}},{"rodada":7,"data":"19/01/2027","mandante":"Galatasaray","visitante":"Feyenoord","xg_mandante":2.27,"xg_visitante":1.06,"sim_vit_mandante":6453,"sim_empates":1888,"sim_vit_visitante":1659,"p_mandante":64.5,"p_empate":18.9,"p_visitante":16.6,"resultado":"Mandante","placar_projetado":"2x1","vezes_placar":1061,"briga_mandante":"Top 8 / Playoff","briga_visitante":"Vaga no playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":0.0}},{"rodada":7,"data":"19/01/2027","mandante":"Inter Milan","visitante":"Liverpool","xg_mandante":1.96,"xg_visitante":1.86,"sim_vit_mandante":4127,"sim_empates":2115,"sim_vit_visitante":3758,"p_mandante":41.3,"p_empate":21.1,"p_visitante":37.6,"resultado":"Mandante","placar_projetado":"2x1","vezes_placar":780,"briga_mandante":"Top 8 / Playoff","briga_visitante":"Top 8","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"2V 0E 5D","jogos":7,"casa":"1V 0E 3D","recentes":"2V 0E 5D","n_recentes":7,"decisivos":"1 x 2","n_decisivos":3,"rivalidade":"nenhuma","vantagem":-5.0}},{"rodada":7,"data":"19/01/2027","mandante":"Lille","visitante":"Slovan Bratislava","xg_mandante":2.67,"xg_visitante":0.58,"sim_vit_mandante":8103,"sim_empates":1346,"sim_vit_visitante":551,"p_mandante":81.0,"p_empate":13.5,"p_visitante":5.5,"resultado":"Mandante","placar_projetado":"2x0","vezes_placar":1402,"briga_mandante":"Vaga no playoff","briga_visitante":"Eliminado","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"eliminado (−5%)","confronto":{"geral":"1V 1E 0D","jogos":2,"casa":"1V 0E 0D","recentes":"1V 1E 0D","n_recentes":2,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":5.0}},{"rodada":7,"data":"19/01/2027","mandante":"Stuttgart","visitante":"Club Brugge","xg_mandante":1.72,"xg_visitante":1.33,"sim_vit_mandante":4622,"sim_empates":2352,"sim_vit_visitante":3026,"p_mandante":46.2,"p_empate":23.5,"p_visitante":30.3,"resultado":"Mandante","placar_projetado":"2x1","vezes_placar":929,"briga_mandante":"Top 8 / Playoff","briga_visitante":"Top 8 / Playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"2V 1E 1D","jogos":4,"casa":"1V 1E 0D","recentes":"2V 1E 1D","n_recentes":4,"decisivos":"1 x 1","n_decisivos":2,"rivalidade":"nenhuma","vantagem":4.8}},{"rodada":7,"data":"20/01/2027","mandante":"Como","visitante":"Paris Saint-Germain","xg_mandante":1.91,"xg_visitante":2.55,"sim_vit_mandante":2866,"sim_empates":1841,"sim_vit_visitante":5293,"p_mandante":28.7,"p_empate":18.4,"p_visitante":52.9,"resultado":"Visitante","placar_projetado":"1x2","vezes_placar":721,"briga_mandante":"Top 8 / Playoff","briga_visitante":"Top 8","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":0.0}},{"rodada":7,"data":"20/01/2027","mandante":"Lens","visitante":"Manchester City","xg_mandante":1.1,"xg_visitante":3.06,"sim_vit_mandante":1051,"sim_empates":1335,"sim_vit_visitante":7614,"p_mandante":10.5,"p_empate":13.4,"p_visitante":76.1,"resultado":"Visitante","placar_projetado":"1x2","vezes_placar":836,"briga_mandante":"Vaga no playoff","briga_visitante":"Top 8 / Playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":0.0}},{"rodada":7,"data":"20/01/2027","mandante":"RB Leipzig","visitante":"Shakhtar Donetsk","xg_mandante":1.32,"xg_visitante":1.18,"sim_vit_mandante":3952,"sim_empates":2665,"sim_vit_visitante":3383,"p_mandante":39.5,"p_empate":26.7,"p_visitante":33.8,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":1073,"briga_mandante":"Top 8 / Playoff","briga_visitante":"Top 8 / Playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"1V 0E 1D","jogos":2,"casa":"0V 0E 1D","recentes":"1V 0E 1D","n_recentes":2,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":-1.2}},{"rodada":7,"data":"20/01/2027","mandante":"Manchester United","visitante":"Bayern Munich","xg_mandante":1.52,"xg_visitante":2.13,"sim_vit_mandante":2714,"sim_empates":2102,"sim_vit_visitante":5184,"p_mandante":27.1,"p_empate":21.0,"p_visitante":51.8,"resultado":"Visitante","placar_projetado":"1x2","vezes_placar":901,"briga_mandante":"Top 8 / Playoff","briga_visitante":"Top 8 / Playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"2V 5E 6D","jogos":13,"casa":"1V 3E 2D","recentes":"1V 3E 4D","n_recentes":8,"decisivos":"1 x 3","n_decisivos":4,"rivalidade":"nenhuma","vantagem":-5.0}},{"rodada":7,"data":"20/01/2027","mandante":"Real Betis","visitante":"Arsenal","xg_mandante":1.28,"xg_visitante":1.47,"sim_vit_mandante":3278,"sim_empates":2516,"sim_vit_visitante":4206,"p_mandante":32.8,"p_empate":25.2,"p_visitante":42.1,"resultado":"Visitante","placar_projetado":"0x1","vezes_placar":932,"briga_mandante":"Top 8","briga_visitante":"Top 8","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":0.0}},{"rodada":7,"data":"20/01/2027","mandante":"Sabah","visitante":"Napoli","xg_mandante":1.4,"xg_visitante":2.29,"sim_vit_mandante":2220,"sim_empates":2009,"sim_vit_visitante":5771,"p_mandante":22.2,"p_empate":20.1,"p_visitante":57.7,"resultado":"Visitante","placar_projetado":"1x2","vezes_placar":960,"briga_mandante":"Vaga no playoff","briga_visitante":"Top 8 / Playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":0.0}},{"rodada":7,"data":"20/01/2027","mandante":"Sporting CP","visitante":"Barcelona","xg_mandante":1.43,"xg_visitante":2.29,"sim_vit_mandante":2359,"sim_empates":1911,"sim_vit_visitante":5730,"p_mandante":23.6,"p_empate":19.1,"p_visitante":57.3,"resultado":"Visitante","placar_projetado":"1x2","vezes_placar":981,"briga_mandante":"Top 8 / Playoff","briga_visitante":"Top 8","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"1V 0E 5D","jogos":6,"casa":"1V 0E 2D","recentes":"1V 0E 5D","n_recentes":6,"decisivos":"0 x 1","n_decisivos":1,"rivalidade":"nenhuma","vantagem":-5.0}},{"rodada":7,"data":"20/01/2027","mandante":"Viking","visitante":"PSV Eindhoven","xg_mandante":1.61,"xg_visitante":1.29,"sim_vit_mandante":4461,"sim_empates":2471,"sim_vit_visitante":3068,"p_mandante":44.6,"p_empate":24.7,"p_visitante":30.7,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":979,"briga_mandante":"Top 8 / Playoff","briga_visitante":"Vaga no playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":0.0}},{"rodada":7,"data":"20/01/2027","mandante":"Fenerbahce","visitante":"Villarreal","xg_mandante":1.89,"xg_visitante":1.91,"sim_vit_mandante":3867,"sim_empates":2079,"sim_vit_visitante":4054,"p_mandante":38.7,"p_empate":20.8,"p_visitante":40.5,"resultado":"Visitante","placar_projetado":"1x2","vezes_placar":728,"briga_mandante":"Top 8 / Playoff","briga_visitante":"Top 8 / Playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":0.0}},{"rodada":8,"data":"27/01/2027","mandante":"Borussia Dortmund","visitante":"AEK Athens","xg_mandante":2.66,"xg_visitante":0.75,"sim_vit_mandante":7751,"sim_empates":1441,"sim_vit_visitante":808,"p_mandante":77.5,"p_empate":14.4,"p_visitante":8.1,"resultado":"Mandante","placar_projetado":"2x0","vezes_placar":1168,"briga_mandante":"Vaga no playoff","briga_visitante":"Eliminado","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"eliminado (−5%)","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":0.0}},{"rodada":8,"data":"27/01/2027","mandante":"Arsenal","visitante":"Sabah","xg_mandante":3.2,"xg_visitante":0.44,"sim_vit_mandante":8985,"sim_empates":765,"sim_vit_visitante":250,"p_mandante":89.8,"p_empate":7.6,"p_visitante":2.5,"resultado":"Mandante","placar_projetado":"3x0","vezes_placar":1434,"briga_mandante":"Top 8","briga_visitante":"Eliminado","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"eliminado (−5%)","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":0.0}},{"rodada":8,"data":"27/01/2027","mandante":"Atletico Madrid","visitante":"Fenerbahce","xg_mandante":2.19,"xg_visitante":0.65,"sim_vit_mandante":7326,"sim_empates":1715,"sim_vit_visitante":959,"p_mandante":73.3,"p_empate":17.2,"p_visitante":9.6,"resultado":"Mandante","placar_projetado":"2x0","vezes_placar":1417,"briga_mandante":"Top 8","briga_visitante":"Vaga no playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":0.0}},{"rodada":8,"data":"27/01/2027","mandante":"Barcelona","visitante":"Como","xg_mandante":2.71,"xg_visitante":1.5,"sim_vit_mandante":6366,"sim_empates":1690,"sim_vit_visitante":1944,"p_mandante":63.7,"p_empate":16.9,"p_visitante":19.4,"resultado":"Mandante","placar_projetado":"2x1","vezes_placar":830,"briga_mandante":"Top 8 garantido","briga_visitante":"Top 8 / Playoff","motiv_mandante":"normal","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":0.0}},{"rodada":8,"data":"27/01/2027","mandante":"Bayern Munich","visitante":"Real Betis","xg_mandante":2.01,"xg_visitante":1.14,"sim_vit_mandante":5774,"sim_empates":2164,"sim_vit_visitante":2062,"p_mandante":57.7,"p_empate":21.6,"p_visitante":20.6,"resultado":"Mandante","placar_projetado":"2x1","vezes_placar":930,"briga_mandante":"Top 8","briga_visitante":"Top 8","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":0.0}},{"rodada":8,"data":"27/01/2027","mandante":"Club Brugge","visitante":"Bodo/Glimt","xg_mandante":2.09,"xg_visitante":1.14,"sim_vit_mandante":5893,"sim_empates":2064,"sim_vit_visitante":2043,"p_mandante":58.9,"p_empate":20.6,"p_visitante":20.4,"resultado":"Mandante","placar_projetado":"2x1","vezes_placar":1041,"briga_mandante":"Vaga no playoff","briga_visitante":"Vaga no playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":0.0}},{"rodada":8,"data":"27/01/2027","mandante":"Feyenoord","visitante":"RB Leipzig","xg_mandante":1.23,"xg_visitante":1.88,"sim_vit_mandante":2536,"sim_empates":2196,"sim_vit_visitante":5268,"p_mandante":25.4,"p_empate":22.0,"p_visitante":52.7,"resultado":"Visitante","placar_projetado":"1x2","vezes_placar":974,"briga_mandante":"Eliminado","briga_visitante":"Vaga no playoff","motiv_mandante":"eliminado (−5%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":0.0}},{"rodada":8,"data":"27/01/2027","mandante":"LASK","visitante":"Porto","xg_mandante":1.41,"xg_visitante":1.83,"sim_vit_mandante":2919,"sim_empates":2336,"sim_vit_visitante":4745,"p_mandante":29.2,"p_empate":23.4,"p_visitante":47.4,"resultado":"Visitante","placar_projetado":"1x2","vezes_placar":928,"briga_mandante":"Vaga no playoff","briga_visitante":"Vaga no playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":0.0}},{"rodada":8,"data":"27/01/2027","mandante":"Liverpool","visitante":"Lens","xg_mandante":3.94,"xg_visitante":0.8,"sim_vit_mandante":8957,"sim_empates":682,"sim_vit_visitante":361,"p_mandante":89.6,"p_empate":6.8,"p_visitante":3.6,"resultado":"Mandante","placar_projetado":"3x0","vezes_placar":878,"briga_mandante":"Top 8","briga_visitante":"Eliminado","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"eliminado (−5%)","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":0.0}},{"rodada":8,"data":"27/01/2027","mandante":"Manchester City","visitante":"Sporting CP","xg_mandante":2.51,"xg_visitante":1.28,"sim_vit_mandante":6496,"sim_empates":1798,"sim_vit_visitante":1706,"p_mandante":65.0,"p_empate":18.0,"p_visitante":17.1,"resultado":"Mandante","placar_projetado":"2x1","vezes_placar":916,"briga_mandante":"Top 8","briga_visitante":"Vaga no playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"2V 1E 2D","jogos":5,"casa":"1V 1E 0D","recentes":"2V 1E 2D","n_recentes":5,"decisivos":"1 x 1","n_decisivos":2,"rivalidade":"nenhuma","vantagem":2.4}},{"rodada":8,"data":"27/01/2027","mandante":"Napoli","visitante":"Viking","xg_mandante":2.32,"xg_visitante":1.49,"sim_vit_mandante":5684,"sim_empates":2002,"sim_vit_visitante":2314,"p_mandante":56.8,"p_empate":20.0,"p_visitante":23.1,"resultado":"Mandante","placar_projetado":"2x1","vezes_placar":885,"briga_mandante":"Vaga no playoff","briga_visitante":"Vaga no playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":0.0}},{"rodada":8,"data":"27/01/2027","mandante":"Paris Saint-Germain","visitante":"Galatasaray","xg_mandante":2.92,"xg_visitante":1.14,"sim_vit_mandante":7403,"sim_empates":1452,"sim_vit_visitante":1145,"p_mandante":74.0,"p_empate":14.5,"p_visitante":11.5,"resultado":"Mandante","placar_projetado":"2x1","vezes_placar":861,"briga_mandante":"Top 8 garantido","briga_visitante":"Top 8","motiv_mandante":"normal","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"3V 0E 1D","jogos":4,"casa":"2V 0E 0D","recentes":"3V 0E 1D","n_recentes":4,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":5.0}},{"rodada":8,"data":"27/01/2027","mandante":"PSV Eindhoven","visitante":"Stuttgart","xg_mandante":0.79,"xg_visitante":1.33,"sim_vit_mandante":2199,"sim_empates":2858,"sim_vit_visitante":4943,"p_mandante":22.0,"p_empate":28.6,"p_visitante":49.4,"resultado":"Visitante","placar_projetado":"0x1","vezes_placar":1609,"briga_mandante":"Eliminado","briga_visitante":"Top 8","motiv_mandante":"eliminado (−5%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":0.0}},{"rodada":8,"data":"27/01/2027","mandante":"Shakhtar Donetsk","visitante":"Real Madrid","xg_mandante":0.91,"xg_visitante":1.83,"sim_vit_mandante":1850,"sim_empates":2285,"sim_vit_visitante":5865,"p_mandante":18.5,"p_empate":22.9,"p_visitante":58.7,"resultado":"Visitante","placar_projetado":"0x1","vezes_placar":1167,"briga_mandante":"Vaga no playoff","briga_visitante":"Top 8 garantido","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"normal","confronto":{"geral":"2V 1E 5D","jogos":8,"casa":"1V 1E 2D","recentes":"2V 1E 5D","n_recentes":8,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":-5.0}},{"rodada":8,"data":"27/01/2027","mandante":"Roma","visitante":"Lille","xg_mandante":2.33,"xg_visitante":1.18,"sim_vit_mandante":6188,"sim_empates":1978,"sim_vit_visitante":1834,"p_mandante":61.9,"p_empate":19.8,"p_visitante":18.3,"resultado":"Mandante","placar_projetado":"2x1","vezes_placar":895,"briga_mandante":"Vaga no playoff","briga_visitante":"Vaga no playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"0V 0E 1D","jogos":1,"casa":"0V 0E 1D","recentes":"0V 0E 1D","n_recentes":1,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":-5.0}},{"rodada":8,"data":"27/01/2027","mandante":"Slavia Prague","visitante":"Aston Villa","xg_mandante":0.72,"xg_visitante":2.66,"sim_vit_mandante":765,"sim_empates":1386,"sim_vit_visitante":7849,"p_mandante":7.6,"p_empate":13.9,"p_visitante":78.5,"resultado":"Visitante","placar_projetado":"0x2","vezes_placar":1214,"briga_mandante":"Eliminado","briga_visitante":"Top 8 / Playoff","motiv_mandante":"eliminado (−5%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"0V 0E 1D","jogos":1,"casa":"0V 0E 1D","recentes":"0V 0E 1D","n_recentes":1,"decisivos":null,"n_decisivos":0,"rivalidade":"nenhuma","vantagem":-5.0}},{"rodada":8,"data":"27/01/2027","mandante":"Slovan Bratislava","visitante":"Inter Milan","xg_mandante":0.45,"xg_visitante":3.09,"sim_vit_mandante":304,"sim_empates":861,"sim_vit_visitante":8835,"p_mandante":3.0,"p_empate":8.6,"p_visitante":88.3,"resultado":"Visitante","placar_projetado":"0x2","vezes_placar":1464,"briga_mandante":"Eliminado","briga_visitante":"Top 8","motiv_mandante":"eliminado (−5%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"1V 0E 1D","jogos":2,"casa":"1V 0E 0D","recentes":"1V 0E 1D","n_recentes":2,"decisivos":"0 x 1","n_decisivos":1,"rivalidade":"nenhuma","vantagem":-1.5}},{"rodada":8,"data":"27/01/2027","mandante":"Villarreal","visitante":"Manchester United","xg_mandante":1.93,"xg_visitante":2.02,"sim_vit_mandante":3808,"sim_empates":2107,"sim_vit_visitante":4085,"p_mandante":38.1,"p_empate":21.1,"p_visitante":40.8,"resultado":"Visitante","placar_projetado":"1x2","vezes_placar":730,"briga_mandante":"Top 8 / Playoff","briga_visitante":"Vaga no playoff","motiv_mandante":"briga por vaga (+6%)","motiv_visitante":"briga por vaga (+6%)","confronto":{"geral":"0V 5E 2D","jogos":7,"casa":"0V 2E 1D","recentes":"0V 5E 2D","n_recentes":7,"decisivos":"1 x 0","n_decisivos":1,"rivalidade":"nenhuma","vantagem":0.7}}],"evol":{"5":[{"pos":1,"clube":"Real Madrid","P":15,"J":5,"V":5,"E":0,"D":0,"GP":18,"GC":8,"SG":10,"GPF":7,"VF":2},{"pos":2,"clube":"Paris Saint-Germain","P":13,"J":5,"V":4,"E":1,"D":0,"GP":22,"GC":7,"SG":15,"GPF":10,"VF":2},{"pos":3,"clube":"Como","P":12,"J":5,"V":4,"E":0,"D":1,"GP":20,"GC":6,"SG":14,"GPF":11,"VF":1},{"pos":4,"clube":"Barcelona","P":12,"J":5,"V":4,"E":0,"D":1,"GP":18,"GC":7,"SG":11,"GPF":10,"VF":2},{"pos":5,"clube":"Liverpool","P":12,"J":5,"V":4,"E":0,"D":1,"GP":17,"GC":10,"SG":7,"GPF":11,"VF":2},{"pos":6,"clube":"Real Betis","P":12,"J":5,"V":4,"E":0,"D":1,"GP":10,"GC":6,"SG":4,"GPF":6,"VF":2},{"pos":7,"clube":"Arsenal","P":11,"J":5,"V":3,"E":2,"D":0,"GP":9,"GC":4,"SG":5,"GPF":5,"VF":2},{"pos":8,"clube":"Manchester City","P":10,"J":5,"V":3,"E":1,"D":1,"GP":14,"GC":9,"SG":5,"GPF":5,"VF":2},{"pos":9,"clube":"Sporting CP","P":10,"J":5,"V":3,"E":1,"D":1,"GP":10,"GC":6,"SG":4,"GPF":3,"VF":2},{"pos":10,"clube":"Borussia Dortmund","P":10,"J":5,"V":3,"E":1,"D":1,"GP":8,"GC":6,"SG":2,"GPF":3,"VF":1},{"pos":11,"clube":"Aston Villa","P":9,"J":5,"V":3,"E":0,"D":2,"GP":12,"GC":7,"SG":5,"GPF":3,"VF":1},{"pos":12,"clube":"Inter Milan","P":9,"J":5,"V":3,"E":0,"D":2,"GP":10,"GC":6,"SG":4,"GPF":4,"VF":1},{"pos":13,"clube":"Club Brugge","P":9,"J":5,"V":3,"E":0,"D":2,"GP":11,"GC":10,"SG":1,"GPF":6,"VF":2},{"pos":14,"clube":"Galatasaray","P":9,"J":5,"V":3,"E":0,"D":2,"GP":9,"GC":9,"SG":0,"GPF":5,"VF":1},{"pos":15,"clube":"Bayern Munich","P":8,"J":5,"V":2,"E":2,"D":1,"GP":13,"GC":7,"SG":6,"GPF":6,"VF":1},{"pos":16,"clube":"Fenerbahce","P":8,"J":5,"V":2,"E":2,"D":1,"GP":7,"GC":11,"SG":-4,"GPF":1,"VF":1},{"pos":17,"clube":"Stuttgart","P":7,"J":5,"V":2,"E":1,"D":2,"GP":7,"GC":6,"SG":1,"GPF":3,"VF":1},{"pos":18,"clube":"Atletico Madrid","P":7,"J":5,"V":2,"E":1,"D":2,"GP":6,"GC":5,"SG":1,"GPF":2,"VF":0},{"pos":19,"clube":"Manchester United","P":7,"J":5,"V":2,"E":1,"D":2,"GP":10,"GC":10,"SG":0,"GPF":3,"VF":0},{"pos":20,"clube":"Bodo/Glimt","P":7,"J":5,"V":2,"E":1,"D":2,"GP":5,"GC":9,"SG":-4,"GPF":3,"VF":0},{"pos":21,"clube":"LASK","P":6,"J":5,"V":2,"E":0,"D":3,"GP":10,"GC":10,"SG":0,"GPF":3,"VF":1},{"pos":22,"clube":"Porto","P":6,"J":5,"V":2,"E":0,"D":3,"GP":7,"GC":7,"SG":0,"GPF":3,"VF":1},{"pos":23,"clube":"RB Leipzig","P":6,"J":5,"V":2,"E":0,"D":3,"GP":8,"GC":12,"SG":-4,"GPF":2,"VF":0},{"pos":24,"clube":"Villarreal","P":6,"J":5,"V":2,"E":0,"D":3,"GP":9,"GC":14,"SG":-5,"GPF":6,"VF":1},{"pos":25,"clube":"Roma","P":5,"J":5,"V":1,"E":2,"D":2,"GP":12,"GC":10,"SG":2,"GPF":5,"VF":0},{"pos":26,"clube":"Shakhtar Donetsk","P":4,"J":5,"V":1,"E":1,"D":3,"GP":4,"GC":5,"SG":-1,"GPF":1,"VF":0},{"pos":27,"clube":"Viking","P":4,"J":5,"V":1,"E":1,"D":3,"GP":9,"GC":12,"SG":-3,"GPF":2,"VF":0},{"pos":28,"clube":"Napoli","P":4,"J":5,"V":1,"E":1,"D":3,"GP":8,"GC":13,"SG":-5,"GPF":4,"VF":0},{"pos":29,"clube":"Lille","P":4,"J":5,"V":1,"E":1,"D":3,"GP":6,"GC":11,"SG":-5,"GPF":0,"VF":0},{"pos":30,"clube":"PSV Eindhoven","P":4,"J":5,"V":1,"E":1,"D":3,"GP":4,"GC":9,"SG":-5,"GPF":2,"VF":1},{"pos":31,"clube":"AEK Athens","P":3,"J":5,"V":1,"E":0,"D":4,"GP":5,"GC":12,"SG":-7,"GPF":2,"VF":0},{"pos":32,"clube":"Feyenoord","P":3,"J":5,"V":1,"E":0,"D":4,"GP":4,"GC":12,"SG":-8,"GPF":1,"VF":0},{"pos":33,"clube":"Sabah","P":3,"J":5,"V":1,"E":0,"D":4,"GP":5,"GC":14,"SG":-9,"GPF":1,"VF":0},{"pos":34,"clube":"Lens","P":3,"J":5,"V":1,"E":0,"D":4,"GP":5,"GC":19,"SG":-14,"GPF":4,"VF":1},{"pos":35,"clube":"Slavia Prague","P":1,"J":5,"V":0,"E":1,"D":4,"GP":5,"GC":10,"SG":-5,"GPF":2,"VF":0},{"pos":36,"clube":"Slovan Bratislava","P":0,"J":5,"V":0,"E":0,"D":5,"GP":1,"GC":19,"SG":-18,"GPF":1,"VF":0}],"6":[{"pos":1,"clube":"Paris Saint-Germain","P":16,"J":6,"V":5,"E":1,"D":0,"GP":24,"GC":8,"SG":16,"GPF":12,"VF":3},{"pos":2,"clube":"Barcelona","P":15,"J":6,"V":5,"E":0,"D":1,"GP":20,"GC":8,"SG":12,"GPF":10,"VF":2},{"pos":3,"clube":"Real Madrid","P":15,"J":6,"V":5,"E":0,"D":1,"GP":19,"GC":10,"SG":9,"GPF":8,"VF":2},{"pos":4,"clube":"Liverpool","P":15,"J":6,"V":5,"E":0,"D":1,"GP":19,"GC":11,"SG":8,"GPF":11,"VF":2},{"pos":5,"clube":"Real Betis","P":15,"J":6,"V":5,"E":0,"D":1,"GP":12,"GC":7,"SG":5,"GPF":6,"VF":2},{"pos":6,"clube":"Arsenal","P":14,"J":6,"V":4,"E":2,"D":0,"GP":11,"GC":5,"SG":6,"GPF":5,"VF":2},{"pos":7,"clube":"Como","P":12,"J":6,"V":4,"E":0,"D":2,"GP":21,"GC":8,"SG":13,"GPF":12,"VF":1},{"pos":8,"clube":"Inter Milan","P":12,"J":6,"V":4,"E":0,"D":2,"GP":12,"GC":7,"SG":5,"GPF":6,"VF":2},{"pos":9,"clube":"Galatasaray","P":12,"J":6,"V":4,"E":0,"D":2,"GP":11,"GC":10,"SG":1,"GPF":7,"VF":2},{"pos":10,"clube":"Bayern Munich","P":11,"J":6,"V":3,"E":2,"D":1,"GP":15,"GC":7,"SG":8,"GPF":6,"VF":1},{"pos":11,"clube":"Manchester City","P":10,"J":6,"V":3,"E":1,"D":2,"GP":15,"GC":11,"SG":4,"GPF":6,"VF":2},{"pos":12,"clube":"Sporting CP","P":10,"J":6,"V":3,"E":1,"D":2,"GP":11,"GC":8,"SG":3,"GPF":4,"VF":2},{"pos":13,"clube":"Stuttgart","P":10,"J":6,"V":3,"E":1,"D":2,"GP":8,"GC":6,"SG":2,"GPF":3,"VF":1},{"pos":14,"clube":"Atletico Madrid","P":10,"J":6,"V":3,"E":1,"D":2,"GP":7,"GC":5,"SG":2,"GPF":3,"VF":1},{"pos":15,"clube":"Manchester United","P":10,"J":6,"V":3,"E":1,"D":2,"GP":12,"GC":11,"SG":1,"GPF":3,"VF":0},{"pos":16,"clube":"Borussia Dortmund","P":10,"J":6,"V":3,"E":1,"D":2,"GP":9,"GC":8,"SG":1,"GPF":3,"VF":1},{"pos":17,"clube":"Bodo/Glimt","P":10,"J":6,"V":3,"E":1,"D":2,"GP":7,"GC":10,"SG":-3,"GPF":5,"VF":1},{"pos":18,"clube":"Aston Villa","P":9,"J":6,"V":3,"E":0,"D":3,"GP":13,"GC":9,"SG":4,"GPF":3,"VF":1},{"pos":19,"clube":"LASK","P":9,"J":6,"V":3,"E":0,"D":3,"GP":12,"GC":11,"SG":1,"GPF":3,"VF":1},{"pos":20,"clube":"Club Brugge","P":9,"J":6,"V":3,"E":0,"D":3,"GP":12,"GC":12,"SG":0,"GPF":7,"VF":2},{"pos":21,"clube":"Villarreal","P":9,"J":6,"V":3,"E":0,"D":3,"GP":11,"GC":15,"SG":-4,"GPF":6,"VF":1},{"pos":22,"clube":"Roma","P":8,"J":6,"V":2,"E":2,"D":2,"GP":14,"GC":11,"SG":3,"GPF":5,"VF":0},{"pos":23,"clube":"Fenerbahce","P":8,"J":6,"V":2,"E":2,"D":2,"GP":8,"GC":13,"SG":-5,"GPF":2,"VF":1},{"pos":24,"clube":"Shakhtar Donetsk","P":7,"J":6,"V":2,"E":1,"D":3,"GP":5,"GC":5,"SG":0,"GPF":2,"VF":1},{"pos":25,"clube":"Viking","P":7,"J":6,"V":2,"E":1,"D":3,"GP":11,"GC":13,"SG":-2,"GPF":2,"VF":0},{"pos":26,"clube":"Napoli","P":7,"J":6,"V":2,"E":1,"D":3,"GP":10,"GC":14,"SG":-4,"GPF":4,"VF":0},{"pos":27,"clube":"Porto","P":6,"J":6,"V":2,"E":0,"D":4,"GP":8,"GC":9,"SG":-1,"GPF":4,"VF":1},{"pos":28,"clube":"RB Leipzig","P":6,"J":6,"V":2,"E":0,"D":4,"GP":9,"GC":14,"SG":-5,"GPF":3,"VF":0},{"pos":29,"clube":"Lille","P":4,"J":6,"V":1,"E":1,"D":4,"GP":6,"GC":12,"SG":-6,"GPF":0,"VF":0},{"pos":30,"clube":"PSV Eindhoven","P":4,"J":6,"V":1,"E":1,"D":4,"GP":4,"GC":10,"SG":-6,"GPF":2,"VF":1},{"pos":31,"clube":"AEK Athens","P":3,"J":6,"V":1,"E":0,"D":5,"GP":6,"GC":14,"SG":-8,"GPF":2,"VF":0},{"pos":32,"clube":"Feyenoord","P":3,"J":6,"V":1,"E":0,"D":5,"GP":5,"GC":14,"SG":-9,"GPF":2,"VF":0},{"pos":33,"clube":"Sabah","P":3,"J":6,"V":1,"E":0,"D":5,"GP":6,"GC":16,"SG":-10,"GPF":2,"VF":0},{"pos":34,"clube":"Lens","P":3,"J":6,"V":1,"E":0,"D":5,"GP":6,"GC":21,"SG":-15,"GPF":4,"VF":1},{"pos":35,"clube":"Slavia Prague","P":1,"J":6,"V":0,"E":1,"D":5,"GP":5,"GC":12,"SG":-7,"GPF":2,"VF":0},{"pos":36,"clube":"Slovan Bratislava","P":0,"J":6,"V":0,"E":0,"D":6,"GP":1,"GC":20,"SG":-19,"GPF":1,"VF":0}],"7":[{"pos":1,"clube":"Paris Saint-Germain","P":19,"J":7,"V":6,"E":1,"D":0,"GP":26,"GC":9,"SG":17,"GPF":14,"VF":4},{"pos":2,"clube":"Barcelona","P":18,"J":7,"V":6,"E":0,"D":1,"GP":22,"GC":9,"SG":13,"GPF":12,"VF":3},{"pos":3,"clube":"Real Madrid","P":18,"J":7,"V":6,"E":0,"D":1,"GP":22,"GC":11,"SG":11,"GPF":8,"VF":2},{"pos":4,"clube":"Arsenal","P":17,"J":7,"V":5,"E":2,"D":0,"GP":12,"GC":5,"SG":7,"GPF":6,"VF":3},{"pos":5,"clube":"Liverpool","P":15,"J":7,"V":5,"E":0,"D":2,"GP":20,"GC":13,"SG":7,"GPF":12,"VF":2},{"pos":6,"clube":"Inter Milan","P":15,"J":7,"V":5,"E":0,"D":2,"GP":14,"GC":8,"SG":6,"GPF":6,"VF":2},{"pos":7,"clube":"Real Betis","P":15,"J":7,"V":5,"E":0,"D":2,"GP":12,"GC":8,"SG":4,"GPF":6,"VF":2},{"pos":8,"clube":"Galatasaray","P":15,"J":7,"V":5,"E":0,"D":2,"GP":13,"GC":11,"SG":2,"GPF":7,"VF":2},{"pos":9,"clube":"Bayern Munich","P":14,"J":7,"V":4,"E":2,"D":1,"GP":17,"GC":8,"SG":9,"GPF":8,"VF":2},{"pos":10,"clube":"Manchester City","P":13,"J":7,"V":4,"E":1,"D":2,"GP":17,"GC":12,"SG":5,"GPF":8,"VF":3},{"pos":11,"clube":"Stuttgart","P":13,"J":7,"V":4,"E":1,"D":2,"GP":10,"GC":7,"SG":3,"GPF":3,"VF":1},{"pos":12,"clube":"Atletico Madrid","P":13,"J":7,"V":4,"E":1,"D":2,"GP":8,"GC":5,"SG":3,"GPF":4,"VF":2},{"pos":13,"clube":"Como","P":12,"J":7,"V":4,"E":0,"D":3,"GP":22,"GC":10,"SG":12,"GPF":12,"VF":1},{"pos":14,"clube":"Aston Villa","P":12,"J":7,"V":4,"E":0,"D":3,"GP":15,"GC":10,"SG":5,"GPF":3,"VF":1},{"pos":15,"clube":"Villarreal","P":12,"J":7,"V":4,"E":0,"D":3,"GP":13,"GC":16,"SG":-3,"GPF":8,"VF":2},{"pos":16,"clube":"Roma","P":11,"J":7,"V":3,"E":2,"D":2,"GP":16,"GC":12,"SG":4,"GPF":7,"VF":1},{"pos":17,"clube":"Sporting CP","P":10,"J":7,"V":3,"E":1,"D":3,"GP":12,"GC":10,"SG":2,"GPF":4,"VF":2},{"pos":18,"clube":"Manchester United","P":10,"J":7,"V":3,"E":1,"D":3,"GP":13,"GC":13,"SG":0,"GPF":3,"VF":0},{"pos":19,"clube":"Borussia Dortmund","P":10,"J":7,"V":3,"E":1,"D":3,"GP":10,"GC":10,"SG":0,"GPF":4,"VF":1},{"pos":20,"clube":"Viking","P":10,"J":7,"V":3,"E":1,"D":3,"GP":12,"GC":13,"SG":-1,"GPF":2,"VF":0},{"pos":21,"clube":"Napoli","P":10,"J":7,"V":3,"E":1,"D":3,"GP":12,"GC":15,"SG":-3,"GPF":6,"VF":1},{"pos":22,"clube":"Bodo/Glimt","P":10,"J":7,"V":3,"E":1,"D":3,"GP":7,"GC":11,"SG":-4,"GPF":5,"VF":1},{"pos":23,"clube":"Porto","P":9,"J":7,"V":3,"E":0,"D":4,"GP":10,"GC":9,"SG":1,"GPF":4,"VF":1},{"pos":24,"clube":"Club Brugge","P":9,"J":7,"V":3,"E":0,"D":4,"GP":13,"GC":14,"SG":-1,"GPF":8,"VF":2},{"pos":25,"clube":"LASK","P":9,"J":7,"V":3,"E":0,"D":4,"GP":13,"GC":14,"SG":-1,"GPF":4,"VF":1},{"pos":26,"clube":"RB Leipzig","P":9,"J":7,"V":3,"E":0,"D":4,"GP":10,"GC":14,"SG":-4,"GPF":3,"VF":0},{"pos":27,"clube":"Fenerbahce","P":8,"J":7,"V":2,"E":2,"D":3,"GP":9,"GC":15,"SG":-6,"GPF":2,"VF":1},{"pos":28,"clube":"Shakhtar Donetsk","P":7,"J":7,"V":2,"E":1,"D":4,"GP":5,"GC":6,"SG":-1,"GPF":2,"VF":1},{"pos":29,"clube":"Lille","P":7,"J":7,"V":2,"E":1,"D":4,"GP":8,"GC":12,"SG":-4,"GPF":0,"VF":0},{"pos":30,"clube":"PSV Eindhoven","P":4,"J":7,"V":1,"E":1,"D":5,"GP":4,"GC":11,"SG":-7,"GPF":2,"VF":1},{"pos":31,"clube":"AEK Athens","P":3,"J":7,"V":1,"E":0,"D":6,"GP":7,"GC":16,"SG":-9,"GPF":2,"VF":0},{"pos":32,"clube":"Feyenoord","P":3,"J":7,"V":1,"E":0,"D":6,"GP":6,"GC":16,"SG":-10,"GPF":3,"VF":0},{"pos":33,"clube":"Sabah","P":3,"J":7,"V":1,"E":0,"D":6,"GP":7,"GC":18,"SG":-11,"GPF":2,"VF":0},{"pos":34,"clube":"Lens","P":3,"J":7,"V":1,"E":0,"D":6,"GP":7,"GC":23,"SG":-16,"GPF":4,"VF":1},{"pos":35,"clube":"Slavia Prague","P":1,"J":7,"V":0,"E":1,"D":6,"GP":5,"GC":14,"SG":-9,"GPF":2,"VF":0},{"pos":36,"clube":"Slovan Bratislava","P":0,"J":7,"V":0,"E":0,"D":7,"GP":1,"GC":22,"SG":-21,"GPF":1,"VF":0}],"8":[{"pos":1,"clube":"Paris Saint-Germain","P":22,"J":8,"V":7,"E":1,"D":0,"GP":28,"GC":10,"SG":18,"GPF":14,"VF":4},{"pos":2,"clube":"Barcelona","P":21,"J":8,"V":7,"E":0,"D":1,"GP":24,"GC":10,"SG":14,"GPF":12,"VF":3},{"pos":3,"clube":"Real Madrid","P":21,"J":8,"V":7,"E":0,"D":1,"GP":23,"GC":11,"SG":12,"GPF":9,"VF":3},{"pos":4,"clube":"Arsenal","P":20,"J":8,"V":6,"E":2,"D":0,"GP":15,"GC":5,"SG":10,"GPF":6,"VF":3},{"pos":5,"clube":"Liverpool","P":18,"J":8,"V":6,"E":0,"D":2,"GP":23,"GC":13,"SG":10,"GPF":12,"VF":2},{"pos":6,"clube":"Inter Milan","P":18,"J":8,"V":6,"E":0,"D":2,"GP":16,"GC":8,"SG":8,"GPF":8,"VF":3},{"pos":7,"clube":"Bayern Munich","P":17,"J":8,"V":5,"E":2,"D":1,"GP":19,"GC":9,"SG":10,"GPF":8,"VF":2},{"pos":8,"clube":"Manchester City","P":16,"J":8,"V":5,"E":1,"D":2,"GP":19,"GC":13,"SG":6,"GPF":8,"VF":3},{"pos":9,"clube":"Atletico Madrid","P":16,"J":8,"V":5,"E":1,"D":2,"GP":10,"GC":5,"SG":5,"GPF":4,"VF":2},{"pos":10,"clube":"Stuttgart","P":16,"J":8,"V":5,"E":1,"D":2,"GP":11,"GC":7,"SG":4,"GPF":4,"VF":2},{"pos":11,"clube":"Aston Villa","P":15,"J":8,"V":5,"E":0,"D":3,"GP":17,"GC":10,"SG":7,"GPF":5,"VF":2},{"pos":12,"clube":"Real Betis","P":15,"J":8,"V":5,"E":0,"D":3,"GP":13,"GC":10,"SG":3,"GPF":7,"VF":2},{"pos":13,"clube":"Galatasaray","P":15,"J":8,"V":5,"E":0,"D":3,"GP":14,"GC":13,"SG":1,"GPF":8,"VF":2},{"pos":14,"clube":"Roma","P":14,"J":8,"V":4,"E":2,"D":2,"GP":18,"GC":13,"SG":5,"GPF":7,"VF":1},{"pos":15,"clube":"Borussia Dortmund","P":13,"J":8,"V":4,"E":1,"D":3,"GP":12,"GC":10,"SG":2,"GPF":4,"VF":1},{"pos":16,"clube":"Manchester United","P":13,"J":8,"V":4,"E":1,"D":3,"GP":15,"GC":14,"SG":1,"GPF":5,"VF":1},{"pos":17,"clube":"Napoli","P":13,"J":8,"V":4,"E":1,"D":3,"GP":14,"GC":16,"SG":-2,"GPF":6,"VF":1},{"pos":18,"clube":"Como","P":12,"J":8,"V":4,"E":0,"D":4,"GP":23,"GC":12,"SG":11,"GPF":13,"VF":1},{"pos":19,"clube":"Porto","P":12,"J":8,"V":4,"E":0,"D":4,"GP":12,"GC":10,"SG":2,"GPF":6,"VF":2},{"pos":20,"clube":"Club Brugge","P":12,"J":8,"V":4,"E":0,"D":4,"GP":15,"GC":15,"SG":0,"GPF":8,"VF":2},{"pos":21,"clube":"RB Leipzig","P":12,"J":8,"V":4,"E":0,"D":4,"GP":12,"GC":15,"SG":-3,"GPF":5,"VF":1},{"pos":22,"clube":"Villarreal","P":12,"J":8,"V":4,"E":0,"D":4,"GP":14,"GC":18,"SG":-4,"GPF":8,"VF":2},{"pos":23,"clube":"Sporting CP","P":10,"J":8,"V":3,"E":1,"D":4,"GP":13,"GC":12,"SG":1,"GPF":5,"VF":2},{"pos":24,"clube":"Viking","P":10,"J":8,"V":3,"E":1,"D":4,"GP":13,"GC":15,"SG":-2,"GPF":3,"VF":0},{"pos":25,"clube":"Bodo/Glimt","P":10,"J":8,"V":3,"E":1,"D":4,"GP":8,"GC":13,"SG":-5,"GPF":6,"VF":1},{"pos":26,"clube":"LASK","P":9,"J":8,"V":3,"E":0,"D":5,"GP":14,"GC":16,"SG":-2,"GPF":4,"VF":1},{"pos":27,"clube":"Fenerbahce","P":8,"J":8,"V":2,"E":2,"D":4,"GP":9,"GC":17,"SG":-8,"GPF":2,"VF":1},{"pos":28,"clube":"Shakhtar Donetsk","P":7,"J":8,"V":2,"E":1,"D":5,"GP":5,"GC":7,"SG":-2,"GPF":2,"VF":1},{"pos":29,"clube":"Lille","P":7,"J":8,"V":2,"E":1,"D":5,"GP":9,"GC":14,"SG":-5,"GPF":1,"VF":0},{"pos":30,"clube":"PSV Eindhoven","P":4,"J":8,"V":1,"E":1,"D":6,"GP":4,"GC":12,"SG":-8,"GPF":2,"VF":1},{"pos":31,"clube":"Feyenoord","P":3,"J":8,"V":1,"E":0,"D":7,"GP":7,"GC":18,"SG":-11,"GPF":3,"VF":0},{"pos":32,"clube":"AEK Athens","P":3,"J":8,"V":1,"E":0,"D":7,"GP":7,"GC":18,"SG":-11,"GPF":2,"VF":0},{"pos":33,"clube":"Sabah","P":3,"J":8,"V":1,"E":0,"D":7,"GP":7,"GC":21,"SG":-14,"GPF":2,"VF":0},{"pos":34,"clube":"Lens","P":3,"J":8,"V":1,"E":0,"D":7,"GP":7,"GC":26,"SG":-19,"GPF":4,"VF":1},{"pos":35,"clube":"Slavia Prague","P":1,"J":8,"V":0,"E":1,"D":7,"GP":5,"GC":16,"SG":-11,"GPF":2,"VF":0},{"pos":36,"clube":"Slovan Bratislava","P":0,"J":8,"V":0,"E":0,"D":8,"GP":1,"GC":24,"SG":-23,"GPF":1,"VF":0}]},"forca":{"AEK Athens":[0.6039,1.3629],"Arsenal":[1.2818,0.4773],"Aston Villa":[1.2637,0.7728],"Atletico Madrid":[0.9994,0.4856],"Barcelona":[1.6482,0.7216],"Bayern Munich":[1.4238,0.6882],"Bodo/Glimt":[0.701,1.0521],"Borussia Dortmund":[1.005,0.7963],"Club Brugge":[1.0892,1.0524],"Como":[1.2708,1.0137],"Fenerbahce":[0.7595,1.2107],"Feyenoord":[0.6664,1.2349],"Galatasaray":[0.9777,1.0386],"Inter Milan":[1.2906,0.6434],"LASK":[0.8897,1.2851],"Lens":[0.6303,1.611],"Lille":[0.7826,1.0515],"Liverpool":[1.6364,0.8241],"Manchester City":[1.4672,0.8241],"Manchester United":[1.1765,0.9366],"Napoli":[1.0293,1.1109],"PSV Eindhoven":[0.5162,0.9185],"Paris Saint-Germain":[1.7393,0.7468],"Porto":[0.9753,0.8206],"RB Leipzig":[0.9425,1.0706],"Real Betis":[1.0657,0.7862],"Real Madrid":[1.6086,0.762],"Roma":[1.2671,0.9251],"Sabah":[0.5835,1.5403],"Shakhtar Donetsk":[0.5405,0.7323],"Slavia Prague":[0.4982,1.2742],"Slovan Bratislava":[0.3815,1.6624],"Sporting CP":[1.021,0.9107],"Stuttgart":[0.8337,0.745],"Viking":[0.8601,1.228],"Villarreal":[1.0426,1.173]}}</script>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">UEFA Champions League 2026-27 · fase de liga · média de 10.000 simulações</div>
+    <h1>Champions League: fase de liga</h1>
+    <p class="sub" id="base-txt"></p>
+  </header>
+
+  <div class="filters" role="search">
+    <label for="f-time">Time<select id="f-time"><option value="">Todos os times</option></select></label>
+    <label for="f-rod">Rodada<select id="f-rod"><option value="">Todas as rodadas</option></select></label>
+    <button type="button" id="f-reset">Limpar filtros</button>
+    <span class="state" id="f-state"></span>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Seções">
+    <button type="button" class="tab" role="tab" id="tab-proj" aria-controls="v-proj" aria-selected="true">Tabela e projeção</button>
+    <button type="button" class="tab" role="tab" id="tab-sim" aria-controls="v-sim" aria-selected="false">Simulador</button>
+    <button type="button" class="tab" role="tab" id="tab-ko" aria-controls="v-ko" aria-selected="false">Mata-mata</button>
+  </div>
+
+  <div class="view" id="v-proj" role="tabpanel" aria-labelledby="tab-proj">
+    <div class="cards" id="cards"></div>
+
+    <section class="panel" id="p-tabela">
+      <h2>Tabela</h2>
+      <p class="sub" id="s-tabela"></p>
+      <div class="legend"><span style="--c:var(--gold)">Líder</span><span style="--c:var(--g6)">Top 8 (direto às oitavas)</span><span style="--c:var(--muted)">9º–24º (playoff)</span><span style="--c:var(--z4)">25º–36º (eliminado)</span></div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>#</th><th class="l">Clube</th><th>Pts</th><th>J</th><th>V-E-D</th><th>SG</th><th class="l">Briga por</th><th>Final proj.</th><th>Top 8</th><th>Playoff</th><th>Fora</th></tr></thead>
+        <tbody id="tb"></tbody>
+      </table></div>
+      <p class="sub">"Final proj." são os pontos médios ao fim da 8ª rodada em 10.000 fases de liga sorteadas e a posição pela ordem dessa média (empate na média: decide a posição média). Top 8, Playoff (9º–24º) e Fora (25º–36º) são as chances em 10.000 fases de liga sorteadas. Clique num time para filtrar.</p>
+    </section>
+
+
+    <section class="panel" id="p-jogos">
+      <h2 id="t-jogos">Jogos que faltam</h2>
+      <div class="legend"><span style="--c:var(--accent)">Vitória do mandante</span><span style="--c:var(--muted)">Empate</span><span style="--c:var(--g6)">Vitória do visitante</span><span style="--c:transparent">Placar: resultado que mais saiu em 10.000 sorteios</span></div>
+      <div id="jogos" class="jlist"></div>
+    </section>
+  </div>
+
+  <div class="view" id="v-sim" role="tabpanel" aria-labelledby="tab-sim" hidden>
+    <section class="panel" id="p-sim-head">
+      <h2>Simulador: escolha os resultados</h2>
+      <p class="sub">Clique no resultado de cada jogo (a porcentagem é a chance na simulação) ou digite o placar, e veja a tabela final mudar na hora. "Sortear resultados" sorteia todos os jogos restantes pelas chances de cada um; a cada clique sai uma fase de liga diferente. Clique de novo na mesma opção para limpar o palpite. Jogos sem palpite ficam de fora. O que você preenche fica salvo só neste navegador.</p>
+      <div class="sim-tools">
+        <button type="button" class="btn pri" id="sim-fill-empty">Completar vazios com a projeção</button>
+        <button type="button" class="btn" id="sim-fill-all" title="Cada clique sorteia de novo todos os jogos restantes, pelas chances de cada jogo">Sortear resultados</button>
+        <button type="button" class="btn" id="sim-clear">Limpar tudo</button>
+        <span class="sub" id="sim-count"></span>
+      </div>
+    </section>
+    <div class="sim-grid">
+      <div class="sim-games" id="sim-games"></div>
+      <div class="sim-side">
+        <div class="mini-cards" id="sim-cards"></div>
+        <section class="panel">
+          <h2>Sua tabela</h2>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>#</th><th class="l">Clube</th><th>Pts</th><th>J</th><th>V-E-D</th><th>SG</th><th>Mov.</th></tr></thead>
+            <tbody id="tb-sim"></tbody>
+          </table></div>
+          <p class="sub">"Mov." compara com a posição na tabela atual. Desempate (regulamento 2026/27, art. 18): pontos, saldo, gols marcados, gols marcados fora, vitórias, vitórias fora.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="view" id="v-ko" role="tabpanel" aria-labelledby="tab-ko" hidden>
+    <div class="cards" id="ko-cards"></div>
+    <section class="panel">
+      <h2>Chave do mata-mata</h2>
+      <p class="sub">Cruzamentos montados a partir da sua tabela do simulador (quando a fase de liga terminar, da classificação final). Só a primeira rodada vem preenchida: clique em quem avança em cada confronto (clique de novo para desfazer), ou use os botões para completar com o favorito de cada confronto ou sortear tudo pelas chances. A porcentagem é a chance de cada time avançar. Ida e volta até a semifinal, com a melhor campanha decidindo em casa; final em jogo único. A chave usa cruzamentos fixos (o sorteio real dos lados não é reproduzido).</p>
+      <div class="sim-tools">
+        <button type="button" class="btn pri" id="ko-fill-empty">Completar vazios com a projeção</button>
+        <button type="button" class="btn" id="ko-sorteia" title="Cada clique sorteia de novo todos os confrontos, pelas chances de cada um">Sortear resultados</button>
+        <button type="button" class="btn" id="ko-clear">Limpar tudo</button>
+        <span class="sub" id="ko-aviso"></span>
+      </div>
+      <div class="bracket" id="bracket"></div>
+    </section>
+    <section class="panel">
+      <h2>Chance de chegar a cada fase</h2>
+      <p class="sub">Em 10.000 simulações completas: fase de liga e, a partir dela, o mata-mata inteiro.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th class="l">Clube</th><th>Top 8</th><th>Oitavas</th><th>Quartas</th><th>Semi</th><th>Final</th><th>Campeão</th></tr></thead>
+        <tbody id="tb-ko"></tbody>
+      </table></div>
+    </section>
+  </div>
+
+  <details class="method" id="metodo">
+    <summary>Como a simulação funciona</summary>
+    <p id="m1"></p>
+    <p>Tabela projetada: é a média das 10.000 fases de liga sorteadas. "Final proj." mostra os pontos médios de cada time (com uma casa decimal) e a posição pela ordem dessa média; se dois times empatam na média, fica à frente quem tem a melhor posição média. Os cartões e a chave do mata-mata com base "Projeção" seguem essa ordem. O placar que aparece em cada jogo é só o resultado mais frequente daquele jogo (também usado nos botões de projeção do Simulador), não entra na tabela projetada.</p>
+    <p>Força de cada time: uma base que vem do pote do sorteio (que reflete o coeficiente UEFA dos últimos 5 anos) e da força da liga do país, mesclada com o desempenho nesta Champions (gols feitos e sofridos por jogo). Com 4 jogos disputados, a fase na competição vale 40% e a base 60%; esse peso cresce a cada rodada.</p>
+    <p>Motivação: antes de cada rodada, o modelo vê pela tabela o que cada time ainda disputa. Quem briga por vaga (top 8 ou top 24) joga com ataque 6% maior e defesa 6% mais firme; quem já está eliminado joga com ataque 5% menor e defesa 5% mais vulnerável. Quem já garantiu o top 8 não sofre redução, porque a posição de 1º a 8º ainda define o lado da chave e o mando no jogo de volta.</p>
+    <p>Confronto direto: cada jogo leva em conta o histórico oficial entre os dois clubes (retrospecto geral, em casa, últimos jogos e mata-matas e finais europeias, com decisões recentes valendo mais). O efeito total no gol esperado de cada time fica limitado a 5% para mais ou para menos. Clubes que nunca se enfrentaram ficam neutros. Mata-mata: a partir de cada uma das 10.000 fases de liga sorteadas, o modelo joga o playoff, oitavas, quartas, semifinal e final, com a força de cada time ao fim da fase de liga.</p>
+    <p>Classificação e desempate, conforme o Regulamento da UEFA Champions League 2026/27 (art. 18, em vigor desde 29/07/2026): pontos; saldo de gols; gols marcados; gols marcados fora de casa; vitórias; vitórias fora de casa. Gols e vitórias fora são contados em cada sorteio e no Simulador; se ainda assim houver empate, o modelo sorteia. Top 8 vai direto às oitavas, 9º a 24º disputam os playoffs, 25º a 36º estão fora.</p>
+    <p id="m-calib"></p>
+    <p>É uma estimativa estatística, não uma previsão: lesões, escalações, viagens e rodízio de elenco por causa das ligas nacionais não entram no modelo.</p>
+    <p id="m-versao" class="cnt"></p>
+  </details>
+</div>
+<script>
+(function () {
+  const D = JSON.parse(document.getElementById('br-data').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const st = { time: '', rod: '' };
+  const $ = (id) => document.getElementById(id);
+  const ptn = (x) => Number(x).toLocaleString('pt-BR');
+  const pct = (p) => p === 0 ? '—' : p < 0.1 ? '<0,1%' : (p > 99.9 && p < 100) ? '>99,9%' : p.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+  const zona = (p) => p === 1 ? 'z-tit' : p <= 8 ? 'z-g6' : p >= 25 ? 'z-z4' : '';
+  const zcor = (p) => p === 1 ? 'var(--gold)' : p <= 8 ? 'var(--g6)' : p >= 25 ? 'var(--z4)' : 'var(--muted)';
+  const final = Object.fromEntries(D.tabela.map((r) => [r.clube, r]));
+  const rodKeys = Object.keys(D.evol).map(Number).sort((a, b) => a - b);
+  const baseR = rodKeys[0], lastR = rodKeys[rodKeys.length - 1];
+  const clubes = D.tabela.map((r) => r.clube).slice().sort((a, b) => a.localeCompare(b, 'pt-BR'));
+
+  function el(tag, attrs, parent, text) {
+    const e = tag === 'svg' || ['g','rect','line','path','text','circle','title'].includes(tag) ? document.createElementNS(NS, tag) : document.createElement(tag);
+    for (const k in (attrs || {})) { if (k === 'style') e.setAttribute('style', attrs[k]); else e.setAttribute(k, attrs[k]); }
+    if (text !== undefined) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function tipper(box) {
+    let t = box.querySelector('.tip'); if (!t) { t = el('div', { class: 'tip' }, box); }
+    t.hidden = true;
+    return {
+      show(ev, txt) { const r = box.getBoundingClientRect(); t.textContent = txt; t.hidden = false;
+        const x = ev.clientX - r.left + 12, y = ev.clientY - r.top + 12;
+        t.style.left = Math.max(0, Math.min(x, r.width - t.offsetWidth)) + 'px'; t.style.top = y + 'px'; },
+      hide() { t.hidden = true; }
+    };
+  }
+  function textW(svg, s) { const t = el('text', {}, svg, s); const w = t.getComputedTextLength(); t.remove(); return w || s.length * 6.5; }
+  function niceTicks(lo, hi, n) {
+    const step0 = (hi - lo) / n, mag = Math.pow(10, Math.floor(Math.log10(step0))), r = step0 / mag;
+    const step = (r >= 5 ? 10 : r >= 2 ? 5 : r >= 1 ? 2 : 1) * mag; const out = [];
+    for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(Math.round(v * 100) / 100);
+    return out;
+  }
+
+
+  // ---- selos dos clubes (padrão da camisa titular e sigla; não são os escudos oficiais)
+  const hoops = (a, b) => `repeating-linear-gradient(180deg,${a} 0 4.33px,${b} 4.33px 8.66px)`;
+  const listras = (a, b) => `repeating-linear-gradient(90deg,${a} 0 4.33px,${b} 4.33px 8.66px)`;
+  const tri = (a, b) => `repeating-linear-gradient(90deg,${a} 0 4px,#fff 4px 5.2px,${b} 5.2px 9.2px,#fff 9.2px 10.4px)`;
+  const faixa = (bg, ...cs) => { let s = `linear-gradient(180deg,${bg} 0 14%`, p = 14; for (const c of cs) { s += `,${c} ${p}% ${p + 12}%`; p += 12; } return s + `,${bg} ${p}%)`; };
+  // [sigla, fundo (padrão da camisa titular), cor da sigla, contorno da sigla]
+  const half = (a, b) => `linear-gradient(90deg,${a} 0 50%,${b} 50%)`;
+  // [sigla, fundo (padrão da camisa titular), cor da sigla, contorno da sigla]
+  const SELO = {
+    'Paris Saint-Germain': ['PSG', 'linear-gradient(90deg,#0B1F4B 0 36%,#E30613 36% 64%,#0B1F4B 64%)', '#fff', '#0B1F4B'],
+    'Real Madrid': ['RMA', '#fff', '#1B3B8C', '#fff'], 'Arsenal': ['ARS', '#DB0007', '#fff', '#7a0000'],
+    'Como': ['COM', '#1A4B9C', '#fff', '#0d254e'], 'Barcelona': ['BAR', listras('#A50044', '#004D98'), '#fff', '#111'],
+    'Aston Villa': ['AVL', '#670E36', '#95BFE5', '#2a0516'], 'Manchester City': ['MCI', '#6CABDD', '#1C2C5B', '#6CABDD'],
+    'Liverpool': ['LIV', '#C8102E', '#fff', '#6b0818'], 'Club Brugge': ['BRU', listras('#0A0A0A', '#0057B8'), '#fff', '#000'],
+    'Sporting CP': ['SCP', hoops('#00A651', '#fff'), '#fff', '#00552a'], 'Real Betis': ['BET', listras('#00954C', '#fff'), '#fff', '#00552a'],
+    'Borussia Dortmund': ['BVB', '#FDE100', '#111', '#FDE100'], 'Bayern Munich': ['FCB', '#DC052D', '#fff', '#7a0318'],
+    'Stuttgart': ['VFB', faixa('#fff', '#E32219'), '#E32219', '#fff', 1], 'Inter Milan': ['INT', listras('#0068A8', '#111'), '#fff', '#000'],
+    'LASK': ['LAS', listras('#111', '#fff'), '#fff', '#111'], 'Manchester United': ['MUN', '#DA291C', '#fff', '#7a1610'],
+    'Galatasaray': ['GAL', half('#A90432', '#FDB912'), '#fff', '#5a0219'], 'Fenerbahce': ['FEN', listras('#002D72', '#FFED00'), '#fff', '#001a42'],
+    'Roma': ['ROM', '#8E1F2F', '#F0BC42', '#4a0f18'], 'Shakhtar Donetsk': ['SHK', listras('#F26522', '#111'), '#fff', '#111'],
+    'Viking': ['VIK', '#00205B', '#fff', '#00102e'], 'Atletico Madrid': ['ATM', listras('#CB3524', '#fff'), '#fff', '#6e1c13'],
+    'PSV Eindhoven': ['PSV', listras('#E30613', '#fff'), '#fff', '#7a0309'], 'Bodo/Glimt': ['BOD', '#FFE500', '#111', '#FFE500'],
+    'Porto': ['POR', listras('#0A3C8C', '#fff'), '#fff', '#051e46'], 'Napoli': ['NAP', '#12A0D7', '#fff', '#09506b'],
+    'Villarreal': ['VIL', '#FFE667', '#005187', '#FFE667'], 'AEK Athens': ['AEK', '#FFD700', '#111', '#FFD700'],
+    'RB Leipzig': ['RBL', '#fff', '#DD0741', '#fff'], 'Sabah': ['SAB', '#0A2A66', '#fff', '#051533'],
+    'Feyenoord': ['FEY', half('#fff', '#E2001A'), '#111', '#fff'], 'Lens': ['RCL', listras('#FFD100', '#E30613'), '#fff', '#7a0309'],
+    'Slavia Prague': ['SLA', half('#E30613', '#fff'), '#111', '#fff'], 'Lille': ['LIL', '#E01E13', '#fff', '#701009'],
+    'Slovan Bratislava': ['SLO', '#6CABDD', '#0B1F4B', '#6CABDD']
+  };
+  function selo(c) {
+    const s = SELO[c] || [c.slice(0, 3).toUpperCase(), '#888', '#fff', '#333'];
+    return el('span', { class: 'badge', 'aria-hidden': 'true', title: c, style: `background:${s[1]};color:${s[2]};--sh:${s[3]}${s[4] ? ';padding-top:7px' : ''}` }, null, s[0]);
+  }
+  function nome(parent, c, direita) {
+    const w = el('span', { class: 'cl' }, parent);
+    if (!direita) w.appendChild(selo(c));
+    el('span', { class: 'nm' }, w, c);
+    if (direita) w.appendChild(selo(c));
+    return parent;
+  }
+  const cel = (tr, c) => nome(el('td', { class: 'club' }, tr), c);
+  function lista(parent, cs) { const w = el('div', { class: 'clist' }, parent); for (const c of cs) nome(w, c); return w; }
+
+  // ---- estado inicial: filtros
+  for (const c of clubes) el('option', { value: c }, $('f-time'), c);
+  for (const r of [...new Set(D.jogos.map((j) => j.rodada))]) el('option', { value: String(r) }, $('f-rod'), r + 'ª rodada');
+  function lerHash() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    const c = clubes.find((x) => x.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-') === h);
+    st.time = c || '';
+  }
+  const slug = (c) => c.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  try { lerHash(); } catch (e) {}
+  $('f-time').onchange = () => { st.time = $('f-time').value; try { history.replaceState(null, '', st.time ? '#' + slug(st.time) : location.pathname + location.search); } catch (e) {} render(); };
+  $('f-rod').onchange = () => { st.rod = $('f-rod').value; render(); };
+  $('f-reset').onclick = () => { st.time = ''; st.rod = ''; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} render(); };
+  window.addEventListener('hashchange', () => { lerHash(); render(); });
+  const setTime = (c) => { st.time = st.time === c ? '' : c; $('f-time').value = st.time; $('f-time').onchange(); };
+
+  const M = D.meta;
+  $('base-txt').textContent = `Base: classificação de ${M.data_base}, após a ${M.rodada_base} rodada${M.nota ? ' (' + M.nota + ')' : ''}. Cada um dos ${D.jogos.length} jogos restantes foi sorteado ${ptn(M.N)} vezes, rodada a rodada. Fonte: ${M.fonte}. Atualizado em ${M.gerado} (Brasília).`;
+  $('m1').textContent = `As rodadas são simuladas em ordem, ${ptn(M.N)} vezes: em cada fase de liga sorteada, os gols de cada jogo seguem uma distribuição de Poisson e a fase dos times é atualizada antes da rodada seguinte. Média de gols usada: ${M.mu.toLocaleString('pt-BR')} por time por jogo, com 12% a mais para o mandante.`;
+  const dec = (x, n = 1) => Number(x).toLocaleString('pt-BR', { minimumFractionDigits: n, maximumFractionDigits: n });
+  const C = M.calib || {};
+  $('m-calib').textContent = C.n ? `Acerto do modelo até agora: ${C.n} jogos, Brier ${dec(C.brier, 3)} (quanto menor, melhor; chutar 1/3 para tudo dá 0,667).` + (C.pendentes ? ` Previsões de mais ${C.pendentes} jogos já gravadas antes de serem disputados.` : '')
+    : `Acerto do modelo: as chances dos ${C.pendentes || 0} jogos da ${(C.rodadas_pend || []).join('ª, ')}ª rodada foram gravadas em ${C.gravado_em || M.gerado.slice(0, 10)}, antes dos jogos. Quando houver resultados, aparece aqui o Brier médio (quanto menor, melhor; chutar 1/3 para tudo dá 0,667).`;
+  $('m-versao').textContent = `Modelo ${M.versao || ''}.`;
+
+  // ---- briga por
+  const CHIP = { 'Top 8': 'g6', 'Top 8 / Playoff': 'tit', 'Vaga no playoff': 'z4', 'Top 8 garantido': 'camp', 'Eliminado': 'reb', 'Playoff garantido': '' };
+  const chip = (parent, txt) => el('span', { class: 'chip ' + (CHIP[txt] ?? '') }, parent, txt);
+  const baseTab = D.evol[baseR];
+  const posFinal = Object.fromEntries(D.tabela.map((r) => [r.clube, r.pos]));
+
+  // ---- cartões
+  function cards() {
+    const box = $('cards'); box.replaceChildren();
+    const card = (cls, lbl, big, small) => { const c = el('div', { class: 'card ' + cls }, box); el('div', { class: 'lbl' }, c, lbl); if (big !== null) el('div', { class: 'big' }, c, big); if (small) el('div', { class: 'small' }, c, small); return c; };
+    if (!st.time) {
+      const lid = D.tabela[0];
+      const c0 = card('gold', 'Líder projetado', null, `${dec(lid.P_final)} pontos em média · ${pct(lid.prob_1)} de chance de terminar em 1º`);
+      const bg = el('div', { class: 'big' }); nome(bg, lid.clube); c0.insertBefore(bg, c0.lastChild);
+      lista(card('blue', 'Top 8 projetado', null, null), D.tabela.slice(0, 8).map((r) => r.clube));
+      lista(card('red', 'Eliminados projetados', null, null), D.tabela.slice(24).map((r) => r.clube));
+    } else {
+      const f = final[st.time], b = baseTab.find((x) => x.clube === st.time);
+      const c1 = card(f.pos === 1 ? 'gold' : '', 'Hoje → fim (média)', `${b.pos}º → ${f.pos}º`, `${b.P} → ${dec(f.P_final)} pontos em média`);
+      const c2 = card('', 'Briga por', null, null); const d2 = el('div', { class: 'clist' }, c2); nome(d2, st.time); chip(d2, f.briga);
+      card('', 'Chance de terminar em 1º', pct(f.prob_1), `Pote ${f.pote} · ${f.pais}`);
+      card('blue', 'Chance de top 8', pct(f.prob_top8), `Posição média: ${f.pos_media.toLocaleString('pt-BR')}º`);
+      card('red', 'Chance de eliminação', pct(f.prob_elim), `Playoff (9º–24º): ${pct(f.prob_playoff)}`);
+    }
+  }
+
+  // ---- tabela (atual + projeção)
+  function tabelaPrincipal() {
+    $('s-tabela').textContent = `Classificação real de ${M.data_base}, com a projeção até o fim da fase de liga ao lado.`;
+    const tb = $('tb'); tb.replaceChildren();
+    for (const r of baseTab) {
+      const f = final[r.clube];
+      const tr = el('tr', { class: zona(r.pos) + (st.time === r.clube ? ' sel' : '') }, tb);
+      el('td', { class: 'pos' }, tr, r.pos); cel(tr, r.clube);
+      el('td', { class: 'strong' }, tr, r.P); el('td', {}, tr, r.J); el('td', {}, tr, `${r.V}-${r.E}-${r.D}`);
+      el('td', {}, tr, r.SG > 0 ? '+' + r.SG : r.SG);
+      chip(el('td', { class: 'l' }, tr), f.briga);
+      const mov = r.pos - f.pos;
+      const tdp = el('td', {}, tr); el('span', { class: 'strong' }, tdp, dec(f.P_final) + ' · ' + f.pos + 'º ');
+      el('span', { class: mov > 0 ? 'up' : mov < 0 ? 'down' : 'muted' }, tdp, mov > 0 ? '▲' + mov : mov < 0 ? '▼' + (-mov) : '');
+      el('td', {}, tr, pct(f.prob_top8)); el('td', {}, tr, pct(f.prob_playoff)); el('td', {}, tr, pct(f.prob_elim));
+      tr.addEventListener('click', () => setTime(r.clube));
+    }
+  }
+
+  // ---- chance de cada posição (ordem da tabela de hoje)
+  function heat() {
+    const hh = $('hh'); hh.replaceChildren(); const tr0 = el('tr', {}, hh);
+    el('th', {}, tr0, '#'); el('th', { class: 'l' }, tr0, 'Clube'); el('th', {}, tr0, 'Pts');
+    for (let i = 1; i <= 20; i++) el('th', { style: `color:${i === 1 || i <= 6 || i >= 17 ? zcor(i) : 'var(--muted)'}` }, tr0, i + 'º');
+    const hb = $('hb'); hb.replaceChildren();
+    for (const r of baseTab) {
+      const f = final[r.clube];
+      const tr = el('tr', { class: zona(r.pos) + (st.time === r.clube ? ' sel' : '') }, hb);
+      el('td', { class: 'pos' }, tr, r.pos); cel(tr, r.clube); el('td', { class: 'strong' }, tr, r.P);
+      f.probs_pos.forEach((p, i) => el('td', { class: 'hm' + (i + 1 === r.pos ? ' cur' : ''), style: `--a:${Math.min(p / 60, 1).toFixed(2)}`, title: `${r.clube} em ${i + 1}º: ${pct(p)}` }, tr, p < 0.5 ? '' : Math.round(p)));
+      tr.addEventListener('click', () => setTime(r.clube));
+    }
+  }
+
+  function textoConfronto(j) {
+    const cf = j.confronto; if (!cf) return '';
+    if (!cf.jogos) return 'Primeiro confronto oficial entre os dois · peso do confronto: neutro';
+    const p = [`Histórico (${j.mandante}): ${cf.jogos} jogos, ${cf.geral}`];
+    if (cf.casa) p.push(`em casa ${cf.casa}`);
+    if (cf.n_recentes) p.push(`últimos ${cf.n_recentes}: ${cf.recentes}`);
+    if (cf.decisivos) p.push(`mata-matas ${cf.decisivos}`);
+    const v = cf.vantagem, quem = v > 0 ? j.mandante : j.visitante;
+    p.push(Math.abs(v) < 1 ? 'peso do confronto: neutro' : `peso do confronto: ${quem} +${Math.abs(v).toLocaleString('pt-BR')}% de gols esperados`);
+    return p.join(' · ');
+  }
+
+  // ---- jogos que faltam (compacto)
+  function jogos() {
+    const box = $('jogos'); box.replaceChildren();
+    const lista = D.jogos.filter((j) => (!st.rod || String(j.rodada) === st.rod) && (!st.time || j.mandante === st.time || j.visitante === st.time));
+    $('t-jogos').textContent = st.time ? `Jogos que faltam: ${st.time}` : 'Jogos que faltam';
+    if (!lista.length) { el('p', { class: 'empty' }, box, 'Nenhum jogo restante para este filtro.'); return; }
+    let rod = null;
+    for (const j of lista) {
+      if (j.rodada !== rod) { rod = j.rodada; el('h3', {}, box, `${rod}ª rodada`); }
+      const me = st.time && (j.mandante === st.time || j.visitante === st.time);
+      const row = el('div', { class: 'jrow' + (me ? ' me' : '') }, box);
+      const a = el('div', { class: 'side' + (j.resultado === 'Mandante' ? ' w' : '') }, row);
+      nome(a, j.mandante); chip(a, j.briga_mandante);
+      const mid = el('div', { class: 'mid' }, row);
+      el('div', { class: 'sc' }, mid, j.placar_projetado.replace('x', ' × '));
+      const b = el('div', { class: 'bar', role: 'img', 'aria-label': `Mandante ${Math.round(j.p_mandante)}%, empate ${Math.round(j.p_empate)}%, visitante ${Math.round(j.p_visitante)}%` }, mid);
+      [['bm', j.p_mandante], ['be', j.p_empate], ['bv', j.p_visitante]].forEach(([c, p]) => el('i', { class: c, style: `width:${p}%` }, b, p >= 12 ? Math.round(p) + '%' : ''));
+      const v = el('div', { class: 'side r' + (j.resultado === 'Visitante' ? ' w' : '') }, row);
+      nome(v, j.visitante, true); chip(v, j.briga_visitante);
+      const cf = j.confronto;
+      if (cf) {
+        const h = el('div', { class: 'h2h' }, row);
+        if (cf.rivalidade !== 'nenhuma') el('span', { class: 'chip riv' }, h, cf.rivalidade === 'classico_local' ? 'Clássico' : 'Rivalidade');
+        el('span', {}, h, textoConfronto(j));
+      }
+    }
+  }
+
+  // ---- abas
+  let aba = 'proj';
+  try { aba = ['sim', 'ko'].includes(localStorage.getItem('ucl-aba')) ? localStorage.getItem('ucl-aba') : 'proj'; } catch (e) {}
+  function setAba(a) {
+    aba = a; try { localStorage.setItem('ucl-aba', a); } catch (e) {}
+    for (const k of ['proj', 'sim', 'ko']) { $('v-' + k).hidden = k !== a; $('tab-' + k).setAttribute('aria-selected', String(k === a)); }
+    render();
+  }
+  for (const k of ['proj', 'sim', 'ko']) $('tab-' + k).addEventListener('click', () => setAba(k));
+
+  // ---- simulador
+  const SKEY = 'ucl-sim:' + M.data_base + ':' + D.jogos.length;
+  const gid = (j) => j.rodada + '|' + j.mandante + '|' + j.visitante;
+  let sim = {};
+  try { sim = JSON.parse(localStorage.getItem(SKEY) || '{}') || {}; } catch (e) { sim = {}; }
+  const salvar = () => { try { localStorage.setItem(SKEY, JSON.stringify(sim)); } catch (e) {} };
+  const valido = (v) => v && Number.isInteger(v[0]) && Number.isInteger(v[1]) && v[0] >= 0 && v[1] >= 0;
+  const proj = (j) => j.placar_projetado.split('x').map(Number);
+  $('sim-fill-empty').onclick = () => { for (const j of D.jogos) if (!valido(sim[gid(j)])) sim[gid(j)] = proj(j); salvar(); simJogos(); simTabela(); };
+  // Sorteio: primeiro o resultado pelas chances do jogo, depois um placar compatível pelos gols esperados.
+  const poisR = (l) => { const L = Math.exp(-l); let k = 0, p = 1; do { k++; p *= Math.random(); } while (p > L && k < 12); return k - 1; };
+  function sorteia(j) {
+    const u = Math.random() * (j.p_mandante + j.p_empate + j.p_visitante);
+    const r = u < j.p_mandante ? 'm' : u < j.p_mandante + j.p_empate ? 'e' : 'v';
+    for (let t = 0; t < 500; t++) {
+      const g = [poisR(j.xg_mandante), poisR(j.xg_visitante)];
+      if ((r === 'm' && g[0] > g[1]) || (r === 'v' && g[0] < g[1]) || (r === 'e' && g[0] === g[1])) return g;
+    }
+    return r === 'm' ? [1, 0] : r === 'v' ? [0, 1] : [1, 1];
+  }
+  $('sim-fill-all').onclick = () => { for (const j of D.jogos) sim[gid(j)] = sorteia(j); salvar(); simJogos(); simTabela(); };
+  $('sim-clear').onclick = () => { sim = {}; salvar(); simJogos(); simTabela(); };
+
+  function calcSim() {
+    const m = {}; for (const r of baseTab) m[r.clube] = { ...r };
+    for (const j of D.jogos) {
+      const v = sim[gid(j)]; if (!valido(v)) continue;
+      const h = m[j.mandante], a = m[j.visitante], [gh, ga] = v;
+      h.J++; a.J++; h.GP += gh; h.GC += ga; a.GP += ga; a.GC += gh; a.GPF += ga;
+      if (gh > ga) { h.P += 3; h.V++; a.D++; } else if (gh < ga) { a.P += 3; a.V++; a.VF++; h.D++; } else { h.P++; a.P++; h.E++; a.E++; }
+    }
+    const arr = Object.values(m).map((r) => ({ ...r, SG: r.GP - r.GC }));
+    arr.sort((x, y) => y.P - x.P || y.SG - x.SG || y.GP - x.GP || y.GPF - x.GPF || y.V - x.V || y.VF - x.VF || x.clube.localeCompare(y.clube, 'pt-BR'));
+    arr.forEach((r, i) => { r.pos = i + 1; });
+    return arr;
+  }
+  function simTabela() {
+    const t = calcSim(); const bpos = Object.fromEntries(baseTab.map((r) => [r.clube, r.pos]));
+    const n = D.jogos.filter((j) => valido(sim[gid(j)])).length;
+    $('sim-count').textContent = `${n} de ${D.jogos.length} jogos preenchidos`;
+    const cb = $('sim-cards'); cb.replaceChildren();
+    const mk = (cls, lbl) => { const c = el('div', { class: 'card ' + cls }, cb); el('div', { class: 'lbl' }, c, lbl); return c; };
+    const cl = mk('gold', 'Líder'); const bl = el('div', { class: 'big' }, cl); nome(bl, t[0].clube); el('div', { class: 'small' }, cl, t[0].P + ' pontos');
+    lista(mk('blue', 'Top 8'), t.slice(0, 8).map((r) => r.clube));
+    lista(mk('red', 'Fora (25º–36º)'), t.slice(24).map((r) => r.clube));
+    const tb = $('tb-sim'); tb.replaceChildren();
+    for (const r of t) {
+      const tr = el('tr', { class: zona(r.pos) + (st.time === r.clube ? ' sel' : '') }, tb); const mov = bpos[r.clube] - r.pos;
+      el('td', { class: 'pos' }, tr, r.pos); cel(tr, r.clube); el('td', { class: 'strong' }, tr, r.P);
+      el('td', {}, tr, r.J); el('td', {}, tr, `${r.V}-${r.E}-${r.D}`); el('td', {}, tr, r.SG > 0 ? '+' + r.SG : r.SG);
+      el('td', { class: mov > 0 ? 'up' : mov < 0 ? 'down' : 'muted' }, tr, mov > 0 ? '▲' + mov : mov < 0 ? '▼' + (-mov) : '–');
+      tr.addEventListener('click', () => setTime(r.clube));
+    }
+  }
+  function simJogos() {
+    const box = $('sim-games'); box.replaceChildren();
+    const rf = st.rod;
+    const lista = D.jogos.filter((j) => (!rf || String(j.rodada) === rf) && (!st.time || j.mandante === st.time || j.visitante === st.time));
+    if (!lista.length) { el('p', { class: 'empty' }, box, 'Nenhum jogo restante para este filtro.'); return; }
+    let rodAtual = null;
+    for (const j of lista) {
+      if (j.rodada !== rodAtual) { rodAtual = j.rodada; el('h3', {}, box, `${j.rodada}ª rodada`); }
+      const id = gid(j), v = sim[id];
+      const card = el('div', { class: 'game' + (valido(v) ? ' done' : '') + (st.time && (j.mandante === st.time || j.visitante === st.time) ? ' me' : '') }, box);
+      const row = el('div', { class: 'row' }, card);
+      nome(el('span', {}, row), j.mandante);
+      const sc = el('div', { class: 'score' }, row);
+      const mkIn = (k, lbl) => { const i = el('input', { type: 'number', inputmode: 'numeric', min: '0', max: '20', id: 'g-' + k + '-' + id.replace(/[^a-zA-Z0-9]/g, '_'), 'aria-label': lbl }, sc); i.value = v && Number.isInteger(v[k]) ? v[k] : ''; return i; };
+      const ih = mkIn(0, 'Gols do ' + j.mandante); el('span', { class: 'sub' }, sc, '×'); const ia = mkIn(1, 'Gols do ' + j.visitante);
+      nome(el('span', {}, row), j.visitante, true);
+      const upd = () => {
+        const a = ih.value === '' ? null : Math.max(0, Math.min(20, parseInt(ih.value, 10))), b = ia.value === '' ? null : Math.max(0, Math.min(20, parseInt(ia.value, 10)));
+        if (a === null && b === null) delete sim[id]; else sim[id] = [a, b];
+        card.classList.toggle('done', valido(sim[id])); salvar(); simTabela();
+      };
+      ih.addEventListener('input', upd); ia.addEventListener('input', upd);
+      const q = el('div', { class: 'quick' }, card);
+      const pj = proj(j), pjRes = pj[0] > pj[1] ? 'm' : pj[0] < pj[1] ? 'v' : 'e';
+      const placarDe = (r) => r === pjRes ? pj : r === 'm' ? [1, 0] : r === 'v' ? [0, 1] : [1, 1];
+      const resAtual = () => { const v = sim[id]; return valido(v) ? (v[0] > v[1] ? 'm' : v[0] < v[1] ? 'v' : 'e') : null; };
+      const opts = [['m', j.mandante, j.p_mandante], ['e', 'Empate', j.p_empate], ['v', j.visitante, j.p_visitante]];
+      const bts = {};
+      const marca = () => { const r = resAtual(); for (const k in bts) bts[k].setAttribute('aria-pressed', String(k === r)); };
+      for (const [k, nome, p] of opts) {
+        const b = el('button', { type: 'button', class: 'opt', 'aria-pressed': 'false', title: 'Clique de novo para limpar o palpite' }, q);
+        const on = el('span', { class: 'on' }, b); if (k !== 'e') on.appendChild(selo(nome)); el('span', {}, on, nome); el('span', { class: 'pc' }, b, pct(p));
+        b.addEventListener('click', () => {
+          if (resAtual() === k) { ih.value = ''; ia.value = ''; } else { const [a, c] = placarDe(k); ih.value = a; ia.value = c; }
+          upd(); marca();
+        });
+        bts[k] = b;
+      }
+      ih.addEventListener('input', marca); ia.addEventListener('input', marca);
+      marca();
+      el('span', { class: 'hint' }, q, `Projeção: ${j.placar_projetado.replace('x', ' × ')}` + (j.confronto ? ' · ' + textoConfronto(j) : ''));
+    }
+  }
+
+
+  // ---- mata-mata
+  const FK = D.forca, MU = M.mu, CS = M.casa;
+  const pois = (l) => { const p = []; let v = Math.exp(-l); for (let k = 0; k <= 12; k++) { p.push(v); v = v * l / (k + 1); } return p; };
+  const conv = (a, b) => { const r = new Array(a.length + b.length - 1).fill(0); a.forEach((x, i) => b.forEach((y, j) => { r[i + j] += x * y; })); return r; };
+  const soft = (l) => l > 2.5 ? 2.5 + (l - 2.5) / 2 : l;
+  const lam = (x, y, c, f = 1) => soft(MU * c * FK[x][0] * FK[y][1]) * f;
+  function difDist(gx, gy) { let w = 0, e = 0, l = 0; gx.forEach((p, i) => gy.forEach((q, j) => { if (i > j) w += p * q; else if (i === j) e += p * q; else l += p * q; })); return [w, e, l]; }
+  function pAvanca(hi, lo) {             // hi decide em casa
+    const gh = conv(pois(lam(hi, lo, 1 / CS)), pois(lam(hi, lo, CS))), gl = conv(pois(lam(lo, hi, CS)), pois(lam(lo, hi, 1 / CS)));
+    const [w, e] = difDist(gh, gl); const [we, ee] = difDist(pois(lam(hi, lo, CS, 1 / 3)), pois(lam(lo, hi, 1 / CS, 1 / 3)));
+    return w + e * (we + ee * 0.5);
+  }
+  function pFinal(x, y) {
+    const [w, e] = difDist(pois(lam(x, y, 1)), pois(lam(y, x, 1))); const [we, ee] = difDist(pois(lam(x, y, 1, 1 / 3)), pois(lam(y, x, 1, 1 / 3)));
+    return w + e * (we + ee * 0.5);
+  }
+  const KKEY = 'ucl-ko:' + M.data_base;
+  let picks = {}; try { picks = JSON.parse(localStorage.getItem(KKEY) || '{}') || {}; } catch (e) {}
+  const salvaK = () => { try { localStorage.setItem(KKEY, JSON.stringify(picks)); } catch (e) {} };
+  let koModo = null;                       // 'proj' = completa vazios com o favorito; 'sorteio' = sorteia tudo
+  $('ko-clear').onclick = () => { picks = {}; salvaK(); koRender(); };
+  $('ko-fill-empty').onclick = () => { koModo = 'proj'; koRender(); };
+  $('ko-sorteia').onclick = () => { picks = {}; koModo = 'sorteio'; koRender(); };
+  function koRender() {
+    let base, aviso = '';
+    if (!D.jogos.length) base = D.tabela.map((r) => r.clube);
+    else {
+      const n = D.jogos.filter((j) => valido(sim[gid(j)])).length;
+      base = calcSim().map((r) => r.clube);
+      aviso = n < D.jogos.length ? `Base: sua tabela do simulador, com ${n} de ${D.jogos.length} jogos preenchidos (os vazios ficam de fora). Preencha ou sorteie na aba Simulador.` : 'Base: sua tabela do simulador, com todos os jogos preenchidos.';
+    }
+    $('ko-aviso').textContent = aviso;
+    const pos = Object.fromEntries(base.map((c, i) => [c, i + 1]));
+    const box = $('bracket'); box.replaceChildren();
+    const col = (titulo) => { const c = el('div', { class: 'bcol' }, box); el('h3', {}, c, titulo); return c; };
+    function tie(colEl, id, a, b, final) {
+      const card = el('div', { class: 'tie' }, colEl);
+      if (!a || !b) {
+        for (const tm of (a ? [a, null] : b ? [b, null] : [null, null])) {
+          const bt = el('button', { type: 'button', disabled: 'true', style: 'cursor:default' }, card);
+          const nmw = el('span', {}, bt);
+          if (tm) { el('span', { class: 'sd' }, nmw, pos[tm] + 'º '); nome(nmw, tm); } else el('span', { class: 'sd' }, nmw, 'A definir');
+          el('span', { class: 'pp' }, bt, '');
+        }
+        return null;
+      }
+      const [hi, lo] = final ? [a, b] : (pos[a] < pos[b] ? [a, b] : [b, a]);
+      const ph = final ? pFinal(hi, lo) : pAvanca(hi, lo);
+      let pk = picks[id];
+      if (pk !== hi && pk !== lo) {
+        pk = koModo === 'proj' ? (ph >= 0.5 ? hi : lo) : koModo === 'sorteio' ? (Math.random() < ph ? hi : lo) : null;
+        if (pk) picks[id] = pk; else delete picks[id];
+      }
+      for (const [tm, p] of [[hi, ph], [lo, 1 - ph]]) {
+        const bt = el('button', { type: 'button', class: pk === tm ? 'win pick' : '', title: 'Clique para escolher quem avança' }, card);
+        const nmw = el('span', {}, bt); el('span', { class: 'sd' }, nmw, pos[tm] + 'º '); nome(nmw, tm);
+        el('span', { class: 'pp' }, bt, Math.round(p * 100) + '%');
+        bt.addEventListener('click', () => { if (picks[id] === tm) delete picks[id]; else picks[id] = tm; salvaK(); koRender(); });
+        if (st.time === tm) bt.style.background = 'var(--sel)';
+      }
+      return pk || null;
+    }
+    const P = (k) => base[k - 1];
+    const c1 = col('Playoff'); const po = {};
+    for (let s = 9; s <= 16; s++) po[s] = tie(c1, 'po' + s, P(s), P(33 - s));
+    const c2 = col('Oitavas'); const r16 = {};
+    [16, 15, 14, 13, 12, 11, 10, 9].forEach((s, i) => { r16[i + 1] = tie(c2, 'r16-' + (i + 1), P(i + 1), po[s]); });
+    const c3 = col('Quartas');
+    const qf = [tie(c3, 'qf1', r16[1], r16[8]), tie(c3, 'qf2', r16[4], r16[5]), tie(c3, 'qf3', r16[2], r16[7]), tie(c3, 'qf4', r16[3], r16[6])];
+    const c4 = col('Semifinais');
+    const sf = [tie(c4, 'sf1', qf[0], qf[1]), tie(c4, 'sf2', qf[2], qf[3])];
+    const c5 = col('Final');
+    const camp = tie(c5, 'final', sf[0], sf[1], true);
+    if (koModo) { koModo = null; salvaK(); }
+    const cc = el('div', { class: 'campeao' }, c5); el('div', { class: 'lbl' }, cc, 'Campeão nesta chave');
+    if (camp) nome(el('div', { class: 'big' }, cc), camp); else el('div', { class: 'small' }, cc, 'A definir');
+    // cartões e tabela de chances
+    const kc = $('ko-cards'); kc.replaceChildren();
+    const fav = D.tabela.slice().sort((a, b) => b.ko_campeao - a.ko_campeao);
+    const card = (cls, lbl) => { const c = el('div', { class: 'card ' + cls }, kc); el('div', { class: 'lbl' }, c, lbl); return c; };
+    if (!st.time) {
+      const c = card('gold', 'Favorito ao título'); nome(el('div', { class: 'big' }, c), fav[0].clube); el('div', { class: 'small' }, c, `${pct(fav[0].ko_campeao)} de chance`);
+      lista(card('', 'Próximos favoritos'), fav.slice(1, 6).map((r) => r.clube));
+    } else {
+      const r = final[st.time];
+      for (const [l, k] of [['Chance de chegar às oitavas', 'ko_oitavas'], ['Chance de quartas', 'ko_quartas'], ['Chance de semifinal', 'ko_semi'], ['Chance de final', 'ko_final'], ['Chance de título', 'ko_campeao']]) {
+        const c = card(k === 'ko_campeao' ? 'gold' : '', l); el('div', { class: 'big' }, c, pct(r[k]));
+      }
+    }
+    const tb = $('tb-ko'); tb.replaceChildren();
+    for (const r of fav) {
+      if (r.ko_oitavas < 0.05 && st.time !== r.clube) continue;
+      const tr = el('tr', { class: st.time === r.clube ? 'sel' : '' }, tb); cel(tr, r.clube);
+      ['prob_top8', 'ko_oitavas', 'ko_quartas', 'ko_semi', 'ko_final', 'ko_campeao'].forEach((k) => el('td', { class: k === 'ko_campeao' ? 'strong' : '' }, tr, pct(r[k])));
+      tr.addEventListener('click', () => setTime(r.clube));
+    }
+  }
+
+  function render() {
+    $('f-time').value = st.time; $('f-rod').value = st.rod;
+    $('f-state').textContent = (st.time || 'Todos os times') + ' · ' + (st.rod ? st.rod + 'ª rodada' : 'todas as rodadas');
+    if (aba === 'proj') { cards(); tabelaPrincipal(); jogos(); }
+    else if (aba === 'sim') { simJogos(); simTabela(); }
+    else koRender();
+  }
+  setAba(aba);
+  let rt, lastW = 0; new ResizeObserver((ents) => { const w = Math.round(ents[0].contentRect.width); if (w === lastW) return; lastW = w; clearTimeout(rt); rt = setTimeout(() => {}, 120); }).observe(document.querySelector('.wrap'));
+})();
+</script>
+
+</body></html>
