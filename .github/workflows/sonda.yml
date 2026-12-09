@@ -10,23 +10,21 @@ jobs:
           import json, urllib.request
           B = "https://site.api.espn.com/apis/site/v2/sports"
           C = "https://sports.core.api.espn.com/v2/sports"
-          urls = {
-            "nfl_s13": B + "/football/nfl/scoreboard?seasontype=2&week=13&dates=2026",
-            "nfl_s14": B + "/football/nfl/scoreboard?seasontype=2&week=14&dates=2026",
-            "nfl_s15": B + "/football/nfl/scoreboard?seasontype=2&week=15&dates=2026",
-            "ucl_0120": B + "/soccer/uefa.champions/scoreboard?dates=20270120",
-            "ucl_0121": B + "/soccer/uefa.champions/scoreboard?dates=20270121",
-            "ucl_0127": B + "/soccer/uefa.champions/scoreboard?dates=20270127",
-            "ucl_0128": B + "/soccer/uefa.champions/scoreboard?dates=20270128",
-          }
-          try:
-              d = json.load(urllib.request.urlopen(B + "/soccer/uefa.champions/scoreboard?dates=20261209", timeout=60))
-              e = d["events"][3]; c = e["competitions"][0]
-              print("EVLINKS", e["id"], c["id"])
-              o = json.load(urllib.request.urlopen(f"{C}/soccer/leagues/uefa.champions/events/{e['id']}/competitions/{c['id']}/odds", timeout=60))
-              print("CORE_UCL", json.dumps(o, ensure_ascii=False)[:2500])
-          except Exception as ex:
-              print("CORE_UCL ERRO", ex)
+          urls = {}
+          for dia in ("20261209", "20270120", "20270127"):
+              d = json.load(urllib.request.urlopen(B + "/soccer/uefa.champions/scoreboard?dates=" + dia, timeout=60))
+              for e in d["events"][:2]:
+                  c = e["competitions"][0]
+                  try:
+                      o = json.load(urllib.request.urlopen(f"{C}/soccer/leagues/uefa.champions/events/{e['id']}/competitions/{c['id']}/odds", timeout=60))
+                  except Exception as ex:
+                      print("CORE", dia, e["name"], "ERRO", ex); continue
+                  print("CORE", dia, e["name"], "itens", o.get("count"))
+                  for it in o.get("items", []):
+                      print("  ITEM", it.get("provider", {}).get("name"), "| chaves:", sorted(it.keys()))
+                      for k in ("homeTeamOdds", "awayTeamOdds", "drawOdds"):
+                          v = it.get(k) or {}
+                          print("   ", k, "moneyLine=", v.get("moneyLine"), "| current=", json.dumps((v.get("current") or {}).get("moneyLine"))[:200])
           for k, u in urls.items():
               try:
                   d = json.load(urllib.request.urlopen(u, timeout=60))
