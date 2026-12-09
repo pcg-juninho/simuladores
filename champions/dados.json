@@ -1,8 +1,8 @@
 {
  "competicao": "UEFA Champions League 2026-27 — fase de liga",
- "data_base": "25/11/2026",
- "rodada_base": "5ª rodada",
- "nota_base": "90 jogos: rodadas 1–5 completas, conferidas em 26/11/2026; a 6ª rodada é em 08 e 09/12/2026",
+ "data_base": "08/12/2026",
+ "rodada_base": "5ª rodada + 9 jogos da 6ª",
+ "nota_base": "99 jogos: rodadas 1–5 completas e 9 dos 18 jogos da 6ª rodada (08/12), conferidos em 09/12/2026 na uefa.com e CBS Sports; os outros 9 jogos da 6ª rodada são em 09/12/2026",
  "fonte": "uefa.com (resultados jogo a jogo), 365Scores (tabela); resultados de 25/11 conferidos em Sporting Tribune, 365Scores e Blueprint",
  "classificacao": {
   "Real Madrid": {
@@ -17,14 +17,14 @@
    "VF": 2
   },
   "Paris Saint-Germain": {
-   "J": 5,
+   "J": 6,
    "V": 4,
-   "E": 1,
+   "E": 2,
    "D": 0,
-   "GP": 22,
-   "GC": 7,
-   "P": 13,
-   "GPF": 10,
+   "GP": 23,
+   "GC": 8,
+   "P": 14,
+   "GPF": 11,
    "VF": 2
   },
   "Como": {
@@ -61,14 +61,14 @@
    "VF": 2
   },
   "Manchester City": {
-   "J": 5,
+   "J": 6,
    "V": 3,
    "E": 1,
-   "D": 1,
-   "GP": 14,
-   "GC": 9,
+   "D": 2,
+   "GP": 15,
+   "GC": 11,
    "P": 10,
-   "GPF": 5,
+   "GPF": 6,
    "VF": 2
   },
   "Borussia Dortmund": {
@@ -83,24 +83,24 @@
    "VF": 1
   },
   "Barcelona": {
-   "J": 5,
-   "V": 4,
+   "J": 6,
+   "V": 5,
    "E": 0,
    "D": 1,
-   "GP": 18,
-   "GC": 7,
-   "P": 12,
+   "GP": 20,
+   "GC": 8,
+   "P": 15,
    "GPF": 10,
    "VF": 2
   },
   "Aston Villa": {
-   "J": 5,
+   "J": 6,
    "V": 3,
-   "E": 0,
+   "E": 1,
    "D": 2,
-   "GP": 12,
-   "GC": 7,
-   "P": 9,
+   "GP": 13,
+   "GC": 8,
+   "P": 10,
    "GPF": 3,
    "VF": 1
   },
@@ -116,45 +116,45 @@
    "VF": 2
   },
   "Club Brugge": {
-   "J": 5,
+   "J": 6,
    "V": 3,
    "E": 0,
-   "D": 2,
-   "GP": 11,
-   "GC": 10,
+   "D": 3,
+   "GP": 12,
+   "GC": 12,
    "P": 9,
-   "GPF": 6,
+   "GPF": 7,
    "VF": 2
   },
   "Sporting CP": {
-   "J": 5,
+   "J": 6,
    "V": 3,
-   "E": 1,
+   "E": 2,
    "D": 1,
    "GP": 10,
    "GC": 6,
-   "P": 10,
+   "P": 11,
    "GPF": 3,
    "VF": 2
   },
   "Galatasaray": {
-   "J": 5,
+   "J": 6,
    "V": 3,
-   "E": 0,
+   "E": 1,
    "D": 2,
-   "GP": 9,
-   "GC": 9,
-   "P": 9,
-   "GPF": 5,
+   "GP": 12,
+   "GC": 12,
+   "P": 10,
+   "GPF": 8,
    "VF": 1
   },
   "Bayern Munich": {
-   "J": 5,
+   "J": 6,
    "V": 2,
    "E": 2,
-   "D": 1,
-   "GP": 13,
-   "GC": 7,
+   "D": 2,
+   "GP": 16,
+   "GC": 12,
    "P": 8,
    "GPF": 6,
    "VF": 1
@@ -204,13 +204,13 @@
    "VF": 1
   },
   "Manchester United": {
-   "J": 5,
+   "J": 6,
    "V": 2,
-   "E": 1,
+   "E": 2,
    "D": 2,
-   "GP": 10,
-   "GC": 10,
-   "P": 7,
+   "GP": 11,
+   "GC": 11,
+   "P": 8,
    "GPF": 3,
    "VF": 0
   },
@@ -226,14 +226,14 @@
    "VF": 1
   },
   "RB Leipzig": {
-   "J": 5,
+   "J": 6,
    "V": 2,
-   "E": 0,
+   "E": 1,
    "D": 3,
-   "GP": 8,
-   "GC": 12,
-   "P": 6,
-   "GPF": 2,
+   "GP": 9,
+   "GC": 13,
+   "P": 7,
+   "GPF": 3,
    "VF": 0
   },
   "Fenerbahce": {
@@ -248,13 +248,13 @@
    "VF": 1
   },
   "Roma": {
-   "J": 5,
+   "J": 6,
    "V": 1,
-   "E": 2,
+   "E": 3,
    "D": 2,
    "GP": 12,
    "GC": 10,
-   "P": 5,
+   "P": 6,
    "GPF": 5,
    "VF": 0
   },
@@ -270,13 +270,13 @@
    "VF": 0
   },
   "Viking": {
-   "J": 5,
-   "V": 1,
+   "J": 6,
+   "V": 2,
    "E": 1,
    "D": 3,
-   "GP": 9,
-   "GC": 12,
-   "P": 4,
+   "GP": 12,
+   "GC": 14,
+   "P": 7,
    "GPF": 2,
    "VF": 0
   },
@@ -292,13 +292,13 @@
    "VF": 0
   },
   "Napoli": {
-   "J": 5,
-   "V": 1,
+   "J": 6,
+   "V": 2,
    "E": 1,
    "D": 3,
-   "GP": 8,
-   "GC": 13,
-   "P": 4,
+   "GP": 10,
+   "GC": 14,
+   "P": 7,
    "GPF": 4,
    "VF": 0
   },
@@ -314,47 +314,47 @@
    "VF": 1
   },
   "Villarreal": {
-   "J": 5,
-   "V": 2,
+   "J": 6,
+   "V": 3,
    "E": 0,
    "D": 3,
-   "GP": 9,
-   "GC": 14,
-   "P": 6,
+   "GP": 13,
+   "GC": 16,
+   "P": 9,
    "GPF": 6,
    "VF": 1
   },
   "Sabah": {
-   "J": 5,
+   "J": 6,
    "V": 1,
    "E": 0,
-   "D": 4,
-   "GP": 5,
-   "GC": 14,
+   "D": 5,
+   "GP": 7,
+   "GC": 18,
    "P": 3,
-   "GPF": 1,
+   "GPF": 3,
    "VF": 0
   },
   "AEK Athens": {
-   "J": 5,
+   "J": 6,
    "V": 1,
-   "E": 0,
+   "E": 1,
    "D": 4,
-   "GP": 5,
-   "GC": 12,
-   "P": 3,
+   "GP": 8,
+   "GC": 15,
+   "P": 4,
    "GPF": 2,
    "VF": 0
   },
   "Feyenoord": {
-   "J": 5,
+   "J": 6,
    "V": 1,
    "E": 0,
-   "D": 4,
-   "GP": 4,
-   "GC": 12,
+   "D": 5,
+   "GP": 6,
+   "GC": 15,
    "P": 3,
-   "GPF": 1,
+   "GPF": 3,
    "VF": 0
   },
   "Lens": {
@@ -369,15 +369,15 @@
    "VF": 1
   },
   "Slavia Prague": {
-   "J": 5,
-   "V": 0,
+   "J": 6,
+   "V": 1,
    "E": 1,
    "D": 4,
-   "GP": 5,
-   "GC": 10,
-   "P": 1,
-   "GPF": 2,
-   "VF": 0
+   "GP": 10,
+   "GC": 13,
+   "P": 4,
+   "GPF": 7,
+   "VF": 1
   },
   "Lille": {
    "J": 5,
@@ -1122,6 +1122,78 @@
    "visitante": "Villarreal",
    "gm": 0,
    "gv": 1
+  },
+  {
+   "rodada": 6,
+   "data": "08/12/2026",
+   "mandante": "Viking",
+   "visitante": "Feyenoord",
+   "gm": 3,
+   "gv": 2
+  },
+  {
+   "rodada": 6,
+   "data": "08/12/2026",
+   "mandante": "Villarreal",
+   "visitante": "Sabah",
+   "gm": 4,
+   "gv": 2
+  },
+  {
+   "rodada": 6,
+   "data": "08/12/2026",
+   "mandante": "AEK Athens",
+   "visitante": "Galatasaray",
+   "gm": 3,
+   "gv": 3
+  },
+  {
+   "rodada": 6,
+   "data": "08/12/2026",
+   "mandante": "Roma",
+   "visitante": "Sporting CP",
+   "gm": 0,
+   "gv": 0
+  },
+  {
+   "rodada": 6,
+   "data": "08/12/2026",
+   "mandante": "Aston Villa",
+   "visitante": "Paris Saint-Germain",
+   "gm": 1,
+   "gv": 1
+  },
+  {
+   "rodada": 6,
+   "data": "08/12/2026",
+   "mandante": "Barcelona",
+   "visitante": "Manchester City",
+   "gm": 2,
+   "gv": 1
+  },
+  {
+   "rodada": 6,
+   "data": "08/12/2026",
+   "mandante": "Bayern Munich",
+   "visitante": "Slavia Prague",
+   "gm": 3,
+   "gv": 5
+  },
+  {
+   "rodada": 6,
+   "data": "08/12/2026",
+   "mandante": "Manchester United",
+   "visitante": "RB Leipzig",
+   "gm": 1,
+   "gv": 1
+  },
+  {
+   "rodada": 6,
+   "data": "08/12/2026",
+   "mandante": "Napoli",
+   "visitante": "Club Brugge",
+   "gm": 2,
+   "gv": 1
   }
  ],
  "pote": {
@@ -1201,60 +1273,6 @@
   "Sabah": "AZE"
  },
  "jogos_restantes": [
-  {
-   "rodada": 6,
-   "data": "08/12/2026",
-   "mandante": "AEK Athens",
-   "visitante": "Galatasaray"
-  },
-  {
-   "rodada": 6,
-   "data": "08/12/2026",
-   "mandante": "Aston Villa",
-   "visitante": "Paris Saint-Germain"
-  },
-  {
-   "rodada": 6,
-   "data": "08/12/2026",
-   "mandante": "Barcelona",
-   "visitante": "Manchester City"
-  },
-  {
-   "rodada": 6,
-   "data": "08/12/2026",
-   "mandante": "Bayern Munich",
-   "visitante": "Slavia Prague"
-  },
-  {
-   "rodada": 6,
-   "data": "08/12/2026",
-   "mandante": "Manchester United",
-   "visitante": "RB Leipzig"
-  },
-  {
-   "rodada": 6,
-   "data": "08/12/2026",
-   "mandante": "Napoli",
-   "visitante": "Club Brugge"
-  },
-  {
-   "rodada": 6,
-   "data": "08/12/2026",
-   "mandante": "Roma",
-   "visitante": "Sporting CP"
-  },
-  {
-   "rodada": 6,
-   "data": "08/12/2026",
-   "mandante": "Villarreal",
-   "visitante": "Sabah"
-  },
-  {
-   "rodada": 6,
-   "data": "08/12/2026",
-   "mandante": "Viking",
-   "visitante": "Feyenoord"
-  },
   {
    "rodada": 6,
    "data": "09/12/2026",
@@ -3335,8 +3353,8 @@
    "p_visitante": 52.7,
    "gravado_em": "26/11/2026",
    "modelo": "v6 (23/11/2026)",
-   "gm": null,
-   "gv": null
+   "gm": 3,
+   "gv": 3
   },
   {
    "rodada": 6,
@@ -3348,8 +3366,8 @@
    "p_visitante": 48.5,
    "gravado_em": "26/11/2026",
    "modelo": "v6 (23/11/2026)",
-   "gm": null,
-   "gv": null
+   "gm": 1,
+   "gv": 1
   },
   {
    "rodada": 6,
@@ -3361,8 +3379,8 @@
    "p_visitante": 23.2,
    "gravado_em": "26/11/2026",
    "modelo": "v6 (23/11/2026)",
-   "gm": null,
-   "gv": null
+   "gm": 2,
+   "gv": 1
   },
   {
    "rodada": 6,
@@ -3374,8 +3392,8 @@
    "p_visitante": 6.5,
    "gravado_em": "26/11/2026",
    "modelo": "v6 (23/11/2026)",
-   "gm": null,
-   "gv": null
+   "gm": 3,
+   "gv": 5
   },
   {
    "rodada": 6,
@@ -3387,8 +3405,8 @@
    "p_visitante": 17.2,
    "gravado_em": "26/11/2026",
    "modelo": "v6 (23/11/2026)",
-   "gm": null,
-   "gv": null
+   "gm": 1,
+   "gv": 1
   },
   {
    "rodada": 6,
@@ -3400,8 +3418,8 @@
    "p_visitante": 39.1,
    "gravado_em": "26/11/2026",
    "modelo": "v6 (23/11/2026)",
-   "gm": null,
-   "gv": null
+   "gm": 2,
+   "gv": 1
   },
   {
    "rodada": 6,
@@ -3413,8 +3431,8 @@
    "p_visitante": 30.4,
    "gravado_em": "26/11/2026",
    "modelo": "v6 (23/11/2026)",
-   "gm": null,
-   "gv": null
+   "gm": 0,
+   "gv": 0
   },
   {
    "rodada": 6,
@@ -3426,8 +3444,8 @@
    "p_visitante": 14.0,
    "gravado_em": "26/11/2026",
    "modelo": "v6 (23/11/2026)",
-   "gm": null,
-   "gv": null
+   "gm": 4,
+   "gv": 2
   },
   {
    "rodada": 6,
@@ -3439,8 +3457,8 @@
    "p_visitante": 27.5,
    "gravado_em": "26/11/2026",
    "modelo": "v6 (23/11/2026)",
-   "gm": null,
-   "gv": null
+   "gm": 3,
+   "gv": 2
   },
   {
    "rodada": 6,
