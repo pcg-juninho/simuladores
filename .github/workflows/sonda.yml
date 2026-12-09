@@ -1,0 +1,20 @@
+name: Sonda temporaria
+on: workflow_dispatch
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar amostras
+        run: |
+          mkdir s && cd s
+          B=https://site.api.espn.com/apis/site/v2/sports
+          curl -s "$B/football/nfl/scoreboard?dates=20261206-20261208" -o nfl_passada.json
+          curl -s "$B/football/nfl/scoreboard?dates=20261210-20261215" -o nfl_proxima.json
+          curl -s "$B/soccer/uefa.champions/scoreboard?dates=20261209" -o ucl_hoje.json
+          curl -s "$B/soccer/uefa.champions/scoreboard?dates=20261208" -o ucl_ontem.json
+          curl -s "$B/soccer/uefa.champions/scoreboard?dates=20270115-20270131" -o ucl_jan.json
+          ls -la
+      - uses: actions/upload-artifact@v4
+        with:
+          name: amostras
+          path: s/
