@@ -1,0 +1,15 @@
+name: Sonda temporaria
+on: workflow_dispatch
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Placares da ESPN de 09/12
+        shell: python
+        run: |
+          import json, urllib.request
+          u = "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20261209"
+          d = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=60))
+          for e in d["events"]:
+              c = {t["homeAway"]: t for t in e["competitions"][0]["competitors"]}
+              print("PLACAR", c["home"]["team"]["displayName"], c["home"]["score"], "x", c["away"]["score"], c["away"]["team"]["displayName"], e["status"]["type"]["name"])
