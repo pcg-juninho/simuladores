@@ -575,6 +575,11 @@ details.method[open] summary { margin-bottom:6px }
 .campeao { border:2px solid var(--gold); border-radius:10px; padding:10px; display:grid; gap:6px; justify-items:start }
 @media (prefers-reduced-motion: no-preference) { .chart rect, .chart path { transition:opacity .2s } }
 
+/* selos dentro de botões: padrão antigo (pedido de 09/12/2026) */
+button .badge { width:26px; height:26px; --ring:0px; background:var(--pat0); color:var(--tx0); padding-top:var(--pt,0px);
+  font:800 8.5px/1 var(--body); letter-spacing:.02em; border:1px solid rgba(0,0,0,.3); box-shadow:0 0 0 1px var(--line);
+  text-shadow:0 0 2px var(--sh),0 0 2px var(--sh),0 0 3px var(--sh) }
+.quick .opt .on .badge { width:18px; height:18px; font-size:6.5px; box-shadow:none }
 /* celular (ajuste de 09/12/2026) */
 @media (max-width:600px) {
   .filters { position:static; padding-block:6px; gap:6px }
@@ -777,7 +782,7 @@ details.method[open] summary { margin-bottom:6px }
     const b = SELO[c] || [c.slice(0, 3).toUpperCase(), '#888', '#fff', '#333'];
     const m = MIOLO[c] || [b[3], b[2]];
     const s = [b[0], ANEL[c] || b[1], m[1], m[0]];
-    return el('span', { class: 'badge', 'aria-hidden': 'true', title: c, style: `--pat:${s[1]};--tx:${s[2]};--in:${s[3]}` }, null, s[0]);
+    return el('span', { class: 'badge', 'aria-hidden': 'true', title: c, style: `--pat:${s[1]};--tx:${s[2]};--in:${s[3]};--pat0:${b[1]};--tx0:${b[2]};--sh:${b[3]};--pt:${b[4] ? '7px' : '0px'}` }, null, s[0]);
   }
   function nome(parent, c, direita) {
     const w = el('span', { class: 'cl' }, parent);

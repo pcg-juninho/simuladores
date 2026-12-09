@@ -488,6 +488,11 @@ details.method[open] summary { margin-bottom:6px }
 .chip.hist { color:var(--gold); border-color:var(--gold) }
 .sbwrap { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:12px; align-items:start }
 
+/* selos dentro de botões: padrão antigo (pedido de 09/12/2026) */
+button .badge { width:26px; height:26px; --ring:0px; background:var(--pat0); color:var(--tx0); padding-top:var(--pt,0px);
+  font:800 8.5px/1 var(--body); letter-spacing:.02em; border:1px solid rgba(0,0,0,.3); box-shadow:0 0 0 1px var(--line);
+  text-shadow:0 0 2px var(--sh),0 0 2px var(--sh),0 0 3px var(--sh) }
+.quick .opt .on .badge { width:18px; height:18px; font-size:6.5px; box-shadow:none }
 /* celular (ajuste de 09/12/2026) */
 @media (max-width:600px) {
   .filters { position:static; padding-block:6px; gap:6px }
@@ -621,7 +626,7 @@ details.method[open] summary { margin-bottom:6px }
   }
   function selo(c) {
     const s = SELO[c] || [c.slice(0, 3).toUpperCase(), '#888', '#fff', '#333'];
-    return el('span', { class: 'badge', 'aria-hidden': 'true', title: c, style: `--pat:${s[1]};--tx:${s[2]};--in:${s[3]}` }, null, s[0]);
+    return el('span', { class: 'badge', 'aria-hidden': 'true', title: c, style: `--pat:${s[1]};--tx:${s[2]};--in:${s[3]};--pat0:${s[4] || s[1]};--tx0:${s[2]};--sh:${s[3]}` }, null, s[0]);
   }
   function nome(parent, c, direita) {
     const w = el('span', { class: 'cl' }, parent);
@@ -635,7 +640,7 @@ details.method[open] summary { margin-bottom:6px }
 
 
   // selo: miolo na cor principal com a sigla, anel na cor secundária (não é o logo oficial)
-  const C = (sig, a, b, txt) => [sig, b, txt || '#fff', a];
+  const C = (sig, a, b, txt) => [sig, b, txt || '#fff', a, `linear-gradient(180deg,${a} 0 62%,${b} 62%)`];
   const SELO = {
     'Arizona Cardinals': C('ARI', '#97233F', '#000'), 'Atlanta Falcons': C('ATL', '#A71930', '#000'), 'Baltimore Ravens': C('BAL', '#241773', '#9E7C0C'),
     'Buffalo Bills': C('BUF', '#00338D', '#C60C30'), 'Carolina Panthers': C('CAR', '#0085CA', '#101820'), 'Chicago Bears': C('CHI', '#0B162A', '#C83803'),
