@@ -25,7 +25,9 @@ Os resultados são estimativas, não previsões.
 
 Site: https://pcg-juninho.github.io/simuladores/
 
-Atualização automática:
+Atualização automática (GitHub Actions, sem depender do Claude):
 
-- **Champions** (desde 09/12/2026): o GitHub Actions (`.github/workflows/atualiza-champions.yml`) roda todo dia às 00h05 e às 08h05 de Brasília. O script `scripts/atualiza_champions.py` busca os resultados na API do football-data.org (chave no segredo `FOOTBALL_DATA_TOKEN`), atualiza o `dados.json`, roda a simulação e publica. Para rodar na hora: aba **Actions → Atualiza simulador da Champions → Run workflow**. Se a API usar um nome de time diferente, acrescente em `scripts/apelidos_champions.json`.
-- **NFL**: atualizada pela tarefa agendada do Claude junto com a página no Claude.
+- **Champions** (desde 09/12/2026): `.github/workflows/atualiza-champions.yml` roda todo dia às 00h05 e às 08h05 de Brasília. O script `scripts/atualiza_champions.py` busca os resultados na API do football-data.org (chave no segredo `FOOTBALL_DATA_TOKEN`) e as cotações 1X2 dos jogos dos próximos 7 dias (DraftKings, via placar público da ESPN), atualiza o `dados.json`, roda a simulação e publica. Modelo v7: nos jogos com cotação, o gol esperado é 50% modelo + 50% mercado. Se a fonte usar um nome de time diferente, acrescente em `scripts/apelidos_champions.json`.
+- **NFL** (desde 09/12/2026): `.github/workflows/atualiza-nfl.yml` roda todo dia às 08h20 e às 14h20 de Brasília. O script `scripts/atualiza_nfl.py` busca placares e linhas de aposta (spread da DraftKings) no placar público da ESPN, atualiza o `dados.json` (campanha, divisão, conferência, sequência, histórico de previsões), roda a simulação e publica. Nos jogos com linha, a margem esperada é 50% modelo + 50% linha.
+
+Para rodar na hora: aba **Actions**, escolha o simulador e clique em **Run workflow**. Se uma execução falhar, o GitHub avisa por e-mail.

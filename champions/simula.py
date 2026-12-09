@@ -48,6 +48,10 @@ MODELO
   saldo de gols; gols marcados; gols marcados fora de casa; vitórias; vitórias fora de casa (persistindo, sorteio
   no modelo). Gols e vitórias fora são acumulados em cada sorteio e no Simulador da página. Top 8 vai às oitavas,
   9º–24º aos playoffs, 25º–36º eliminados.
+- Mercado (v7, 09/12/2026): nos jogos com cotação publicada (1X2 da DraftKings, via ESPN), as cotações viram
+  probabilidades (normalizadas para somar 100%) e o modelo acha os gols esperados de Poisson que reproduzem essas
+  chances; o gol esperado usado é 50% modelo + 50% mercado. Fica em "linhas_mercado" no dados.json (opcional);
+  jogos sem cotação usam só o modelo. Não vale no mata-mata simulado.
 - Calibração (v6): as probabilidades (mandante/empate/visitante) dos jogos da próxima rodada são gravadas em
   "historico_previsoes" antes dos jogos; com resultados, Brier médio = média de Σ(p − resultado)² nas 3 saídas
   (chutar 1/3 para tudo dá 0,667), mostrado em "Como a simulação funciona".
@@ -60,7 +64,7 @@ POTE = {1: 0.30, 2: 0.10, 3: -0.05, 4: -0.22}
 LIGA = {"ENG": .12, "ESP": .08, "GER": .05, "ITA": .05, "FRA": 0, "POR": -.02, "NED": -.04, "BEL": -.06, "TUR": -.07,
         "UKR": -.08, "NOR": -.10, "CZE": -.10, "GRE": -.10, "AUT": -.12, "SVK": -.18, "AZE": -.18}
 CASA = 1.12; MU_REF = 1.45; K_FASE = 6; LAMBDA_SOFT = 2.5; SEED = 2026
-MOT_ALTO = (1.06, 0.94); MOT_ELIM = (0.95, 1.05); H2H_MAX = 0.05; VERSAO = "v6 (23/11/2026)"
+MOT_ALTO = (1.06, 0.94); MOT_ELIM = (0.95, 1.05); H2H_MAX = 0.05; VERSAO = "v7 (09/12/2026)"; PESO_MERCADO = 0.5
 FAIXAS = {"top8": 8, "top24": 24}
 
 
@@ -109,6 +113,18 @@ def ajusta_confronto(lh, la, e, r):
     lh = lh0 * np.clip(lh / lh0, 1 - H2H_MAX, 1 + H2H_MAX); la = la0 * np.clip(la / la0, 1 - H2H_MAX, 1 + H2H_MAX)
     return lh, la
 
+
+
+def poisson_do_mercado(ph, pe, pa):
+    """Gols esperados (mandante, visitante) de Poisson independentes que reproduzem as chances 1X2 do mercado."""
+    g = np.arange(0.10, 4.01, 0.02); k = np.arange(11)
+    lg = np.array([np.exp(-l) * l ** k / np.cumprod(np.r_[1, k[1:]]) for l in g])      # P(gols = k) para cada λ
+    J = lg[:, None, :, None] * lg[None, :, None, :]                                       # (λh, λa, gh, ga)
+    gh, ga = np.meshgrid(k, k, indexing="ij")
+    PH = (J * (gh > ga)).sum((2, 3)); PE = (J * (gh == ga)).sum((2, 3)); PA = (J * (gh < ga)).sum((2, 3))
+    err = (PH - ph) ** 2 + (PE - pe) ** 2 + (PA - pa) ** 2
+    i, j = np.unravel_index(np.argmin(err), err.shape)
+    return float(g[i]), float(g[j])
 
 
 def suave(l):
@@ -188,6 +204,21 @@ def main():
 
     conf = {(c["mandante"], c["visitante"]): c for c in d.get("confrontos", [])}
     cf = [confronto(conf.get((j["mandante"], j["visitante"]))) for j in jr]
+    LM = d.get("linhas_mercado") or {}
+    lmk = {(x["mandante"], x["visitante"]): x for x in LM.get("jogos", [])}
+    mk = []
+    for j in jr:
+        x = lmk.get((j["mandante"], j["visitante"]))
+        if x:
+            lhm, lam = poisson_do_mercado(x["p_mandante"] / 100, x["p_empate"] / 100, x["p_visitante"] / 100)
+            mk.append(dict(lh=lhm, la=lam, p_mandante=x["p_mandante"], p_empate=x["p_empate"], p_visitante=x["p_visitante"],
+                           fonte=x.get("fonte", LM.get("fonte", ""))))
+        else:
+            mk.append(None)
+    def mercado(gi, lh, la):
+        m_ = mk[gi]
+        if not m_: return lh, la
+        return (1 - PESO_MERCADO) * lh + PESO_MERCADO * m_["lh"], (1 - PESO_MERCADO) * la + PESO_MERCADO * m_["la"]
     rem = {r: np.array([sum(1 for j in jr if j["rodada"] >= r and c in (j["mandante"], j["visitante"])) for c in clubes], float)
            for r in rodadas}
     em0, _, ac0, pp0 = disputa(base["P"].copy(), rem[rodadas[0]])
@@ -204,7 +235,8 @@ def main():
             if j["rodada"] != r: continue
             h, a = idx[j["mandante"]], idx[j["visitante"]]
             lh, la = ajusta_confronto(mu * CASA * att[h] * dfn[a], mu / CASA * att[a] * dfn[h], cf[gi][0], cf[gi][1])
-            lh, la = float(suave(lh)), float(suave(la))
+            lh_mod, la_mod = float(suave(lh)), float(suave(la))
+            lh, la = mercado(gi, lh_mod, la_mod)
             rng = np.random.default_rng([SEED, gi]); gh = rng.poisson(lh, N); ga = rng.poisson(la, N)
             vm, e_, vv = int((gh > ga).sum()), int((gh == ga).sum()), int((gh < ga).sum())
             k = int(np.argmax([vm, e_, vv])); m = (gh > ga) if k == 0 else (gh == ga) if k == 1 else (gh < ga)
@@ -215,7 +247,9 @@ def main():
                               p_mandante=round(vm / N * 100, 1), p_empate=round(e_ / N * 100, 1), p_visitante=round(vv / N * 100, 1),
                               resultado=["Mandante", "Empate", "Visitante"][k], placar_projetado=f"{sh}x{sa}", vezes_placar=int(cnt.max()),
                               briga_mandante=rotulo(emj, ac, pp, h), briga_visitante=rotulo(emj, ac, pp, a),
-                              motiv_mandante=NIV[int(niv[h])], motiv_visitante=NIV[int(niv[a])], confronto=cf[gi][2]))
+                              motiv_mandante=NIV[int(niv[h])], motiv_visitante=NIV[int(niv[a])], confronto=cf[gi][2],
+                              xg_modelo=[round(lh_mod, 2), round(la_mod, 2)],
+                              mercado=({k_: mk[gi][k_] for k_ in ("p_mandante", "p_empate", "p_visitante", "fonte")} if mk[gi] else None)))
             res.append((h, a, sh, sa))
         for h, a, sh, sa in res: aplica(st, h, a, sh, sa)
         evol[str(r)] = snapshot(st)
@@ -230,7 +264,8 @@ def main():
             if j["rodada"] != r: continue
             h, a = idx[j["mandante"]], idx[j["visitante"]]
             lh, la = ajusta_confronto(mu * CASA * att[:, h] * dfn[:, a], mu / CASA * att[:, a] * dfn[:, h], cf[gi][0], cf[gi][1])
-            dr.append((h, a, rng.poisson(suave(lh)), rng.poisson(suave(la))))
+            lh, la = mercado(gi, suave(lh), suave(la))
+            dr.append((h, a, rng.poisson(lh), rng.poisson(la)))
         for h, a, gh, ga in dr: aplica(S, h, a, gh, ga)
     I = lambda k, hi: np.clip(S[k], 0, hi).astype(np.int64)
     key = I("P", 24)
@@ -334,7 +369,8 @@ def main():
     json.dump(resumo, open(os.path.join(out, "resumo.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     agora = datetime.now(timezone(timedelta(hours=-3))).strftime("%d/%m/%Y %H:%M")
     D = dict(meta=dict(data_base=d["data_base"], rodada_base=d["rodada_base"], nota=d.get("nota_base", ""), fonte=d.get("fonte", ""),
-                       N=N, gerado=agora, mu=round(mu, 3), casa=CASA, versao=VERSAO, calib=calib), tabela=tabela, jogos=jogos, evol=evol,
+                       N=N, gerado=agora, mu=round(mu, 3), casa=CASA, versao=VERSAO, calib=calib,
+                       n_linhas=sum(1 for x in mk if x), linhas_fonte=LM.get("fonte", "")), tabela=tabela, jogos=jogos, evol=evol,
              forca={c: [round(float(fa), 4), round(float(fd), 4)] for c, fa, fd in zip(clubes, *forcas(st))})
     html = TEMPLATE.replace("__DATA__", json.dumps(D, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
     open(os.path.join(out, "ucl_simulacao.html"), "w", encoding="utf-8").write(html)
@@ -639,6 +675,7 @@ details.method[open] summary { margin-bottom:6px }
     <p>Motivação: antes de cada rodada, o modelo vê pela tabela o que cada time ainda disputa. Quem briga por vaga (top 8 ou top 24) joga com ataque 6% maior e defesa 6% mais firme; quem já está eliminado joga com ataque 5% menor e defesa 5% mais vulnerável. Quem já garantiu o top 8 não sofre redução, porque a posição de 1º a 8º ainda define o lado da chave e o mando no jogo de volta.</p>
     <p>Confronto direto: cada jogo leva em conta o histórico oficial entre os dois clubes (retrospecto geral, em casa, últimos jogos e mata-matas e finais europeias, com decisões recentes valendo mais). O efeito total no gol esperado de cada time fica limitado a 5% para mais ou para menos. Clubes que nunca se enfrentaram ficam neutros. Mata-mata: a partir de cada uma das 10.000 fases de liga sorteadas, o modelo joga o playoff, oitavas, quartas, semifinal e final, com a força de cada time ao fim da fase de liga.</p>
     <p>Classificação e desempate, conforme o Regulamento da UEFA Champions League 2026/27 (art. 18, em vigor desde 29/07/2026): pontos; saldo de gols; gols marcados; gols marcados fora de casa; vitórias; vitórias fora de casa. Gols e vitórias fora são contados em cada sorteio e no Simulador; se ainda assim houver empate, o modelo sorteia. Top 8 vai direto às oitavas, 9º a 24º disputam os playoffs, 25º a 36º estão fora.</p>
+    <p id="m-mercado"></p>
     <p id="m-calib"></p>
     <p>É uma estimativa estatística, não uma previsão: lesões, escalações, viagens e rodízio de elenco por causa das ligas nacionais não entram no modelo.</p>
     <p id="m-versao" class="cnt"></p>
@@ -745,13 +782,14 @@ details.method[open] summary { margin-bottom:6px }
   const setTime = (c) => { st.time = st.time === c ? '' : c; $('f-time').value = st.time; $('f-time').onchange(); };
 
   const M = D.meta;
-  $('base-txt').textContent = `Base: classificação de ${M.data_base}, após a ${M.rodada_base} rodada${M.nota ? ' (' + M.nota + ')' : ''}. Cada um dos ${D.jogos.length} jogos restantes foi sorteado ${ptn(M.N)} vezes, rodada a rodada. Fonte: ${M.fonte}. Atualizado em ${M.gerado} (Brasília).`;
+  $('base-txt').textContent = `Base: classificação de ${M.data_base}, após a ${M.rodada_base} rodada${M.nota ? ' (' + M.nota + ')' : ''}. Cada um dos ${D.jogos.length} jogos restantes foi sorteado ${ptn(M.N)} vezes, rodada a rodada. Fonte: ${M.fonte}.${M.n_linhas ? ' Cotações: ' + M.linhas_fonte + '.' : ''} Atualizado em ${M.gerado} (Brasília).`;
   $('m1').textContent = `As rodadas são simuladas em ordem, ${ptn(M.N)} vezes: em cada fase de liga sorteada, os gols de cada jogo seguem uma distribuição de Poisson e a fase dos times é atualizada antes da rodada seguinte. Média de gols usada: ${M.mu.toLocaleString('pt-BR')} por time por jogo, com 12% a mais para o mandante.`;
   const dec = (x, n = 1) => Number(x).toLocaleString('pt-BR', { minimumFractionDigits: n, maximumFractionDigits: n });
   const C = M.calib || {};
   $('m-calib').textContent = C.n ? `Acerto do modelo até agora: ${C.n} jogos, Brier ${dec(C.brier, 3)} (quanto menor, melhor; chutar 1/3 para tudo dá 0,667).` + (C.pendentes ? ` Previsões de mais ${C.pendentes} jogos já gravadas antes de serem disputados.` : '')
     : `Acerto do modelo: as chances dos ${C.pendentes || 0} jogos da ${(C.rodadas_pend || []).join('ª, ')}ª rodada foram gravadas em ${C.gravado_em || M.gerado.slice(0, 10)}, antes dos jogos. Quando houver resultados, aparece aqui o Brier médio (quanto menor, melhor; chutar 1/3 para tudo dá 0,667).`;
   $('m-versao').textContent = `Modelo ${M.versao || ''}.`;
+  $('m-mercado').textContent = M.n_linhas ? `Mercado: nos ${M.n_linhas} jogos com cotação publicada, as cotações (1, X, 2) viram chances e o gol esperado usado é 50% do modelo e 50% do que o mercado indica. Fonte: ${M.linhas_fonte}. Jogos sem cotação usam só o modelo.` : 'Mercado: nenhuma cotação publicada para os próximos jogos nesta atualização; todos os jogos usam só o modelo. As cotações costumam sair poucos dias antes de cada rodada.';
 
   // ---- briga por
   const CHIP = { 'Top 8': 'g6', 'Top 8 / Playoff': 'tit', 'Vaga no playoff': 'z4', 'Top 8 garantido': 'camp', 'Eliminado': 'reb', 'Playoff garantido': '' };
@@ -825,6 +863,12 @@ details.method[open] summary { margin-bottom:6px }
     return p.join(' · ');
   }
 
+  function textoMercado(j) {
+    const m = j.mercado; if (!m) return '';
+    const f = (x) => Math.round(x) + '%';
+    return `Mercado (${m.fonte}): ${j.mandante} ${f(m.p_mandante)} · empate ${f(m.p_empate)} · ${j.visitante} ${f(m.p_visitante)} · entra com 50% no cálculo deste jogo`;
+  }
+
   // ---- jogos que faltam (compacto)
   function jogos() {
     const box = $('jogos'); box.replaceChildren();
@@ -850,6 +894,7 @@ details.method[open] summary { margin-bottom:6px }
         if (cf.rivalidade !== 'nenhuma') el('span', { class: 'chip riv' }, h, cf.rivalidade === 'classico_local' ? 'Clássico' : 'Rivalidade');
         el('span', {}, h, textoConfronto(j));
       }
+      if (j.mercado) el('div', { class: 'h2h' }, row, textoMercado(j));
     }
   }
 
