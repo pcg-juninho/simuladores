@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""Atualiza o simulador da Champions (pasta champions/) com os resultados novos.
+
+Roda no GitHub Actions (.github/workflows/atualiza-champions.yml), mas também
+funciona no computador:
+
+    FOOTBALL_DATA_TOKEN=sua_chave python3 scripts/atualiza_champions.py
+
+O que faz:
+1. Busca na API do football-data.org os jogos da Champions já encerrados.
+2. Acha, entre os "jogos_restantes" do champions/dados.json, os que já terminaram.
+3. Passa esses jogos para "resultados" e recalcula a classificação a partir de todos
+   os resultados (pontos, J, V-E-D, gols pró/contra, gols e vitórias fora).
+4. Roda o champions/simula.py (que também preenche o histórico de previsões)
+   e copia a página nova para champions/index.html.
+
+Se nenhum jogo novo terminou, não muda nada.
+Para testar sem a API: --arquivo resposta.json (um JSON no formato da API).
+"""
+import argparse
+import difflib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unicodedata
+import urllib.request
+from datetime import datetime, timedelta, timezone
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PASTA = os.path.join(RAIZ, "champions")
+DADOS = os.path.join(PASTA, "dados.json")
+APELIDOS = os.path.join(RAIZ, "scripts", "apelidos_champions.json")
+URL = "https://api.football-data.org/v4/competitions/CL/matches?status=FINISHED"
+BRT = timezone(timedelta(hours=-3))
+
+# Palavras que não ajudam a identificar o clube
+RUIDO = {"fc", "cf", "sc", "sk", "fk", "ac", "as", "ssc", "afc", "kv", "bv", "vfb", "osc",
+         "club", "clube", "de", "da", "do", "of", "the", "cd", "rc", "racing", "sl", "sv",
+         "1907", "09", "1909", "balompie", "futbol", "football", "calcio"}
+
+
+def norm(s):
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    s = re.sub(r"[^a-z0-9 ]", " ", s.replace("/", " "))
+    return " ".join(w for w in s.split() if w not in RUIDO)
+
+
+def carrega_apelidos():
+    if os.path.exists(APELIDOS):
+        return json.load(open(APELIDOS, encoding="utf-8"))
+    return {}
+
+
+def identifica(time_api, clubes, apelidos):
+    """Devolve o nome do clube como está no dados.json, ou None."""
+    nomes = [time_api.get(k) for k in ("name", "shortName", "tla") if time_api.get(k)]
+    for n in nomes:
+        if n in apelidos:
+            return apelidos[n]
+        if n in clubes:
+            return n
+    alvo = {norm(c): c for c in clubes}
+    melhor, nota = None, 0.0
+    for n in nomes[:2]:
+        nn = norm(n)
+        if nn in alvo:
+            return alvo[nn]
+        for k, c in alvo.items():
+            r = difflib.SequenceMatcher(None, nn, k).ratio()
+            if k and (k in nn or nn in k):
+                r = max(r, 0.9)
+            if r > nota:
+                melhor, nota = c, r
+    return melhor if nota >= 0.75 else None
+
+
+def busca_api(token):
+    req = urllib.request.Request(URL, headers={"X-Auth-Token": token})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.load(r)
+
+
+def recalcula(clubes, resultados):
+    c = {t: dict(J=0, V=0, E=0, D=0, GP=0, GC=0, P=0, GPF=0, VF=0) for t in clubes}
+    for r in resultados:
+        for t, gp, gc, fora in ((r["mandante"], r["gm"], r["gv"], 0), (r["visitante"], r["gv"], r["gm"], 1)):
+            x = c[t]
+            x["J"] += 1; x["GP"] += gp; x["GC"] += gc
+            if fora:
+                x["GPF"] += gp
+            if gp > gc:
+                x["V"] += 1; x["P"] += 3; x["VF"] += fora
+            elif gp == gc:
+                x["E"] += 1; x["P"] += 1
+            else:
+                x["D"] += 1
+    return c
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--arquivo", help="usar um JSON salvo no lugar da API (teste)")
+    a = ap.parse_args()
+
+    d = json.load(open(DADOS, encoding="utf-8"))
+    restantes = d.get("jogos_restantes", [])
+    if not restantes:
+        print("Fase de liga encerrada: nada a atualizar.")
+        return
+
+    if a.arquivo:
+        api = json.load(open(a.arquivo, encoding="utf-8"))
+    else:
+        token = os.environ.get("FOOTBALL_DATA_TOKEN", "").strip()
+        if not token:
+            sys.exit("ERRO: falta o segredo FOOTBALL_DATA_TOKEN (Settings > Secrets and variables > Actions).")
+        api = busca_api(token)
+
+    clubes = set(d["classificacao"])
+    apelidos = carrega_apelidos()
+    pend = {(j["mandante"], j["visitante"]): j for j in restantes}
+    novos, desconhecidos = [], set()
+
+    for m in api.get("matches", []):
+        if m.get("status") != "FINISHED":
+            continue
+        ft = (m.get("score") or {}).get("fullTime") or {}
+        if ft.get("home") is None or ft.get("away") is None:
+            continue
+        h = identifica(m["homeTeam"], clubes, apelidos)
+        v = identifica(m["awayTeam"], clubes, apelidos)
+        if h is None or v is None:
+            # só importa se for um jogo da fase de liga ainda pendente
+            if m.get("stage") in (None, "LEAGUE_STAGE", "GROUP_STAGE", "REGULAR_SEASON"):
+                for t, x in ((m["homeTeam"], h), (m["awayTeam"], v)):
+                    if x is None:
+                        desconhecidos.add(t.get("name") or str(t))
+            continue
+        j = pend.pop((h, v), None)
+        if j is None:
+            continue  # já registrado, ou jogo de outra fase
+        novos.append(dict(rodada=j["rodada"], data=j["data"], mandante=h, visitante=v,
+                          gm=int(ft["home"]), gv=int(ft["away"])))
+
+    if desconhecidos and pend:
+        print("AVISO: times da API que não reconheci (adicione em scripts/apelidos_champions.json):")
+        for t in sorted(desconhecidos):
+            print("  -", t)
+
+    if not novos:
+        print("Nenhum jogo novo encerrado.")
+        if desconhecidos and pend:
+            sys.exit(1)
+        return
+
+    novos.sort(key=lambda r: (r["rodada"], datetime.strptime(r["data"], "%d/%m/%Y"), r["mandante"]))
+    d["resultados"].extend(novos)
+    d["jogos_restantes"] = [j for j in restantes if (j["mandante"], j["visitante"]) in pend]
+    d["classificacao"] = {t: {**d["classificacao"][t], **x}
+                          for t, x in recalcula(sorted(clubes), d["resultados"]).items()}
+
+    # textos de referência
+    ultima = max(datetime.strptime(r["data"], "%d/%m/%Y") for r in d["resultados"])
+    rod = max(r["rodada"] for r in d["resultados"])
+    tot_rod = sum(1 for r in d["resultados"] if r["rodada"] == rod)
+    falta_rod = sum(1 for j in d["jogos_restantes"] if j["rodada"] == rod)
+    hoje = datetime.now(BRT).strftime("%d/%m/%Y")
+    completas = rod if falta_rod == 0 else rod - 1
+    d["data_base"] = ultima.strftime("%d/%m/%Y")
+    d["rodada_base"] = f"{rod}ª rodada" if falta_rod == 0 else f"{completas}ª rodada + {tot_rod} jogos da {rod}ª"
+    d["nota_base"] = (f"{len(d['resultados'])} jogos: rodadas 1–{completas} completas"
+                      + (f" e {tot_rod} dos {tot_rod + falta_rod} jogos da {rod}ª rodada" if falta_rod else "")
+                      + f", atualizados automaticamente em {hoje} pela API do football-data.org")
+    d["fonte"] = "football-data.org (resultados, atualização automática no GitHub); tabela calculada a partir dos resultados"
+    json.dump(d, open(DADOS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+    for r in novos:
+        print(f"+ R{r['rodada']} {r['data']}: {r['mandante']} {r['gm']} x {r['gv']} {r['visitante']}")
+
+    with tempfile.TemporaryDirectory() as out:
+        subprocess.run([sys.executable, os.path.join(PASTA, "simula.py"), DADOS, out], check=True)
+        shutil.copy(os.path.join(out, "ucl_simulacao.html"), os.path.join(PASTA, "index.html"))
+    print(f"Página atualizada: {len(novos)} jogo(s) novo(s).")
+
+
+if __name__ == "__main__":
+    main()

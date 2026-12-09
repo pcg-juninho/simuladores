@@ -25,4 +25,7 @@ Os resultados são estimativas, não previsões.
 
 Site: https://pcg-juninho.github.io/simuladores/
 
-Atualização automática (desde 08/12/2026): as tarefas agendadas que atualizam as páginas no Claude também enviam cada atualização para este repositório, e o site acompanha em 1 a 2 minutos.
+Atualização automática:
+
+- **Champions** (desde 09/12/2026): o GitHub Actions (`.github/workflows/atualiza-champions.yml`) roda todo dia às 00h05 e às 08h05 de Brasília. O script `scripts/atualiza_champions.py` busca os resultados na API do football-data.org (chave no segredo `FOOTBALL_DATA_TOKEN`), atualiza o `dados.json`, roda a simulação e publica. Para rodar na hora: aba **Actions → Atualiza simulador da Champions → Run workflow**. Se a API usar um nome de time diferente, acrescente em `scripts/apelidos_champions.json`.
+- **NFL**: atualizada pela tarefa agendada do Claude junto com a página no Claude.
