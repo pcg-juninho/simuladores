@@ -624,13 +624,6 @@ details.method[open] summary { margin-bottom:6px }
       </table></div>
       <p class="sub">"Final proj." são os pontos médios ao fim da 8ª rodada em 10.000 fases de liga sorteadas e a posição pela ordem dessa média (empate na média: decide a posição média). Top 8, Playoff (9º–24º) e Fora (25º–36º) são as chances em 10.000 fases de liga sorteadas. Clique num time para filtrar.</p>
     </section>
-
-
-    <section class="panel" id="p-jogos">
-      <h2 id="t-jogos">Jogos que faltam</h2>
-      <div class="legend"><span style="--c:var(--accent)">Vitória do mandante</span><span style="--c:var(--muted)">Empate</span><span style="--c:var(--g6)">Vitória do visitante</span><span style="--c:transparent">Placar: resultado que mais saiu em 10.000 sorteios</span></div>
-      <div id="jogos" class="jlist"></div>
-    </section>
   </div>
 
   <div class="view" id="v-sim" role="tabpanel" aria-labelledby="tab-sim" hidden>
@@ -1027,7 +1020,7 @@ details.method[open] summary { margin-bottom:6px }
       }
       ih.addEventListener('input', marca); ia.addEventListener('input', marca);
       marca();
-      el('span', { class: 'hint' }, q, `Projeção: ${j.placar_projetado.replace('x', ' × ')}` + (j.confronto ? ' · ' + textoConfronto(j) : ''));
+      el('span', { class: 'hint' }, q, `Projeção: ${j.placar_projetado.replace('x', ' × ')}` + (j.confronto ? ' · ' + textoConfronto(j) : '') + (j.mercado ? ' · ' + textoMercado(j) : ''));
     }
   }
 
@@ -1133,7 +1126,7 @@ details.method[open] summary { margin-bottom:6px }
   function render() {
     $('f-time').value = st.time; $('f-rod').value = st.rod;
     $('f-state').textContent = (st.time || 'Todos os times') + ' · ' + (st.rod ? st.rod + 'ª rodada' : 'todas as rodadas');
-    if (aba === 'proj') { cards(); tabelaPrincipal(); jogos(); }
+    if (aba === 'proj') { cards(); tabelaPrincipal(); }
     else if (aba === 'sim') { simJogos(); simTabela(); }
     else koRender();
   }

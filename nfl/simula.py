@@ -533,13 +533,6 @@ details.method[open] summary { margin-bottom:6px }
 
     <div class="divgrid" id="confs" style="grid-template-columns:minmax(0,1fr)"></div>
     <p class="sub">Contorno dourado: campeão de divisão projetado; azul: wild card projetado. "Briga por" segue as chances: quase certo acima de 99,5%, praticamente fora abaixo de 0,5%. "Fim proj." é a média de vitórias e derrotas nas 10.000 temporadas sorteadas; os seeds projetados seguem a ordem dessas médias (campeão de divisão = maior média na divisão; empate decidido pela chance de playoff). Playoff, Divisão e Seed 1 são as chances em 10.000 temporadas sorteadas. Clique num time para filtrar.</p>
-
-    <section class="panel" id="p-jogos">
-      <h2 id="t-jogos">Jogos que faltam</h2>
-      <div class="legend"><span style="--c:var(--g6)">Chance do visitante</span><span style="--c:var(--accent)">Chance do mandante</span></div>
-      <p class="sub" id="linhas-txt"></p>
-      <div id="jogos" class="jlist"></div>
-    </section>
   </div>
 
   <div class="view" id="v-sim" role="tabpanel" aria-labelledby="tab-sim" hidden>
@@ -684,7 +677,7 @@ details.method[open] summary { margin-bottom:6px }
   $('m1').textContent = `Modelo ${M.versao}. São sorteadas ${ptn(M.N)} temporadas completas, semana a semana; dentro de cada uma, a força dos times é atualizada antes da semana seguinte. A chance de cada jogo é a fração das temporadas em que cada time venceu.`;
   $('m-mercado').textContent = M.n_linhas ? `Mercado: nos ${M.n_linhas} jogos com linha de aposta publicada (próxima semana e o Monday Night pendente), a margem esperada é 50% do modelo e 50% do spread do mandante com o sinal trocado. Fonte das linhas: ${M.linhas_fonte}. Semanas sem linha publicada usam só o modelo.` : 'Mercado: nenhuma linha de aposta registrada nesta atualização; todos os jogos usam só o modelo.';
   $('m-brier').textContent = M.brier_n ? `Acerto do modelo até agora: ${ptn(M.brier_n)} jogos, Brier ${M.brier.toLocaleString('pt-BR', { minimumFractionDigits: 3 })} (quanto menor, melhor; chutar 50% para tudo dá 0,25).` : `Acerto do modelo até agora: 0 jogos avaliados. As chances dos ${ptn(M.n_gravadas)} jogos da próxima rodada foram gravadas antes de serem disputados (a partir de 23/11/2026); o Brier (quanto menor, melhor; chutar 50% para tudo dá 0,25) aparece quando houver resultados.`;
-  $('linhas-txt').textContent = M.n_linhas ? `Nos jogos com linha de aposta, a margem esperada mistura modelo (50%) e mercado (50%). Linhas: ${M.linhas_fonte}.` : '';
+  /* linhas-txt removido com a seção Jogos que faltam (09/12/2026) */
 
   const CHIP = { 'Seed 1 quase certo': 'camp', 'Playoff quase certo': 'camp', 'Praticamente fora': 'reb', 'Divisão': 'tit', 'Wild card': 'g6' };
   const chip = (p, txt) => el('span', { class: 'chip ' + (CHIP[txt] ?? '') }, p, txt);
@@ -962,7 +955,7 @@ details.method[open] summary { margin-bottom:6px }
   function render() {
     $('f-time').value = st.time; $('f-rod').value = st.rod;
     $('f-state').textContent = (st.time || 'Todos os times') + ' · ' + (st.rod ? 'semana ' + st.rod : 'todas as semanas');
-    if (aba === 'proj') { cards(); seedsProj(); confTables(); jogos(); } else if (aba === 'sim') { simJogos(); simTabela(); } else poRender();
+    if (aba === 'proj') { cards(); seedsProj(); confTables(); } else if (aba === 'sim') { simJogos(); simTabela(); } else poRender();
   }
   setAba(aba);
 })();
