@@ -378,6 +378,7 @@ def main():
 
 
 TEMPLATE = r'''<title>Simulador da Champions</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
@@ -573,6 +574,21 @@ details.method[open] summary { margin-bottom:6px }
 .tie .sd { font-size:.68rem; color:var(--muted); margin-right:2px }
 .campeao { border:2px solid var(--gold); border-radius:10px; padding:10px; display:grid; gap:6px; justify-items:start }
 @media (prefers-reduced-motion: no-preference) { .chart rect, .chart path { transition:opacity .2s } }
+
+/* celular (ajuste de 09/12/2026) */
+@media (max-width:600px) {
+  .filters { position:static; padding-block:6px; gap:6px }
+  .filters select, .filters button { font-size:.9rem }
+  .cards { grid-template-columns:minmax(0,1fr) }
+  .card .big { font-size:1.5rem }
+  .card .big .cl .nm { overflow-wrap:normal; word-break:normal }
+  .clist .cl .nm { overflow-wrap:normal; word-break:normal }
+  #base-txt { display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; cursor:pointer }
+  #base-txt.aberto { display:block; -webkit-line-clamp:unset }
+  .dica-arraste { display:block; font-size:.78rem; color:var(--muted); margin:0 0 6px }
+  .tbl-wrap table:not(.heat) tbody td:nth-child(2), .tbl-wrap table:not(.heat) thead th:nth-child(2) { position:sticky; left:0; z-index:1; background:var(--surface) }
+}
+.dica-arraste { display:none }
 </style>
 <script type="application/json" id="br-data">__DATA__</script>
 <div class="wrap">
@@ -782,7 +798,16 @@ details.method[open] summary { margin-bottom:6px }
   const setTime = (c) => { st.time = st.time === c ? '' : c; $('f-time').value = st.time; $('f-time').onchange(); };
 
   const M = D.meta;
-  $('base-txt').textContent = `Base: classificação de ${M.data_base}, após a ${M.rodada_base} rodada${M.nota ? ' (' + M.nota + ')' : ''}. Cada um dos ${D.jogos.length} jogos restantes foi sorteado ${ptn(M.N)} vezes, rodada a rodada. Fonte: ${M.fonte}.${M.n_linhas ? ' Cotações: ' + M.linhas_fonte + '.' : ''} Atualizado em ${M.gerado} (Brasília).`;
+  $('base-txt').textContent = `Base: classificação de ${M.data_base}, (${M.rodada_base})${M.nota ? ' (' + M.nota + ')' : ''}. Cada um dos ${D.jogos.length} jogos restantes foi sorteado ${ptn(M.N)} vezes, rodada a rodada. Fonte: ${M.fonte}.${M.n_linhas ? ' Cotações: ' + M.linhas_fonte + '.' : ''} Atualizado em ${M.gerado} (Brasília).`;
+
+  try {
+    const bt = $('base-txt'); bt.title = 'Toque para ver o texto todo'; bt.onclick = () => bt.classList.toggle('aberto');
+    const poeDicas = () => document.querySelectorAll('.tbl-wrap').forEach((w) => {
+      const tem = w.previousElementSibling && w.previousElementSibling.classList.contains('dica-arraste');
+      if (w.scrollWidth > w.clientWidth + 4 && !tem) { const p = document.createElement('p'); p.className = 'dica-arraste'; p.textContent = 'Arraste a tabela para o lado para ver todas as colunas →'; w.before(p); }
+    });
+    poeDicas(); new MutationObserver(poeDicas).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class', 'style'] }); window.addEventListener('resize', poeDicas);
+  } catch (e) {}
   $('m1').textContent = `As rodadas são simuladas em ordem, ${ptn(M.N)} vezes: em cada fase de liga sorteada, os gols de cada jogo seguem uma distribuição de Poisson e a fase dos times é atualizada antes da rodada seguinte. Média de gols usada: ${M.mu.toLocaleString('pt-BR')} por time por jogo, com 12% a mais para o mandante.`;
   const dec = (x, n = 1) => Number(x).toLocaleString('pt-BR', { minimumFractionDigits: n, maximumFractionDigits: n });
   const C = M.calib || {};

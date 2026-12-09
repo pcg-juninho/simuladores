@@ -3,7 +3,7 @@
 Regras (pedido do Juninho em 09/12/2026):
 - as duas fontes têm o placar e concordam            -> entra no simulador;
 - só uma fonte tem o placar                            -> espera a próxima execução; se depois de
-  24 horas a outra fonte ainda não publicou, entra marcado como "conferido em uma fonte só";
+  6 horas (mudou de 24 para 6 em 09/12/2026) a outra fonte ainda não publicou, entra marcado como "conferido em uma fonte só";
 - as fontes discordam                                  -> não entra e a execução falha no fim
   (o GitHub manda e-mail).
 
@@ -12,7 +12,7 @@ O estado de espera fica em dados["conferencia"]["aguardando"].
 import os
 from datetime import datetime, timedelta
 
-ESPERA = timedelta(hours=24)
+ESPERA = timedelta(hours=6)
 ARQ_ALERTAS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "alertas.txt")
 
 

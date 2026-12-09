@@ -2,9 +2,8 @@ name: Atualiza simulador da NFL
 
 on:
   schedule:
-    # Horários em UTC: 08h20 e 14h20 de Brasília (depois dos jogos da madrugada e com as linhas do dia)
-    - cron: "20 11 * * *"
-    - cron: "20 17 * * *"
+    # A cada 6 horas: 02h20, 08h20, 14h20 e 20h20 de Brasília (horários do GitHub em UTC)
+    - cron: "20 5,11,17,23 * * *"
   workflow_dispatch: {}
 
 permissions:

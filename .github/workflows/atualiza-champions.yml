@@ -2,9 +2,8 @@ name: Atualiza simulador da Champions
 
 on:
   schedule:
-    # Horários em UTC: 00h05 e 08h05 de Brasília
-    - cron: "5 3 * * *"
-    - cron: "5 11 * * *"
+    # A cada 6 horas: 02h05, 08h05, 14h05 e 20h05 de Brasília (horários do GitHub em UTC)
+    - cron: "5 5,11,17,23 * * *"
   workflow_dispatch: {}
 
 permissions:

@@ -276,6 +276,7 @@ def main():
 
 
 TEMPLATE = r'''<title>Simulador da NFL</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
@@ -486,6 +487,23 @@ details.method[open] summary { margin-bottom:6px }
 .campeao .lbl { font-size:.78rem; color:var(--muted) }
 .chip.hist { color:var(--gold); border-color:var(--gold) }
 .sbwrap { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:12px; align-items:start }
+
+/* celular (ajuste de 09/12/2026) */
+@media (max-width:600px) {
+  .filters { position:static; padding-block:6px; gap:6px }
+  .filters select, .filters button { font-size:.9rem }
+  .cards { grid-template-columns:minmax(0,1fr) }
+  .card .big { font-size:1.5rem }
+  .card .big .cl .nm { overflow-wrap:normal; word-break:normal }
+  .seedlist .cl .nm, .clist .cl .nm { overflow-wrap:normal; word-break:normal }
+  .seedlist li { font-size:.9rem; grid-template-columns:2.2em minmax(0,1fr); row-gap:0 }
+  .seedlist li > :nth-child(3) { grid-column:2; text-align:left; font-size:.8rem; margin-top:-2px }
+  #base-txt { display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; cursor:pointer }
+  #base-txt.aberto { display:block; -webkit-line-clamp:unset }
+  .dica-arraste { display:block; font-size:.78rem; color:var(--muted); margin:0 0 6px }
+  .nfl-tbl tbody tr:not(.divhead) td:first-child, .nfl-tbl thead th:first-child { position:sticky; left:0; z-index:1; background:var(--surface) }
+}
+.dica-arraste { display:none }
 </style>
 <script type="application/json" id="br-data">__DATA__</script>
 <div class="wrap">
@@ -654,6 +672,15 @@ details.method[open] summary { margin-bottom:6px }
   const setTime = (c) => { st.time = st.time === c ? '' : c; $('f-time').value = st.time; $('f-time').onchange(); };
 
   $('base-txt').textContent = `Base: classificação de ${M.data_base}, até a semana ${M.semana_base.replace('ª', '')}${M.nota ? ' (' + M.nota + ')' : ''}. Cada um dos ${D.jogos.length} jogos restantes foi sorteado ${ptn(M.N)} vezes, semana a semana. Fonte: ${M.fonte}.${M.n_linhas ? ' Linhas de aposta: ' + M.linhas_fonte + '.' : ''} Atualizado em ${M.gerado} (Brasília).`;
+
+  try {
+    const bt = $('base-txt'); bt.title = 'Toque para ver o texto todo'; bt.onclick = () => bt.classList.toggle('aberto');
+    const poeDicas = () => document.querySelectorAll('.tbl-wrap').forEach((w) => {
+      const tem = w.previousElementSibling && w.previousElementSibling.classList.contains('dica-arraste');
+      if (w.scrollWidth > w.clientWidth + 4 && !tem) { const p = document.createElement('p'); p.className = 'dica-arraste'; p.textContent = 'Arraste a tabela para o lado para ver todas as colunas →'; w.before(p); }
+    });
+    poeDicas(); new MutationObserver(poeDicas).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class', 'style'] }); window.addEventListener('resize', poeDicas);
+  } catch (e) {}
   $('m1').textContent = `Modelo ${M.versao}. São sorteadas ${ptn(M.N)} temporadas completas, semana a semana; dentro de cada uma, a força dos times é atualizada antes da semana seguinte. A chance de cada jogo é a fração das temporadas em que cada time venceu.`;
   $('m-mercado').textContent = M.n_linhas ? `Mercado: nos ${M.n_linhas} jogos com linha de aposta publicada (próxima semana e o Monday Night pendente), a margem esperada é 50% do modelo e 50% do spread do mandante com o sinal trocado. Fonte das linhas: ${M.linhas_fonte}. Semanas sem linha publicada usam só o modelo.` : 'Mercado: nenhuma linha de aposta registrada nesta atualização; todos os jogos usam só o modelo.';
   $('m-brier').textContent = M.brier_n ? `Acerto do modelo até agora: ${ptn(M.brier_n)} jogos, Brier ${M.brier.toLocaleString('pt-BR', { minimumFractionDigits: 3 })} (quanto menor, melhor; chutar 50% para tudo dá 0,25).` : `Acerto do modelo até agora: 0 jogos avaliados. As chances dos ${ptn(M.n_gravadas)} jogos da próxima rodada foram gravadas antes de serem disputados (a partir de 23/11/2026); o Brier (quanto menor, melhor; chutar 50% para tudo dá 0,25) aparece quando houver resultados.`;
