@@ -1867,5 +1867,8 @@
    "base": "07/12/2026",
    "resultado": null
   }
- ]
+ ],
+ "conferencia": {
+  "aguardando": {}
+ }
 }
