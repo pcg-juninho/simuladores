@@ -5,8 +5,9 @@ Roda no GitHub Actions (.github/workflows/atualiza-nfl.yml) e também no computa
 
     python3 scripts/atualiza_nfl.py
 
-Fonte: placar público da ESPN (site.api.espn.com), sem chave. As linhas de aposta
-(spread) vêm do mesmo placar, publicadas pela DraftKings.
+Fontes: placar público da ESPN (site.api.espn.com) e TheSportsDB (chave pública "123"),
+sem cadastro. Cada placar só entra quando as duas fontes concordam (ver scripts/conferencia.py).
+As linhas de aposta (spread) vêm do placar da ESPN, publicadas pela DraftKings.
 
 O que faz:
 1. Para cada semana que ainda tem jogo em "jogos_restantes", baixa o placar da ESPN.
@@ -31,10 +32,15 @@ import tempfile
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from conferencia import alerta, decide  # noqa: E402
+
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PASTA = os.path.join(RAIZ, "nfl")
 DADOS = os.path.join(PASTA, "dados.json")
 URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week={semana}&dates={ano}"
+TSDB = "https://www.thesportsdb.com/api/v1/json/123/eventsround.php?id=4391&r={semana}&s={ano}"
+TSDB_FINAL = {"FT", "AOT", "AET", "OT", "Match Finished", "Final", "FT/OT"}
 BRT = timezone(timedelta(hours=-3))
 
 
@@ -42,6 +48,15 @@ def baixa(semana, ano, amostras):
     if amostras:
         return json.load(open(os.path.join(amostras, f"semana_{semana}.json"), encoding="utf-8"))
     req = urllib.request.Request(URL.format(semana=semana, ano=ano), headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.load(r)
+
+
+def baixa_tsdb(semana, ano, amostras):
+    if amostras:
+        arq = os.path.join(amostras, f"tsdb_{semana}.json")
+        return json.load(open(arq, encoding="utf-8")) if os.path.exists(arq) else {"events": None}
+    req = urllib.request.Request(TSDB.format(semana=semana, ano=ano), headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=60) as r:
         return json.load(r)
 
@@ -106,8 +121,10 @@ def main():
 
     pend = {(j["semana"], j["visitante"], j["mandante"]): j for j in restantes}
     novos, linhas, desconhecidos = [], [], set()
+    espn, tsdb = {}, {}
+    estado_antes = json.dumps(d.get("conferencia", {}), sort_keys=True)
     n_semana = {}
-    agora = datetime.now(BRT)
+    agora = datetime.fromisoformat(os.environ["AGORA_TESTE"]) if os.environ.get("AGORA_TESTE") else datetime.now(BRT)
 
     for semana in sorted({j["semana"] for j in restantes}):
         dados = baixa(semana, ano, a.pasta_amostras)
@@ -125,16 +142,40 @@ def main():
                 continue
             st = ev["status"]["type"]
             if st.get("completed") and st.get("name", "").startswith("STATUS_FINAL"):
-                pm, pv = int(lado["home"]["score"]), int(lado["away"]["score"])
-                novos.append((pend.pop(chave), pm, pv))
+                espn[chave] = (int(lado["home"]["score"]), int(lado["away"]["score"]))
             elif st.get("state") == "pre":
                 sp, prov = spread_mandante(c.get("odds"))
                 if sp is not None:
                     linhas.append(dict(semana=semana, visitante=vis, mandante=mand, spread_mandante=sp,
                                        fonte=f"{prov} via ESPN, {agora:%d/%m}"))
 
+        # segunda fonte: TheSportsDB
+        try:
+            for ev in baixa_tsdb(semana, ano, a.pasta_amostras).get("events") or []:
+                mand, vis = ev.get("strHomeTeam"), ev.get("strAwayTeam")
+                if (semana, vis, mand) in pend and ev.get("strStatus") in TSDB_FINAL \
+                        and ev.get("intHomeScore") not in (None, "") and ev.get("intAwayScore") not in (None, ""):
+                    tsdb[(semana, vis, mand)] = (int(ev["intHomeScore"]), int(ev["intAwayScore"]))
+        except Exception as e:
+            print(f"AVISO: TheSportsDB indisponível na semana {semana} ({e}).")
+
     if desconhecidos:
-        sys.exit("ERRO: times da ESPN que não estão no dados.json: " + ", ".join(sorted(desconhecidos)))
+        alerta("NFL: times da ESPN que não estão no dados.json: " + ", ".join(sorted(desconhecidos)))
+
+    for chave, j in list(pend.items()):
+        sit, placar, obs = decide(d, f"S{chave[0]}|{chave[1]}|{chave[2]}",
+                                  {"ESPN": espn.get(chave), "TheSportsDB": tsdb.get(chave)}, agora)
+        if sit in ("ok", "uma_fonte"):
+            pend.pop(chave)
+            if sit == "uma_fonte":
+                j = dict(j, conferido=f"uma fonte só ({obs})")
+            novos.append((j, placar[0], placar[1]))
+        elif sit == "conflito":
+            alerta(f"NFL: placares diferentes para {chave[1]} @ {chave[2]} ({obs}); o jogo ficou de fora até conferir.")
+        elif sit == "espera":
+            print(f"Aguardando a segunda fonte: {chave[1]} @ {chave[2]} ({obs})")
+    mudou_estado = json.dumps(d.get("conferencia", {}), sort_keys=True) != estado_antes
+    linhas = [x for x in linhas if (x["semana"], x["visitante"], x["mandante"]) in pend]
 
     # resultados
     hist = d.get("historico_previsoes", [])
@@ -145,7 +186,8 @@ def main():
             if (h["semana"], h["visitante"], h["mandante"]) == (j["semana"], j["visitante"], j["mandante"]) \
                     and h.get("resultado") is None:
                 h["resultado"] = r
-        print(f"+ S{j['semana']} {j['data']}: {j['visitante']} {pv} x {pm} {j['mandante']}")
+        print(f"+ S{j['semana']} {j['data']}: {j['visitante']} {pv} x {pm} {j['mandante']}"
+              + (f" [{j['conferido']}]" if j.get("conferido") else " [conferido em 2 fontes]"))
     d["jogos_restantes"] = [j for j in restantes if (j["semana"], j["visitante"], j["mandante"]) in pend]
 
     # linhas de aposta (só jogos ainda por disputar)
@@ -154,7 +196,9 @@ def main():
     mudou_linha = sorted(map(chave_l, linhas)) != sorted(map(chave_l, [x for x in antigas.get("jogos", [])
                                                                        if (x["semana"], x["visitante"], x["mandante"]) in pend]))
     if not novos and not mudou_linha:
-        print("Nada novo: nenhum jogo encerrado e linhas iguais.")
+        print("Nada novo: nenhum jogo conferido e linhas iguais.")
+        if mudou_estado:
+            json.dump(d, open(DADOS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         return
     d["linhas_mercado"] = dict(
         descricao="spread do mandante (negativo = mandante favorito); margem esperada = 50% modelo + 50% (−spread)",
@@ -172,7 +216,11 @@ def main():
         d["nota_base"] = (f"placares atualizados automaticamente em {agora:%d/%m/%Y} pelo placar da ESPN; "
                           f"últimos incluídos: " + "; ".join(f"{j['visitante']} {pv} x {pm} {j['mandante']} (S{j['semana']})"
                                                              for j, pm, pv in novos))
-        d["fonte"] = "ESPN (placares, atualização automática no GitHub); linhas de aposta: DraftKings via ESPN"
+        uma = [f"{j['visitante']} {pv} x {pm} {j['mandante']}" for j, pm, pv in novos if j.get("conferido")]
+        if uma:
+            d["nota_base"] += "; conferidos em uma fonte só: " + ", ".join(uma)
+        d["fonte"] = ("ESPN e TheSportsDB (placares conferidos nas duas fontes, atualização automática no GitHub); "
+                      "linhas de aposta: DraftKings via ESPN")
     print(f"Linhas de aposta: {len(linhas)} jogos")
 
     with tempfile.TemporaryDirectory() as out:

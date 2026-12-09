@@ -42,3 +42,12 @@ jobs:
           git commit -m "NFL: atualização automática de $(TZ=America/Sao_Paulo date '+%d/%m/%Y %Hh%M')"
           git pull --rebase origin main
           git push origin main
+
+      - name: Avisar se houve problema na conferência
+        run: |
+          if [ -f alertas.txt ]; then
+            echo "### Problemas encontrados" >> "$GITHUB_STEP_SUMMARY"
+            cat alertas.txt >> "$GITHUB_STEP_SUMMARY"
+            cat alertas.txt
+            exit 1
+          fi
