@@ -2,10 +2,12 @@
 
 Simulações Monte Carlo (10.000 sorteios) de duas competições da temporada 2026, com página interativa para cada uma.
 
-| Simulador | Pasta | Página no Claude |
+| Simulador | Pasta | Site |
 |---|---|---|
-| NFL 2026 (temporada regular e playoffs) | [`nfl/`](nfl/) | https://claude.ai/artifact/QE1PmwXQbA7DPPtqNiuRN5 |
-| Champions League 2026/27 (fase de liga) | [`champions/`](champions/) | https://claude.ai/artifact/1RfgVt7oMWNgWwkpdNVPe9 |
+| NFL 2026 (temporada regular e playoffs) | [`nfl/`](nfl/) | https://pcg-juninho.github.io/simuladores/nfl/ |
+| Champions League 2026/27 (fase de liga) | [`champions/`](champions/) | https://pcg-juninho.github.io/simuladores/champions/ |
+
+Desde 09/12/2026 os simuladores ficam só aqui (as páginas no Claude foram excluídas).
 
 Cada pasta tem:
 
