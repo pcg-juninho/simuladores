@@ -522,9 +522,9 @@ table.heat td.club { padding-right:10px }
 @media (max-width:520px) { .score input { width:2.3em } .game .row { gap:6px }
   .game .cl { flex-direction:column; align-items:flex-start; gap:3px } .game .cl .badge { order:-1 }
   .game .row > span:last-child .cl { align-items:flex-end } }
-.badge { display:inline-grid; place-items:center; flex:none; width:26px; height:26px; border-radius:50%; font:800 8.5px/1 var(--body);
-  letter-spacing:.02em; border:1px solid rgba(0,0,0,.3); box-shadow:0 0 0 1px var(--line);
-  text-shadow:0 0 2px var(--sh),0 0 2px var(--sh),0 0 3px var(--sh) }
+.badge { display:inline-grid; place-items:center; flex:none; width:32px; height:32px; border-radius:50%; --ring:3px;
+  background:radial-gradient(circle closest-side, var(--in) 0 calc(100% - var(--ring) - 1.3px), rgba(255,255,255,.95) calc(100% - var(--ring) - 1px) calc(100% - var(--ring)), transparent calc(100% - var(--ring) + .4px)), var(--pat);
+  color:var(--tx); font:800 8px/1 var(--body); letter-spacing:-.02em; border:1px solid rgba(0,0,0,.35); box-shadow:0 1px 2px rgba(0,0,0,.18) }
 
 .chip { display:inline-block; font-size:.7rem; font-weight:600; padding:2px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); white-space:nowrap }
 .chip.tit { color:var(--gold); border-color:var(--gold) } .chip.z4 { color:var(--z4); border-color:var(--z4) }
@@ -548,9 +548,9 @@ details.method[open] summary { margin-bottom:6px }
 .clist { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center }
 .clist .cl .nm, .card .big .cl .nm { white-space:normal; overflow-wrap:anywhere }
 .card { overflow:hidden }
-.card .big .cl { gap:10px } .card .big .badge { width:34px; height:34px; font-size:11px }
+.card .big .cl { gap:10px } .card .big .badge { width:44px; height:44px; font-size:11px; --ring:4px }
 .quick .opt .on { display:inline-flex; align-items:center; gap:5px; justify-content:center }
-.quick .opt .on .badge { width:18px; height:18px; font-size:6.5px; box-shadow:none }
+.quick .opt .on .badge { width:20px; height:20px; font-size:6.5px; box-shadow:none; --ring:2.5px }
 .quick .opt .on > span:last-child { min-width:0; overflow:hidden; text-overflow:ellipsis }
 .h2h { grid-column:1 / -1; font-size:.72rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:center; text-align:center }
 .chip.riv { color:var(--accent); border-color:var(--accent) }
@@ -731,14 +731,13 @@ details.method[open] summary { margin-bottom:6px }
   }
 
 
-  // ---- selos dos clubes (padrão da camisa titular e sigla; não são os escudos oficiais)
+  // ---- selos dos clubes: anel com o padrão da camisa titular, miolo liso com a sigla (não são os escudos oficiais)
   const hoops = (a, b) => `repeating-linear-gradient(180deg,${a} 0 4.33px,${b} 4.33px 8.66px)`;
   const listras = (a, b) => `repeating-linear-gradient(90deg,${a} 0 4.33px,${b} 4.33px 8.66px)`;
   const tri = (a, b) => `repeating-linear-gradient(90deg,${a} 0 4px,#fff 4px 5.2px,${b} 5.2px 9.2px,#fff 9.2px 10.4px)`;
   const faixa = (bg, ...cs) => { let s = `linear-gradient(180deg,${bg} 0 14%`, p = 14; for (const c of cs) { s += `,${c} ${p}% ${p + 12}%`; p += 12; } return s + `,${bg} ${p}%)`; };
-  // [sigla, fundo (padrão da camisa titular), cor da sigla, contorno da sigla]
   const half = (a, b) => `linear-gradient(90deg,${a} 0 50%,${b} 50%)`;
-  // [sigla, fundo (padrão da camisa titular), cor da sigla, contorno da sigla]
+  // [sigla, anel (padrão da camisa titular), cor da sigla, miolo]
   const SELO = {
     'Paris Saint-Germain': ['PSG', 'linear-gradient(90deg,#0B1F4B 0 36%,#E30613 36% 64%,#0B1F4B 64%)', '#fff', '#0B1F4B'],
     'Real Madrid': ['RMA', '#fff', '#1B3B8C', '#fff'], 'Arsenal': ['ARS', '#DB0007', '#fff', '#7a0000'],
@@ -760,9 +759,25 @@ details.method[open] summary { margin-bottom:6px }
     'Slavia Prague': ['SLA', half('#E30613', '#fff'), '#111', '#fff'], 'Lille': ['LIL', '#E01E13', '#fff', '#701009'],
     'Slovan Bratislava': ['SLO', '#6CABDD', '#0B1F4B', '#6CABDD']
   };
+  // miolo (cor principal lisa) e cor da sigla de cada clube
+  const MIOLO = {
+    'Real Madrid': ['#fff', '#1B3B8C'], 'Barcelona': ['#A50044', '#fff'], 'Paris Saint-Germain': ['#0B1F4B', '#fff'],
+    'Borussia Dortmund': ['#FDE100', '#111'], 'Liverpool': ['#C8102E', '#fff'], 'Real Betis': ['#00954C', '#fff'],
+    'Como': ['#1A4B9C', '#fff'], 'Arsenal': ['#DB0007', '#fff'], 'Stuttgart': ['#fff', '#E32219'], 'Viking': ['#00205B', '#fff'],
+    'Shakhtar Donetsk': ['#F26522', '#111'], 'LASK': ['#111', '#fff'], 'Bodo/Glimt': ['#FFE500', '#111'], 'PSV Eindhoven': ['#E30613', '#fff'],
+    'Lens': ['#E30613', '#FFD100'], 'Slavia Prague': ['#fff', '#E30613'], 'AEK Athens': ['#FFD700', '#111'], 'Feyenoord': ['#E2001A', '#fff'],
+    'Sabah': ['#0A2A66', '#fff'], 'Slovan Bratislava': ['#6CABDD', '#0B1F4B'], 'Sporting CP': ['#00A651', '#fff'], 'Aston Villa': ['#670E36', '#95BFE5'],
+    'Manchester City': ['#6CABDD', '#1C2C5B'], 'Galatasaray': ['#A90432', '#FDB912'], 'Inter Milan': ['#0068A8', '#fff'], 'Porto': ['#0A3C8C', '#fff'],
+    'Club Brugge': ['#0057B8', '#fff'], 'Villarreal': ['#FFE667', '#005187'], 'Fenerbahce': ['#002D72', '#FFED00'], 'Bayern Munich': ['#DC052D', '#fff'],
+    'Atletico Madrid': ['#CB3524', '#fff'], 'Manchester United': ['#DA291C', '#fff'], 'Napoli': ['#12A0D7', '#fff'], 'RB Leipzig': ['#fff', '#DD0741'],
+    'Lille': ['#E01E13', '#fff'], 'Roma': ['#8E1F2F', '#F0BC42']
+  };
+  const ANEL = { 'Real Madrid': '#C9A227', 'RB Leipzig': 'linear-gradient(90deg,#DD0741 0 50%,#0C2043 50%)', 'Stuttgart': '#E32219' };
   function selo(c) {
-    const s = SELO[c] || [c.slice(0, 3).toUpperCase(), '#888', '#fff', '#333'];
-    return el('span', { class: 'badge', 'aria-hidden': 'true', title: c, style: `background:${s[1]};color:${s[2]};--sh:${s[3]}${s[4] ? ';padding-top:7px' : ''}` }, null, s[0]);
+    const b = SELO[c] || [c.slice(0, 3).toUpperCase(), '#888', '#fff', '#333'];
+    const m = MIOLO[c] || [b[3], b[2]];
+    const s = [b[0], ANEL[c] || b[1], m[1], m[0]];
+    return el('span', { class: 'badge', 'aria-hidden': 'true', title: c, style: `--pat:${s[1]};--tx:${s[2]};--in:${s[3]}` }, null, s[0]);
   }
   function nome(parent, c, direita) {
     const w = el('span', { class: 'cl' }, parent);

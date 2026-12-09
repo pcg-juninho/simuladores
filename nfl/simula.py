@@ -420,9 +420,9 @@ table.heat td.club { padding-right:10px }
 @media (max-width:520px) { .score input { width:2.3em } .game .row { gap:6px }
   .game .cl { flex-direction:column; align-items:flex-start; gap:3px } .game .cl .badge { order:-1 }
   .game .row > span:last-child .cl { align-items:flex-end } }
-.badge { display:inline-grid; place-items:center; flex:none; width:26px; height:26px; border-radius:50%; font:800 8.5px/1 var(--body);
-  letter-spacing:.02em; border:1px solid rgba(0,0,0,.3); box-shadow:0 0 0 1px var(--line);
-  text-shadow:0 0 2px var(--sh),0 0 2px var(--sh),0 0 3px var(--sh) }
+.badge { display:inline-grid; place-items:center; flex:none; width:32px; height:32px; border-radius:50%; --ring:3px;
+  background:radial-gradient(circle closest-side, var(--in) 0 calc(100% - var(--ring) - 1.3px), rgba(255,255,255,.95) calc(100% - var(--ring) - 1px) calc(100% - var(--ring)), transparent calc(100% - var(--ring) + .4px)), var(--pat);
+  color:var(--tx); font:800 8px/1 var(--body); letter-spacing:-.02em; border:1px solid rgba(0,0,0,.35); box-shadow:0 1px 2px rgba(0,0,0,.18) }
 
 .chip { display:inline-block; font-size:.7rem; font-weight:600; padding:2px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); white-space:nowrap }
 .chip.tit { color:var(--gold); border-color:var(--gold) } .chip.z4 { color:var(--z4); border-color:var(--z4) }
@@ -444,9 +444,9 @@ table.heat td.club { padding-right:10px }
 details.method summary { cursor:pointer; font-family:var(--display); font-weight:700; text-transform:uppercase; font-size:1.05rem; color:var(--muted) }
 details.method[open] summary { margin-bottom:6px }
 .clist { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center }
-.card .big .cl { gap:10px } .card .big .badge { width:34px; height:34px; font-size:11px }
+.card .big .cl { gap:10px } .card .big .badge { width:44px; height:44px; font-size:11px; --ring:4px }
 .quick .opt .on { display:inline-flex; align-items:center; gap:5px; justify-content:center }
-.quick .opt .on .badge { width:18px; height:18px; font-size:6.5px; box-shadow:none }
+.quick .opt .on .badge { width:20px; height:20px; font-size:6.5px; box-shadow:none; --ring:2.5px }
 .quick .opt .on > span:last-child { min-width:0; overflow:hidden; text-overflow:ellipsis }
 .h2h { grid-column:1 / -1; font-size:.72rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:center; text-align:center }
 .chip.riv { color:var(--accent); border-color:var(--accent) }
@@ -621,7 +621,7 @@ details.method[open] summary { margin-bottom:6px }
   }
   function selo(c) {
     const s = SELO[c] || [c.slice(0, 3).toUpperCase(), '#888', '#fff', '#333'];
-    return el('span', { class: 'badge', 'aria-hidden': 'true', title: c, style: `background:${s[1]};color:${s[2]};--sh:${s[3]}${s[4] ? ';padding-top:7px' : ''}` }, null, s[0]);
+    return el('span', { class: 'badge', 'aria-hidden': 'true', title: c, style: `--pat:${s[1]};--tx:${s[2]};--in:${s[3]}` }, null, s[0]);
   }
   function nome(parent, c, direita) {
     const w = el('span', { class: 'cl' }, parent);
@@ -634,7 +634,8 @@ details.method[open] summary { margin-bottom:6px }
   function lista(parent, cs) { const w = el('div', { class: 'clist' }, parent); for (const c of cs) nome(w, c); return w; }
 
 
-  const C = (sig, a, b, txt) => [sig, `linear-gradient(180deg,${a} 0 62%,${b} 62%)`, txt || '#fff', a];
+  // selo: miolo na cor principal com a sigla, anel na cor secundária (não é o logo oficial)
+  const C = (sig, a, b, txt) => [sig, b, txt || '#fff', a];
   const SELO = {
     'Arizona Cardinals': C('ARI', '#97233F', '#000'), 'Atlanta Falcons': C('ATL', '#A71930', '#000'), 'Baltimore Ravens': C('BAL', '#241773', '#9E7C0C'),
     'Buffalo Bills': C('BUF', '#00338D', '#C60C30'), 'Carolina Panthers': C('CAR', '#0085CA', '#101820'), 'Chicago Bears': C('CHI', '#0B162A', '#C83803'),
