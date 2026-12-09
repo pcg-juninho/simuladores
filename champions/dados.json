@@ -1,53 +1,20 @@
 {
  "competicao": "UEFA Champions League 2026-27 — fase de liga",
- "data_base": "08/12/2026",
- "rodada_base": "5ª rodada + 9 jogos da 6ª",
- "nota_base": "99 jogos: rodadas 1–5 completas e 9 dos 18 jogos da 6ª rodada (08/12), conferidos em 09/12/2026 na uefa.com e CBS Sports; os outros 9 jogos da 6ª rodada são em 09/12/2026",
- "fonte": "uefa.com (resultados jogo a jogo), 365Scores (tabela); resultados de 25/11 conferidos em Sporting Tribune, 365Scores e Blueprint",
+ "data_base": "09/12/2026",
+ "rodada_base": "5ª rodada + 11 jogos da 6ª",
+ "nota_base": "101 jogos: rodadas 1–5 completas e 11 dos 18 jogos da 6ª rodada, atualizados automaticamente em 09/12/2026 pela API do football-data.org",
+ "fonte": "football-data.org (resultados, atualização automática no GitHub); tabela calculada a partir dos resultados",
  "classificacao": {
-  "Real Madrid": {
-   "J": 5,
-   "V": 5,
-   "E": 0,
-   "D": 0,
-   "GP": 18,
-   "GC": 8,
-   "P": 15,
-   "GPF": 7,
-   "VF": 2
-  },
-  "Paris Saint-Germain": {
+  "AEK Athens": {
    "J": 6,
-   "V": 4,
-   "E": 2,
-   "D": 0,
-   "GP": 23,
-   "GC": 8,
-   "P": 14,
-   "GPF": 11,
-   "VF": 2
-  },
-  "Como": {
-   "J": 5,
-   "V": 4,
-   "E": 0,
-   "D": 1,
-   "GP": 20,
-   "GC": 6,
-   "P": 12,
-   "GPF": 11,
-   "VF": 1
-  },
-  "Real Betis": {
-   "J": 5,
-   "V": 4,
-   "E": 0,
-   "D": 1,
-   "GP": 10,
-   "GC": 6,
-   "P": 12,
-   "GPF": 6,
-   "VF": 2
+   "V": 1,
+   "E": 1,
+   "D": 4,
+   "GP": 8,
+   "GC": 15,
+   "P": 4,
+   "GPF": 2,
+   "VF": 0
   },
   "Arsenal": {
    "J": 5,
@@ -58,39 +25,6 @@
    "GC": 4,
    "P": 11,
    "GPF": 5,
-   "VF": 2
-  },
-  "Manchester City": {
-   "J": 6,
-   "V": 3,
-   "E": 1,
-   "D": 2,
-   "GP": 15,
-   "GC": 11,
-   "P": 10,
-   "GPF": 6,
-   "VF": 2
-  },
-  "Borussia Dortmund": {
-   "J": 5,
-   "V": 3,
-   "E": 1,
-   "D": 1,
-   "GP": 8,
-   "GC": 6,
-   "P": 10,
-   "GPF": 3,
-   "VF": 1
-  },
-  "Barcelona": {
-   "J": 6,
-   "V": 5,
-   "E": 0,
-   "D": 1,
-   "GP": 20,
-   "GC": 8,
-   "P": 15,
-   "GPF": 10,
    "VF": 2
   },
   "Aston Villa": {
@@ -104,49 +38,27 @@
    "GPF": 3,
    "VF": 1
   },
-  "Liverpool": {
+  "Atletico Madrid": {
    "J": 5,
-   "V": 4,
-   "E": 0,
-   "D": 1,
-   "GP": 17,
-   "GC": 10,
-   "P": 12,
-   "GPF": 11,
-   "VF": 2
-  },
-  "Club Brugge": {
-   "J": 6,
-   "V": 3,
-   "E": 0,
-   "D": 3,
-   "GP": 12,
-   "GC": 12,
-   "P": 9,
-   "GPF": 7,
-   "VF": 2
-  },
-  "Sporting CP": {
-   "J": 6,
-   "V": 3,
-   "E": 2,
-   "D": 1,
-   "GP": 10,
-   "GC": 6,
-   "P": 11,
-   "GPF": 3,
-   "VF": 2
-  },
-  "Galatasaray": {
-   "J": 6,
-   "V": 3,
+   "V": 2,
    "E": 1,
    "D": 2,
-   "GP": 12,
-   "GC": 12,
-   "P": 10,
-   "GPF": 8,
-   "VF": 1
+   "GP": 6,
+   "GC": 5,
+   "P": 7,
+   "GPF": 2,
+   "VF": 0
+  },
+  "Barcelona": {
+   "J": 6,
+   "V": 5,
+   "E": 0,
+   "D": 1,
+   "GP": 20,
+   "GC": 8,
+   "P": 15,
+   "GPF": 10,
+   "VF": 2
   },
   "Bayern Munich": {
    "J": 6,
@@ -159,17 +71,6 @@
    "GPF": 6,
    "VF": 1
   },
-  "Stuttgart": {
-   "J": 5,
-   "V": 2,
-   "E": 1,
-   "D": 2,
-   "GP": 7,
-   "GC": 6,
-   "P": 7,
-   "GPF": 3,
-   "VF": 1
-  },
   "Bodo/Glimt": {
    "J": 5,
    "V": 2,
@@ -180,6 +81,72 @@
    "P": 7,
    "GPF": 3,
    "VF": 0
+  },
+  "Borussia Dortmund": {
+   "J": 5,
+   "V": 3,
+   "E": 1,
+   "D": 1,
+   "GP": 8,
+   "GC": 6,
+   "P": 10,
+   "GPF": 3,
+   "VF": 1
+  },
+  "Club Brugge": {
+   "J": 6,
+   "V": 3,
+   "E": 0,
+   "D": 3,
+   "GP": 12,
+   "GC": 12,
+   "P": 9,
+   "GPF": 7,
+   "VF": 2
+  },
+  "Como": {
+   "J": 6,
+   "V": 4,
+   "E": 1,
+   "D": 1,
+   "GP": 20,
+   "GC": 6,
+   "P": 13,
+   "GPF": 11,
+   "VF": 1
+  },
+  "Fenerbahce": {
+   "J": 5,
+   "V": 2,
+   "E": 2,
+   "D": 1,
+   "GP": 7,
+   "GC": 11,
+   "P": 8,
+   "GPF": 1,
+   "VF": 1
+  },
+  "Feyenoord": {
+   "J": 6,
+   "V": 1,
+   "E": 0,
+   "D": 5,
+   "GP": 6,
+   "GC": 15,
+   "P": 3,
+   "GPF": 3,
+   "VF": 0
+  },
+  "Galatasaray": {
+   "J": 6,
+   "V": 3,
+   "E": 1,
+   "D": 2,
+   "GP": 12,
+   "GC": 12,
+   "P": 10,
+   "GPF": 8,
+   "VF": 1
   },
   "Inter Milan": {
    "J": 5,
@@ -203,6 +170,50 @@
    "GPF": 3,
    "VF": 1
   },
+  "Lens": {
+   "J": 5,
+   "V": 1,
+   "E": 0,
+   "D": 4,
+   "GP": 5,
+   "GC": 19,
+   "P": 3,
+   "GPF": 4,
+   "VF": 1
+  },
+  "Lille": {
+   "J": 5,
+   "V": 1,
+   "E": 1,
+   "D": 3,
+   "GP": 6,
+   "GC": 11,
+   "P": 4,
+   "GPF": 0,
+   "VF": 0
+  },
+  "Liverpool": {
+   "J": 5,
+   "V": 4,
+   "E": 0,
+   "D": 1,
+   "GP": 17,
+   "GC": 10,
+   "P": 12,
+   "GPF": 11,
+   "VF": 2
+  },
+  "Manchester City": {
+   "J": 6,
+   "V": 3,
+   "E": 1,
+   "D": 2,
+   "GP": 15,
+   "GC": 11,
+   "P": 10,
+   "GPF": 6,
+   "VF": 2
+  },
   "Manchester United": {
    "J": 6,
    "V": 2,
@@ -212,83 +223,6 @@
    "GC": 11,
    "P": 8,
    "GPF": 3,
-   "VF": 0
-  },
-  "Porto": {
-   "J": 5,
-   "V": 2,
-   "E": 0,
-   "D": 3,
-   "GP": 7,
-   "GC": 7,
-   "P": 6,
-   "GPF": 3,
-   "VF": 1
-  },
-  "RB Leipzig": {
-   "J": 6,
-   "V": 2,
-   "E": 1,
-   "D": 3,
-   "GP": 9,
-   "GC": 13,
-   "P": 7,
-   "GPF": 3,
-   "VF": 0
-  },
-  "Fenerbahce": {
-   "J": 5,
-   "V": 2,
-   "E": 2,
-   "D": 1,
-   "GP": 7,
-   "GC": 11,
-   "P": 8,
-   "GPF": 1,
-   "VF": 1
-  },
-  "Roma": {
-   "J": 6,
-   "V": 1,
-   "E": 3,
-   "D": 2,
-   "GP": 12,
-   "GC": 10,
-   "P": 6,
-   "GPF": 5,
-   "VF": 0
-  },
-  "Shakhtar Donetsk": {
-   "J": 5,
-   "V": 1,
-   "E": 1,
-   "D": 3,
-   "GP": 4,
-   "GC": 5,
-   "P": 4,
-   "GPF": 1,
-   "VF": 0
-  },
-  "Viking": {
-   "J": 6,
-   "V": 2,
-   "E": 1,
-   "D": 3,
-   "GP": 12,
-   "GC": 14,
-   "P": 7,
-   "GPF": 2,
-   "VF": 0
-  },
-  "Atletico Madrid": {
-   "J": 5,
-   "V": 2,
-   "E": 1,
-   "D": 2,
-   "GP": 6,
-   "GC": 5,
-   "P": 7,
-   "GPF": 2,
    "VF": 0
   },
   "Napoli": {
@@ -313,16 +247,71 @@
    "GPF": 2,
    "VF": 1
   },
-  "Villarreal": {
+  "Paris Saint-Germain": {
    "J": 6,
-   "V": 3,
+   "V": 4,
+   "E": 2,
+   "D": 0,
+   "GP": 23,
+   "GC": 8,
+   "P": 14,
+   "GPF": 11,
+   "VF": 2
+  },
+  "Porto": {
+   "J": 5,
+   "V": 2,
    "E": 0,
    "D": 3,
-   "GP": 13,
-   "GC": 16,
-   "P": 9,
-   "GPF": 6,
+   "GP": 7,
+   "GC": 7,
+   "P": 6,
+   "GPF": 3,
    "VF": 1
+  },
+  "RB Leipzig": {
+   "J": 6,
+   "V": 2,
+   "E": 1,
+   "D": 3,
+   "GP": 9,
+   "GC": 13,
+   "P": 7,
+   "GPF": 3,
+   "VF": 0
+  },
+  "Real Betis": {
+   "J": 6,
+   "V": 4,
+   "E": 1,
+   "D": 1,
+   "GP": 10,
+   "GC": 6,
+   "P": 13,
+   "GPF": 6,
+   "VF": 2
+  },
+  "Real Madrid": {
+   "J": 5,
+   "V": 5,
+   "E": 0,
+   "D": 0,
+   "GP": 18,
+   "GC": 8,
+   "P": 15,
+   "GPF": 7,
+   "VF": 2
+  },
+  "Roma": {
+   "J": 6,
+   "V": 1,
+   "E": 3,
+   "D": 2,
+   "GP": 12,
+   "GC": 10,
+   "P": 6,
+   "GPF": 5,
+   "VF": 0
   },
   "Sabah": {
    "J": 6,
@@ -335,36 +324,14 @@
    "GPF": 3,
    "VF": 0
   },
-  "AEK Athens": {
+  "Shakhtar Donetsk": {
    "J": 6,
-   "V": 1,
+   "V": 2,
    "E": 1,
-   "D": 4,
-   "GP": 8,
-   "GC": 15,
-   "P": 4,
-   "GPF": 2,
-   "VF": 0
-  },
-  "Feyenoord": {
-   "J": 6,
-   "V": 1,
-   "E": 0,
-   "D": 5,
-   "GP": 6,
-   "GC": 15,
-   "P": 3,
-   "GPF": 3,
-   "VF": 0
-  },
-  "Lens": {
-   "J": 5,
-   "V": 1,
-   "E": 0,
-   "D": 4,
-   "GP": 5,
-   "GC": 19,
-   "P": 3,
+   "D": 3,
+   "GP": 7,
+   "GC": 5,
+   "P": 7,
    "GPF": 4,
    "VF": 1
   },
@@ -379,27 +346,60 @@
    "GPF": 7,
    "VF": 1
   },
-  "Lille": {
-   "J": 5,
-   "V": 1,
-   "E": 1,
-   "D": 3,
-   "GP": 6,
-   "GC": 11,
-   "P": 4,
-   "GPF": 0,
-   "VF": 0
-  },
   "Slovan Bratislava": {
-   "J": 5,
+   "J": 6,
    "V": 0,
    "E": 0,
-   "D": 5,
+   "D": 6,
    "GP": 1,
-   "GC": 19,
+   "GC": 22,
    "P": 0,
    "GPF": 1,
    "VF": 0
+  },
+  "Sporting CP": {
+   "J": 6,
+   "V": 3,
+   "E": 2,
+   "D": 1,
+   "GP": 10,
+   "GC": 6,
+   "P": 11,
+   "GPF": 3,
+   "VF": 2
+  },
+  "Stuttgart": {
+   "J": 5,
+   "V": 2,
+   "E": 1,
+   "D": 2,
+   "GP": 7,
+   "GC": 6,
+   "P": 7,
+   "GPF": 3,
+   "VF": 1
+  },
+  "Viking": {
+   "J": 6,
+   "V": 2,
+   "E": 1,
+   "D": 3,
+   "GP": 12,
+   "GC": 14,
+   "P": 7,
+   "GPF": 2,
+   "VF": 0
+  },
+  "Villarreal": {
+   "J": 6,
+   "V": 3,
+   "E": 0,
+   "D": 3,
+   "GP": 13,
+   "GC": 16,
+   "P": 9,
+   "GPF": 6,
+   "VF": 1
   }
  },
  "resultados": [
@@ -1194,6 +1194,22 @@
    "visitante": "Club Brugge",
    "gm": 2,
    "gv": 1
+  },
+  {
+   "rodada": 6,
+   "data": "09/12/2026",
+   "mandante": "Real Betis",
+   "visitante": "Como",
+   "gm": 0,
+   "gv": 0
+  },
+  {
+   "rodada": 6,
+   "data": "09/12/2026",
+   "mandante": "Slovan Bratislava",
+   "visitante": "Shakhtar Donetsk",
+   "gm": 0,
+   "gv": 3
   }
  ],
  "pote": {
@@ -1288,12 +1304,6 @@
   {
    "rodada": 6,
    "data": "09/12/2026",
-   "mandante": "Real Betis",
-   "visitante": "Como"
-  },
-  {
-   "rodada": 6,
-   "data": "09/12/2026",
    "mandante": "LASK",
    "visitante": "Fenerbahce"
   },
@@ -1320,12 +1330,6 @@
    "data": "09/12/2026",
    "mandante": "Stuttgart",
    "visitante": "Lille"
-  },
-  {
-   "rodada": 6,
-   "data": "09/12/2026",
-   "mandante": "Slovan Bratislava",
-   "visitante": "Shakhtar Donetsk"
   },
   {
    "rodada": 7,
@@ -3496,8 +3500,8 @@
    "p_visitante": 28.1,
    "gravado_em": "26/11/2026",
    "modelo": "v6 (23/11/2026)",
-   "gm": null,
-   "gv": null
+   "gm": 0,
+   "gv": 0
   },
   {
    "rodada": 6,
@@ -3574,8 +3578,8 @@
    "p_visitante": 64.5,
    "gravado_em": "26/11/2026",
    "modelo": "v6 (23/11/2026)",
-   "gm": null,
-   "gv": null
+   "gm": 0,
+   "gv": 3
   }
  ]
 }
