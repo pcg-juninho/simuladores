@@ -1,9 +1,9 @@
 {
  "competicao": "UEFA Champions League 2026-27 — fase de liga",
  "data_base": "09/12/2026",
- "rodada_base": "5ª rodada + 17 jogos da 6ª",
- "nota_base": "107 jogos: rodadas 1–5 completas e 17 dos 18 jogos da 6ª rodada, atualizados automaticamente em 09/12/2026 pela API do football-data.org",
- "fonte": "football-data.org (resultados, atualização automática no GitHub); tabela calculada a partir dos resultados",
+ "rodada_base": "6ª rodada",
+ "nota_base": "108 jogos: rodadas 1–6 completas, atualizados automaticamente em 09/12/2026; cada placar conferido no football-data.org e na ESPN",
+ "fonte": "football-data.org e ESPN (resultados conferidos nas duas fontes, atualização automática no GitHub); tabela calculada a partir dos resultados",
  "classificacao": {
   "AEK Athens": {
    "J": 6,
@@ -83,13 +83,13 @@
    "VF": 0
   },
   "Borussia Dortmund": {
-   "J": 5,
-   "V": 3,
+   "J": 6,
+   "V": 4,
    "E": 1,
    "D": 1,
-   "GP": 8,
-   "GC": 6,
-   "P": 10,
+   "GP": 10,
+   "GC": 7,
+   "P": 13,
    "GPF": 3,
    "VF": 1
   },
@@ -149,14 +149,14 @@
    "VF": 1
   },
   "Inter Milan": {
-   "J": 5,
+   "J": 6,
    "V": 3,
    "E": 0,
-   "D": 2,
-   "GP": 10,
-   "GC": 6,
+   "D": 3,
+   "GP": 11,
+   "GC": 8,
    "P": 9,
-   "GPF": 4,
+   "GPF": 5,
    "VF": 1
   },
   "LASK": {
@@ -1258,6 +1258,14 @@
    "visitante": "Lille",
    "gm": 0,
    "gv": 1
+  },
+  {
+   "rodada": 6,
+   "data": "09/12/2026",
+   "mandante": "Borussia Dortmund",
+   "visitante": "Inter Milan",
+   "gm": 2,
+   "gv": 1
   }
  ],
  "pote": {
@@ -1337,12 +1345,6 @@
   "Sabah": "AZE"
  },
  "jogos_restantes": [
-  {
-   "rodada": 6,
-   "data": "09/12/2026",
-   "mandante": "Borussia Dortmund",
-   "visitante": "Inter Milan"
-  },
   {
    "rodada": 7,
    "data": "19/01/2027",
@@ -3499,8 +3501,8 @@
    "p_visitante": 43.9,
    "gravado_em": "26/11/2026",
    "modelo": "v6 (23/11/2026)",
-   "gm": null,
-   "gv": null
+   "gm": 2,
+   "gv": 1
   },
   {
    "rodada": 6,
@@ -3592,6 +3594,243 @@
    "modelo": "v6 (23/11/2026)",
    "gm": 0,
    "gv": 3
+  },
+  {
+   "rodada": 7,
+   "data": "19/01/2027",
+   "mandante": "AEK Athens",
+   "visitante": "Roma",
+   "p_mandante": 18.4,
+   "p_empate": 18.0,
+   "p_visitante": 63.6,
+   "gravado_em": "09/12/2026",
+   "modelo": "v7 (09/12/2026)",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "rodada": 7,
+   "data": "19/01/2027",
+   "mandante": "Aston Villa",
+   "visitante": "Borussia Dortmund",
+   "p_mandante": 50.3,
+   "p_empate": 22.9,
+   "p_visitante": 26.8,
+   "gravado_em": "09/12/2026",
+   "modelo": "v7 (09/12/2026)",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "rodada": 7,
+   "data": "19/01/2027",
+   "mandante": "Bodo/Glimt",
+   "visitante": "Atletico Madrid",
+   "p_mandante": 17.3,
+   "p_empate": 23.8,
+   "p_visitante": 59.0,
+   "gravado_em": "09/12/2026",
+   "modelo": "v7 (09/12/2026)",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "rodada": 7,
+   "data": "19/01/2027",
+   "mandante": "Porto",
+   "visitante": "Slavia Prague",
+   "p_mandante": 67.3,
+   "p_empate": 17.8,
+   "p_visitante": 14.9,
+   "gravado_em": "09/12/2026",
+   "modelo": "v7 (09/12/2026)",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "rodada": 7,
+   "data": "19/01/2027",
+   "mandante": "Real Madrid",
+   "visitante": "LASK",
+   "p_mandante": 78.3,
+   "p_empate": 12.5,
+   "p_visitante": 9.2,
+   "gravado_em": "09/12/2026",
+   "modelo": "v7 (09/12/2026)",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "rodada": 7,
+   "data": "19/01/2027",
+   "mandante": "Galatasaray",
+   "visitante": "Feyenoord",
+   "p_mandante": 62.7,
+   "p_empate": 18.3,
+   "p_visitante": 19.0,
+   "gravado_em": "09/12/2026",
+   "modelo": "v7 (09/12/2026)",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "rodada": 7,
+   "data": "19/01/2027",
+   "mandante": "Inter Milan",
+   "visitante": "Liverpool",
+   "p_mandante": 40.1,
+   "p_empate": 21.1,
+   "p_visitante": 38.8,
+   "gravado_em": "09/12/2026",
+   "modelo": "v7 (09/12/2026)",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "rodada": 7,
+   "data": "19/01/2027",
+   "mandante": "Lille",
+   "visitante": "Slovan Bratislava",
+   "p_mandante": 84.5,
+   "p_empate": 11.0,
+   "p_visitante": 4.5,
+   "gravado_em": "09/12/2026",
+   "modelo": "v7 (09/12/2026)",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "rodada": 7,
+   "data": "19/01/2027",
+   "mandante": "Stuttgart",
+   "visitante": "Club Brugge",
+   "p_mandante": 41.2,
+   "p_empate": 24.1,
+   "p_visitante": 34.7,
+   "gravado_em": "09/12/2026",
+   "modelo": "v7 (09/12/2026)",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "rodada": 7,
+   "data": "20/01/2027",
+   "mandante": "Como",
+   "visitante": "Paris Saint-Germain",
+   "p_mandante": 33.4,
+   "p_empate": 20.4,
+   "p_visitante": 46.2,
+   "gravado_em": "09/12/2026",
+   "modelo": "v7 (09/12/2026)",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "rodada": 7,
+   "data": "20/01/2027",
+   "mandante": "Lens",
+   "visitante": "Manchester City",
+   "p_mandante": 14.4,
+   "p_empate": 15.6,
+   "p_visitante": 70.1,
+   "gravado_em": "09/12/2026",
+   "modelo": "v7 (09/12/2026)",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "rodada": 7,
+   "data": "20/01/2027",
+   "mandante": "RB Leipzig",
+   "visitante": "Shakhtar Donetsk",
+   "p_mandante": 37.0,
+   "p_empate": 25.6,
+   "p_visitante": 37.5,
+   "gravado_em": "09/12/2026",
+   "modelo": "v7 (09/12/2026)",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "rodada": 7,
+   "data": "20/01/2027",
+   "mandante": "Manchester United",
+   "visitante": "Bayern Munich",
+   "p_mandante": 34.5,
+   "p_empate": 19.7,
+   "p_visitante": 45.8,
+   "gravado_em": "09/12/2026",
+   "modelo": "v7 (09/12/2026)",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "rodada": 7,
+   "data": "20/01/2027",
+   "mandante": "Real Betis",
+   "visitante": "Arsenal",
+   "p_mandante": 40.9,
+   "p_empate": 24.7,
+   "p_visitante": 34.4,
+   "gravado_em": "09/12/2026",
+   "modelo": "v7 (09/12/2026)",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "rodada": 7,
+   "data": "20/01/2027",
+   "mandante": "Sabah",
+   "visitante": "Napoli",
+   "p_mandante": 23.8,
+   "p_empate": 18.5,
+   "p_visitante": 57.7,
+   "gravado_em": "09/12/2026",
+   "modelo": "v7 (09/12/2026)",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "rodada": 7,
+   "data": "20/01/2027",
+   "mandante": "Sporting CP",
+   "visitante": "Barcelona",
+   "p_mandante": 25.9,
+   "p_empate": 21.8,
+   "p_visitante": 52.2,
+   "gravado_em": "09/12/2026",
+   "modelo": "v7 (09/12/2026)",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "rodada": 7,
+   "data": "20/01/2027",
+   "mandante": "Viking",
+   "visitante": "PSV Eindhoven",
+   "p_mandante": 41.1,
+   "p_empate": 23.5,
+   "p_visitante": 35.4,
+   "gravado_em": "09/12/2026",
+   "modelo": "v7 (09/12/2026)",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "rodada": 7,
+   "data": "20/01/2027",
+   "mandante": "Fenerbahce",
+   "visitante": "Villarreal",
+   "p_mandante": 39.6,
+   "p_empate": 20.0,
+   "p_visitante": 40.4,
+   "gravado_em": "09/12/2026",
+   "modelo": "v7 (09/12/2026)",
+   "gm": null,
+   "gv": null
   }
- ]
+ ],
+ "conferencia": {
+  "aguardando": {}
+ }
 }
