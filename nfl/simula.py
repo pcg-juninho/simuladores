@@ -494,7 +494,11 @@ button .badge { width:26px; height:26px; --ring:0px; background:var(--pat0); col
   text-shadow:0 0 2px var(--sh),0 0 2px var(--sh),0 0 3px var(--sh) }
 .quick .opt .on .badge { width:18px; height:18px; font-size:6.5px; box-shadow:none }
 /* logos sem borda (10/12/2026) */
-.badge.esc, button .badge.esc { background:none; border:0; box-shadow:none; border-radius:0; padding-top:0 }
+.badge.esc { background:none; border:0; box-shadow:none; border-radius:0; padding-top:0 }
+.badge .sg { font:inherit; display:none }
+/* nos botões continua o selo de sigla, sem borda (10/12/2026) */
+button .badge.esc { background:var(--pat0); border-radius:50%; border:0; box-shadow:none; padding-top:var(--pt,0px) }
+button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
 .badge.esc img { width:100%; height:100%; object-fit:contain; display:block; filter:drop-shadow(0 1px 1px rgba(0,0,0,.18)) }
 /* celular (ajuste de 09/12/2026) */
 @media (max-width:600px) {
@@ -631,7 +635,7 @@ button .badge { width:26px; height:26px; --ring:0px; background:var(--pat0); col
     const s = SELO[c] || [c.slice(0, 3).toUpperCase(), '#888', '#fff', '#333'];
     const sp = el('span', { class: 'badge', 'aria-hidden': 'true', title: c, style: `--pat:${s[1]};--tx:${s[2]};--in:${s[3]};--pat0:${s[4] || s[1]};--tx0:${s[2]};--sh:${s[3]}` }, null, s[0]);
     if (ESC[c]) {  // logo do time, sem borda (10/12/2026); se a imagem falhar, volta a sigla
-      sp.classList.add('esc'); sp.textContent = '';
+      sp.classList.add('esc'); sp.textContent = ''; el('b', { class: 'sg' }, sp, s[0]);
       const im = el('img', { src: ESC[c], alt: '', loading: 'lazy', decoding: 'async' }, sp);
       im.onerror = () => { sp.classList.remove('esc'); sp.textContent = s[0]; };
     }
