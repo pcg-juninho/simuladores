@@ -1092,7 +1092,7 @@
  ],
  "linhas_mercado": {
   "descricao": "spread do mandante (negativo = mandante favorito); margem esperada = 50% modelo + 50% (−spread)",
-  "fonte": "DraftKings via ESPN, consultado em 10/12/2026 09:54 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 10/12/2026 15:45 (Brasília)",
   "data": "10/12/2026",
   "jogos": [
    {
@@ -1141,7 +1141,7 @@
     "semana": 14,
     "visitante": "Indianapolis Colts",
     "mandante": "Philadelphia Eagles",
-    "spread_mandante": -2.5,
+    "spread_mandante": -3.0,
     "fonte": "DraftKings via ESPN, 10/12"
    },
    {
