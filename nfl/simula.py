@@ -533,9 +533,12 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
   .nfl-tbl tbody tr:not(.divhead) td:first-child, .nfl-tbl thead th:first-child { position:sticky; left:0; z-index:1; background:var(--surface) }
 }
 .dica-arraste { display:none }
-/* nomes curtos no celular (10/12/2026) */
-.nm .ns { display:none }
-@media (max-width:600px) { .nm .nl { display:none } .nm .ns { display:inline } }
+/* nomes em duas linhas no celular, como na Champions (10/12/2026) */
+@media (max-width:600px) {
+  .cl .nm { white-space:normal; overflow:visible; text-overflow:clip; line-height:1.15 }
+  .cl .nm .cid { display:block; white-space:nowrap }
+  .cl .nm .ap { white-space:nowrap }
+}
 /* data e horário no simulador (10/12/2026) */
 .game .quando { font-size:.75rem; color:var(--muted); font-weight:600; text-transform:capitalize; font-variant-numeric:tabular-nums }
 </style>
@@ -678,12 +681,14 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
   // logos baixados pela automação (nfl/escudos/escudos.json)
   let ESC = {};
   try { fetch('escudos/escudos.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).then((m) => { if (m && Object.keys(m).length) { ESC = m; render(); } }).catch(() => {}); } catch (e) {}
-  const curto = (c) => c.split(' ').slice(-1)[0];
   function nome(parent, c, direita) {
     const w = el('span', { class: 'cl' }, parent);
     if (!direita) w.appendChild(selo(c));
     const nm = el('span', { class: 'nm' }, w);
-    el('span', { class: 'nl' }, nm, c); el('span', { class: 'ns' }, nm, curto(c));  // no celular só o apelido (10/12/2026)
+    // no celular o nome quebra em duas linhas: cidade em cima, apelido embaixo, como na Champions (10/12/2026)
+    const k = c.lastIndexOf(' ');
+    if (k > 0) { el('span', { class: 'cid' }, nm, c.slice(0, k)); nm.appendChild(document.createTextNode(' ')); el('span', { class: 'ap' }, nm, c.slice(k + 1)); }
+    else nm.textContent = c;
     if (direita) w.appendChild(selo(c));
     return parent;
   }
