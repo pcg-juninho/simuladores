@@ -1092,7 +1092,7 @@
  ],
  "linhas_mercado": {
   "descricao": "spread do mandante (negativo = mandante favorito); margem esperada = 50% modelo + 50% (−spread)",
-  "fonte": "DraftKings via ESPN, consultado em 09/12/2026 19:01 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 09/12/2026 21:27 (Brasília)",
   "data": "09/12/2026",
   "jogos": [
    {
@@ -1113,7 +1113,7 @@
     "semana": 14,
     "visitante": "Atlanta Falcons",
     "mandante": "Cleveland Browns",
-    "spread_mandante": -3.0,
+    "spread_mandante": -3.5,
     "fonte": "DraftKings via ESPN, 09/12"
    },
    {
