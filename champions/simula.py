@@ -592,6 +592,14 @@ button .badge { width:26px; height:26px; --ring:0px; background:var(--pat0); col
   #base-txt.aberto { display:block; -webkit-line-clamp:unset }
   .dica-arraste { display:block; font-size:.78rem; color:var(--muted); margin:0 0 6px }
   .tbl-wrap table:not(.heat) tbody td:nth-child(2), .tbl-wrap table:not(.heat) thead th:nth-child(2) { position:sticky; left:0; z-index:1; background:var(--surface) }
+  /* nomes dos clubes mais estreitos nas tabelas (ajuste de 10/12/2026) */
+  .tbl-wrap th, .tbl-wrap td { padding-left:4px; padding-right:4px }
+  .tbl-wrap td.pos { width:2.4ch; font-size:1rem; padding-left:3px; padding-right:3px }
+  .tbl-wrap td.club { white-space:normal; font-size:.86rem; line-height:1.15 }
+  .tbl-wrap td.club .cl { gap:5px }
+  .tbl-wrap td.club .nm { white-space:normal; overflow:visible; text-overflow:clip; width:6em; max-width:6em; overflow-wrap:break-word }
+  .tbl-wrap td.club .badge { width:22px; height:22px; font-size:6px; --ring:2px }
+  table.heat td.club { padding-left:5px; padding-right:5px }
 }
 .dica-arraste { display:none }
 </style>
