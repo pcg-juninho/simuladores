@@ -5,6 +5,12 @@ on:
     # A cada 6 horas: 02h20, 08h20, 14h20 e 20h20 de Brasília (horários do GitHub em UTC)
     - cron: "20 5,11,17,23 * * *"
   workflow_dispatch: {}
+  # roda também quando o código do simulador muda, para a página sair atualizada na hora (10/12/2026)
+  push:
+    branches: [main]
+    paths:
+      - nfl/simula.py
+      - scripts/atualiza_nfl.py
 
 permissions:
   contents: write

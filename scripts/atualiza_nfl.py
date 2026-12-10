@@ -124,6 +124,7 @@ def main():
     espn, tsdb = {}, {}
     estado_antes = json.dumps(d.get("conferencia", {}), sort_keys=True)
     n_semana = {}
+    mudou_hora = False
     agora = datetime.fromisoformat(os.environ["AGORA_TESTE"]) if os.environ.get("AGORA_TESTE") else datetime.now(BRT)
 
     for semana in sorted({j["semana"] for j in restantes}):
@@ -140,6 +141,12 @@ def main():
             chave = (semana, vis, mand)
             if chave not in pend:
                 continue
+            # data e horário do jogo (Brasília), para a aba do simulador (10/12/2026)
+            if ev.get("date"):
+                ini = datetime.fromisoformat(ev["date"].replace("Z", "+00:00")).astimezone(BRT).strftime("%Y-%m-%dT%H:%M")
+                if pend[chave].get("inicio") != ini:
+                    pend[chave]["inicio"] = ini
+                    mudou_hora = True
             st = ev["status"]["type"]
             if st.get("completed") and st.get("name", "").startswith("STATUS_FINAL"):
                 espn[chave] = (int(lado["home"]["score"]), int(lado["away"]["score"]))
@@ -195,8 +202,8 @@ def main():
     chave_l = lambda x: (x["semana"], x["visitante"], x["mandante"], x["spread_mandante"])
     mudou_linha = sorted(map(chave_l, linhas)) != sorted(map(chave_l, [x for x in antigas.get("jogos", [])
                                                                        if (x["semana"], x["visitante"], x["mandante"]) in pend]))
-    if not novos and not mudou_linha:
-        print("Nada novo: nenhum jogo conferido e linhas iguais.")
+    if not novos and not mudou_linha and not mudou_hora:
+        print("Nada novo: nenhum jogo conferido, linhas e horários iguais.")
         if mudou_estado:
             json.dump(d, open(DADOS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         return

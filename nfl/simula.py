@@ -7,7 +7,7 @@ USO:  python3 simula.py dados.json pasta_saida [sorteios=10000]
 dados.json:
   data_base, semana_base, nota_base, fonte,
   times: {time: {div: "AFC East", W, L, T, PF, PA, div_rec: [W,L,T], conf_rec: [W,L,T], strk: "W3"}}
-  jogos_restantes: [{semana, data, visitante, mandante}]
+  jogos_restantes: [{semana, data, inicio (opcional, 'AAAA-MM-DDTHH:MM' de Brasília), visitante, mandante}]
   linhas_mercado: {fonte, data, jogos: [{semana, visitante, mandante, spread_mandante, fonte}]}   (opcional)
   historico_previsoes: [{semana, visitante, mandante, p_mandante, gravado_em, resultado}]           (opcional)
     resultado: 1 = mandante venceu, 0 = visitante venceu, 0.5 = empate, null = ainda não disputado.
@@ -175,7 +175,7 @@ def main():
     for gi, x in enumerate(jr):
         hw = int(hw_cnt[gi]); aw = N - hw; win_h = hw >= aw
         lm = linha.get((x["visitante"], x["mandante"]))
-        jogos.append(dict(semana=x["semana"], data=x.get("data", ""), visitante=x["visitante"], mandante=x["mandante"],
+        jogos.append(dict(semana=x["semana"], data=x.get("data", ""), inicio=x.get("inicio", ""), visitante=x["visitante"], mandante=x["mandante"],
                           margem=round(mu_med[gi], 1), margem_modelo=round(mod_med[gi], 1),
                           spread=lm["spread_mandante"] if lm else None, fonte_linha=lm.get("fonte", "") if lm else "",
                           sim_vit_mandante=hw, sim_vit_visitante=aw,
@@ -275,7 +275,8 @@ def main():
     print(sorted([(r['po_campeao'], r['time']) for r in tabela])[-6:], sum(r['po_campeao'] for r in tabela), sum(r['po_sb'] for r in tabela), sum(r['po_div'] for r in tabela))
 
 
-TEMPLATE = r'''<title>Simulador da NFL</title>
+TEMPLATE = r'''<meta charset="utf-8">
+<title>Simulador da NFL</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -532,6 +533,11 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
   .nfl-tbl tbody tr:not(.divhead) td:first-child, .nfl-tbl thead th:first-child { position:sticky; left:0; z-index:1; background:var(--surface) }
 }
 .dica-arraste { display:none }
+/* nomes curtos no celular (10/12/2026) */
+.nm .ns { display:none }
+@media (max-width:600px) { .nm .nl { display:none } .nm .ns { display:inline } }
+/* data e horário no simulador (10/12/2026) */
+.game .quando { font-size:.75rem; color:var(--muted); font-weight:600; text-transform:capitalize; font-variant-numeric:tabular-nums }
 </style>
 <script type="application/json" id="br-data">__DATA__</script>
 <div class="wrap">
@@ -642,6 +648,12 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
   const wl = (w, l, t) => `${w}-${l}${t ? '-' + t : ''}`;
   const DIAS = { Mon: 'seg', Tue: 'ter', Wed: 'qua', Thu: 'qui', Fri: 'sex', Sat: 'sáb', Sun: 'dom' };
   const MESES = { Sep: 9, Oct: 10, Nov: 11, Dec: 12, Jan: 1 };
+  const fmtQuando = (j) => {  // data e horário de Brasília (10/12/2026)
+    const m = /^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/.exec(j.inicio || '');
+    if (!m) return fmtData(j.data);
+    const dia = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'][new Date(+m[1], +m[2] - 1, +m[3]).getDay()];
+    return `${dia} ${m[3]}/${m[2]} · ${m[4]}h${m[5] === '00' ? '' : m[5]} (Brasília)`;
+  };
   const fmtData = (s) => { const p = (s || '').split(' '); return p.length === 3 ? `${DIAS[p[0]] || p[0]} ${String(p[2]).padStart(2, '0')}/${String(MESES[p[1]] || p[1]).padStart(2, '0')}` : s; };
   const fmtW = (x) => Number.isInteger(x) ? String(x) : x.toLocaleString('pt-BR');
   function el(tag, attrs, parent, text) {
@@ -666,10 +678,12 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
   // logos baixados pela automação (nfl/escudos/escudos.json)
   let ESC = {};
   try { fetch('escudos/escudos.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).then((m) => { if (m && Object.keys(m).length) { ESC = m; render(); } }).catch(() => {}); } catch (e) {}
+  const curto = (c) => c.split(' ').slice(-1)[0];
   function nome(parent, c, direita) {
     const w = el('span', { class: 'cl' }, parent);
     if (!direita) w.appendChild(selo(c));
-    el('span', { class: 'nm' }, w, c);
+    const nm = el('span', { class: 'nm' }, w);
+    el('span', { class: 'nl' }, nm, c); el('span', { class: 'ns' }, nm, curto(c));  // no celular só o apelido (10/12/2026)
     if (direita) w.appendChild(selo(c));
     return parent;
   }
@@ -880,6 +894,7 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
       if (j.semana !== w) { w = j.semana; el('h3', {}, box, `Semana ${w}`); }
       const id = gid(j);
       const card = el('div', { class: 'game' + (sim[id] ? ' done' : '') + (st.time && (j.mandante === st.time || j.visitante === st.time) ? ' me' : '') }, box);
+      el('div', { class: 'quando' }, card, fmtQuando(j));
       const row = el('div', { class: 'row' }, card);
       nome(el('span', {}, row), j.visitante); el('span', { class: 'at' }, row, '@'); nome(el('span', {}, row), j.mandante, true);
       const q = el('div', { class: 'quick' }, card); const bts = {};
@@ -891,7 +906,7 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
         bts[tm] = b;
       }
       marca();
-      el('span', { class: 'hint' }, q, (j.rival ? 'Rivalidade histórica · ' : j.divisional ? 'Jogo de divisão · ' : '') + `${fmtData(j.data)} · projeção: ${j.vencedor}`);
+      el('span', { class: 'hint' }, q, (j.rival ? 'Rivalidade histórica · ' : j.divisional ? 'Jogo de divisão · ' : '') + `projeção: ${j.vencedor}`);
     }
   }
 
