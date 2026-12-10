@@ -6,6 +6,7 @@ on:
       - scripts/baixa_escudos.py
       - scripts/baixa_logos_nfl.py
       - scripts/resultados_nfl.py
+      - scripts/baixa_logos_ligas.py
       - .github/workflows/baixa-escudos.yml
   workflow_dispatch: {}
 
@@ -33,9 +34,11 @@ jobs:
         run: python3 scripts/baixa_logos_nfl.py
       - name: Jogos já disputados da NFL
         run: python3 scripts/resultados_nfl.py
+      - name: Logos dos campeonatos (página inicial)
+        run: python3 scripts/baixa_logos_ligas.py
       - name: Publicar se mudou
         run: |
-          git add champions/escudos nfl/escudos nfl/resultados.json
+          git add champions/escudos nfl/escudos nfl/resultados.json logos
           if git diff --cached --quiet; then echo "Sem mudanças."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"

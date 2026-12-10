@@ -235,6 +235,9 @@ button .badge { width:26px; height:26px; --ring:0px; background:var(--pat0); col
 /* nos botões continua o selo de sigla, sem borda (10/12/2026) */
 button .badge.esc { background:var(--pat0); border-radius:50%; border:0; box-shadow:none; padding-top:var(--pt,0px) }
 button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
+/* no playoff os botões mostram o logo (10/12/2026) */
+#v-po button .badge.esc { background:none; border-radius:0 } #v-po button .badge.esc img { display:block } #v-po button .badge.esc .sg { display:none }
+.badge { cursor:pointer } button .badge { cursor:inherit }
 .badge.esc img { width:100%; height:100%; object-fit:contain; display:block; filter:drop-shadow(0 1px 1px rgba(0,0,0,.18)) }
 /* celular (ajuste de 09/12/2026) */
 @media (max-width:600px) {
@@ -379,6 +382,8 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
       const im = el('img', { src: ESC[c], alt: '', loading: 'lazy', decoding: 'async' }, sp);
       im.onerror = () => { sp.classList.remove('esc'); sp.textContent = s[0]; };
     }
+    // clicar no logo/selo filtra o time (10/12/2026); dentro de botões vale a ação do botão
+    sp.addEventListener('click', (e) => { if (sp.closest('button, select, a')) return; e.stopPropagation(); const liga = st.time !== c; setTime(c); if (liga) window.scrollTo({ top: 0, behavior: 'smooth' }); });
     return sp;
   }
   // logos baixados pela automação (nfl/escudos/escudos.json)
