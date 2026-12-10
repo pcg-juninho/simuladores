@@ -216,6 +216,19 @@ button .badge { width:26px; height:26px; --ring:0px; background:var(--pat0); col
   font:800 8.5px/1 var(--body); letter-spacing:.02em; border:1px solid rgba(0,0,0,.3); box-shadow:0 0 0 1px var(--line);
   text-shadow:0 0 2px var(--sh),0 0 2px var(--sh),0 0 3px var(--sh) }
 .quick .opt .on .badge { width:18px; height:18px; font-size:6.5px; box-shadow:none }
+/* jogos do time filtrado, na primeira aba (10/12/2026) */
+.jt { display:grid } #jt-tit { font-size:1.05rem }
+.jt h3 { margin:8px 0 2px; font-size:.78rem }
+.jt-row { display:grid; grid-template-columns:2.4em 3em 1.4em minmax(0,1fr) auto 2.2em; gap:6px; align-items:center; font-size:.8rem; padding:3px 0; border-bottom:1px solid var(--line); line-height:1.2 }
+.jt-row:last-child { border-bottom:0 }
+.jt-row .badge { width:20px; height:20px; font-size:5.5px; --ring:2px }
+.jt-row .cl { gap:5px }
+.jt-r, .jt-d, .jt-l { color:var(--muted); font-variant-numeric:tabular-nums }
+.jt-p { font-weight:700; text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap }
+.jt-p.muted { font-weight:500; color:var(--muted) }
+.jt-k { font-size:.66rem; font-weight:700; text-align:center; border-radius:4px; padding:1px 0 }
+.jt-k.v { background:var(--accent); color:var(--surface) } .jt-k.d { background:var(--z4); color:var(--surface) }
+.jt-k.e { background:var(--faint); color:var(--fg) } .jt-k.f { color:var(--muted); font-weight:500 }
 /* logos sem borda (10/12/2026) */
 .badge.esc { background:none; border:0; box-shadow:none; border-radius:0; padding-top:0 }
 .badge .sg { font:inherit; display:none }
@@ -263,6 +276,10 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
 
   <div class="view" id="v-proj" role="tabpanel" aria-labelledby="tab-proj">
     <div class="cards" id="cards"></div>
+    <section class="panel" id="p-jogos" hidden>
+      <h2 id="jt-tit">Jogos</h2>
+      <div class="jt" id="jt"></div>
+    </section>
 
     <div class="divgrid" id="seeds"></div>
 
@@ -697,10 +714,40 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
     }
   }
 
+  // ---- jogos do time filtrado (10/12/2026): disputados e próximos, em lista compacta
+  let JT_RES = [];
+  try { fetch('resultados.json', { cache: 'no-cache' }).then((r) => r.json()).then((l) => { JT_RES = (l || []).map((r) => ({ r: r.semana, data: r.data, m: r.mandante, v: r.visitante, gm: r.pm, gv: r.pv })); if (st.time) render(); }).catch(() => {}); } catch (e) {}
+  const MESES2 = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
+  function dataNfl(s) { const m = String(s).match(/([A-Z][a-z]{2}) (\d+)/); return m && MESES2[m[1]] ? String(m[2]).padStart(2, '0') + '/' + String(MESES2[m[1]]).padStart(2, '0') : String(s); }
+  function jogosTime() {
+    const p = $('p-jogos'); p.hidden = !st.time; if (!st.time) return;
+    $('jt-tit').textContent = 'Jogos: ' + st.time;
+    const box = $('jt'); box.replaceChildren();
+    const meu = (j) => j.m === st.time || j.v === st.time;
+    const feitos = JT_RES.filter(meu).sort((a, b) => a.r - b.r);
+    const prox = D.jogos.map((j) => ({ r: j.semana, data: dataNfl(j.data), m: j.mandante, v: j.visitante, pm: j.p_mandante, pv: j.p_visitante })).filter(meu).sort((a, b) => a.r - b.r);
+    const linha = (j, fut) => {
+      const casa = j.m === st.time, adv = casa ? j.v : j.m;
+      const row = el('div', { class: 'jt-row' }, box);
+      el('span', { class: 'jt-r' }, row, 'S' + j.r); el('span', { class: 'jt-d' }, row, j.data);
+      el('span', { class: 'jt-l', title: casa ? 'em casa' : 'fora de casa' }, row, casa ? 'vs' : '@');
+      nome(el('span', { style: 'min-width:0' }, row), adv);
+      if (!fut) {
+        const a = casa ? j.gm : j.gv, b = casa ? j.gv : j.gm, k = a > b ? 'v' : a < b ? 'd' : 'e';
+        el('span', { class: 'jt-p' }, row, a + '–' + b); el('span', { class: 'jt-k ' + k }, row, k.toUpperCase());
+      } else {
+        el('span', { class: 'jt-p muted', title: 'chance de vitória' }, row, pct(casa ? j.pm : j.pv)); el('span', { class: 'jt-k f' }, row, 'vit.');
+      }
+    };
+    if (feitos.length) { el('h3', {}, box, 'Disputados'); feitos.forEach((j) => linha(j, false)); }
+    if (prox.length) { el('h3', {}, box, 'Próximos'); prox.forEach((j) => linha(j, true)); }
+    if (!feitos.length && !prox.length) el('p', { class: 'sub' }, box, 'Carregando os jogos…');
+  }
+
   function render() {
     $('f-time').value = st.time; $('f-rod').value = st.rod;
     $('f-state').textContent = (st.time || 'Todos os times') + ' · ' + (st.rod ? 'semana ' + st.rod : 'todas as semanas');
-    if (aba === 'proj') { cards(); seedsProj(); confTables(); } else if (aba === 'sim') { simJogos(); simTabela(); } else poRender();
+    if (aba === 'proj') { cards(); jogosTime(); seedsProj(); confTables(); } else if (aba === 'sim') { simJogos(); simTabela(); } else poRender();
   }
   setAba(aba);
 })();

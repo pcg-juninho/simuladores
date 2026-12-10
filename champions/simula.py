@@ -615,6 +615,19 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
   table.heat td.club { padding-left:5px; padding-right:5px }
 }
 .dica-arraste { display:none }
+/* jogos do time filtrado, na primeira aba (10/12/2026) */
+.jt { display:grid } #jt-tit { font-size:1.05rem }
+.jt h3 { margin:8px 0 2px; font-size:.78rem }
+.jt-row { display:grid; grid-template-columns:2.4em 3em 1.4em minmax(0,1fr) auto 2.2em; gap:6px; align-items:center; font-size:.8rem; padding:3px 0; border-bottom:1px solid var(--line); line-height:1.2 }
+.jt-row:last-child { border-bottom:0 }
+.jt-row .badge { width:20px; height:20px; font-size:5.5px; --ring:2px }
+.jt-row .cl { gap:5px }
+.jt-r, .jt-d, .jt-l { color:var(--muted); font-variant-numeric:tabular-nums }
+.jt-p { font-weight:700; text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap }
+.jt-p.muted { font-weight:500; color:var(--muted) }
+.jt-k { font-size:.66rem; font-weight:700; text-align:center; border-radius:4px; padding:1px 0 }
+.jt-k.v { background:var(--accent); color:var(--surface) } .jt-k.d { background:var(--z4); color:var(--surface) }
+.jt-k.e { background:var(--faint); color:var(--fg) } .jt-k.f { color:var(--muted); font-weight:500 }
 </style>
 <script type="application/json" id="br-data">__DATA__</script>
 <div class="wrap">
@@ -639,6 +652,10 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
 
   <div class="view" id="v-proj" role="tabpanel" aria-labelledby="tab-proj">
     <div class="cards" id="cards"></div>
+    <section class="panel" id="p-jogos" hidden>
+      <h2 id="jt-tit">Jogos</h2>
+      <div class="jt" id="jt"></div>
+    </section>
 
     <section class="panel" id="p-tabela">
       <h2>Tabela</h2>
@@ -1173,10 +1190,40 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
     }
   }
 
+  // ---- jogos do time filtrado (10/12/2026): disputados e próximos, em lista compacta
+  let JT_RES = [];
+  try { fetch('dados.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => { JT_RES = (d.resultados || []).map((r) => ({ r: r.rodada, data: r.data.slice(0, 5), m: r.mandante, v: r.visitante, gm: r.gm, gv: r.gv })); if (st.time) render(); }).catch(() => {}); } catch (e) {}
+  const MESES = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
+  function dataNfl(s) { const m = String(s).match(/([A-Z][a-z]{2}) (\d+)/); return m && MESES[m[1]] ? String(m[2]).padStart(2, '0') + '/' + String(MESES[m[1]]).padStart(2, '0') : String(s); }
+  function jogosTime() {
+    const p = $('p-jogos'); p.hidden = !st.time; if (!st.time) return;
+    $('jt-tit').textContent = 'Jogos: ' + st.time;
+    const box = $('jt'); box.replaceChildren();
+    const meu = (j) => j.m === st.time || j.v === st.time;
+    const feitos = JT_RES.filter(meu).sort((a, b) => a.r - b.r);
+    const prox = D.jogos.map((j) => ({ r: j.rodada, data: String(j.data).slice(0, 5), m: j.mandante, v: j.visitante, pm: j.p_mandante, pv: j.p_visitante })).filter(meu).sort((a, b) => a.r - b.r);
+    const linha = (j, fut) => {
+      const casa = j.m === st.time, adv = casa ? j.v : j.m;
+      const row = el('div', { class: 'jt-row' }, box);
+      el('span', { class: 'jt-r' }, row, 'R' + j.r); el('span', { class: 'jt-d' }, row, j.data);
+      el('span', { class: 'jt-l', title: casa ? 'em casa' : 'fora de casa' }, row, casa ? 'vs' : '@');
+      nome(el('span', { style: 'min-width:0' }, row), adv);
+      if (!fut) {
+        const a = casa ? j.gm : j.gv, b = casa ? j.gv : j.gm, k = a > b ? 'v' : a < b ? 'd' : 'e';
+        el('span', { class: 'jt-p' }, row, a + '–' + b); el('span', { class: 'jt-k ' + k }, row, k.toUpperCase());
+      } else {
+        el('span', { class: 'jt-p muted', title: 'chance de vitória' }, row, pct(casa ? j.pm : j.pv)); el('span', { class: 'jt-k f' }, row, 'vit.');
+      }
+    };
+    if (feitos.length) { el('h3', {}, box, 'Disputados'); feitos.forEach((j) => linha(j, false)); }
+    if (prox.length) { el('h3', {}, box, 'Próximos'); prox.forEach((j) => linha(j, true)); }
+    if (!feitos.length && !prox.length) el('p', { class: 'sub' }, box, 'Carregando os jogos…');
+  }
+
   function render() {
     $('f-time').value = st.time; $('f-rod').value = st.rod;
     $('f-state').textContent = (st.time || 'Todos os times') + ' · ' + (st.rod ? st.rod + 'ª rodada' : 'todas as rodadas');
-    if (aba === 'proj') { cards(); tabelaPrincipal(); }
+    if (aba === 'proj') { cards(); jogosTime(); tabelaPrincipal(); }
     else if (aba === 'sim') { simJogos(); simTabela(); }
     else koRender();
   }

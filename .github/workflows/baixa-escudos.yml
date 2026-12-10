@@ -5,6 +5,7 @@ on:
     paths:
       - scripts/baixa_escudos.py
       - scripts/baixa_logos_nfl.py
+      - scripts/resultados_nfl.py
       - .github/workflows/baixa-escudos.yml
   workflow_dispatch: {}
 
@@ -30,12 +31,14 @@ jobs:
         run: python3 scripts/baixa_escudos.py
       - name: Baixar logos da NFL
         run: python3 scripts/baixa_logos_nfl.py
+      - name: Jogos já disputados da NFL
+        run: python3 scripts/resultados_nfl.py
       - name: Publicar se mudou
         run: |
-          git add champions/escudos nfl/escudos
+          git add champions/escudos nfl/escudos nfl/resultados.json
           if git diff --cached --quiet; then echo "Sem mudanças."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Escudos e logos dos times"
+          git commit -m "Escudos, logos e jogos disputados"
           git pull --rebase origin main
           git push origin main
