@@ -1,0 +1,38 @@
+name: Baixa escudos da Champions
+
+on:
+  push:
+    paths:
+      - scripts/baixa_escudos.py
+      - .github/workflows/baixa-escudos.yml
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualiza-simuladores
+  cancel-in-progress: false
+
+jobs:
+  escudos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: Baixar escudos
+        env:
+          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+        run: python3 scripts/baixa_escudos.py
+      - name: Publicar se mudou
+        run: |
+          git add champions/escudos
+          if git diff --cached --quiet; then echo "Sem mudanças."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Champions: escudos dos clubes"
+          git pull --rebase origin main
+          git push origin main
