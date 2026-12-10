@@ -24,7 +24,11 @@ jobs:
           python-version: "3.12"
 
       - name: Instalar dependências
-        run: pip install numpy
+        run: pip install numpy pillow
+
+      - name: Baixar logos que faltam
+        continue-on-error: true
+        run: python3 scripts/baixa_logos_nfl.py
 
       - name: Buscar placares e linhas e rodar a simulação
         run: python3 scripts/atualiza_nfl.py

@@ -1,9 +1,10 @@
-name: Baixa escudos da Champions
+name: Baixa escudos e logos (Champions e NFL)
 
 on:
   push:
     paths:
       - scripts/baixa_escudos.py
+      - scripts/baixa_logos_nfl.py
       - .github/workflows/baixa-escudos.yml
   workflow_dispatch: {}
 
@@ -27,12 +28,14 @@ jobs:
         env:
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
         run: python3 scripts/baixa_escudos.py
+      - name: Baixar logos da NFL
+        run: python3 scripts/baixa_logos_nfl.py
       - name: Publicar se mudou
         run: |
-          git add champions/escudos
+          git add champions/escudos nfl/escudos
           if git diff --cached --quiet; then echo "Sem mudanças."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Champions: escudos dos clubes"
+          git commit -m "Escudos e logos dos times"
           git pull --rebase origin main
           git push origin main
