@@ -591,10 +591,15 @@ button .badge { width:26px; height:26px; --ring:0px; background:var(--pat0); col
   #base-txt { display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; cursor:pointer }
   #base-txt.aberto { display:block; -webkit-line-clamp:unset }
   .dica-arraste { display:block; font-size:.78rem; color:var(--muted); margin:0 0 6px }
-  .tbl-wrap table:not(.heat) tbody td:nth-child(2), .tbl-wrap table:not(.heat) thead th:nth-child(2) { position:sticky; left:0; z-index:1; background:var(--surface) }
+  /* posição e clube fixos ao arrastar a tabela (ajuste de 10/12/2026) */
+  .tbl-wrap table:not(.heat) td.pos, .tbl-wrap table:not(.heat):has(td.pos) thead th:first-child { position:sticky; left:0; z-index:2; background:var(--surface); width:34px; min-width:34px; max-width:34px }
+  .tbl-wrap table:not(.heat) td.pos + td.club, .tbl-wrap table:not(.heat):has(td.pos) thead th:nth-child(2) { position:sticky; left:34px; z-index:1; background:var(--surface); box-shadow:inset -1px 0 0 var(--line) }
+  .tbl-wrap table:not(.heat) tr.sel td.pos, .tbl-wrap table:not(.heat) tr.sel td.club { background:var(--sel) }
+  .tbl-wrap table:not(.heat) td.pos { border-left:0; padding-left:7px; box-shadow:inset 4px 0 0 var(--zc,transparent) }
+  tr.z-tit td.pos { --zc:var(--gold) } tr.z-g6 td.pos { --zc:var(--g6) } tr.z-z4 td.pos { --zc:var(--z4) }
   /* nomes dos clubes mais estreitos nas tabelas (ajuste de 10/12/2026) */
   .tbl-wrap th, .tbl-wrap td { padding-left:4px; padding-right:4px }
-  .tbl-wrap td.pos { width:2.4ch; font-size:1rem; padding-left:3px; padding-right:3px }
+  .tbl-wrap td.pos { font-size:1rem; padding-right:3px }
   .tbl-wrap td.club { white-space:normal; font-size:.86rem; line-height:1.15 }
   .tbl-wrap td.club .cl { gap:5px }
   .tbl-wrap td.club .nm { white-space:normal; overflow:visible; text-overflow:clip; width:6em; max-width:6em; overflow-wrap:break-word }
