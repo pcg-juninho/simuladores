@@ -1,0 +1,36 @@
+name: Renovação mensal dos logos
+
+on:
+  schedule:
+    - cron: "23 9 1 * *"   # dia 1 de cada mês, 06h23 de Brasília
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualiza-simuladores
+  cancel-in-progress: false
+
+jobs:
+  renova:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: Conferir e atualizar todos os logos
+        env:
+          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+        run: python3 scripts/renova_logos.py
+      - name: Publicar se mudou
+        run: |
+          git add champions/escudos nfl/escudos logos estudos/logos
+          if git diff --cached --quiet; then echo "Nenhum logo mudou."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Renovação mensal dos logos"
+          git pull --rebase origin main
+          git push origin main

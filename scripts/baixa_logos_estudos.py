@@ -7,14 +7,16 @@ logos para estudos/logos/ e grava estudos/logos/indice.json:
 
 {
   "clubes":      {"Corinthians": "clubes/corinthians.png", ...},
-  "selecoes":    {"Brazil": "selecoes/brazil.png", ...},
+  "selecoes":    {"Brazil": "selecoes/brazil.png", ...},   # escudo da federação (ou a bandeira, se não houver)
+  "bandeiras":   {"Brazil": "bandeiras/brazil.png", ...},
   "nba":         {"Boston Celtics": "nba/boston-celtics.png", ...},
   "f1":          {"McLaren": "f1/mclaren.png", ...},
   "competicoes": {"Brasileirão": "competicoes/bra-1.png", ...},
   "apelidos":    {"COR": "Corinthians", "Barça": "Barcelona", ...}
 }
 
-Fontes: API pública da ESPN (times e logos das ligas) e Wikipedia (equipes de F1).
+Fontes: API pública da ESPN (times, bandeiras e logos das ligas) e Wikipedia/Wikimedia
+Commons (equipes de F1 e escudos das federações, pelo quadro de cada página).
 Só baixa o que ainda falta. PNGs reduzidos para 200 px. Escudos da NFL e da Champions
 continuam em nfl/escudos e champions/escudos (os estudos usam essas pastas também).
 """
@@ -51,10 +53,10 @@ LIGAS = [
     ("soccer/esp.super_cup", "Supercopa da Espanha", "clubes"),
     ("soccer/uefa.champions", "Champions League", "clubes"),
     ("soccer/fifa.cwc", "Mundial de Clubes", "clubes"),
-    ("soccer/fifa.world", "Copa do Mundo", "selecoes"),
-    ("soccer/fifa.worldq.conmebol", "Eliminatórias", "selecoes"),
-    ("soccer/fifa.friendly", "Amistoso internacional", "selecoes"),
-    ("soccer/conmebol.america", "Copa América", "selecoes"),
+    ("soccer/fifa.world", "Copa do Mundo", "bandeiras"),
+    ("soccer/fifa.worldq.conmebol", "Eliminatórias", "bandeiras"),
+    ("soccer/fifa.friendly", "Amistoso internacional", "bandeiras"),
+    ("soccer/conmebol.america", "Copa América", "bandeiras"),
     ("basketball/nba", "NBA", "nba"),
     ("football/nfl", "NFL", None),          # times da NFL já ficam em nfl/escudos
     ("racing/f1", "Fórmula 1", None),
@@ -113,7 +115,7 @@ def existe(rel):
     return rel and os.path.exists(os.path.join(DEST, rel))
 
 
-def logo_wiki(titulos):
+def logo_wiki(titulos, campos=("logo",)):
     """URLs de logo a partir do campo "logo" (ou "image") do quadro da página na Wikipedia."""
     urls = []
     for t in titulos:
@@ -121,7 +123,7 @@ def logo_wiki(titulos):
             q = urllib.parse.urlencode({"action": "parse", "page": t, "prop": "wikitext", "section": 0,
                                         "redirects": 1, "format": "json", "formatversion": 2})
             texto = json_de("https://en.wikipedia.org/w/api.php?" + q)["parse"]["wikitext"]
-            for campo in ("logo",):
+            for campo in campos:
                 m = re.search(r"\|\s*" + campo + r"\s*=\s*(?:\[\[)?(?:File:|Image:)?([^\n|\]]+\.(?:svg|png|jpg|jpeg))",
                               texto, re.I)
                 if m:
@@ -139,9 +141,18 @@ def logo_wiki(titulos):
 def main():
     os.makedirs(DEST, exist_ok=True)
     ind = json.load(open(INDICE, encoding="utf-8")) if os.path.exists(INDICE) else {}
-    for k in ("clubes", "selecoes", "nba", "f1", "competicoes", "apelidos"):
+    for k in ("clubes", "selecoes", "bandeiras", "nba", "f1", "competicoes", "apelidos"):
         ind.setdefault(k, {})
-    for cat in ("clubes", "selecoes", "nba", "f1", "competicoes"):
+    # versão antiga guardava as bandeiras em "selecoes": elas passam para "bandeiras"
+    if ind["selecoes"] and all(f.startswith("selecoes/") for f in ind["selecoes"].values()) and not ind["bandeiras"]:
+        for n, f in ind["selecoes"].items():
+            novo = "bandeiras/" + f.split("/", 1)[1]
+            os.makedirs(os.path.join(DEST, "bandeiras"), exist_ok=True)
+            if existe(f):
+                os.replace(os.path.join(DEST, f), os.path.join(DEST, novo))
+            ind["bandeiras"][n] = novo
+        ind["selecoes"] = {}
+    for cat in ("clubes", "selecoes", "bandeiras", "nba", "f1", "competicoes"):
         ind[cat] = {n: f for n, f in ind[cat].items() if existe(f)}
 
     for caminho, comp, cat in LIGAS:
@@ -188,6 +199,19 @@ def main():
         if rel:
             ind["f1"][equipe] = rel
             print(f"+ f1: {equipe}")
+
+    for nome in sorted(ind["bandeiras"]):
+        if nome in ind["selecoes"]:
+            continue
+        titulos = [f"{nome} men's national football team", f"{nome} national football team",
+                   f"{nome} men's national soccer team", f"{nome} national soccer team"]
+        rel = tenta(logo_wiki(titulos, ("badge", "logo")), f"selecoes/{slug(nome)}.png")
+        if rel:
+            ind["selecoes"][nome] = rel
+            print(f"+ escudo da seleção: {nome}")
+        else:
+            ind["selecoes"][nome] = ind["bandeiras"][nome]
+            print(f"- {nome}: sem escudo, fica a bandeira")
 
     # apelidos em português usados nos estudos
     for ap, nome in {"Barça": "Barcelona", "Timão": "Corinthians", "Seleção Brasileira": "Brazil",
