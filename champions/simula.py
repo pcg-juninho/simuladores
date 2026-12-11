@@ -257,6 +257,7 @@ def main():
     # ---- chances
     rng = np.random.default_rng(SEED)
     S = {k: np.tile(v, (N, 1)) for k, v in base.items()}
+    RESC = np.zeros((N, len(jr)), np.int8)   # 1 = mandante vence, 0 = empate, −1 = visitante vence (11/12/2026)
     for r in rodadas:
         att, dfn = forcas(S); _, niv, _, _ = disputa(S["P"], rem[r]); att, dfn = motiva(att, dfn, niv)
         dr = []
@@ -265,7 +266,8 @@ def main():
             h, a = idx[j["mandante"]], idx[j["visitante"]]
             lh, la = ajusta_confronto(mu * CASA * att[:, h] * dfn[:, a], mu / CASA * att[:, a] * dfn[:, h], cf[gi][0], cf[gi][1])
             lh, la = mercado(gi, suave(lh), suave(la))
-            dr.append((h, a, rng.poisson(lh), rng.poisson(la)))
+            gh_, ga_ = rng.poisson(lh), rng.poisson(la); RESC[:, gi] = np.sign(gh_ - ga_)
+            dr.append((h, a, gh_, ga_))
         for h, a, gh, ga in dr: aplica(S, h, a, gh, ga)
     I = lambda k, hi: np.clip(S[k], 0, hi).astype(np.int64)
     key = I("P", 24)
@@ -275,6 +277,26 @@ def main():
     order = np.argsort(-key, axis=1); ranks = np.empty_like(order); ranks[np.arange(N)[:, None], order] = np.arange(n)[None, :]
     prob = np.stack([np.bincount(ranks[:, t], minlength=n) for t in range(n)]) / N
     pos_med = (prob * np.arange(1, n + 1)[None, :]).sum(1); pts_med = S["P"].mean(0)
+
+    # ---- o que cada time precisa e jogos que mais mexem (11/12/2026): chances de top 8 e de top 24 por resultado
+    t8_, t24_ = ranks < 8, ranks < 24
+    precisa = {}; impactos = []
+    for gi, j in enumerate(jr):
+        if j["rodada"] != rodadas[0]: continue
+        h, a = idx[j["mandante"]], idx[j["visitante"]]
+        ms = [RESC[:, gi] == 1, RESC[:, gi] == 0, RESC[:, gi] == -1]
+        if min(int(m_.sum()) for m_ in ms) < 30: continue
+        c8 = np.stack([t8_[m_].mean(0) for m_ in ms]); c24 = np.stack([t24_[m_].mean(0) for m_ in ms])   # (3, n): mandante, empate, visitante
+        r1 = lambda v: round(float(v) * 100, 1)
+        for t, adv, casa, ordem_ in ((h, a, True, (0, 1, 2)), (a, h, False, (2, 1, 0))):
+            precisa[clubes[t]] = dict(rodada=j["rodada"], adv=clubes[adv], casa=casa,
+                                      t8=[r1(c8[k, t]) for k in ordem_], t24=[r1(c24[k, t]) for k in ordem_])
+        sw8 = c8.max(0) - c8.min(0); sw24 = c24.max(0) - c24.min(0); sw = np.maximum(sw8, sw24)
+        top = [t for t in np.argsort(-sw) if sw[t] >= 0.01][:5]
+        impactos.append(dict(rodada=j["rodada"], data=j.get("data", ""), mandante=j["mandante"], visitante=j["visitante"],
+                             peso=round(float((sw8 + sw24).sum()) * 100, 1),
+                             times=[[clubes[t], "top 8" if sw8[t] >= sw24[t] else "top 24"] + [r1(x) for x in (c8 if sw8[t] >= sw24[t] else c24)[:, t]] for t in top]))
+    impactos.sort(key=lambda z: -z["peso"])
 
     # ---- fase final (mata-mata) em cada uma das N fases de liga
     attK, dfnK = forcas(S); R = np.arange(N)
@@ -360,6 +382,12 @@ def main():
     pend = [x for x in hist if x.get("gm") is None]
     calib = dict(n=len(bs), brier=round(sum(bs) / len(bs), 3) if bs else None, gravados=len(hist), pendentes=len(pend),
                  rodadas_pend=sorted({int(x["rodada"]) for x in pend}), gravado_em=(pend[0]["gravado_em"] if pend else None))
+    # evolução das chances (11/12/2026): uma entrada por base (data + rodada); a mesma base é substituída
+    base_txt = f'{d["data_base"]} · {d["rodada_base"]}'
+    hc = [x for x in d.get("historico_chances", []) if x.get("base") != base_txt]
+    hc.append(dict(base=base_txt, rotulo=f'R{str(d["rodada_base"]).split("ª")[0]} {d["data_base"][:5]}',
+                   chances={clubes[t]: [round(float(prob[t, :8].sum()) * 100, 1), round(float(prob[t, :24].sum()) * 100, 1)] for t in range(n)}))
+    d["historico_chances"] = hc
     json.dump(d, open(dp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"historico_previsoes: +{novos} gravados, {len(hist)} no total, {len(bs)} com resultado")
 
@@ -370,14 +398,15 @@ def main():
     agora = datetime.now(timezone(timedelta(hours=-3))).strftime("%d/%m/%Y %H:%M")
     D = dict(meta=dict(data_base=d["data_base"], rodada_base=d["rodada_base"], nota=d.get("nota_base", ""), fonte=d.get("fonte", ""),
                        N=N, gerado=agora, mu=round(mu, 3), casa=CASA, versao=VERSAO, calib=calib,
-                       n_linhas=sum(1 for x in mk if x), linhas_fonte=LM.get("fonte", "")), tabela=tabela, jogos=jogos, evol=evol,
+                       n_linhas=sum(1 for x in mk if x), linhas_fonte=LM.get("fonte", "")), tabela=tabela, jogos=jogos, evol=evol, precisa=precisa, impactos=impactos[:6], historico=hc,
              forca={c: [round(float(fa), 4), round(float(fd), 4)] for c, fa, fd in zip(clubes, *forcas(st))})
     html = TEMPLATE.replace("__DATA__", json.dumps(D, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
     open(os.path.join(out, "ucl_simulacao.html"), "w", encoding="utf-8").write(html)
     print(json.dumps(resumo, ensure_ascii=False)[:600])
 
 
-TEMPLATE = r'''<title>Simulador da Champions</title>
+TEMPLATE = r'''<meta charset="utf-8">
+<title>Simulador da Champions</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -631,26 +660,138 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
 .jt-k { font-size:.66rem; font-weight:700; text-align:center; border-radius:4px; padding:1px 0 }
 .jt-k.v { background:var(--accent); color:var(--surface) } .jt-k.d { background:var(--z4); color:var(--surface) }
 .jt-k.e { background:var(--faint); color:var(--fg) } .jt-k.f { color:var(--muted); font-weight:500 }
+/* ===== layout v2 (11/12/2026): topo compacto, abas presas no topo, tabela enxuta no celular, cartões de jogo
+   mais baixos, barra fixa do simulador, painéis "o que cada time precisa", "jogos que mais mexem" e evolução ===== */
+.tabs { position:sticky; top:0; z-index:8; background:var(--bg); padding-block:8px; margin-block:-8px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none }
+.tabs::-webkit-scrollbar { display:none }
+.tab { white-space:nowrap }
+.filters { position:static }
+details.base { font-size:.85rem; color:var(--muted) }
+details.base summary { cursor:pointer; list-style:none; display:inline-flex; gap:6px; align-items:center; font-weight:600 }
+details.base summary::-webkit-details-marker { display:none }
+details.base summary::after { content:"detalhes ▾"; font-weight:500; text-decoration:underline; text-underline-offset:2px; white-space:nowrap }
+details.base[open] summary::after { content:"fechar ▴" }
+details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-clamp:unset !important }
+.seedlist li { grid-template-columns:2.2em minmax(0,1fr) auto !important }
+.seedlist li > :nth-child(3) { grid-column:auto !important; margin-top:0 !important }
+.seedlist .info { display:grid; gap:1px; min-width:0 }
+.seedlist .info small { font-size:.74rem; color:var(--muted); font-variant-numeric:tabular-nums }
+.seedlist .info small.bye { color:var(--gold); font-weight:600 }
+.seedlist .dest { font-family:var(--display); font-weight:700; font-size:1.05rem; font-variant-numeric:tabular-nums; color:var(--accent); text-align:right; white-space:nowrap }
+.seedlist .dest small { display:block; font-family:inherit; font-size:.62rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--muted) }
+.so-cel { display:none }
+/* simulador: cartões compactos */
+.slot { font-size:.75rem; font-weight:700; color:var(--muted); text-transform:capitalize; margin:4px 0 -6px; font-variant-numeric:tabular-nums }
+.game.g2 { padding:8px 10px; gap:6px }
+.g2 .grow { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:6px; align-items:center }
+.g2 .tb { font:inherit; cursor:pointer; display:flex; align-items:center; gap:7px; min-width:0; background:var(--bg); color:var(--fg);
+  border:1px solid var(--line); border-radius:8px; padding:6px 8px; text-align:left }
+.g2 .tb.m { flex-direction:row-reverse; text-align:right }
+.g2 .tb .tx { display:grid; min-width:0; line-height:1.15 }
+.g2 .tb .tx b { font-size:.85rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.g2 .tb .tx span { font-size:.8rem; font-weight:700; font-variant-numeric:tabular-nums; color:var(--muted) }
+.g2 .tb .badge { flex:none }
+.g2 .tb:hover { border-color:var(--accent) }
+.g2 .tb[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:var(--surface) }
+.g2 .tb[aria-pressed="true"] .tx span { color:var(--surface) }
+.g2 .score { display:flex; align-items:center; gap:3px }
+.g2 .score input { width:2.2em; font-size:1rem; padding:4px 0 }
+.g2 .score .at { font-size:.75rem; color:var(--muted) }
+.g2 .grow2 { display:flex; align-items:center; gap:8px; flex-wrap:wrap }
+.game.g2, .game.g2 > *, .sim-games, .sim-grid > * { min-width:0 }
+.g2 .grow2 { flex-wrap:nowrap }
+.g2 .te { white-space:nowrap; flex:none; font:inherit; font-size:.72rem; cursor:pointer; background:var(--bg); color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:2px 9px }
+.g2 .te[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:var(--surface) }
+.g2 .hint { font-size:.72rem; color:var(--muted); flex:1 1 auto; min-width:0 }
+.game.placar .score input { border-color:var(--accent) }
+@media (min-width:881px) { .sim-side { position:sticky; top:56px; max-height:calc(100vh - 70px); overflow:auto } }
+.sim-bar { display:none }
+.share-box { display:flex; gap:8px; align-items:center; flex-wrap:wrap; font-size:.85rem; background:var(--sel); border:1px solid var(--accent); border-radius:8px; padding:8px 10px }
+.share-box[hidden] { display:none }
+/* painéis da semana */
+.imp-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:10px }
+.imp { border:1px solid var(--line); border-radius:8px; padding:8px 10px; display:grid; gap:6px; background:var(--bg) }
+.imp .ih { display:flex; justify-content:space-between; gap:8px; font-size:.8rem; font-weight:700; align-items:center }
+.imp .ih .q { color:var(--muted); font-weight:600; font-size:.72rem; text-transform:capitalize }
+.imp table { width:100%; border-collapse:collapse; font-size:.8rem; table-layout:fixed }
+.imp th:not(:first-child), .imp td:not(:first-child) { width:24% }
+.imp th { white-space:normal; line-height:1.2; vertical-align:bottom }
+.imp td:first-child { overflow:hidden }
+.imp th { font-size:.66rem; font-weight:600; color:var(--muted); text-align:right; padding:2px 4px; letter-spacing:.03em }
+.imp th:first-child, .imp td:first-child { text-align:left }
+.imp td { padding:3px 4px; text-align:right; font-variant-numeric:tabular-nums; border-top:1px solid var(--line) }
+.imp td.up { color:var(--accent); font-weight:700 }
+.imp .cl .nm .cid { display:none }
+.prec { display:grid; gap:4px }
+.prec .pr { display:grid; grid-template-columns:minmax(0,1fr) auto auto auto; gap:10px; align-items:center; font-size:.84rem; padding:5px 0; border-top:1px solid var(--line); cursor:pointer }
+.prec .pr .v, .prec .pr .d { font-variant-numeric:tabular-nums; text-align:right; min-width:5.2em }
+.prec .pr .v b { color:var(--accent) } .prec .pr .d b { color:var(--z4, #c0392b) }
+.prec .pr small { display:block; font-size:.7rem; color:var(--muted) }
+.prec .hd { font-size:.66rem; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.05em; border-top:0; cursor:default }
+.tag { display:inline-block; font-size:.66rem; font-weight:700; border-radius:999px; padding:1px 7px; margin-left:4px; background:var(--sel); color:var(--accent); white-space:nowrap }
+.tag.r { color:var(--z4, #c0392b) }
+.evol svg { width:100%; height:auto; display:block }
+.evol .leg { display:flex; flex-wrap:wrap; gap:4px 12px; font-size:.75rem }
+.evol .leg span { display:inline-flex; gap:5px; align-items:center; cursor:pointer }
+.evol .leg i { width:12px; height:3px; border-radius:2px; display:inline-block }
+@media (max-width:600px) {
+  .wrap { gap:16px }
+  header .eyebrow { display:none }
+  h1 { font-size:1.75rem !important }
+  .tab { font-size:.9rem; padding:6px 12px }
+  .filters { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto; align-items:end; gap:6px }
+  .filters label { max-width:none }
+  .filters #f-reset { font-size:.8rem; padding:8px 10px }
+  .so-cel { display:block }
+  /* tabela: só #, Clube, Pts, Top 8 e Playoff; o resto aparece ao tocar no clube */
+  #p-tabela th:nth-child(4), #p-tabela td:nth-child(4), #p-tabela th:nth-child(5), #p-tabela td:nth-child(5),
+  #p-tabela th:nth-child(6), #p-tabela td:nth-child(6), #p-tabela th:nth-child(7), #p-tabela td:nth-child(7),
+  #p-tabela th:nth-child(8), #p-tabela td:nth-child(8), #p-tabela th:nth-child(11), #p-tabela td:nth-child(11) { display:none }
+  #p-tabela td:nth-child(9) { font-weight:700; color:var(--accent) }
+  #p-tabela table, #sim-tbl { font-size:.85rem } #p-tabela td, #p-tabela th, #sim-tbl td, #sim-tbl th { padding-left:4px !important; padding-right:4px !important }
+  .prec .pr .v, .prec .pr .d, .prec .pr .e { min-width:3.7em !important }
+  #tb-sim td:nth-child(4), #tb-sim td:nth-child(5), #sim-tbl th:nth-child(4), #sim-tbl th:nth-child(5) { display:none }
+  .prec .pr .v, .prec .pr .d { min-width:4.4em }
+  .g2 .tb { padding:5px 6px; gap:5px }
+  .g2 .tb .tx b { font-size:.78rem; white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:normal; font-size:.74rem !important }
+  .g2 .hint { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+  .prec .pr { font-size:.8rem; gap:6px }
+  .imp td small { display:block; margin-left:0 !important }
+  /* barra fixa com o resultado do simulador */
+  body.aba-sim .sim-bar { display:grid; position:fixed; left:0; right:0; bottom:0; z-index:20; background:var(--surface); border-top:1px solid var(--line);
+    box-shadow:0 -4px 14px rgba(0,0,0,.08); padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px)); gap:4px; font-size:.75rem; cursor:pointer }
+  body.aba-sim { padding-bottom:96px }
+  .sim-bar .ln { display:flex; align-items:center; gap:4px; min-width:0; overflow:hidden; white-space:nowrap }
+  .sim-bar .ln b { font-size:.68rem; color:var(--muted); width:2.6em; flex:none }
+  .sim-bar .ln .badge { width:22px; height:22px; flex:none }
+  .sim-bar .ln .sep { width:1px; height:16px; background:var(--line); margin:0 2px; flex:none }
+  .sim-bar .ln .n { font-size:.6rem; color:var(--muted); margin-right:-2px }
+  .sim-bar .me { font-weight:700; color:var(--accent) }
+}
+.prec .pr .e { font-variant-numeric:tabular-nums; text-align:right; min-width:4.4em; color:var(--muted) }
+.evol .tog { display:flex; gap:6px }
+.evol .tog button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:var(--surface) }
+.imp th:not(:first-child), .imp td:not(:first-child) { width:18% !important }
 </style>
 <script type="application/json" id="br-data">__DATA__</script>
 <div class="wrap">
   <header>
     <div class="eyebrow">UEFA Champions League 2026-27 · fase de liga · média de 10.000 simulações</div>
     <h1>Champions League: fase de liga</h1>
-    <p class="sub" id="base-txt"></p>
+    <details class="base"><summary id="base-sum">Atualizado</summary><p class="sub" id="base-txt"></p></details>
   </header>
+
+  <div class="tabs" role="tablist" aria-label="Seções">
+    <button type="button" class="tab" role="tab" id="tab-proj" aria-controls="v-proj" aria-selected="true">Projeção</button>
+    <button type="button" class="tab" role="tab" id="tab-sim" aria-controls="v-sim" aria-selected="false">Simulador</button>
+    <button type="button" class="tab" role="tab" id="tab-ko" aria-controls="v-ko" aria-selected="false">Mata-mata</button>
+  </div>
 
   <div class="filters" role="search">
     <label for="f-time">Time<select id="f-time"><option value="">Todos os times</option></select></label>
     <label for="f-rod">Rodada<select id="f-rod"><option value="">Todas as rodadas</option></select></label>
-    <button type="button" id="f-reset">Limpar filtros</button>
+    <button type="button" id="f-reset">Limpar</button>
     <span class="state" id="f-state"></span>
-  </div>
-
-  <div class="tabs" role="tablist" aria-label="Seções">
-    <button type="button" class="tab" role="tab" id="tab-proj" aria-controls="v-proj" aria-selected="true">Tabela e projeção</button>
-    <button type="button" class="tab" role="tab" id="tab-sim" aria-controls="v-sim" aria-selected="false">Simulador</button>
-    <button type="button" class="tab" role="tab" id="tab-ko" aria-controls="v-ko" aria-selected="false">Mata-mata</button>
   </div>
 
   <div class="view" id="v-proj" role="tabpanel" aria-labelledby="tab-proj">
@@ -660,6 +801,24 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
       <div class="jt" id="jt"></div>
     </section>
 
+    <section class="panel" id="p-prec" hidden>
+      <h2 id="prec-tit">O que cada time precisa</h2>
+      <p class="sub">Chance de top 8 (direto às oitavas) e, embaixo, de top 24 (vaga no playoff) conforme o resultado do jogo da próxima rodada, nas 10.000 fases de liga sorteadas. Toque num clube para filtrar.</p>
+      <div class="prec" id="prec"></div>
+    </section>
+    <section class="panel" id="p-imp" hidden>
+      <h2 id="imp-tit">Jogos que mais mexem</h2>
+      <p class="sub">Os jogos da próxima rodada que mais mudam as chances de top 8 e de top 24, somando todos os clubes. Em cada linha, a chance indicada (top 8 ou top 24) conforme o resultado.</p>
+      <div class="imp-list" id="imp"></div>
+    </section>
+    <section class="panel evol" id="p-evol" hidden>
+      <h2 id="evol-tit">Evolução das chances</h2>
+      <div class="tog"><button type="button" class="btn" id="ev-8" aria-pressed="false">Top 8</button><button type="button" class="btn" id="ev-24" aria-pressed="true">Top 24</button></div>
+      <p class="sub" id="evol-sub"></p>
+      <div id="evol"></div>
+      <div class="leg" id="evol-leg"></div>
+    </section>
+    <p class="sub so-cel">Na tabela do celular aparecem só os pontos e as chances de top 8 e de playoff. Toque num clube para ver a projeção completa.</p>
     <section class="panel" id="p-tabela">
       <h2>Tabela</h2>
       <p class="sub" id="s-tabela"></p>
@@ -674,22 +833,25 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
 
   <div class="view" id="v-sim" role="tabpanel" aria-labelledby="tab-sim" hidden>
     <section class="panel" id="p-sim-head">
-      <h2>Simulador: escolha os resultados</h2>
-      <p class="sub">Clique no resultado de cada jogo (a porcentagem é a chance na simulação) ou digite o placar, e veja a tabela final mudar na hora. "Sortear resultados" sorteia todos os jogos restantes pelas chances de cada um; a cada clique sai uma fase de liga diferente. Clique de novo na mesma opção para limpar o palpite. Jogos sem palpite ficam de fora. O que você preenche fica salvo só neste navegador.</p>
+      <h2>Simulador</h2>
+      <p class="sub">Toque no resultado ou digite o placar. A tabela muda na hora.</p>
+      <div class="share-box" id="share-in" hidden></div>
       <div class="sim-tools">
         <button type="button" class="btn pri" id="sim-fill-empty">Completar vazios com a projeção</button>
         <button type="button" class="btn" id="sim-fill-all" title="Cada clique sorteia de novo todos os jogos restantes, pelas chances de cada jogo">Sortear resultados</button>
         <button type="button" class="btn" id="sim-clear">Limpar tudo</button>
+        <button type="button" class="btn" id="sim-share" title="Copia um link com os resultados que você preencheu">Copiar link do palpite</button>
         <span class="sub" id="sim-count"></span>
       </div>
     </section>
     <div class="sim-grid">
       <div class="sim-games" id="sim-games"></div>
+      <div class="sim-bar" id="sim-bar" title="Toque para ver a tabela completa"></div>
       <div class="sim-side">
         <div class="mini-cards" id="sim-cards"></div>
         <section class="panel">
           <h2>Sua tabela</h2>
-          <div class="tbl-wrap"><table>
+          <div class="tbl-wrap"><table id="sim-tbl">
             <thead><tr><th>#</th><th class="l">Clube</th><th>Pts</th><th>J</th><th>V-E-D</th><th>SG</th><th>Mov.</th></tr></thead>
             <tbody id="tb-sim"></tbody>
           </table></div>
@@ -725,6 +887,8 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
   <details class="method" id="metodo">
     <summary>Como a simulação funciona</summary>
     <p id="m1"></p>
+    <p>Simulador: Clique no resultado de cada jogo (a porcentagem é a chance na simulação) ou digite o placar, e veja a tabela final mudar na hora. "Sortear resultados" sorteia todos os jogos restantes pelas chances de cada um; a cada clique sai uma fase de liga diferente. Clique de novo na mesma opção para limpar o palpite. Jogos sem palpite ficam de fora. O que você preenche fica salvo só neste navegador. "Copiar link do palpite" gera um link para abrir em outro aparelho ou mandar para alguém.</p>
+    <p>"O que cada time precisa" e "Jogos que mais mexem": nas 10.000 fases de liga sorteadas, separadas pelo resultado de cada jogo da próxima rodada (vitória do mandante, empate, vitória do visitante), compara a chance de top 8 e de top 24 de cada clube. "Garante" quer dizer que aconteceu em todas as fases sorteadas com aquele resultado (quase certo, não matemático).</p>
     <p>Tabela projetada: é a média das 10.000 fases de liga sorteadas. "Final proj." mostra os pontos médios de cada time (com uma casa decimal) e a posição pela ordem dessa média; se dois times empatam na média, fica à frente quem tem a melhor posição média. Os cartões e a chave do mata-mata com base "Projeção" seguem essa ordem. O placar que aparece em cada jogo é só o resultado mais frequente daquele jogo (também usado nos botões de projeção do Simulador), não entra na tabela projetada.</p>
     <p>Força de cada time: uma base que vem do pote do sorteio (que reflete o coeficiente UEFA dos últimos 5 anos) e da força da liga do país, mesclada com o desempenho nesta Champions (gols feitos e sofridos por jogo). Com 4 jogos disputados, a fase na competição vale 40% e a base 60%; esse peso cresce a cada rodada.</p>
     <p>Motivação: antes de cada rodada, o modelo vê pela tabela o que cada time ainda disputa. Quem briga por vaga (top 8 ou top 24) joga com ataque 6% maior e defesa 6% mais firme; quem já está eliminado joga com ataque 5% menor e defesa 5% mais vulnerável. Quem já garantiu o top 8 não sofre redução, porque a posição de 1º a 8º ainda define o lado da chave e o mando no jogo de volta.</p>
@@ -850,7 +1014,7 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
   for (const c of clubes) el('option', { value: c }, $('f-time'), c);
   for (const r of [...new Set(D.jogos.map((j) => j.rodada))]) el('option', { value: String(r) }, $('f-rod'), r + 'ª rodada');
   function lerHash() {
-    const h = decodeURIComponent(location.hash.slice(1));
+    const h = decodeURIComponent(location.hash.slice(1)); if (h.startsWith('p=')) return;
     const c = clubes.find((x) => x.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-') === h);
     st.time = c || '';
   }
@@ -864,6 +1028,7 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
 
   const M = D.meta;
   $('base-txt').textContent = `Base: classificação de ${M.data_base}, (${M.rodada_base})${M.nota ? ' (' + M.nota + ')' : ''}. Cada um dos ${D.jogos.length} jogos restantes foi sorteado ${ptn(M.N)} vezes, rodada a rodada. Fonte: ${M.fonte}.${M.n_linhas ? ' Cotações: ' + M.linhas_fonte + '.' : ''} Atualizado em ${M.gerado} (Brasília).`;
+  $('base-sum').textContent = `Atualizado em ${M.gerado.replace(/ (\d\d):(\d\d)$/, ' às $1h$2')} · ${String(M.rodada_base).split(' ')[0]} rodada`;
 
   try {
     const bt = $('base-txt'); bt.title = 'Toque para ver o texto todo'; bt.onclick = () => bt.classList.toggle('aberto');
@@ -904,6 +1069,8 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
       card('', 'Chance de terminar em 1º', pct(f.prob_1), `Pote ${f.pote} · ${f.pais}`);
       card('blue', 'Chance de top 8', pct(f.prob_top8), `Posição média: ${f.pos_media.toLocaleString('pt-BR')}º`);
       card('red', 'Chance de eliminação', pct(f.prob_elim), `Playoff (9º–24º): ${pct(f.prob_playoff)}`);
+      const x = (D.precisa || {})[st.time];
+      if (x) card('blue', `${x.rodada}ª rodada: ${x.casa ? 'vs' : '@'} ${x.adv}`, `${pct(x.t8[0])} / ${pct(x.t8[2])}`, `Top 8 vencendo / perdendo (top 24: ${pct(x.t24[0])} / ${pct(x.t24[2])})`);
     }
   }
 
@@ -994,6 +1161,7 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
   function setAba(a) {
     aba = a; try { localStorage.setItem('ucl-aba', a); } catch (e) {}
     for (const k of ['proj', 'sim', 'ko']) { $('v-' + k).hidden = k !== a; $('tab-' + k).setAttribute('aria-selected', String(k === a)); }
+    document.body.classList.toggle('aba-sim', a === 'sim');
     render();
   }
   for (const k of ['proj', 'sim', 'ko']) $('tab-' + k).addEventListener('click', () => setAba(k));
@@ -1051,51 +1219,155 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
       el('td', { class: mov > 0 ? 'up' : mov < 0 ? 'down' : 'muted' }, tr, mov > 0 ? '▲' + mov : mov < 0 ? '▼' + (-mov) : '–');
       tr.addEventListener('click', () => setTime(r.clube));
     }
+    const bar = $('sim-bar'); bar.replaceChildren();
+    const l1 = el('div', { class: 'ln' }, bar); el('b', {}, l1, 'Top 8'); t.slice(0, 8).forEach((r) => l1.appendChild(selo(r.clube)));
+    const l2 = el('div', { class: 'ln' }, bar); el('b', {}, l2, '24º'); l2.appendChild(selo(t[23].clube)); el('span', {}, l2, ` ${t[23].clube} · ${t[23].P} pts`);
+    if (st.time) { const r = t.find((x) => x.clube === st.time); if (r) el('div', { class: 'me' }, bar, `${st.time}: ${r.pos}º · ${r.P} pts`); }
+    bar.onclick = () => $('sim-tbl').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function simJogos() {
     const box = $('sim-games'); box.replaceChildren();
     const rf = st.rod;
-    const lista = D.jogos.filter((j) => (!rf || String(j.rodada) === rf) && (!st.time || j.mandante === st.time || j.visitante === st.time));
+    const lista = D.jogos.filter((j) => (!rf || String(j.rodada) === rf) && (!st.time || j.mandante === st.time || j.visitante === st.time))
+      .slice().sort((a, b) => a.rodada - b.rodada || String(a.data).split('/').reverse().join('').localeCompare(String(b.data).split('/').reverse().join('')));
     if (!lista.length) { el('p', { class: 'empty' }, box, 'Nenhum jogo restante para este filtro.'); return; }
-    let rodAtual = null;
+    const DS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+    const quando = (j) => { const m = /^(\d\d)\/(\d\d)\/(\d{4})/.exec(String(j.data)); return m ? `${DS[new Date(+m[3], +m[2] - 1, +m[1]).getDay()]} ${m[1]}/${m[2]}` : String(j.data); };
+    let rodAtual = null, q0 = null;
     for (const j of lista) {
-      if (j.rodada !== rodAtual) { rodAtual = j.rodada; el('h3', {}, box, `${j.rodada}ª rodada`); }
+      if (j.rodada !== rodAtual) { rodAtual = j.rodada; q0 = null; el('h3', {}, box, `${j.rodada}ª rodada`); }
+      const qd = quando(j); if (qd !== q0) { q0 = qd; el('div', { class: 'slot' }, box, qd); }
       const id = gid(j), v = sim[id];
-      const card = el('div', { class: 'game' + (valido(v) ? ' done' : '') + (st.time && (j.mandante === st.time || j.visitante === st.time) ? ' me' : '') }, box);
-      const row = el('div', { class: 'row' }, card);
-      nome(el('span', {}, row), j.mandante);
-      const sc = el('div', { class: 'score' }, row);
-      const mkIn = (k, lbl) => { const i = el('input', { type: 'number', inputmode: 'numeric', min: '0', max: '20', id: 'g-' + k + '-' + id.replace(/[^a-zA-Z0-9]/g, '_'), 'aria-label': lbl }, sc); i.value = v && Number.isInteger(v[k]) ? v[k] : ''; return i; };
-      const ih = mkIn(0, 'Gols do ' + j.mandante); el('span', { class: 'sub' }, sc, '×'); const ia = mkIn(1, 'Gols do ' + j.visitante);
-      nome(el('span', {}, row), j.visitante, true);
+      const card = el('div', { class: 'game g2' + (valido(v) ? ' done' : '') + (st.time && (j.mandante === st.time || j.visitante === st.time) ? ' me' : '') }, box);
+      const row = el('div', { class: 'grow' }, card); const bts = {};
+      const botao = (k, tm, p, lado) => {
+        const b = el('button', { type: 'button', class: 'tb ' + lado, 'aria-pressed': 'false', title: tm + ' vence (toque de novo para limpar)' }, row);
+        b.appendChild(selo(tm)); const tx = el('span', { class: 'tx' }, b); el('b', {}, tx, tm); el('span', {}, tx, pct(p)); bts[k] = b;
+      };
+      botao('m', j.mandante, j.p_mandante, 'v');
+      const sc = el('span', { class: 'score' }, row);
+      const mkIn = (k, lbl) => { const i = el('input', { type: 'number', inputmode: 'numeric', min: '0', max: '20', placeholder: '–', 'aria-label': lbl }, sc); i.value = v && Number.isInteger(v[k]) ? v[k] : ''; return i; };
+      const ih = mkIn(0, 'Gols do ' + j.mandante); el('span', { class: 'at' }, sc, '×'); const ia = mkIn(1, 'Gols do ' + j.visitante);
+      botao('v', j.visitante, j.p_visitante, 'm');
+      const r2 = el('div', { class: 'grow2' }, card);
+      bts.e = el('button', { type: 'button', class: 'te', 'aria-pressed': 'false', title: 'Empate (toque de novo para limpar)' }, r2, `Empate ${pct(j.p_empate)}`);
+      const ht = `proj. ${j.placar_projetado.replace('x', '–')}` + (j.confronto ? ' · ' + textoConfronto(j) : '') + (j.mercado ? ' · ' + textoMercado(j) : '');
+      el('span', { class: 'hint', title: ht }, r2, ht);
       const upd = () => {
         const a = ih.value === '' ? null : Math.max(0, Math.min(20, parseInt(ih.value, 10))), b = ia.value === '' ? null : Math.max(0, Math.min(20, parseInt(ia.value, 10)));
         if (a === null && b === null) delete sim[id]; else sim[id] = [a, b];
         card.classList.toggle('done', valido(sim[id])); salvar(); simTabela();
       };
-      ih.addEventListener('input', upd); ia.addEventListener('input', upd);
-      const q = el('div', { class: 'quick' }, card);
       const pj = proj(j), pjRes = pj[0] > pj[1] ? 'm' : pj[0] < pj[1] ? 'v' : 'e';
       const placarDe = (r) => r === pjRes ? pj : r === 'm' ? [1, 0] : r === 'v' ? [0, 1] : [1, 1];
-      const resAtual = () => { const v = sim[id]; return valido(v) ? (v[0] > v[1] ? 'm' : v[0] < v[1] ? 'v' : 'e') : null; };
-      const opts = [['m', j.mandante, j.p_mandante], ['e', 'Empate', j.p_empate], ['v', j.visitante, j.p_visitante]];
-      const bts = {};
-      const marca = () => { const r = resAtual(); for (const k in bts) bts[k].setAttribute('aria-pressed', String(k === r)); };
-      for (const [k, nome, p] of opts) {
-        const b = el('button', { type: 'button', class: 'opt', 'aria-pressed': 'false', title: 'Clique de novo para limpar o palpite' }, q);
-        const on = el('span', { class: 'on' }, b); if (k !== 'e') on.appendChild(selo(nome)); el('span', {}, on, nome); el('span', { class: 'pc' }, b, pct(p));
-        b.addEventListener('click', () => {
-          if (resAtual() === k) { ih.value = ''; ia.value = ''; } else { const [a, c] = placarDe(k); ih.value = a; ia.value = c; }
-          upd(); marca();
-        });
-        bts[k] = b;
-      }
-      ih.addEventListener('input', marca); ia.addEventListener('input', marca);
+      const resAtual = () => { const x = sim[id]; return valido(x) ? (x[0] > x[1] ? 'm' : x[0] < x[1] ? 'v' : 'e') : null; };
+      const marca = () => { const r = resAtual(); for (const k in bts) bts[k].setAttribute('aria-pressed', String(k === r)); card.classList.toggle('placar', !!r); };
+      for (const k in bts) bts[k].addEventListener('click', () => {
+        if (resAtual() === k) { ih.value = ''; ia.value = ''; } else { const [a, c] = placarDe(k); ih.value = a; ia.value = c; }
+        upd(); marca();
+      });
+      ih.addEventListener('input', () => { upd(); marca(); }); ia.addEventListener('input', () => { upd(); marca(); });
       marca();
-      el('span', { class: 'hint' }, q, `Projeção: ${j.placar_projetado.replace('x', ' × ')}` + (j.confronto ? ' · ' + textoConfronto(j) : '') + (j.mercado ? ' · ' + textoMercado(j) : ''));
     }
   }
 
+  // ---- compartilhar o palpite por link (11/12/2026): #p=RODADA+SIGLAS:gm-gv,...
+  const sig = (c) => (SELO[c] ? SELO[c][0] : c.slice(0, 3).toUpperCase()).replace(/[^A-Za-z0-9]/g, '');
+  const chaveCurta = (j) => j.rodada + sig(j.mandante) + sig(j.visitante);
+  function codifica() { return D.jogos.filter((j) => valido(sim[gid(j)])).map((j) => chaveCurta(j) + ':' + sim[gid(j)].join('-')).join(','); }
+  function decodifica(txt) {
+    const mapa = Object.fromEntries(D.jogos.map((j) => [chaveCurta(j), j])); const out = {}; let n = 0;
+    for (const par of txt.split(',')) { const [k, v] = par.split(':'); const j = mapa[k]; const m = /^(\d+)-(\d+)$/.exec(v || ''); if (j && m) { out[gid(j)] = [+m[1], +m[2]]; n++; } }
+    return [out, n];
+  }
+  $('sim-share').onclick = () => {
+    const url = location.origin + location.pathname + '#p=' + encodeURIComponent(codifica());
+    const ok = () => { $('sim-share').textContent = 'Link copiado!'; setTimeout(() => { $('sim-share').textContent = 'Copiar link do palpite'; }, 2500); };
+    if (navigator.share && matchMedia('(max-width:600px)').matches) navigator.share({ title: 'Meu palpite da Champions', url }).catch(() => {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(url).then(ok, () => prompt('Copie o link:', url)); else prompt('Copie o link:', url);
+  };
+  try {
+    const h = location.hash.slice(1);
+    if (h.startsWith('p=')) {
+      const [rec, n] = decodifica(decodeURIComponent(h.slice(2)));
+      if (n) {
+        const box = $('share-in'); box.hidden = false;
+        el('span', {}, box, `Você abriu um palpite compartilhado com ${n} jogo${n > 1 ? 's' : ''} preenchido${n > 1 ? 's' : ''}.`);
+        const usa = el('button', { type: 'button', class: 'btn pri' }, box, 'Usar este palpite');
+        const ign = el('button', { type: 'button', class: 'btn' }, box, 'Ignorar');
+        const limpaHash = () => { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} box.hidden = true; };
+        usa.onclick = () => { sim = rec; salvar(); limpaHash(); simJogos(); simTabela(); };
+        ign.onclick = limpaHash;
+        try { localStorage.setItem('ucl-aba', 'sim'); } catch (e) {}
+        aba = 'sim';
+      }
+    }
+  } catch (e) {}
+
+  // ---- o que cada time precisa / jogos que mais mexem / evolução (11/12/2026)
+  let precTodos = false;
+  function precisa() {
+    const P = D.precisa || {}; const sec = $('p-prec'); const box = $('prec'); box.replaceChildren();
+    const sw = (x) => Math.max(Math.max(...x.t8) - Math.min(...x.t8), Math.max(...x.t24) - Math.min(...x.t24));
+    let ts = Object.keys(P).filter((t) => (st.time ? t === st.time : sw(P[t]) >= 1)).sort((a, b) => sw(P[b]) - sw(P[a]));
+    sec.hidden = !ts.length; if (!ts.length) return;
+    const total = ts.length; if (!st.time && !precTodos) ts = ts.slice(0, 10);
+    $('prec-tit').textContent = `O que cada time precisa · ${P[ts[0]].rodada}ª rodada`;
+    const hd = el('div', { class: 'pr hd' }, box); el('span', {}, hd, 'Clube e adversário'); el('span', { class: 'v' }, hd, 'Vence'); el('span', { class: 'e' }, hd, 'Empata'); el('span', { class: 'd' }, hd, 'Perde');
+    el('p', { class: 'sub', style: 'margin:0;font-size:.72rem' }, box, 'Número de cima: chance de top 8. De baixo: chance de top 24.');
+    for (const t of ts) {
+      const x = P[t]; const f = final[t]; const row = el('div', { class: 'pr' }, box);
+      const a = el('span', {}, row); nome(a, t);
+      const sm = el('small', {}, a, `${x.casa ? 'vs' : '@'} ${x.adv}`);
+      if (x.t8[0] >= 99.95 && f.prob_top8 < 99.95) el('span', { class: 'tag' }, sm, 'Garante top 8 se vencer');
+      else if (x.t24[0] >= 99.95 && f.prob_top8 + f.prob_playoff < 99.95) el('span', { class: 'tag' }, sm, 'Garante o playoff se vencer');
+      if (x.t24[2] < 0.05 && f.prob_top8 + f.prob_playoff >= 0.05) el('span', { class: 'tag r' }, sm, 'Eliminado se perder');
+      for (const [k, cls] of [[0, 'v'], [1, 'e'], [2, 'd']]) { const c = el('span', { class: cls }, row); el('b', {}, c, pct(x.t8[k])); el('small', {}, c, pct(x.t24[k])); }
+      row.addEventListener('click', () => setTime(t));
+    }
+    if (!st.time && total > 10) { const b = el('button', { type: 'button', class: 'btn' }, box, precTodos ? 'Mostrar só os 10 mais em jogo' : `Mostrar todos (${total})`); b.style.justifySelf = 'start'; b.onclick = () => { precTodos = !precTodos; precisa(); }; }
+  }
+  function impactos() {
+    const L = (D.impactos || []).filter((g) => !st.time || g.mandante === st.time || g.visitante === st.time || g.times.some((x) => x[0] === st.time));
+    const sec = $('p-imp'); const box = $('imp'); box.replaceChildren(); sec.hidden = !L.length; if (!L.length) return;
+    $('imp-tit').textContent = `Jogos que mais mexem · ${L[0].rodada}ª rodada`;
+    for (const g of L.slice(0, st.time ? 6 : 5)) {
+      const c = el('div', { class: 'imp' }, box); const ih = el('div', { class: 'ih' }, c);
+      el('span', {}, ih, `${g.mandante} × ${g.visitante}`); el('span', { class: 'q' }, ih, String(g.data).slice(0, 5));
+      const tb = el('table', {}, c); const hr = el('tr', {}, el('thead', {}, tb));
+      el('th', {}, hr, 'Chance'); el('th', {}, hr, `${sig(g.mandante)} vence`); el('th', {}, hr, 'empate'); el('th', {}, hr, `${sig(g.visitante)} vence`);
+      const bd = el('tbody', {}, tb);
+      for (const [t, lbl, ...vs] of g.times) {
+        const tr = el('tr', { style: st.time === t ? 'background:var(--sel)' : '' }, bd); const td = el('td', {}, tr); nome(td, t); el('small', { style: 'color:var(--muted);font-size:.66rem;margin-left:4px' }, td, lbl);
+        const mx = Math.max(...vs); vs.forEach((v) => el('td', { class: v === mx && Math.min(...vs) < mx ? 'up' : '' }, tr, pct(v)));
+      }
+    }
+  }
+  const CORES = ['#1f6feb', '#d1242f', '#1a7f37', '#9a6700', '#8250df', '#bf3989', '#0a7a8a', '#6e7781'];
+  let evK = 1;
+  $('ev-8').onclick = () => { evK = 0; evolucao(); }; $('ev-24').onclick = () => { evK = 1; evolucao(); };
+  function evolucao() {
+    const H = (D.historico || []); const sec = $('p-evol'); sec.hidden = H.length < 2; if (H.length < 2) return;
+    $('ev-8').setAttribute('aria-pressed', String(evK === 0)); $('ev-24').setAttribute('aria-pressed', String(evK === 1));
+    const ult = H[H.length - 1].chances; const lbl = evK ? 'top 24' : 'top 8';
+    $('evol-tit').textContent = `Evolução da chance de ${lbl}`;
+    const ts = st.time ? [st.time] : Object.keys(ult).filter((t) => ult[t][evK] > 3 && ult[t][evK] < 97).sort((a, b) => ult[b][evK] - ult[a][evK]).slice(0, 8);
+    $('evol-sub').textContent = (st.time ? '' : `Os clubes mais na briga pelo ${lbl} agora (entre 3% e 97%). Filtre um clube para ver só ele. `) + `${H.length} atualizações desde ${H[0].rotulo}.`;
+    const W = Math.max(300, Math.min(900, $('evol').clientWidth || 640)), Hh = W < 500 ? 200 : 240, ml = 34, mr = 10, mt = 10, mb = 26; const box = $('evol'); box.replaceChildren();
+    const svg = el('svg', { viewBox: `0 0 ${W} ${Hh}`, role: 'img', 'aria-label': 'Evolução das chances' }, box);
+    const x = (i) => ml + (W - ml - mr) * (i / (H.length - 1)); const y = (v) => mt + (Hh - mt - mb) * (1 - v / 100);
+    for (const v of [0, 25, 50, 75, 100]) { el('line', { x1: ml, x2: W - mr, y1: y(v), y2: y(v), stroke: 'currentColor', 'stroke-opacity': v === 50 ? .25 : .1 }, svg); el('text', { x: ml - 6, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'currentColor', 'fill-opacity': .6 }, svg, v + '%'); }
+    const passo = Math.max(1, Math.ceil(H.length / (W < 500 ? 4 : 7)));
+    H.forEach((h, i) => { if (i % passo === 0 || i === H.length - 1) el('text', { x: x(i), y: Hh - 8, 'text-anchor': i === H.length - 1 ? 'end' : i === 0 ? 'start' : 'middle', 'font-size': 11, fill: 'currentColor', 'fill-opacity': .6 }, svg, h.rotulo); });
+    const leg = $('evol-leg'); leg.replaceChildren();
+    ts.forEach((t, k) => {
+      const cor = st.time ? 'var(--accent)' : CORES[k % CORES.length];
+      const pts = H.map((h, i) => (h.chances[t] === undefined ? null : [x(i), y(h.chances[t][evK])])).filter(Boolean); if (!pts.length) return;
+      el('path', { d: 'M' + pts.map((p) => p.join(',')).join('L'), fill: 'none', stroke: cor, 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, svg);
+      const u = pts[pts.length - 1]; el('circle', { cx: u[0], cy: u[1], r: 3.2, fill: cor }, svg);
+      const sp = el('span', {}, leg); el('i', { style: `background:${cor}` }, sp); el('span', {}, sp, `${t} ${pct(ult[t] ? ult[t][evK] : 0)}`); sp.onclick = () => setTime(t);
+    });
+  }
 
   // ---- mata-mata
   const FK = D.forca, MU = M.mu, CS = M.casa;
@@ -1228,7 +1500,7 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
   function render() {
     $('f-time').value = st.time; $('f-rod').value = st.rod;
     $('f-state').textContent = (st.time || 'Todos os times') + ' · ' + (st.rod ? st.rod + 'ª rodada' : 'todas as rodadas');
-    if (aba === 'proj') { cards(); jogosTime(); tabelaPrincipal(); }
+    if (aba === 'proj') { cards(); jogosTime(); precisa(); impactos(); evolucao(); tabelaPrincipal(); }
     else if (aba === 'sim') { simJogos(); simTabela(); }
     else koRender();
   }

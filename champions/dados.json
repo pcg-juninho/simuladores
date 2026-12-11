@@ -3832,5 +3832,757 @@
  ],
  "conferencia": {
   "aguardando": {}
- }
+ },
+ "historico_chances": [
+  {
+   "base": "25/11/2026 · 5ª rodada",
+   "rotulo": "R5 25/11",
+   "chances": {
+    "Real Madrid": [
+     98.7,
+     100.0
+    ],
+    "Paris Saint-Germain": [
+     93.6,
+     100.0
+    ],
+    "Liverpool": [
+     91.4,
+     100.0
+    ],
+    "Barcelona": [
+     86.0,
+     100.0
+    ],
+    "Arsenal": [
+     73.5,
+     100.0
+    ],
+    "Real Betis": [
+     45.6,
+     100.0
+    ],
+    "Manchester City": [
+     52.9,
+     99.9
+    ],
+    "Como": [
+     44.4,
+     100.0
+    ],
+    "Inter Milan": [
+     37.6,
+     99.7
+    ],
+    "Borussia Dortmund": [
+     32.4,
+     99.7
+    ],
+    "Aston Villa": [
+     34.1,
+     99.3
+    ],
+    "Bayern Munich": [
+     33.8,
+     98.8
+    ],
+    "Club Brugge": [
+     18.0,
+     95.4
+    ],
+    "Galatasaray": [
+     10.2,
+     95.7
+    ],
+    "Atletico Madrid": [
+     15.4,
+     94.8
+    ],
+    "Sporting CP": [
+     13.2,
+     98.0
+    ],
+    "Stuttgart": [
+     7.4,
+     86.0
+    ],
+    "Manchester United": [
+     6.7,
+     83.9
+    ],
+    "Fenerbahce": [
+     2.1,
+     69.8
+    ],
+    "Villarreal": [
+     0.5,
+     71.4
+    ],
+    "Roma": [
+     0.3,
+     78.6
+    ],
+    "Porto": [
+     0.6,
+     71.8
+    ],
+    "Bodo/Glimt": [
+     1.1,
+     58.7
+    ],
+    "RB Leipzig": [
+     0.2,
+     54.4
+    ],
+    "LASK": [
+     0.2,
+     49.5
+    ],
+    "Napoli": [
+     0.0,
+     52.1
+    ],
+    "Lille": [
+     0.0,
+     32.0
+    ],
+    "Viking": [
+     0.0,
+     37.5
+    ],
+    "Shakhtar Donetsk": [
+     0.0,
+     36.9
+    ],
+    "PSV Eindhoven": [
+     0.0,
+     21.2
+    ],
+    "Feyenoord": [
+     0.0,
+     8.3
+    ],
+    "AEK Athens": [
+     0.0,
+     3.5
+    ],
+    "Lens": [
+     0.0,
+     1.1
+    ],
+    "Sabah": [
+     0.0,
+     1.6
+    ],
+    "Slavia Prague": [
+     0.0,
+     0.2
+    ],
+    "Slovan Bratislava": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "base": "08/12/2026 · 5ª rodada + 9 jogos da 6ª",
+   "rotulo": "R5 08/12",
+   "chances": {
+    "Real Madrid": [
+     99.2,
+     100.0
+    ],
+    "Barcelona": [
+     97.2,
+     100.0
+    ],
+    "Liverpool": [
+     93.6,
+     100.0
+    ],
+    "Paris Saint-Germain": [
+     94.7,
+     100.0
+    ],
+    "Arsenal": [
+     79.0,
+     100.0
+    ],
+    "Real Betis": [
+     56.0,
+     100.0
+    ],
+    "Como": [
+     51.8,
+     100.0
+    ],
+    "Inter Milan": [
+     44.9,
+     99.7
+    ],
+    "Borussia Dortmund": [
+     36.8,
+     99.6
+    ],
+    "Manchester City": [
+     47.0,
+     100.0
+    ],
+    "Aston Villa": [
+     38.5,
+     99.9
+    ],
+    "Atletico Madrid": [
+     20.1,
+     94.3
+    ],
+    "Sporting CP": [
+     10.4,
+     100.0
+    ],
+    "Galatasaray": [
+     5.8,
+     98.1
+    ],
+    "Club Brugge": [
+     4.8,
+     91.0
+    ],
+    "Stuttgart": [
+     9.0,
+     85.4
+    ],
+    "Villarreal": [
+     2.2,
+     80.6
+    ],
+    "Bayern Munich": [
+     1.9,
+     84.2
+    ],
+    "Fenerbahce": [
+     3.1,
+     67.1
+    ],
+    "Napoli": [
+     0.0,
+     77.3
+    ],
+    "Manchester United": [
+     0.4,
+     69.1
+    ],
+    "Porto": [
+     1.5,
+     66.2
+    ],
+    "RB Leipzig": [
+     0.0,
+     64.7
+    ],
+    "Bodo/Glimt": [
+     1.7,
+     56.7
+    ],
+    "Roma": [
+     0.0,
+     72.2
+    ],
+    "Viking": [
+     0.0,
+     54.7
+    ],
+    "LASK": [
+     0.5,
+     46.3
+    ],
+    "Lille": [
+     0.0,
+     31.0
+    ],
+    "Shakhtar Donetsk": [
+     0.0,
+     34.5
+    ],
+    "PSV Eindhoven": [
+     0.0,
+     20.0
+    ],
+    "Slavia Prague": [
+     0.0,
+     3.3
+    ],
+    "AEK Athens": [
+     0.0,
+     2.2
+    ],
+    "Lens": [
+     0.0,
+     0.9
+    ],
+    "Feyenoord": [
+     0.0,
+     0.8
+    ],
+    "Sabah": [
+     0.0,
+     0.1
+    ],
+    "Slovan Bratislava": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "base": "09/12/2026 · 5ª rodada + 11 jogos da 6ª",
+   "rotulo": "R5 09/12",
+   "chances": {
+    "Real Madrid": [
+     99.2,
+     100.0
+    ],
+    "Barcelona": [
+     97.0,
+     100.0
+    ],
+    "Liverpool": [
+     94.3,
+     100.0
+    ],
+    "Paris Saint-Germain": [
+     94.1,
+     100.0
+    ],
+    "Arsenal": [
+     78.6,
+     100.0
+    ],
+    "Real Betis": [
+     46.9,
+     100.0
+    ],
+    "Como": [
+     54.4,
+     100.0
+    ],
+    "Inter Milan": [
+     45.6,
+     99.6
+    ],
+    "Borussia Dortmund": [
+     37.1,
+     99.5
+    ],
+    "Manchester City": [
+     46.4,
+     99.9
+    ],
+    "Aston Villa": [
+     39.3,
+     100.0
+    ],
+    "Atletico Madrid": [
+     20.4,
+     93.8
+    ],
+    "Sporting CP": [
+     11.1,
+     100.0
+    ],
+    "Galatasaray": [
+     6.2,
+     97.5
+    ],
+    "Club Brugge": [
+     5.8,
+     90.9
+    ],
+    "Stuttgart": [
+     9.8,
+     85.1
+    ],
+    "Villarreal": [
+     3.3,
+     78.8
+    ],
+    "Bayern Munich": [
+     2.9,
+     83.0
+    ],
+    "Fenerbahce": [
+     3.0,
+     67.1
+    ],
+    "Napoli": [
+     0.0,
+     76.5
+    ],
+    "Manchester United": [
+     0.4,
+     67.7
+    ],
+    "Porto": [
+     1.9,
+     64.7
+    ],
+    "Bodo/Glimt": [
+     1.6,
+     55.9
+    ],
+    "Roma": [
+     0.0,
+     72.1
+    ],
+    "RB Leipzig": [
+     0.0,
+     59.5
+    ],
+    "Viking": [
+     0.0,
+     52.8
+    ],
+    "Shakhtar Donetsk": [
+     0.0,
+     53.5
+    ],
+    "LASK": [
+     0.7,
+     45.7
+    ],
+    "Lille": [
+     0.0,
+     30.9
+    ],
+    "PSV Eindhoven": [
+     0.0,
+     19.1
+    ],
+    "Slavia Prague": [
+     0.0,
+     3.1
+    ],
+    "AEK Athens": [
+     0.0,
+     1.6
+    ],
+    "Lens": [
+     0.0,
+     0.8
+    ],
+    "Feyenoord": [
+     0.0,
+     0.6
+    ],
+    "Sabah": [
+     0.0,
+     0.1
+    ],
+    "Slovan Bratislava": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "base": "09/12/2026 · 5ª rodada + 17 jogos da 6ª",
+   "rotulo": "R5 09/12",
+   "chances": {
+    "Real Madrid": [
+     100.0,
+     100.0
+    ],
+    "Barcelona": [
+     99.3,
+     100.0
+    ],
+    "Paris Saint-Germain": [
+     96.4,
+     100.0
+    ],
+    "Liverpool": [
+     80.6,
+     100.0
+    ],
+    "Real Betis": [
+     58.1,
+     100.1
+    ],
+    "Como": [
+     56.9,
+     100.0
+    ],
+    "Arsenal": [
+     50.2,
+     100.0
+    ],
+    "Inter Milan": [
+     56.7,
+     99.8
+    ],
+    "Borussia Dortmund": [
+     42.9,
+     99.4
+    ],
+    "Manchester City": [
+     47.1,
+     100.0
+    ],
+    "Aston Villa": [
+     42.9,
+     100.0
+    ],
+    "Porto": [
+     20.8,
+     95.8
+    ],
+    "Sporting CP": [
+     14.2,
+     100.0
+    ],
+    "Galatasaray": [
+     7.8,
+     97.4
+    ],
+    "Club Brugge": [
+     11.3,
+     93.0
+    ],
+    "Atletico Madrid": [
+     2.6,
+     92.8
+    ],
+    "Villarreal": [
+     5.2,
+     78.5
+    ],
+    "Bayern Munich": [
+     4.4,
+     82.7
+    ],
+    "Fenerbahce": [
+     1.7,
+     65.5
+    ],
+    "Napoli": [
+     0.0,
+     76.3
+    ],
+    "Manchester United": [
+     1.1,
+     68.2
+    ],
+    "Lille": [
+     0.0,
+     75.2
+    ],
+    "RB Leipzig": [
+     0.0,
+     62.2
+    ],
+    "Roma": [
+     0.0,
+     69.7
+    ],
+    "Stuttgart": [
+     0.0,
+     61.7
+    ],
+    "Viking": [
+     0.0,
+     53.0
+    ],
+    "Shakhtar Donetsk": [
+     0.0,
+     52.5
+    ],
+    "LASK": [
+     0.0,
+     31.6
+    ],
+    "Bodo/Glimt": [
+     0.0,
+     17.0
+    ],
+    "PSV Eindhoven": [
+     0.0,
+     18.8
+    ],
+    "Lens": [
+     0.0,
+     3.0
+    ],
+    "AEK Athens": [
+     0.0,
+     2.3
+    ],
+    "Slavia Prague": [
+     0.0,
+     2.7
+    ],
+    "Feyenoord": [
+     0.0,
+     0.8
+    ],
+    "Sabah": [
+     0.0,
+     0.1
+    ],
+    "Slovan Bratislava": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "base": "09/12/2026 · 6ª rodada",
+   "rotulo": "R6 09/12",
+   "chances": {
+    "AEK Athens": [
+     0.0,
+     1.9
+    ],
+    "Arsenal": [
+     50.1,
+     100.0
+    ],
+    "Aston Villa": [
+     39.3,
+     100.0
+    ],
+    "Atletico Madrid": [
+     2.6,
+     92.5
+    ],
+    "Barcelona": [
+     99.0,
+     100.0
+    ],
+    "Bayern Munich": [
+     4.0,
+     82.1
+    ],
+    "Bodo/Glimt": [
+     0.0,
+     17.2
+    ],
+    "Borussia Dortmund": [
+     82.5,
+     100.0
+    ],
+    "Club Brugge": [
+     9.8,
+     93.5
+    ],
+    "Como": [
+     56.9,
+     100.0
+    ],
+    "Fenerbahce": [
+     1.3,
+     64.9
+    ],
+    "Feyenoord": [
+     0.0,
+     0.8
+    ],
+    "Galatasaray": [
+     7.6,
+     97.7
+    ],
+    "Inter Milan": [
+     27.6,
+     99.0
+    ],
+    "LASK": [
+     0.0,
+     31.9
+    ],
+    "Lens": [
+     0.0,
+     2.5
+    ],
+    "Lille": [
+     0.0,
+     75.7
+    ],
+    "Liverpool": [
+     80.3,
+     100.0
+    ],
+    "Manchester City": [
+     46.8,
+     100.0
+    ],
+    "Manchester United": [
+     0.9,
+     67.5
+    ],
+    "Napoli": [
+     0.0,
+     77.9
+    ],
+    "PSV Eindhoven": [
+     0.0,
+     18.9
+    ],
+    "Paris Saint-Germain": [
+     96.0,
+     100.0
+    ],
+    "Porto": [
+     19.1,
+     95.7
+    ],
+    "RB Leipzig": [
+     0.0,
+     61.1
+    ],
+    "Real Betis": [
+     57.8,
+     100.0
+    ],
+    "Real Madrid": [
+     100.0,
+     100.0
+    ],
+    "Roma": [
+     0.0,
+     70.4
+    ],
+    "Sabah": [
+     0.0,
+     0.1
+    ],
+    "Shakhtar Donetsk": [
+     0.0,
+     53.1
+    ],
+    "Slavia Prague": [
+     0.0,
+     2.6
+    ],
+    "Slovan Bratislava": [
+     0.0,
+     0.0
+    ],
+    "Sporting CP": [
+     13.8,
+     100.0
+    ],
+    "Stuttgart": [
+     0.0,
+     61.5
+    ],
+    "Viking": [
+     0.0,
+     52.3
+    ],
+    "Villarreal": [
+     4.3,
+     79.3
+    ]
+   }
+  }
+ ]
 }

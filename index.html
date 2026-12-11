@@ -5,23 +5,76 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simuladores esportivos</title>
 <style>
-  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:640px;margin:40px auto;padding:0 16px;color:#1d1d1f;background:#fafafa}
-  h1{font-size:1.6rem;margin-bottom:4px}
-  p.sub{color:#666;margin-top:0}
-  a.card{display:block;padding:18px 20px;margin:12px 0;border-radius:12px;background:#fff;border:1px solid #e3e3e3;text-decoration:none;color:inherit}
-  a.card:hover{border-color:#999}
-  a.card strong{font-size:1.1rem;display:flex;align-items:center;gap:10px}
-  a.card .lg{flex:none;width:40px;height:40px;border-radius:9px;background:#fff;border:1px solid #e3e3e3;display:grid;place-items:center;font-size:1.3rem}
-  a.card .lg img{width:30px;height:30px;object-fit:contain;display:block}
-  a.card span{display:block;color:#666;font-size:.9rem;margin-top:4px;padding-left:50px}
-  footer{color:#888;font-size:.8rem;margin-top:32px}
+  :root { --bg:#fafafa; --card:#fff; --line:#e3e3e3; --fg:#1d1d1f; --mut:#666; --ac:#0f7a4a; --gold:#a8790b }
+  @media (prefers-color-scheme: dark) { :root { --bg:#111; --card:#1b1b1d; --line:#2c2c30; --fg:#eee; --mut:#9a9a9f; --ac:#3fbf82; --gold:#e0b44a } }
+  * { box-sizing:border-box }
+  body { font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; max-width:720px; margin:32px auto; padding:0 16px; color:var(--fg); background:var(--bg) }
+  h1 { font-size:1.6rem; margin:0 0 4px }
+  p.sub { color:var(--mut); margin:0 0 16px }
+  a.card { display:grid; gap:10px; padding:16px 18px; margin:12px 0; border-radius:12px; background:var(--card); border:1px solid var(--line); text-decoration:none; color:inherit }
+  a.card:hover { border-color:var(--ac) }
+  .top { display:flex; align-items:center; gap:10px; font-size:1.1rem; font-weight:700 }
+  .lg { flex:none; width:40px; height:40px; border-radius:9px; background:#fff; border:1px solid var(--line); display:grid; place-items:center; font-size:1.3rem }
+  .lg img { width:30px; height:30px; object-fit:contain; display:block }
+  .top small { display:block; font-size:.78rem; font-weight:500; color:var(--mut) }
+  .res { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px }
+  .res div { border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:.82rem; min-width:0 }
+  .res b { display:block; font-size:.66rem; text-transform:uppercase; letter-spacing:.06em; color:var(--mut); margin-bottom:2px }
+  .res strong { color:var(--gold) }
+  .res .p { color:var(--ac); font-weight:700; font-variant-numeric:tabular-nums }
+  .res span { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+  .vai { font-size:.85rem; color:var(--ac); font-weight:600 }
+  footer { color:var(--mut); font-size:.8rem; margin-top:28px }
 </style>
 </head>
 <body>
 <h1>Simuladores esportivos</h1>
-<p class="sub">10.000 sorteios por simulação · modelo v6</p>
-<a class="card" href="nfl/"><strong><b class="lg"><img src="logos/nfl.png" alt="" onerror="this.replaceWith('🏈')"></b>NFL 2026</strong><span>Classificação, projeção e playoffs</span></a>
-<a class="card" href="champions/"><strong><b class="lg"><img src="logos/champions.png" alt="" onerror="this.replaceWith('🏆')"></b>Champions League 2026/27</strong><span>Fase de liga e mata-mata</span></a>
-<footer>Estimativas, não previsões.</footer>
+<p class="sub">10.000 temporadas sorteadas em cada simulador. Resumo da última atualização.</p>
+
+<a class="card" href="nfl/" id="c-nfl">
+  <div class="top"><b class="lg"><img src="logos/nfl.png" alt="" onerror="this.replaceWith('🏈')"></b><span>NFL 2026<small id="nfl-at">Classificação, projeção e playoffs</small></span></div>
+  <div class="res" id="nfl-res"></div>
+  <span class="vai">Abrir o simulador da NFL →</span>
+</a>
+<a class="card" href="champions/" id="c-ucl">
+  <div class="top"><b class="lg"><img src="logos/champions.png" alt="" onerror="this.replaceWith('🏆')"></b><span>Champions League 2026/27<small id="ucl-at">Fase de liga e mata-mata</small></span></div>
+  <div class="res" id="ucl-res"></div>
+  <span class="vai">Abrir o simulador da Champions →</span>
+</a>
+<footer>Estimativas, não previsões. Resumo lido das páginas de cada simulador (11/12/2026).</footer>
+<script>
+(function () {
+  const pct = (p) => (p >= 99.95 ? '>99,9' : p < 0.1 ? '<0,1' : p.toLocaleString('pt-BR', { maximumFractionDigits: 1 })) + '%';
+  const ler = (url) => fetch(url, { cache: 'no-cache' }).then((r) => r.text()).then((h) => {
+    const m = h.match(/id="br-data">([\s\S]*?)<\/script>/); return m ? JSON.parse(m[1].replace(/<\\\//g, '</')) : null;
+  });
+  const bloco = (box, lbl, html) => { const d = document.createElement('div'); d.innerHTML = `<b>${lbl}</b>${html}`; box.appendChild(d); };
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  ler('nfl/index.html').then((D) => {
+    if (!D) return; const box = document.getElementById('nfl-res');
+    document.getElementById('nfl-at').textContent = `Atualizado em ${D.meta.gerado} · semana ${String(D.meta.semana_base).replace('ª', '').split(' ')[0]}`;
+    for (const cf of ['AFC', 'NFC']) {
+      const t = D.tabela.filter((r) => r.conf === cf).sort((a, b) => b.prob_seed1 - a.prob_seed1)[0];
+      bloco(box, `Favorito ao seed 1 · ${cf}`, `<span><strong>${esc(t.time)}</strong></span><span class="p">${pct(t.prob_seed1)}</span>`);
+    }
+    const sb = D.tabela.slice().sort((a, b) => b.po_campeao - a.po_campeao)[0];
+    bloco(box, 'Favorito ao Super Bowl', `<span><strong>${esc(sb.time)}</strong></span><span class="p">${pct(sb.po_campeao)}</span>`);
+    const g = (D.impactos || [])[0];
+    if (g) bloco(box, `Jogo que mais mexe · S${g.semana}`, `<span>${esc(g.visitante.split(' ').pop())} @ ${esc(g.mandante.split(' ').pop())}</span>`);
+  }).catch(() => {});
+  ler('champions/index.html').then((D) => {
+    if (!D) return; const box = document.getElementById('ucl-res');
+    document.getElementById('ucl-at').textContent = `Atualizado em ${D.meta.gerado} · ${D.meta.rodada_base}`;
+    const l = D.tabela[0];
+    bloco(box, 'Líder projetado', `<span><strong>${esc(l.clube)}</strong></span><span class="p">${pct(l.prob_1)}</span>`);
+    const c = D.tabela.slice().sort((a, b) => b.ko_campeao - a.ko_campeao)[0];
+    if (c && c.ko_campeao !== undefined) bloco(box, 'Favorito ao título', `<span><strong>${esc(c.clube)}</strong></span><span class="p">${pct(c.ko_campeao)}</span>`);
+    const br = D.tabela.filter((r) => r.prob_top8 > 5 && r.prob_top8 < 95).length;
+    bloco(box, 'Na briga pelo top 8', `<span class="p">${br} clubes</span><span>entre 5% e 95%</span>`);
+    const g = (D.impactos || [])[0];
+    if (g) bloco(box, `Jogo que mais mexe · ${g.rodada}ª rod.`, `<span>${esc(g.mandante)} × ${esc(g.visitante)}</span>`);
+  }).catch(() => {});
+})();
+</script>
 </body>
 </html>

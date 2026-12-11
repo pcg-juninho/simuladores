@@ -37,3 +37,11 @@ Para rodar na hora: aba **Actions**, escolha o simulador e clique em **Run workf
 Conferência dos placares (desde 09/12/2026): cada placar só entra quando duas fontes concordam (Champions: football-data.org e ESPN; NFL: ESPN e TheSportsDB). Se só uma fonte publicou, o script espera; depois de 6 horas sem a segunda fonte, o placar entra marcado como "conferido em uma fonte só". Se as fontes discordam, o jogo fica de fora e o GitHub avisa por e-mail.
 
 Simulador da NFL (desde 11/12/2026): na aba **Simulador** dá para escolher vencedor, **Empate** ou digitar o **placar** de cada jogo. Ao clicar num resultado, o placar é preenchido sozinho (placar projetado; zebra vence por 3; empate no meio-termo), como na Champions. Empate conta meia vitória (também na divisão e na conferência); com placar, o saldo de pontos usa a diferença digitada.
+
+Melhorias de 11/12/2026:
+
+- **NFL, desempate oficial**: seeds (nas 10.000 temporadas e no Simulador) pela regra da liga: confronto direto, divisão, jogos comuns, conferência, força das vitórias, força da tabela, saldo e sorteio. Usa `nfl/resultados.json` para os confrontos já disputados. Placar igual no tempo normal vira empate só em 1 de cada 10 jogos (nos outros, a prorrogação decide).
+- **O que cada time precisa** e **Jogos que mais mexem** (NFL e Champions): chances condicionadas ao resultado de cada jogo da próxima semana/rodada.
+- **Evolução das chances**: `historico_chances` no `dados.json` ganha uma entrada a cada atualização com resultado novo (com o histórico anterior recuperado do Git).
+- **Compartilhar palpite**: "Copiar link do palpite" no Simulador gera um link `#p=...` que abre o palpite em outro aparelho.
+- **Layout**: topo compacto, abas presas no topo, tabela enxuta no celular, cartões de jogo menores agrupados por horário, barra fixa com o resultado do Simulador no celular, página inicial com resumo dos dois simuladores.

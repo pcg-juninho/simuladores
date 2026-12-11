@@ -27,7 +27,8 @@ MODELO (v6)
 - Classificação final projetada = MÉDIA das 10.000 temporadas: vitórias médias; seeds montados pela ordem das
   vitórias médias (campeão de divisão = maior média na divisão; desempate pela chance de playoff).
   Probabilidade de cada jogo = fração das temporadas em que cada time venceu; o mais provável é só informação do jogo.
-- Seeds dentro de cada temporada sorteada: desempate simplificado (% vitórias, % divisão, % conferência, saldo, sorteio).
+- Seeds dentro de cada temporada sorteada: desempate OFICIAL da NFL desde 11/12/2026 (confronto direto, divisão, jogos
+  comuns, conferência, força das vitórias, força da tabela, saldo, sorteio). Prorrogação: placar igual vira empate 1 vez em 10.
 - Playoffs: nas mesmas 10 000 temporadas, wild card (2x7, 3x6, 4x5, seed 1 folga), divisional (seed 1 x pior vivo),
   final de conferência (melhor seed em casa) e Super Bowl em campo neutro, com a força do fim da fase regular.
 - Calibração: Brier médio das previsões gravadas antes dos jogos, comparadas com o resultado.
@@ -58,6 +59,103 @@ RIVAIS = {frozenset(p): nome for p, nome in [
     (("San Francisco 49ers", "Los Angeles Rams"), "49ers x Rams"),
     (("Houston Texans", "Tennessee Titans"), "Texans x Titans"),
 ]}
+
+
+# ---- Desempate oficial da NFL (11/12/2026) ------------------------------------------------------------------
+# Regras da liga, nesta ordem (passos 7 a 10 do regulamento — pontuação por ranking e touchdowns — ficam de fora):
+#   Divisão: confronto direto, campanha na divisão, jogos comuns, campanha na conferência, força das vitórias,
+#            força da tabela, saldo de pontos, sorteio.
+#   Wild card / ordem dos seeds: só o melhor de cada divisão segue no empate; confronto direto (2 times: se jogaram;
+#            3+: só se um venceu todos ou perdeu para todos), campanha na conferência, jogos comuns (mínimo 4),
+#            força das vitórias, força da tabela, saldo de pontos, sorteio.
+#   Quando um time é separado do grupo, os que sobram recomeçam do primeiro passo.
+class Ctx:
+    """Uma temporada: vitórias em meias unidades (vitória = 2, empate = 1) e jogos contra cada adversário."""
+    __slots__ = ("w2", "g", "dw2", "dg", "cw2", "cg", "pd", "hw", "hg", "div", "conf", "rnd")
+
+    def __init__(self, w2, g, dw2, dg, cw2, cg, pd, hw, hg, div, conf, rnd):
+        self.w2, self.g, self.dw2, self.dg, self.cw2, self.cg, self.pd = w2, g, dw2, dg, cw2, cg, pd
+        self.hw, self.hg, self.div, self.conf, self.rnd = hw, hg, div, conf, rnd
+
+
+def _pct(w2, g):
+    return w2 / (2 * g) if g else 0.5
+
+
+def _passos(c, grupo, tipo):
+    n = len(grupo)
+    def h2h(t):
+        if tipo == "div" or n == 2:
+            w = sum(c.hw[t][o] for o in grupo if o != t); g = sum(c.hg[t][o] for o in grupo if o != t)
+            if tipo == "wc" and n == 2 and g == 0: return 0.0
+            return _pct(w, g)
+        # 3+ no wild card: só vale se um venceu todos os outros ou perdeu para todos
+        outros = [o for o in grupo if o != t]
+        if all(c.hg[t][o] > 0 for o in outros):
+            if all(c.hw[t][o] == 2 * c.hg[t][o] for o in outros): return 1.0
+            if all(c.hw[t][o] == 0 for o in outros): return -1.0
+        return 0.0
+    def comuns(t):
+        ops = None
+        for x in grupo:
+            s = {o for o in range(len(c.w2)) if c.hg[x][o] > 0 and o not in grupo}
+            ops = s if ops is None else ops & s
+        g = sum(c.hg[t][o] for o in ops)
+        if tipo == "wc" and min(sum(c.hg[x][o] for o in ops) for x in grupo) < 4: return 0.0
+        return _pct(sum(c.hw[t][o] for o in ops), g)
+    def sov(t):
+        w = sum(c.hw[t][o] * c.w2[o] for o in range(len(c.w2))); g = sum(c.hw[t][o] * c.g[o] for o in range(len(c.w2)))
+        return w / (2 * g) if g else 0.0
+    def sos(t):
+        w = sum(c.hg[t][o] * c.w2[o] for o in range(len(c.w2))); g = sum(c.hg[t][o] * c.g[o] for o in range(len(c.w2)))
+        return w / (2 * g) if g else 0.0
+    div = lambda t: _pct(c.dw2[t], c.dg[t]); cf = lambda t: _pct(c.cw2[t], c.cg[t])
+    if tipo == "div": return [h2h, div, comuns, cf, sov, sos, lambda t: c.pd[t], lambda t: c.rnd[t]]
+    return [h2h, cf, comuns, sov, sos, lambda t: c.pd[t], lambda t: c.rnd[t]]
+
+
+def _quebra(c, grupo, tipo):
+    """Devolve o vencedor do empate dentro de 'grupo' (todos com o mesmo aproveitamento)."""
+    while len(grupo) > 1:
+        if tipo == "wc" and len({c.div[t] for t in grupo}) < len(grupo):
+            # só o melhor de cada divisão segue
+            por = {}
+            for t in grupo: por.setdefault(c.div[t], []).append(t)
+            novo = [_ordem(c, ts, "div")[0] if len(ts) > 1 else ts[0] for ts in por.values()]
+            if len(novo) == 1: return novo[0]
+            if len(novo) < len(grupo): grupo = novo; continue
+        tp = "div" if len({c.div[t] for t in grupo}) == 1 else tipo
+        mudou = False
+        for f in _passos(c, grupo, tp):
+            v = {t: f(t) for t in grupo}; mx = max(v.values())
+            novo = [t for t in grupo if v[t] >= mx - 1e-12]
+            if len(novo) < len(grupo):
+                grupo = novo; mudou = True; break
+        if not mudou: return grupo[0]
+    return grupo[0]
+
+
+def _ordem(c, ts, tipo):
+    """Ordena os times 'ts' do melhor para o pior pelo aproveitamento e, nos empates, pelas regras oficiais."""
+    rest = list(ts); out = []
+    while rest:
+        mx = max(_pct(c.w2[t], c.g[t]) for t in rest)
+        grupo = [t for t in rest if _pct(c.w2[t], c.g[t]) >= mx - 1e-12]
+        b = grupo[0] if len(grupo) == 1 else _quebra(c, grupo, tipo)
+        out.append(b); rest.remove(b)
+    return out
+
+
+def seeds_oficiais(c, divs_de_conf):
+    """divs_de_conf: {conf: [[times da divisão], ...]}. Devolve {time: seed} (0 = fora) e o conjunto de campeões."""
+    seed = {}; camp = set()
+    for cf, ds in divs_de_conf.items():
+        chs = [_ordem(c, d, "div")[0] for d in ds]
+        camp.update(chs)
+        resto = [t for d in ds for t in d if t not in chs]
+        ordem = _ordem(c, chs, "wc") + _ordem(c, resto, "wc")[:3]
+        for k, t in enumerate(ordem): seed[t] = k + 1
+    return seed, camp
 
 
 def main():
@@ -92,6 +190,28 @@ def main():
     def margem(gi, rh, ra):
         mu = (rh - ra) * comp[gi] + HFA
         return mu if spread[gi] is None else 0.5 * mu + 0.5 * (-spread[gi])
+    # confrontos já disputados (nfl/resultados.json), para o desempate oficial; jogos ainda em jogos_restantes ficam de fora
+    falta = {(x["semana"], x["visitante"], x["mandante"]) for x in jr}
+    HW0 = [[0] * n for _ in range(n)]; HG0 = [[0] * n for _ in range(n)]
+    arq_res = os.path.join(os.path.dirname(os.path.abspath(__file__)), "resultados.json")
+    res_lidos = json.load(open(arq_res, encoding="utf-8")) if os.path.exists(arq_res) else []
+    for x in res_lidos:
+        if (x["semana"], x["visitante"], x["mandante"]) in falta or x["mandante"] not in idx or x["visitante"] not in idx: continue
+        h_, a_ = idx[x["mandante"]], idx[x["visitante"]]
+        wh = 2 if x["pm"] > x["pv"] else 1 if x["pm"] == x["pv"] else 0
+        HW0[h_][a_] += wh; HW0[a_][h_] += 2 - wh; HG0[h_][a_] += 1; HG0[a_][h_] += 1
+    DIVS_CONF = {cf: [[i for i in range(n) if div[i] == dv] for dv in divs if dv.startswith(cf)] for cf in confs}
+
+    def seeds_temporada(Wt, Gt, DWt, DGt, CWt, CGt, PDt, jogos_r, rnd):
+        """Seeds com o desempate oficial para UMA temporada; jogos_r = [(mandante, visitante, 2/1/0 do mandante)]."""
+        hw = [r_[:] for r_ in HW0]; hg = [r_[:] for r_ in HG0]
+        for h_, a_, wh in jogos_r:
+            hw[h_][a_] += wh; hw[a_][h_] += 2 - wh; hg[h_][a_] += 1; hg[a_][h_] += 1
+        c = Ctx([round(2 * x) for x in Wt], [int(x) for x in Gt], [round(2 * x) for x in DWt], [int(x) for x in DGt],
+                [round(2 * x) for x in CWt], [int(x) for x in CGt], list(PDt), hw, hg, div, conf, list(rnd))
+        sd_, camp_ = seeds_oficiais(c, DIVS_CONF)
+        return [sd_.get(t, 0) for t in range(n)], [t in camp_ for t in range(n)]
+
     rem = {w: np.array([sum(1 for x in jr if x["semana"] >= w and t in (x["mandante"], x["visitante"])) for t in times], float)
            for w in semanas}
 
@@ -147,14 +267,14 @@ def main():
 
     st0 = {k: v.copy() for k, v in base.items()}
     def snap(S):
-        sd, ch = seeds(S, np.random.default_rng(SEED))
+        sd, ch = seeds_temporada(S["W"], S["G"], S["DW"], S["DG"], S["CW"], S["CG"], S["PD"], [], np.random.default_rng(SEED).random(n))
         return {times[t]: dict(seed=int(sd[t]), campeao=bool(ch[t])) for t in range(n)}
     agora_ = snap(st0)
 
     # ---- 10 000 temporadas completas
     rng = np.random.default_rng(SEED)
     S = {k: np.tile(v, (N, 1)) for k, v in base.items()}
-    hw_cnt = np.zeros(len(jr)); mu_med = np.zeros(len(jr)); mod_med = np.zeros(len(jr))
+    hw_cnt = np.zeros(len(jr)); emp_cnt = np.zeros(len(jr)); RES = np.zeros((N, len(jr)), np.int8); mu_med = np.zeros(len(jr)); mod_med = np.zeros(len(jr))
     for w in semanas:
         r = forca(S) + motiv(S, w)
         dr = []
@@ -164,10 +284,43 @@ def main():
             mu = margem(gi, r[:, h], r[:, a])
             mod_med[gi] = float(((r[:, h] - r[:, a]) * comp[gi] + HFA).mean()); mu_med[gi] = float(mu.mean())
             raw = rng.normal(mu, SD); m = np.round(raw)
-            hw_cnt[gi] = (raw > 0).sum()
+            # prorrogação (11/12/2026): placar igual no tempo normal vira empate só 1 vez em 10; nas outras, field goal de 3
+            z = m == 0
+            if z.any():
+                lado = np.where(raw[z] != 0, np.sign(raw[z]), np.where(rng.random(z.sum()) < 0.5, 1.0, -1.0))
+                m[z] = np.where(rng.random(z.sum()) < 0.1, 0.0, 3.0 * lado)
+            hw_cnt[gi] = (m > 0).sum(); emp_cnt[gi] = (m == 0).sum()
+            RES[:, gi] = np.where(m > 0, 2, np.where(m == 0, 1, 0))
             dr.append((h, a, m, eh_div[gi], eh_conf[gi]))
         for h, a, m, dv, cf in dr: aplica(S, h, a, m, dv, cf)
-    sd, ch = seeds(S, rng)
+    # seeds de cada temporada sorteada com o desempate oficial
+    rnd_all = rng.random((N, n))
+    jogos_i = [(h, a) for h, a in jogos_idx]
+    sd = np.zeros((N, n), int); ch = np.zeros((N, n), bool)
+    for i in range(N):
+        a_, b_ = seeds_temporada(S["W"][i], S["G"][i], S["DW"][i], S["DG"][i], S["CW"][i], S["CG"][i], S["PD"][i],
+                                 [(h, a, int(RES[i, gi])) for gi, (h, a) in enumerate(jogos_i)], rnd_all[i])
+        sd[i] = a_; ch[i] = b_
+    # ---- o que cada time precisa e jogos que mais mexem (11/12/2026): chances condicionadas ao resultado de cada jogo
+    po_ = sd > 0
+    sem_imp = semanas[:2] if len(semanas) > 1 and sum(1 for x in jr if x["semana"] == semanas[0]) <= 2 else semanas[:1]
+    precisa = {}; impactos = []
+    for gi, x in enumerate(jr):
+        if x["semana"] not in sem_imp: continue
+        h, a = jogos_idx[gi]; r_ = RES[:, gi]; mh = r_ == 2; ma = r_ == 0
+        if mh.sum() < 30 or ma.sum() < 30: continue
+        ph, pa = po_[mh].mean(0), po_[ma].mean(0); dh, da = ch[mh].mean(0), ch[ma].mean(0)
+        for t, mw, ml_, adv in ((h, mh, ma, a), (a, ma, mh, h)):
+            if times[t] in precisa: continue
+            precisa[times[t]] = dict(semana=x["semana"], adv=times[adv], casa=bool(t == h),
+                                     po_vence=round(float(po_[mw, t].mean()) * 100, 1), po_perde=round(float(po_[ml_, t].mean()) * 100, 1),
+                                     div_vence=round(float(ch[mw, t].mean()) * 100, 1), div_perde=round(float(ch[ml_, t].mean()) * 100, 1))
+        dl = ph - pa
+        top = [t for t in np.argsort(-np.abs(dl)) if abs(dl[t]) >= 0.01][:5]
+        impactos.append(dict(semana=x["semana"], visitante=x["visitante"], mandante=x["mandante"], inicio=x.get("inicio", ""), data=x.get("data", ""),
+                             peso=round(float(np.abs(dl).sum()) * 100, 1),
+                             times=[[times[t], round(float(ph[t]) * 100, 1), round(float(pa[t]) * 100, 1)] for t in top]))
+    impactos.sort(key=lambda z: -z["peso"])
     p_po = (sd > 0).mean(0); p_div = ch.mean(0); p_1 = (sd == 1).mean(0)
     p_seed = np.stack([(sd == s).mean(0) for s in range(1, 8)], 1)
     w_med = S["W"].mean(0); g_fim = S["G"].mean(0)
@@ -184,13 +337,13 @@ def main():
         perd = max(0, round((tot - dif) / 2)); venc = perd + dif
         return (perd, venc) if win_h else (venc, perd)   # (visitante, mandante)
     for gi, x in enumerate(jr):
-        hw = int(hw_cnt[gi]); aw = N - hw; win_h = hw >= aw
+        hw = int(hw_cnt[gi]); ew = int(emp_cnt[gi]); aw = N - hw - ew; win_h = hw >= aw
         lm = linha.get((x["visitante"], x["mandante"]))
         jogos.append(dict(semana=x["semana"], data=x.get("data", ""), inicio=x.get("inicio", ""), visitante=x["visitante"], mandante=x["mandante"],
                           margem=round(mu_med[gi], 1), margem_modelo=round(mod_med[gi], 1),
                           spread=lm["spread_mandante"] if lm else None, fonte_linha=lm.get("fonte", "") if lm else "",
                           sim_vit_mandante=hw, sim_vit_visitante=aw,
-                          p_mandante=round(hw / N * 100, 1), p_visitante=round(aw / N * 100, 1),
+                          p_mandante=round(hw / N * 100, 1), p_visitante=round(aw / N * 100, 1), p_empate=round(ew / N * 100, 1),
                           vencedor=x["mandante"] if win_h else x["visitante"], divisional=bool(eh_div[gi]), rival=rival[gi],
                           placar_projetado="%dx%d" % placar_proj(x, mu_med[gi], win_h)))
 
@@ -219,6 +372,13 @@ def main():
                              p_mandante=j["p_mandante"], margem=j["margem"], spread=j["spread"], gravado_em=agora_iso,
                              base=d["data_base"], resultado=None))
     d2 = dict(d); d2["historico_previsoes"] = hist
+    # evolução das chances (11/12/2026): uma entrada por base de dados (data + semana); a mesma base é substituída
+    import re as _re
+    hc = [x for x in d.get("historico_chances", []) if x.get("base") != f'{d["data_base"]} · {d["semana_base"]}']
+    nsem = _re.search(r"\d+", str(d["semana_base"]))
+    hc.append(dict(base=f'{d["data_base"]} · {d["semana_base"]}', rotulo=("S" + nsem.group(0) if nsem else d["data_base"][:5]) + " " + d["data_base"][:5],
+                   chances={times[t]: round(float(p_po[t]) * 100, 1) for t in range(n)}))
+    d2["historico_chances"] = hc
     json.dump(d2, open(os.path.join(out, "dados_atualizado.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     # ---- playoffs (mata-mata) sobre as mesmas 10 000 temporadas, com a força de cada uma no fim da fase regular
@@ -280,7 +440,9 @@ def main():
     D = dict(meta=dict(data_base=d["data_base"], semana_base=d["semana_base"], nota=d.get("nota_base", ""), fonte=d.get("fonte", ""),
                        N=N, gerado=agora, hfa=HFA, sd=SD,
                        linhas_fonte=LM.get("fonte", ""), linhas_data=LM.get("data", ""), n_linhas=sum(1 for x in spread if x is not None),
-                       brier=brier, brier_n=len(aval), n_gravadas=len(hist), versao="v6 (23/11/2026)"), tabela=tabela, jogos=jogos, divs=divs)
+                       brier=brier, brier_n=len(aval), n_gravadas=len(hist), versao="v6 (23/11/2026)"), tabela=tabela, jogos=jogos, divs=divs, precisa=precisa, impactos=impactos[:6], historico=hc,
+             feitos=[[x["mandante"], x["visitante"], 2 if x["pm"] > x["pv"] else 1 if x["pm"] == x["pv"] else 0] for x in res_lidos
+                     if (x["semana"], x["visitante"], x["mandante"]) not in falta and x["mandante"] in idx and x["visitante"] in idx])
     html = TEMPLATE.replace("__DATA__", json.dumps(D, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
     open(os.path.join(out, "nfl_simulacao.html"), "w", encoding="utf-8").write(html)
     print(json.dumps(resumo, ensure_ascii=False))
@@ -561,26 +723,135 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
 }
 /* data e horário no simulador (10/12/2026) */
 .game .quando { font-size:.75rem; color:var(--muted); font-weight:600; text-transform:capitalize; font-variant-numeric:tabular-nums }
+
+/* ===== layout v2 (11/12/2026): topo compacto, abas presas no topo, tabela enxuta no celular, cartões de jogo
+   mais baixos, barra fixa do simulador, painéis "o que cada time precisa", "jogos que mais mexem" e evolução ===== */
+.tabs { position:sticky; top:0; z-index:8; background:var(--bg); padding-block:8px; margin-block:-8px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none }
+.tabs::-webkit-scrollbar { display:none }
+.tab { white-space:nowrap }
+.filters { position:static }
+details.base { font-size:.85rem; color:var(--muted) }
+details.base summary { cursor:pointer; list-style:none; display:inline-flex; gap:6px; align-items:center; font-weight:600 }
+details.base summary::-webkit-details-marker { display:none }
+details.base summary::after { content:"detalhes ▾"; font-weight:500; text-decoration:underline; text-underline-offset:2px; white-space:nowrap }
+details.base[open] summary::after { content:"fechar ▴" }
+details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-clamp:unset !important }
+.seedlist li { grid-template-columns:2.2em minmax(0,1fr) auto !important }
+.seedlist li > :nth-child(3) { grid-column:auto !important; margin-top:0 !important }
+.seedlist .info { display:grid; gap:1px; min-width:0 }
+.seedlist .info small { font-size:.74rem; color:var(--muted); font-variant-numeric:tabular-nums }
+.seedlist .info small.bye { color:var(--gold); font-weight:600 }
+.seedlist .dest { font-family:var(--display); font-weight:700; font-size:1.05rem; font-variant-numeric:tabular-nums; color:var(--accent); text-align:right; white-space:nowrap }
+.seedlist .dest small { display:block; font-family:inherit; font-size:.62rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--muted) }
+.so-cel { display:none }
+/* simulador: cartões compactos */
+.slot { font-size:.75rem; font-weight:700; color:var(--muted); text-transform:capitalize; margin:4px 0 -6px; font-variant-numeric:tabular-nums }
+.game.g2 { padding:8px 10px; gap:6px }
+.g2 .grow { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:6px; align-items:center }
+.g2 .tb { font:inherit; cursor:pointer; display:flex; align-items:center; gap:7px; min-width:0; background:var(--bg); color:var(--fg);
+  border:1px solid var(--line); border-radius:8px; padding:6px 8px; text-align:left }
+.g2 .tb.m { flex-direction:row-reverse; text-align:right }
+.g2 .tb .tx { display:grid; min-width:0; line-height:1.15 }
+.g2 .tb .tx b { font-size:.85rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.g2 .tb .tx span { font-size:.8rem; font-weight:700; font-variant-numeric:tabular-nums; color:var(--muted) }
+.g2 .tb .badge { flex:none }
+.g2 .tb:hover { border-color:var(--accent) }
+.g2 .tb[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:var(--surface) }
+.g2 .tb[aria-pressed="true"] .tx span { color:var(--surface) }
+.g2 .score { display:flex; align-items:center; gap:3px }
+.g2 .score input { width:2.2em; font-size:1rem; padding:4px 0 }
+.g2 .score .at { font-size:.75rem; color:var(--muted) }
+.g2 .grow2 { display:flex; align-items:center; gap:8px; flex-wrap:wrap }
+.game.g2, .game.g2 > *, .sim-games, .sim-grid > * { min-width:0 }
+.g2 .grow2 { flex-wrap:nowrap }
+.g2 .te { white-space:nowrap; flex:none; font:inherit; font-size:.72rem; cursor:pointer; background:var(--bg); color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:2px 9px }
+.g2 .te[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:var(--surface) }
+.g2 .hint { font-size:.72rem; color:var(--muted); flex:1 1 auto; min-width:0 }
+.game.placar .score input { border-color:var(--accent) }
+@media (min-width:881px) { .sim-side { position:sticky; top:56px; max-height:calc(100vh - 70px); overflow:auto } }
+.sim-bar { display:none }
+.share-box { display:flex; gap:8px; align-items:center; flex-wrap:wrap; font-size:.85rem; background:var(--sel); border:1px solid var(--accent); border-radius:8px; padding:8px 10px }
+.share-box[hidden] { display:none }
+/* painéis da semana */
+.imp-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:10px }
+.imp { border:1px solid var(--line); border-radius:8px; padding:8px 10px; display:grid; gap:6px; background:var(--bg) }
+.imp .ih { display:flex; justify-content:space-between; gap:8px; font-size:.8rem; font-weight:700; align-items:center }
+.imp .ih .q { color:var(--muted); font-weight:600; font-size:.72rem; text-transform:capitalize }
+.imp table { width:100%; border-collapse:collapse; font-size:.8rem; table-layout:fixed }
+.imp th:not(:first-child), .imp td:not(:first-child) { width:24% }
+.imp th { white-space:normal; line-height:1.2; vertical-align:bottom }
+.imp td:first-child { overflow:hidden }
+.imp th { font-size:.66rem; font-weight:600; color:var(--muted); text-align:right; padding:2px 4px; letter-spacing:.03em }
+.imp th:first-child, .imp td:first-child { text-align:left }
+.imp td { padding:3px 4px; text-align:right; font-variant-numeric:tabular-nums; border-top:1px solid var(--line) }
+.imp td.up { color:var(--accent); font-weight:700 }
+.imp .cl .nm .cid { display:none }
+.prec { display:grid; gap:4px }
+.prec .pr { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:10px; align-items:center; font-size:.84rem; padding:5px 0; border-top:1px solid var(--line); cursor:pointer }
+.prec .pr .v, .prec .pr .d { font-variant-numeric:tabular-nums; text-align:right; min-width:5.2em }
+.prec .pr .v b { color:var(--accent) } .prec .pr .d b { color:var(--z4, #c0392b) }
+.prec .pr small { display:block; font-size:.7rem; color:var(--muted) }
+.prec .hd { font-size:.66rem; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.05em; border-top:0; cursor:default }
+.tag { display:inline-block; font-size:.66rem; font-weight:700; border-radius:999px; padding:1px 7px; margin-left:4px; background:var(--sel); color:var(--accent); white-space:nowrap }
+.tag.r { color:var(--z4, #c0392b) }
+.evol svg { width:100%; height:auto; display:block }
+.evol .leg { display:flex; flex-wrap:wrap; gap:4px 12px; font-size:.75rem }
+.evol .leg span { display:inline-flex; gap:5px; align-items:center; cursor:pointer }
+.evol .leg i { width:12px; height:3px; border-radius:2px; display:inline-block }
+@media (max-width:600px) {
+  .wrap { gap:16px }
+  header .eyebrow { display:none }
+  h1 { font-size:1.75rem !important }
+  .tab { font-size:.9rem; padding:6px 12px }
+  .filters { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto; align-items:end; gap:6px }
+  .filters label { max-width:none }
+  .filters #f-reset { font-size:.8rem; padding:8px 10px }
+  .so-cel { display:block }
+  /* tabela: só Time, V-D, Playoff e Divisão; o resto aparece ao tocar no time */
+  .nfl-tbl th:nth-child(3), .nfl-tbl td:nth-child(3), .nfl-tbl th:nth-child(4), .nfl-tbl td:nth-child(4),
+  .nfl-tbl th:nth-child(5), .nfl-tbl td:nth-child(5), .nfl-tbl th:nth-child(6), .nfl-tbl td:nth-child(6),
+  .nfl-tbl th:nth-child(7), .nfl-tbl td:nth-child(7), .nfl-tbl th:nth-child(8), .nfl-tbl td:nth-child(8),
+  .nfl-tbl th:nth-child(11), .nfl-tbl td:nth-child(11) { display:none }
+  .nfl-tbl tr.divhead td { display:table-cell !important }
+  .nfl-tbl td:nth-child(9) { font-weight:700; color:var(--accent) }
+  .nfl-tbl { font-size:.85rem } .nfl-tbl td, .nfl-tbl th { padding-left:5px !important; padding-right:5px !important }
+  .prec .pr .v, .prec .pr .d { min-width:4.4em }
+  .g2 .tb { padding:5px 6px; gap:5px }
+  .g2 .tb .tx b { font-size:.78rem; white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:normal; font-size:.74rem !important }
+  .g2 .hint { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+  .prec .pr { font-size:.8rem; gap:6px }
+  .imp td small { display:block; margin-left:0 !important }
+  /* barra fixa com o resultado do simulador */
+  body.aba-sim .sim-bar { display:grid; position:fixed; left:0; right:0; bottom:0; z-index:20; background:var(--surface); border-top:1px solid var(--line);
+    box-shadow:0 -4px 14px rgba(0,0,0,.08); padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px)); gap:4px; font-size:.75rem; cursor:pointer }
+  body.aba-sim { padding-bottom:96px }
+  .sim-bar .ln { display:flex; align-items:center; gap:4px; min-width:0; overflow:hidden; white-space:nowrap }
+  .sim-bar .ln b { font-size:.68rem; color:var(--muted); width:2.6em; flex:none }
+  .sim-bar .ln .badge { width:22px; height:22px; flex:none }
+  .sim-bar .ln .sep { width:1px; height:16px; background:var(--line); margin:0 2px; flex:none }
+  .sim-bar .ln .n { font-size:.6rem; color:var(--muted); margin-right:-2px }
+  .sim-bar .me { font-weight:700; color:var(--accent) }
+}
 </style>
 <script type="application/json" id="br-data">__DATA__</script>
 <div class="wrap">
   <header>
     <div class="eyebrow">NFL 2026 · temporada regular e playoffs · simulação jogo a jogo</div>
     <h1>NFL: Rumo aos Playoffs</h1>
-    <p class="sub" id="base-txt"></p>
+    <details class="base"><summary id="base-sum">Atualizado</summary><p class="sub" id="base-txt"></p></details>
   </header>
+
+  <div class="tabs" role="tablist" aria-label="Seções">
+    <button type="button" class="tab" role="tab" id="tab-proj" aria-controls="v-proj" aria-selected="true">Projeção</button>
+    <button type="button" class="tab" role="tab" id="tab-sim" aria-controls="v-sim" aria-selected="false">Simulador</button>
+    <button type="button" class="tab" role="tab" id="tab-po" aria-controls="v-po" aria-selected="false">Playoffs</button>
+  </div>
 
   <div class="filters" role="search">
     <label for="f-time">Time<select id="f-time"><option value="">Todos os times</option></select></label>
     <label for="f-rod">Semana<select id="f-rod"><option value="">Todas as semanas</option></select></label>
-    <button type="button" id="f-reset">Limpar filtros</button>
+    <button type="button" id="f-reset">Limpar</button>
     <span class="state" id="f-state"></span>
-  </div>
-
-  <div class="tabs" role="tablist" aria-label="Seções">
-    <button type="button" class="tab" role="tab" id="tab-proj" aria-controls="v-proj" aria-selected="true">Classificação e projeção</button>
-    <button type="button" class="tab" role="tab" id="tab-sim" aria-controls="v-sim" aria-selected="false">Simulador</button>
-    <button type="button" class="tab" role="tab" id="tab-po" aria-controls="v-po" aria-selected="false">Playoffs</button>
   </div>
 
   <div class="view" id="v-proj" role="tabpanel" aria-labelledby="tab-proj">
@@ -592,26 +863,47 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
 
     <div class="divgrid" id="seeds"></div>
 
+    <section class="panel" id="p-prec" hidden>
+      <h2 id="prec-tit">O que cada time precisa</h2>
+      <p class="sub">Chance de playoff se o time vencer ou perder o jogo desta semana, nas 10.000 temporadas sorteadas. Toque num time para filtrar.</p>
+      <div class="prec" id="prec"></div>
+    </section>
+    <section class="panel" id="p-imp" hidden>
+      <h2 id="imp-tit">Jogos que mais mexem</h2>
+      <p class="sub">Os jogos da semana que mais mudam as chances de playoff, somando todos os times. Cada linha mostra a chance de playoff do time conforme quem vence.</p>
+      <div class="imp-list" id="imp"></div>
+    </section>
+    <section class="panel evol" id="p-evol" hidden>
+      <h2>Evolução da chance de playoff</h2>
+      <p class="sub" id="evol-sub"></p>
+      <div id="evol"></div>
+      <div class="leg" id="evol-leg"></div>
+    </section>
+
+    <p class="sub so-cel">Na tabela do celular aparecem só a campanha e as chances de playoff e de divisão. Toque num time para ver a projeção completa.</p>
     <div class="divgrid" id="confs" style="grid-template-columns:minmax(0,1fr)"></div>
     <p class="sub">Contorno dourado: campeão de divisão projetado; azul: wild card projetado. "Briga por" segue as chances: quase certo acima de 99,5%, praticamente fora abaixo de 0,5%. "Fim proj." é a média de vitórias e derrotas nas 10.000 temporadas sorteadas; os seeds projetados seguem a ordem dessas médias (campeão de divisão = maior média na divisão; empate decidido pela chance de playoff). Playoff, Divisão e Seed 1 são as chances em 10.000 temporadas sorteadas. Clique num time para filtrar.</p>
   </div>
 
   <div class="view" id="v-sim" role="tabpanel" aria-labelledby="tab-sim" hidden>
     <section class="panel">
-      <h2>Simulador: escolha os resultados</h2>
-      <p class="sub">Clique no vencedor de cada jogo (a porcentagem é a chance na simulação) ou em "Empate", ou digite o placar nos quadrinhos ao lado dos nomes, e veja a classificação e os seeds mudarem na hora. Com placar, o saldo de pontos usa a diferença digitada; placar igual conta como empate (meia vitória, como na NFL). Ao clicar num resultado, o placar é preenchido sozinho: o placar projetado quando o resultado bate com a projeção, vitória por 3 pontos na zebra e o meio-termo no empate; dá para ajustar depois. "Sortear resultados" sorteia todos os jogos restantes pelas chances de cada um; a cada clique sai uma temporada diferente. Clique de novo para limpar. Jogos sem palpite ficam de fora. O que você escolhe fica salvo só neste navegador.</p>
+      <h2>Simulador</h2>
+      <p class="sub">Toque no vencedor (ou em Empate) ou digite o placar. A classificação e os seeds mudam na hora.</p>
+      <div class="share-box" id="share-in" hidden></div>
       <div class="sim-tools">
         <button type="button" class="btn pri" id="sim-fill-empty">Completar vazios com a projeção</button>
         <button type="button" class="btn" id="sim-fill-all" title="Cada clique sorteia de novo todos os jogos restantes, pelas chances de cada jogo">Sortear resultados</button>
         <button type="button" class="btn" id="sim-clear">Limpar tudo</button>
+        <button type="button" class="btn" id="sim-share" title="Copia um link com os resultados que você preencheu">Copiar link do palpite</button>
         <span class="sub" id="sim-count"></span>
       </div>
     </section>
     <div class="sim-grid">
       <div class="sim-games" id="sim-games"></div>
+      <div class="sim-bar" id="sim-bar" title="Toque para ver os seeds completos"></div>
       <div class="sim-side">
         <div class="divgrid" id="sim-seeds" style="grid-template-columns:1fr"></div>
-        <p class="sub">Desempate simplificado: % de vitórias, % na divisão (dentro da divisão), % na conferência e saldo de pontos.</p>
+        <p class="sub">Desempate oficial da NFL: confronto direto, campanha na divisão, jogos comuns, campanha na conferência, força das vitórias, força da tabela e saldo de pontos.</p>
       </div>
     </div>
   </div>
@@ -650,8 +942,10 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
     <p>Força de cada time em pontos acima da média: 70% vem do saldo de pontos por jogo (puxado para zero quando há poucos jogos) e 30% do aproveitamento. Não há mais ajuste por sequência de vitórias ou derrotas. O mandante ganha 1,5 ponto. A margem de cada jogo segue uma curva normal com desvio de 13,5 pontos.</p>
     <p>Rivalidade: em jogos de divisão, a diferença de força cai 15%; nas rivalidades históricas (Packers x Bears, Cowboys x Eagles, Steelers x Ravens, Chiefs x Raiders, 49ers x Seahawks e outras) cai 25%. Motivação: antes de cada semana, quem já está eliminado da briga por playoff ou já garantiu o seed 1 perde 1 ponto de força; quem ainda briga por vaga ganha meio ponto.</p>
     <p id="m-mercado"></p>
+    <p>Simulador: toque no vencedor de cada jogo (a porcentagem é a chance na simulação) ou em Empate, ou digite o placar. Ao tocar num resultado, o placar é preenchido sozinho: o placar projetado quando o resultado bate com a projeção, vitória por 3 pontos na zebra e o meio-termo no empate; dá para ajustar depois. Com placar, o saldo de pontos usa a diferença digitada; placar igual conta como empate (meia vitória). "Sortear resultados" sorteia todos os jogos restantes pelas chances de cada um, com placar; a cada toque sai uma temporada diferente. Toque de novo no mesmo resultado para limpar. Jogos sem palpite ficam de fora. O palpite fica salvo só neste navegador; "Copiar link do palpite" gera um link para abrir em outro aparelho ou mandar para alguém.</p>
+    <p>"O que cada time precisa" e "Jogos que mais mexem": nas 10.000 temporadas sorteadas, separadas pelo resultado de cada jogo da semana, compara a chance de playoff de cada time quando o mandante vence e quando o visitante vence. "Garante vaga se vencer" quer dizer que o time foi aos playoffs em todas as temporadas sorteadas em que venceu (o modelo não testa todas as combinações possíveis, então é quase certo, não matemático).</p>
     <p>Classificação projetada: é a média das 10.000 temporadas. "Fim proj." mostra as vitórias médias; o campeão de cada divisão é quem tem a maior média de vitórias na divisão, e os seeds seguem a ordem das médias (empate decidido pela chance de playoff). O vencedor mais provável de cada jogo aparece só como informação do jogo e nos botões de projeção do Simulador.</p>
-    <p>Seeds dentro de cada temporada sorteada: os 4 campeões de divisão de cada conferência ficam com os seeds 1 a 4 e os 3 melhores restantes com 5 a 7; só o seed 1 folga na primeira rodada. O desempate usado é simplificado e pode diferir do oficial em empates de campanha.</p>
+    <p>Seeds dentro de cada temporada sorteada: os 4 campeões de divisão de cada conferência ficam com os seeds 1 a 4 e os 3 melhores restantes com 5 a 7; só o seed 1 folga na primeira rodada. O desempate segue a regra oficial da NFL (desde 11/12/2026): confronto direto, campanha na divisão, jogos comuns, campanha na conferência, força das vitórias (aproveitamento dos times derrotados), força da tabela (aproveitamento de todos os adversários) e saldo de pontos; só os critérios de ranking de pontos e touchdowns ficam de fora. Placar igual depois do tempo normal vira empate em 1 de cada 10 jogos (nos outros, a prorrogação decide).</p>
     <p>Playoffs: em cada uma das 10.000 temporadas, a chave é jogada com a força de cada time no fim da fase regular. Wild card: 2 x 7, 3 x 6 e 4 x 5, com o seed 1 de folga. Divisional: o seed 1 recebe o pior seed vivo e os outros dois se enfrentam. Final de conferência na casa do melhor seed. Super Bowl em campo neutro.</p>
     <p id="m-brier"></p>
     <p>É uma estimativa estatística, não uma previsão: lesões, quarterbacks reservas e clima não entram no modelo.</p>
@@ -739,7 +1033,7 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
   const semPadrao = String(semanas.find((w) => D.jogos.filter((j) => j.semana === w).length > 2) ?? semanas[0]);
   st.rod = semPadrao;
   const slug = (c) => c.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-  function lerHash() { const h = decodeURIComponent(location.hash.slice(1)); st.time = times.find((x) => slug(x) === h) || ''; }
+  function lerHash() { const h = decodeURIComponent(location.hash.slice(1)); if (h.startsWith('p=')) return; st.time = times.find((x) => slug(x) === h) || ''; }
   try { lerHash(); } catch (e) {}
   $('f-time').onchange = () => { st.time = $('f-time').value; try { history.replaceState(null, '', st.time ? '#' + slug(st.time) : location.pathname + location.search); } catch (e) {} render(); };
   $('f-rod').onchange = () => { st.rod = $('f-rod').value; render(); };
@@ -748,6 +1042,7 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
   const setTime = (c) => { st.time = st.time === c ? '' : c; $('f-time').value = st.time; $('f-time').onchange(); };
 
   $('base-txt').textContent = `Base: classificação de ${M.data_base}, até a semana ${M.semana_base.replace('ª', '')}${M.nota ? ' (' + M.nota + ')' : ''}. Cada um dos ${D.jogos.length} jogos restantes foi sorteado ${ptn(M.N)} vezes, semana a semana. Fonte: ${M.fonte}.${M.n_linhas ? ' Linhas de aposta: ' + M.linhas_fonte + '.' : ''} Atualizado em ${M.gerado} (Brasília).`;
+  $('base-sum').textContent = `Atualizado em ${M.gerado.replace(/ (\d\d):(\d\d)$/, ' às $1h$2')} · semana ${String(M.semana_base).replace('ª', '').split(' ')[0]}`;
 
   try {
     const bt = $('base-txt'); bt.title = 'Toque para ver o texto todo'; bt.onclick = () => bt.classList.toggle('aberto');
@@ -782,6 +1077,8 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
       card('blue', 'Chance de playoff', pct(r.prob_playoff), `Média de ${r.W_medio.toLocaleString('pt-BR')} vitórias`);
       card('', 'Chance de vencer a divisão', pct(r.prob_div), r.div);
       card('gold', 'Chance de seed 1', pct(r.prob_seed1), 'Folga na 1ª rodada dos playoffs');
+      const x = (D.precisa || {})[st.time];
+      if (x) card('blue', `Semana ${x.semana}: ${x.casa ? 'vs' : '@'} ${x.adv.split(' ').slice(-1)[0]}`, `${pct(x.po_vence)} / ${pct(x.po_perde)}`, 'Chance de playoff vencendo / perdendo');
     }
   }
 
@@ -790,8 +1087,9 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
     const ul = el('ul', { class: 'seedlist' }, sec);
     for (const r of rows) {
       const li = el('li', {}, ul); el('span', { class: 'sn' }, li, r.seed);
-      const n = el('span', {}, li); nome(n, r.time);
-      el('span', { class: r.seed === 1 ? 'bye' : 'sub' }, li, r.extra);
+      const n = el('span', { class: 'info' }, li); nome(n, r.time);
+      el('small', { class: r.seed === 1 && /folga/.test(r.extra) ? 'bye' : '' }, n, r.extra);
+      const ds = el('span', { class: 'dest' }, li, r.dest || ''); if (r.destLbl) el('small', {}, ds, r.destLbl);
       li.style.cursor = 'pointer'; li.addEventListener('click', () => setTime(r.time));
       if (st.time === r.time) li.style.background = 'var(--sel)';
     }
@@ -800,7 +1098,7 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
     const box = $('seeds'); box.replaceChildren();
     for (const cf of ['AFC', 'NFC']) {
       const rows = D.tabela.filter((r) => r.conf === cf && r.seed_final).sort((a, b) => a.seed_final - b.seed_final)
-        .map((r) => ({ seed: r.seed_final, time: r.time, extra: (r.seed_final === 1 ? 'folga · ' : '') + `${fmtW(r.W_final)}-${fmtW(r.L_final)} · playoff ${pct(r.prob_playoff)}` }));
+        .map((r) => ({ seed: r.seed_final, time: r.time, extra: (r.seed_final === 1 ? 'folga · ' : '') + `fim proj. ${fmtW(r.W_final)}-${fmtW(r.L_final)}`, dest: pct(r.prob_playoff), destLbl: 'playoff' }));
       seedBox(box, cf, rows, `Playoffs projetados: ${cf}`);
     }
   }
@@ -862,6 +1160,7 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
   function setAba(a) {
     aba = a; try { localStorage.setItem('nfl-aba', a); } catch (e) {}
     for (const k of ['proj', 'sim', 'po']) { $('v-' + k).hidden = k !== a; $('tab-' + k).setAttribute('aria-selected', String(k === a)); }
+    document.body.classList.toggle('aba-sim', a === 'sim');
     render();
   }
   for (const k of ['proj', 'sim', 'po']) $('tab-' + k).addEventListener('click', () => setAba(k));
@@ -899,7 +1198,9 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
   // Sorteio com placar: margem ~ Normal(margem esperada, desvio do modelo) com o sinal do vencedor sorteado; total perto do projetado.
   const normal = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
   function sorteiaPlacar(j) {
-    const vm = Math.random() * (j.p_mandante + j.p_visitante) < j.p_mandante;
+    const u = Math.random() * (j.p_mandante + j.p_visitante + (j.p_empate || 0));
+    if (u >= j.p_mandante + j.p_visitante) { const e = placarDe(j, EMP); return e || EMP; }
+    const vm = u < j.p_mandante;
     const pj = proj(j); if (pj.length !== 2 || pj.some(isNaN)) return vm ? j.mandante : j.visitante;
     let d = 0; for (let t = 0; t < 200; t++) { d = Math.round(j.margem + normal() * M.sd); if (vm ? d > 0 : d < 0) break; }
     if (vm ? d <= 0 : d >= 0) d = vm ? 3 : -3;
@@ -911,11 +1212,80 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
   $('sim-clear').onclick = () => { sim = {}; salvar(); simJogos(); simTabela(); };
   const divOf = Object.fromEntries(D.tabela.map((r) => [r.time, r.div]));
   const parse = (s) => s.split('-').map(Number).concat([0, 0, 0]).slice(0, 3);
+  // desempate oficial da NFL (11/12/2026), mesma regra do simula.py: confronto direto, divisão, jogos comuns,
+  // conferência, força das vitórias, força da tabela, saldo de pontos e sorteio (fixo por time)
+  function desempate(m, jogosFeitos) {
+    const ts = Object.keys(m); const H = {}, G = {};
+    for (const t of ts) { H[t] = {}; G[t] = {}; }
+    for (const [a, b, wh] of jogosFeitos) {
+      if (!H[a] || !H[b]) continue;
+      H[a][b] = (H[a][b] || 0) + wh; H[b][a] = (H[b][a] || 0) + 2 - wh; G[a][b] = (G[a][b] || 0) + 1; G[b][a] = (G[b][a] || 0) + 1;
+    }
+    const hw = (a, b) => H[a][b] || 0, hg = (a, b) => G[a][b] || 0;
+    const pc = (w2, g) => g ? w2 / (2 * g) : 0.5;
+    const w2 = (t) => 2 * m[t].W + m[t].T, gg = (t) => m[t].W + m[t].L + m[t].T;
+    const wp = (t) => pc(w2(t), gg(t));
+    const sorteio = (t) => { let h = 7; for (const ch of t + M.data_base) h = (h * 31 + ch.charCodeAt(0)) % 100003; return h; };
+    function passos(grupo, tipo) {
+      const n = grupo.length;
+      const h2h = (t) => {
+        if (tipo === 'div' || n === 2) {
+          let w = 0, g = 0; for (const o of grupo) if (o !== t) { w += hw(t, o); g += hg(t, o); }
+          if (tipo === 'wc' && n === 2 && !g) return 0; return pc(w, g);
+        }
+        const outros = grupo.filter((o) => o !== t);
+        if (outros.every((o) => hg(t, o) > 0)) {
+          if (outros.every((o) => hw(t, o) === 2 * hg(t, o))) return 1;
+          if (outros.every((o) => hw(t, o) === 0)) return -1;
+        }
+        return 0;
+      };
+      let ops = null;
+      for (const x of grupo) { const s = new Set(ts.filter((o) => hg(x, o) > 0 && !grupo.includes(o))); ops = ops === null ? s : new Set([...ops].filter((o) => s.has(o))); }
+      const comuns = (t) => {
+        if (tipo === 'wc' && Math.min(...grupo.map((x) => [...ops].reduce((a, o) => a + hg(x, o), 0))) < 4) return 0;
+        let w = 0, g = 0; for (const o of ops) { w += hw(t, o); g += hg(t, o); } return pc(w, g);
+      };
+      const forca = (t, vit) => { let w = 0, g = 0; for (const o of ts) { const k = vit ? hw(t, o) : hg(t, o); if (k) { w += k * w2(o); g += k * gg(o); } } return g ? w / (2 * g) : 0; };
+      const dv = (t) => m[t].DG ? m[t].DW / m[t].DG : 0.5, cf = (t) => m[t].CG ? m[t].CW / m[t].CG : 0.5;
+      const sov = (t) => forca(t, true), sos = (t) => forca(t, false), sal = (t) => m[t].PD;
+      return tipo === 'div' ? [h2h, dv, comuns, cf, sov, sos, sal, sorteio] : [h2h, cf, comuns, sov, sos, sal, sorteio];
+    }
+    function quebra(grupo, tipo) {
+      while (grupo.length > 1) {
+        const dvs = new Set(grupo.map((t) => m[t].div));
+        if (tipo === 'wc' && dvs.size < grupo.length) {
+          const por = {}; for (const t of grupo) (por[m[t].div] = por[m[t].div] || []).push(t);
+          const novo = Object.values(por).map((l) => l.length > 1 ? ordem(l, 'div')[0] : l[0]);
+          if (novo.length === 1) return novo[0];
+          if (novo.length < grupo.length) { grupo = novo; continue; }
+        }
+        const tp = dvs.size === 1 ? 'div' : tipo; let mudou = false;
+        for (const f of passos(grupo, tp)) {
+          const v = grupo.map(f); const mx = Math.max(...v); const novo = grupo.filter((t, i) => v[i] >= mx - 1e-12);
+          if (novo.length < grupo.length) { grupo = novo; mudou = true; break; }
+        }
+        if (!mudou) return grupo[0];
+      }
+      return grupo[0];
+    }
+    function ordem(lst, tipo) {
+      const rest = lst.slice(), out = [];
+      while (rest.length) {
+        const mx = Math.max(...rest.map(wp)); const grupo = rest.filter((t) => wp(t) >= mx - 1e-12);
+        const b = grupo.length === 1 ? grupo[0] : quebra(grupo, tipo);
+        out.push(b); rest.splice(rest.indexOf(b), 1);
+      }
+      return out;
+    }
+    return { ordem };
+  }
   function calcSim() {
-    const m = {};
+    const m = {}; const feitos = (D.feitos || []).slice();
     for (const r of D.tabela) { const dr = parse(r.div_rec), cr = parse(r.conf_rec); m[r.time] = { time: r.time, div: r.div, conf: r.conf, W: r.W, L: r.L, T: r.T, PD: r.PF - r.PA, DW: dr[0] + dr[2] / 2, DG: dr[0] + dr[1] + dr[2], CW: cr[0] + cr[2] / 2, CG: cr[0] + cr[1] + cr[2] }; }
     for (const j of D.jogos) {
       const r = res(j); if (!r) continue;
+      feitos.push([j.mandante, j.visitante, r.w === EMP ? 1 : r.w === j.mandante ? 2 : 0]);
       const dv = divOf[j.mandante] === divOf[j.visitante], cf = divOf[j.mandante].slice(0, 3) === divOf[j.visitante].slice(0, 3);
       if (r.w === EMP) {  // empate: meia vitória para cada um, também na divisão e na conferência
         for (const x of [m[j.mandante], m[j.visitante]]) { x.T++; if (dv) { x.DW += 0.5; x.DG++; } if (cf) { x.CW += 0.5; x.CG++; } }
@@ -927,15 +1297,13 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
       if (dv) { w.DW++; w.DG++; l.DG++; }
       if (cf) { w.CW++; w.CG++; l.CG++; }
     }
-    const arr = Object.values(m); const wp = (r) => (r.W + r.T / 2) / Math.max(1, r.W + r.L + r.T);
-    const k = (r, d) => wp(r) * 1e6 + (d ? r.DW / Math.max(1, r.DG) * 1e3 : 0) + r.CW / Math.max(1, r.CG) * (d ? 1 : 1e3) + r.PD * 1e-4;
-    const out = {};
+    const out = {}; const O = desempate(m, feitos);
     for (const cf of ['AFC', 'NFC']) {
-      const cs = arr.filter((r) => r.conf === cf);
-      const champs = D.divs.filter((x) => x.startsWith(cf)).map((dv) => cs.filter((r) => r.div === dv).sort((a, b) => k(b, 1) - k(a, 1))[0]);
-      const rest = cs.filter((r) => !champs.includes(r));
-      champs.sort((a, b) => k(b, 0) - k(a, 0)); rest.sort((a, b) => k(b, 0) - k(a, 0));
-      out[cf] = champs.concat(rest.slice(0, 3)).map((r, i) => ({ ...r, seed: i + 1, campeao: i < 4 })).concat(rest.slice(3).map((r) => ({ ...r, seed: 0 })));
+      const ds = D.divs.filter((x) => x.startsWith(cf)).map((dv) => Object.keys(m).filter((t) => m[t].div === dv));
+      const champs = ds.map((d) => O.ordem(d, 'div')[0]);
+      const rest = ds.flat().filter((t) => !champs.includes(t));
+      const ord = O.ordem(champs, 'wc').concat(O.ordem(rest, 'wc'));
+      out[cf] = ord.map((t, i) => ({ ...m[t], seed: i < 7 ? i + 1 : 0, campeao: i < 4 }));
     }
     return out;
   }
@@ -944,35 +1312,52 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
     $('sim-count').textContent = `${n} de ${D.jogos.length} jogos preenchidos`;
     const t = calcSim(); const box = $('sim-seeds'); box.replaceChildren();
     for (const cf of ['AFC', 'NFC']) {
-      seedBox(box, cf, t[cf].filter((r) => r.seed).map((r) => ({ seed: r.seed, time: r.time, extra: (r.seed === 1 ? 'folga · ' : '') + (r.campeao ? 'campeão de divisão · ' : 'wild card · ') + wl(r.W, r.L, r.T) })), `Seus playoffs: ${cf}`);
+      seedBox(box, cf, t[cf].filter((r) => r.seed).map((r) => ({ seed: r.seed, time: r.time, extra: (r.seed === 1 ? 'folga · ' : '') + (r.campeao ? 'campeão de divisão' : 'wild card'), dest: wl(r.W, r.L, r.T) })), `Seus playoffs: ${cf}`);
       const fora = t[cf].filter((r) => !r.seed).slice(0, 3);
       const p = el('p', { class: 'sub' }, box.lastChild, 'Primeiros de fora: ' + fora.map((r) => `${r.time} (${wl(r.W, r.L, r.T)})`).join(', '));
     }
+    // barra fixa no celular: os 7 seeds de cada conferência (e o time filtrado)
+    const bar = $('sim-bar'); bar.replaceChildren();
+    for (const cf of ['AFC', 'NFC']) {
+      const ln = el('div', { class: 'ln' }, bar); el('b', {}, ln, cf);
+      t[cf].filter((r) => r.seed).forEach((r) => { if (r.seed === 5) el('i', { class: 'sep' }, ln); el('span', { class: 'n' }, ln, r.seed); ln.appendChild(selo(r.time)); });
+    }
+    if (st.time) {
+      const r = Object.values(t).flat().find((x) => x.time === st.time);
+      el('div', { class: 'me' }, bar, r ? `${st.time}: ${wl(r.W, r.L, r.T)} · ${r.seed ? r.seed + 'º seed' : 'fora dos playoffs'}` : st.time);
+    }
+    bar.onclick = () => $('sim-seeds').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function simJogos() {
     const box = $('sim-games'); box.replaceChildren();
-    const lista = D.jogos.filter((j) => (!st.rod || String(j.semana) === st.rod) && (!st.time || j.mandante === st.time || j.visitante === st.time));
+    const lista = D.jogos.filter((j) => (!st.rod || String(j.semana) === st.rod) && (!st.time || j.mandante === st.time || j.visitante === st.time))
+      .slice().sort((a, b) => a.semana - b.semana || String(a.inicio || '').localeCompare(String(b.inicio || '')));
     if (!lista.length) { el('p', { class: 'empty' }, box, 'Nenhum jogo restante para este filtro.'); return; }
-    let w = null;
+    let w = null, q0 = null;
     for (const j of lista) {
-      if (j.semana !== w) { w = j.semana; el('h3', {}, box, `Semana ${w}`); }
+      if (j.semana !== w) { w = j.semana; q0 = null; el('h3', {}, box, `Semana ${w}`); }
+      const qd = fmtQuando(j); if (qd !== q0) { q0 = qd; el('div', { class: 'slot' }, box, qd); }
       const id = gid(j);
-      const card = el('div', { class: 'game' + (res(j) ? ' done' : '') + (st.time && (j.mandante === st.time || j.visitante === st.time) ? ' me' : '') }, box);
-      el('div', { class: 'quando' }, card, fmtQuando(j));
-      const row = el('div', { class: 'row' }, card);
-      nome(el('span', {}, row), j.visitante);
-      // placar digitável (11/12/2026): visitante à esquerda, mandante à direita
+      const card = el('div', { class: 'game g2' + (res(j) ? ' done' : '') + (st.time && (j.mandante === st.time || j.visitante === st.time) ? ' me' : '') }, box);
+      const row = el('div', { class: 'grow' }, card); const bts = {};
+      const botao = (tm, p, lado) => {
+        const b = el('button', { type: 'button', class: 'tb ' + lado, 'aria-pressed': 'false', title: tm + ' vence (toque de novo para limpar)' }, row);
+        b.appendChild(selo(tm)); const tx = el('span', { class: 'tx' }, b); el('b', {}, tx, tm.split(' ').slice(-1)[0]); el('span', {}, tx, pct(p));
+        bts[tm] = b; return b;
+      };
+      botao(j.visitante, j.p_visitante, 'v');
       const sc = el('span', { class: 'score' }, row);
-      const ent = (tm) => el('input', { type: 'number', inputmode: 'numeric', min: '0', max: '99', step: '1', placeholder: '–', 'aria-label': 'Pontos do ' + tm, title: 'Digite o placar (opcional)' }, sc);
+      const ent = (tm) => el('input', { type: 'number', inputmode: 'numeric', min: '0', max: '99', step: '1', placeholder: '–', 'aria-label': 'Pontos do ' + tm, title: 'Placar (opcional)' }, sc);
       const iv = ent(j.visitante); el('span', { class: 'at' }, sc, '@'); const im = ent(j.mandante);
-      nome(el('span', {}, row), j.mandante, true);
-      const q = el('div', { class: 'quick' }, card); const bts = {};
+      botao(j.mandante, j.p_mandante, 'm');
+      const r2 = el('div', { class: 'grow2' }, card);
+      const be = el('button', { type: 'button', class: 'te', 'aria-pressed': 'false', title: 'Empate (toque de novo para limpar)' }, r2, `Empate ${pct(j.p_empate || 0)}`); bts[EMP] = be;
+      el('span', { class: 'hint' }, r2, (j.rival ? 'Rivalidade histórica · ' : j.divisional ? 'Divisão · ' : '') + 'proj. ' + j.vencedor.split(' ').slice(-1)[0] + (j.placar_projetado ? ' ' + j.placar_projetado.replace('x', '–') : '') + (j.qb_fora ? ' · QB fora: ' + j.qb_fora : ''));
       const marca = () => {
         const r = res(j);
         for (const k in bts) bts[k].setAttribute('aria-pressed', String(!!r && r.w === k));
         card.classList.toggle('done', !!r); card.classList.toggle('placar', !!r && r.pv !== undefined);
       };
-      // quadrinhos: preenchidos com o placar salvo; esvaziados quando o palpite vira um botão
       const enche = () => { const x = sim[id]; const o = x && typeof x === 'object'; iv.value = o ? x.v : ''; im.value = o ? x.m : ''; };
       const digita = () => {
         const v = iv.value.trim(), m = im.value.trim();
@@ -981,19 +1366,54 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
         salvar(); marca(); simTabela();
       };
       iv.addEventListener('input', digita); im.addEventListener('input', digita);
-      const opcoes = [[j.visitante, pct(j.p_visitante)], [EMP, 'raro'], [j.mandante, pct(j.p_mandante)]];
-      for (const [tm, txt] of opcoes) {
-        const b = el('button', { type: 'button', class: 'opt' + (tm === EMP ? ' emp' : ''), 'aria-pressed': 'false', title: 'Clique de novo para limpar o palpite' }, q);
-        const on = el('span', { class: 'on' }, b);
-        if (tm === EMP) el('span', {}, on, 'Empate'); else { on.appendChild(selo(tm)); el('span', {}, on, tm.split(' ').slice(-1)[0]); }
-        el('span', { class: 'pc' }, b, txt);
-        b.addEventListener('click', () => { const r = res(j); if (r && r.w === tm) delete sim[id]; else sim[id] = preenche(j, tm); salvar(); enche(); marca(); simTabela(); });
-        bts[tm] = b;
-      }
+      for (const tm in bts) bts[tm].addEventListener('click', () => { const r = res(j); if (r && r.w === tm) delete sim[id]; else sim[id] = preenche(j, tm); salvar(); enche(); marca(); simTabela(); });
       enche(); marca();
-      el('span', { class: 'hint' }, q, (j.rival ? 'Rivalidade histórica · ' : j.divisional ? 'Jogo de divisão · ' : '') + `projeção: ${j.vencedor}` + (j.placar_projetado ? ` (${j.placar_projetado.replace('x', ' × ')})` : ''));
     }
   }
+
+  // ---- compartilhar o palpite por link (11/12/2026): #p=SEMANA+SIGLAS:resultado,...
+  const sig = (c) => (SELO[c] ? SELO[c][0] : c.slice(0, 3).toUpperCase());
+  const chaveCurta = (j) => j.semana + sig(j.visitante) + sig(j.mandante);
+  function codifica() {
+    const p = [];
+    for (const j of D.jogos) {
+      const x = sim[gid(j)]; if (!res(j)) continue;
+      p.push(chaveCurta(j) + ':' + (typeof x === 'object' ? x.v + '-' + x.m : x === EMP ? 'e' : x === j.mandante ? 'm' : 'v'));
+    }
+    return p.join(',');
+  }
+  function decodifica(txt) {
+    const mapa = Object.fromEntries(D.jogos.map((j) => [chaveCurta(j), j])); const out = {}; let n = 0;
+    for (const par of txt.split(',')) {
+      const [k, v] = par.split(':'); const j = mapa[k]; if (!j || !v) continue;
+      const m = /^(\d+)-(\d+)$/.exec(v);
+      out[gid(j)] = m ? { v: +m[1], m: +m[2] } : v === 'e' ? EMP : v === 'm' ? j.mandante : j.visitante; n++;
+    }
+    return [out, n];
+  }
+  $('sim-share').onclick = () => {
+    const url = location.origin + location.pathname + '#p=' + encodeURIComponent(codifica());
+    const ok = () => { $('sim-share').textContent = 'Link copiado!'; setTimeout(() => { $('sim-share').textContent = 'Copiar link do palpite'; }, 2500); };
+    if (navigator.share && matchMedia('(max-width:600px)').matches) navigator.share({ title: 'Meu palpite da NFL', url }).catch(() => {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(url).then(ok, () => prompt('Copie o link:', url)); else prompt('Copie o link:', url);
+  };
+  try {
+    const h = location.hash.slice(1);
+    if (h.startsWith('p=')) {
+      const [rec, n] = decodifica(decodeURIComponent(h.slice(2)));
+      if (n) {
+        const box = $('share-in'); box.hidden = false;
+        el('span', {}, box, `Você abriu um palpite compartilhado com ${n} jogo${n > 1 ? 's' : ''} preenchido${n > 1 ? 's' : ''}.`);
+        const usa = el('button', { type: 'button', class: 'btn pri' }, box, 'Usar este palpite');
+        const ign = el('button', { type: 'button', class: 'btn' }, box, 'Ignorar');
+        const limpaHash = () => { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} box.hidden = true; };
+        usa.onclick = () => { sim = rec; salvar(); limpaHash(); simJogos(); simTabela(); };
+        ign.onclick = limpaHash;
+        try { localStorage.setItem('nfl-aba', 'sim'); } catch (e) {}
+        aba = 'sim';
+      }
+    }
+  } catch (e) {}
 
   // ---- playoffs
   const RT = Object.fromEntries(D.tabela.map((r) => [r.time, r.rating]));
@@ -1126,10 +1546,80 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
     if (!feitos.length && !prox.length) el('p', { class: 'sub' }, box, 'Carregando os jogos…');
   }
 
+  // ---- o que cada time precisa / jogos que mais mexem (11/12/2026)
+  const apel = (c) => c.split(' ').slice(-1)[0];
+  let precTodos = false;
+  function precisa() {
+    const P = D.precisa || {}; const sec = $('p-prec'); const box = $('prec'); box.replaceChildren();
+    let ts = Object.keys(P).filter((t) => (!st.time || t === st.time));
+    ts = ts.filter((t) => st.time || Math.abs(P[t].po_vence - P[t].po_perde) >= 1);
+    ts.sort((a, b) => Math.abs(P[b].po_vence - P[b].po_perde) - Math.abs(P[a].po_vence - P[a].po_perde));
+    sec.hidden = !ts.length; if (!ts.length) return;
+    const total = ts.length; if (!st.time && !precTodos) ts = ts.slice(0, 10);
+    $('prec-tit').textContent = `O que cada time precisa · semana ${P[ts[0]].semana}`;
+    const hd = el('div', { class: 'pr hd' }, box); el('span', {}, hd, 'Time e adversário'); el('span', { class: 'v' }, hd, 'Vencendo'); el('span', { class: 'd' }, hd, 'Perdendo');
+    for (const t of ts) {
+      const x = P[t]; const r = T[t]; const row = el('div', { class: 'pr' }, box);
+      const a = el('span', {}, row); nome(a, t);
+      const tags = [];
+      if (x.po_vence >= 99.95 && r.prob_playoff < 99.95) tags.push(['Garante vaga se vencer', '']);
+      if (x.div_vence >= 99.95 && r.prob_div < 99.95) tags.push(['Garante a divisão se vencer', '']);
+      if (x.po_perde < 0.05 && r.prob_playoff >= 0.05) tags.push(['Eliminado se perder', 'r']);
+      const sm = el('small', {}, a, `${x.casa ? 'vs' : '@'} ${apel(x.adv)}` + (Math.max(x.div_vence, x.div_perde) >= 0.5 ? ` · divisão: ${pct(x.div_vence)} / ${pct(x.div_perde)}` : ''));
+      for (const [tx, c] of tags) el('span', { class: 'tag ' + c }, sm, tx);
+      el('b', {}, el('span', { class: 'v' }, row), pct(x.po_vence)); el('b', {}, el('span', { class: 'd' }, row), pct(x.po_perde));
+      row.addEventListener('click', () => setTime(t));
+    }
+    if (!st.time && total > 10) { const b = el('button', { type: 'button', class: 'btn' }, box, precTodos ? 'Mostrar só os 10 mais em jogo' : `Mostrar todos (${total})`); b.style.justifySelf = 'start'; b.onclick = () => { precTodos = !precTodos; precisa(); }; }
+  }
+  function impactos() {
+    const L = (D.impactos || []).filter((g) => !st.time || g.mandante === st.time || g.visitante === st.time || g.times.some((x) => x[0] === st.time));
+    const sec = $('p-imp'); const box = $('imp'); box.replaceChildren(); sec.hidden = !L.length; if (!L.length) return;
+    $('imp-tit').textContent = `Jogos que mais mexem · semana ${L[0].semana}`;
+    for (const g of L.slice(0, st.time ? 6 : 5)) {
+      const c = el('div', { class: 'imp' }, box); const ih = el('div', { class: 'ih' }, c);
+      el('span', {}, ih, `${apel(g.visitante)} @ ${apel(g.mandante)}`); el('span', { class: 'q' }, ih, fmtQuando(g));
+      const tb = el('table', {}, c); const hr = el('tr', {}, el('thead', {}, tb));
+      el('th', {}, hr, 'Chance de playoff'); el('th', {}, hr, `se ${apel(g.mandante)} vence`); el('th', {}, hr, `se ${apel(g.visitante)} vence`);
+      const bd = el('tbody', {}, tb);
+      for (const [t, ph, pa] of g.times) {
+        const tr = el('tr', { style: st.time === t ? 'background:var(--sel)' : '' }, bd); nome(el('td', {}, tr), t);
+        el('td', { class: ph > pa ? 'up' : '' }, tr, pct(ph)); el('td', { class: pa > ph ? 'up' : '' }, tr, pct(pa));
+      }
+    }
+  }
+  // ---- evolução da chance de playoff (11/12/2026)
+  const CORES = ['#1f6feb', '#d1242f', '#1a7f37', '#9a6700', '#8250df', '#bf3989', '#0a7a8a', '#6e7781'];
+  let evolSel = null;
+  function evolucao() {
+    const H = (D.historico || []); const sec = $('p-evol'); sec.hidden = H.length < 2; if (H.length < 2) return;
+    let ts;
+    if (st.time) ts = [st.time];
+    else if (evolSel) ts = evolSel;
+    else ts = D.tabela.filter((r) => r.prob_playoff > 3 && r.prob_playoff < 97).sort((a, b) => b.prob_playoff - a.prob_playoff).slice(0, 8).map((r) => r.time);
+    $('evol-sub').textContent = (st.time ? '' : 'Os times mais na briga agora (entre 3% e 97%). Filtre um time para ver só ele. ') + `${H.length} atualizações desde ${H[0].rotulo}.`;
+    const W = Math.max(300, Math.min(900, $('evol').clientWidth || 640)), Hh = W < 500 ? 200 : 240, ml = 34, mr = 10, mt = 10, mb = 26; const box = $('evol'); box.replaceChildren();
+    const svg = el('svg', { viewBox: `0 0 ${W} ${Hh}`, role: 'img', 'aria-label': 'Evolução da chance de playoff' }, box);
+    const x = (i) => ml + (W - ml - mr) * (H.length === 1 ? 0.5 : i / (H.length - 1)); const y = (v) => mt + (Hh - mt - mb) * (1 - v / 100);
+    for (const v of [0, 25, 50, 75, 100]) { el('line', { x1: ml, x2: W - mr, y1: y(v), y2: y(v), stroke: 'currentColor', 'stroke-opacity': v === 50 ? .25 : .1 }, svg); el('text', { x: ml - 6, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'currentColor', 'fill-opacity': .6 }, svg, v + '%'); }
+    const passo = Math.max(1, Math.ceil(H.length / 7));
+    H.forEach((h, i) => { if (i % passo === 0 || i === H.length - 1) el('text', { x: x(i), y: Hh - 8, 'text-anchor': i === H.length - 1 ? 'end' : i === 0 ? 'start' : 'middle', 'font-size': 11, fill: 'currentColor', 'fill-opacity': .6 }, svg, h.rotulo); });
+    const leg = $('evol-leg'); leg.replaceChildren();
+    ts.forEach((t, k) => {
+      const cor = st.time ? 'var(--accent)' : CORES[k % CORES.length];
+      const pts = H.map((h, i) => (h.chances[t] === undefined ? null : [x(i), y(h.chances[t])])).filter(Boolean);
+      if (!pts.length) return;
+      el('path', { d: 'M' + pts.map((p) => p.join(',')).join('L'), fill: 'none', stroke: cor, 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, svg);
+      const u = pts[pts.length - 1]; el('circle', { cx: u[0], cy: u[1], r: 3.2, fill: cor }, svg);
+      const sp = el('span', {}, leg); el('i', { style: `background:${cor}` }, sp); el('span', {}, sp, `${apel(t)} ${pct(H[H.length - 1].chances[t] ?? 0)}`);
+      sp.onclick = () => setTime(t);
+    });
+  }
+
   function render() {
     $('f-time').value = st.time; $('f-rod').value = st.rod;
     $('f-state').textContent = (st.time || 'Todos os times') + ' · ' + (st.rod ? 'semana ' + st.rod : 'todas as semanas');
-    if (aba === 'proj') { cards(); jogosTime(); seedsProj(); confTables(); } else if (aba === 'sim') { simJogos(); simTabela(); } else poRender();
+    if (aba === 'proj') { cards(); jogosTime(); seedsProj(); precisa(); impactos(); evolucao(); confTables(); } else if (aba === 'sim') { simJogos(); simTabela(); } else poRender();
   }
   setAba(aba);
 })();
