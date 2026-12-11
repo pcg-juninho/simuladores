@@ -414,6 +414,14 @@ table.heat td.club { padding-right:10px }
 .quick .opt:hover { border-color:var(--accent) }
 .quick .opt[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:var(--surface) }
 .quick .hint { flex-basis:100%; margin-left:0 }
+/* empate e placar no simulador (11/12/2026) */
+.quick .opt.emp { flex:0 0 auto; min-width:4.6em }
+.quick .opt.emp .pc { font-size:.7rem; font-weight:600; color:var(--muted) }
+.quick .opt.emp[aria-pressed="true"] .pc { color:var(--surface) }
+.game .row .score { gap:4px }
+.game .row .score input { width:2.3em; font-size:1.05rem; padding:3px 0 }
+.game .row .score .at { font-size:.8rem; color:var(--muted) }
+.game.placar .row .score input { border-color:var(--accent) }
 
 .cl { display:inline-flex; align-items:center; gap:7px; min-width:0; max-width:100% }
 .cl .nm { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
@@ -578,8 +586,8 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
 
   <div class="view" id="v-sim" role="tabpanel" aria-labelledby="tab-sim" hidden>
     <section class="panel">
-      <h2>Simulador: escolha os vencedores</h2>
-      <p class="sub">Clique no vencedor de cada jogo (a porcentagem é a chance na simulação) e veja a classificação e os seeds mudarem na hora. "Sortear resultados" sorteia todos os jogos restantes pelas chances de cada um; a cada clique sai uma temporada diferente. Clique de novo para limpar. Jogos sem palpite ficam de fora. O que você escolhe fica salvo só neste navegador.</p>
+      <h2>Simulador: escolha os resultados</h2>
+      <p class="sub">Clique no vencedor de cada jogo (a porcentagem é a chance na simulação) ou em "Empate", ou digite o placar nos quadrinhos ao lado dos nomes, e veja a classificação e os seeds mudarem na hora. Com placar, o saldo de pontos usa a diferença digitada; placar igual conta como empate (meia vitória, como na NFL). "Sortear resultados" sorteia todos os jogos restantes pelas chances de cada um; a cada clique sai uma temporada diferente. Clique de novo para limpar. Jogos sem palpite ficam de fora. O que você escolhe fica salvo só neste navegador.</p>
       <div class="sim-tools">
         <button type="button" class="btn pri" id="sim-fill-empty">Completar vazios com a projeção</button>
         <button type="button" class="btn" id="sim-fill-all" title="Cada clique sorteia de novo todos os jogos restantes, pelas chances de cada jogo">Sortear resultados</button>
@@ -852,7 +860,18 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
   let sim = {};
   try { sim = JSON.parse(localStorage.getItem(SKEY) || '{}') || {}; } catch (e) { sim = {}; }
   const salvar = () => { try { localStorage.setItem(SKEY, JSON.stringify(sim)); } catch (e) {} };
-  $('sim-fill-empty').onclick = () => { for (const j of D.jogos) if (!sim[gid(j)]) sim[gid(j)] = j.vencedor; salvar(); simJogos(); simTabela(); };
+  // palpite de cada jogo (11/12/2026): nome do vencedor, 'EMPATE' ou placar {v: pontos do visitante, m: do mandante}
+  const EMP = 'EMPATE';
+  const res = (j) => {
+    const x = sim[gid(j)]; if (!x) return null;
+    if (typeof x === 'object') {
+      const v = Number(x.v), m = Number(x.m);
+      if (!Number.isInteger(v) || !Number.isInteger(m) || v < 0 || m < 0) return null;
+      return { w: v > m ? j.visitante : m > v ? j.mandante : EMP, pv: v, pm: m };
+    }
+    return x === EMP || x === j.mandante || x === j.visitante ? { w: x } : null;
+  };
+  $('sim-fill-empty').onclick = () => { for (const j of D.jogos) if (!res(j)) sim[gid(j)] = j.vencedor; salvar(); simJogos(); simTabela(); };
   // Sorteio: vencedor de cada jogo pelas chances da simulação; cada clique sorteia de novo.
   $('sim-fill-all').onclick = () => { for (const j of D.jogos) sim[gid(j)] = Math.random() * (j.p_mandante + j.p_visitante) < j.p_mandante ? j.mandante : j.visitante; salvar(); simJogos(); simTabela(); };
   $('sim-clear').onclick = () => { sim = {}; salvar(); simJogos(); simTabela(); };
@@ -862,11 +881,17 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
     const m = {};
     for (const r of D.tabela) { const dr = parse(r.div_rec), cr = parse(r.conf_rec); m[r.time] = { time: r.time, div: r.div, conf: r.conf, W: r.W, L: r.L, T: r.T, PD: r.PF - r.PA, DW: dr[0] + dr[2] / 2, DG: dr[0] + dr[1] + dr[2], CW: cr[0] + cr[2] / 2, CG: cr[0] + cr[1] + cr[2] }; }
     for (const j of D.jogos) {
-      const v = sim[gid(j)]; if (!v) continue;
-      const w = m[v], l = m[v === j.mandante ? j.visitante : j.mandante];
-      w.W++; l.L++; const mg = Math.max(1, Math.round(Math.abs(j.margem))); w.PD += mg; l.PD -= mg;
-      if (divOf[j.mandante] === divOf[j.visitante]) { w.DW++; w.DG++; l.DG++; }
-      if (divOf[j.mandante].slice(0, 3) === divOf[j.visitante].slice(0, 3)) { w.CW++; w.CG++; l.CG++; }
+      const r = res(j); if (!r) continue;
+      const dv = divOf[j.mandante] === divOf[j.visitante], cf = divOf[j.mandante].slice(0, 3) === divOf[j.visitante].slice(0, 3);
+      if (r.w === EMP) {  // empate: meia vitória para cada um, também na divisão e na conferência
+        for (const x of [m[j.mandante], m[j.visitante]]) { x.T++; if (dv) { x.DW += 0.5; x.DG++; } if (cf) { x.CW += 0.5; x.CG++; } }
+        continue;
+      }
+      const w = m[r.w], l = m[r.w === j.mandante ? j.visitante : j.mandante];
+      const mg = r.pv !== undefined ? Math.abs(r.pm - r.pv) : Math.max(1, Math.round(Math.abs(j.margem)));
+      w.W++; l.L++; w.PD += mg; l.PD -= mg;
+      if (dv) { w.DW++; w.DG++; l.DG++; }
+      if (cf) { w.CW++; w.CG++; l.CG++; }
     }
     const arr = Object.values(m); const wp = (r) => (r.W + r.T / 2) / Math.max(1, r.W + r.L + r.T);
     const k = (r, d) => wp(r) * 1e6 + (d ? r.DW / Math.max(1, r.DG) * 1e3 : 0) + r.CW / Math.max(1, r.CG) * (d ? 1 : 1e3) + r.PD * 1e-4;
@@ -881,7 +906,7 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
     return out;
   }
   function simTabela() {
-    const n = D.jogos.filter((j) => sim[gid(j)]).length;
+    const n = D.jogos.filter((j) => res(j)).length;
     $('sim-count').textContent = `${n} de ${D.jogos.length} jogos preenchidos`;
     const t = calcSim(); const box = $('sim-seeds'); box.replaceChildren();
     for (const cf of ['AFC', 'NFC']) {
@@ -898,19 +923,40 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
     for (const j of lista) {
       if (j.semana !== w) { w = j.semana; el('h3', {}, box, `Semana ${w}`); }
       const id = gid(j);
-      const card = el('div', { class: 'game' + (sim[id] ? ' done' : '') + (st.time && (j.mandante === st.time || j.visitante === st.time) ? ' me' : '') }, box);
+      const card = el('div', { class: 'game' + (res(j) ? ' done' : '') + (st.time && (j.mandante === st.time || j.visitante === st.time) ? ' me' : '') }, box);
       el('div', { class: 'quando' }, card, fmtQuando(j));
       const row = el('div', { class: 'row' }, card);
-      nome(el('span', {}, row), j.visitante); el('span', { class: 'at' }, row, '@'); nome(el('span', {}, row), j.mandante, true);
+      nome(el('span', {}, row), j.visitante);
+      // placar digitável (11/12/2026): visitante à esquerda, mandante à direita
+      const sc = el('span', { class: 'score' }, row);
+      const ent = (tm) => el('input', { type: 'number', inputmode: 'numeric', min: '0', max: '99', step: '1', placeholder: '–', 'aria-label': 'Pontos do ' + tm, title: 'Digite o placar (opcional)' }, sc);
+      const iv = ent(j.visitante); el('span', { class: 'at' }, sc, '@'); const im = ent(j.mandante);
+      nome(el('span', {}, row), j.mandante, true);
       const q = el('div', { class: 'quick' }, card); const bts = {};
-      const marca = () => { for (const k in bts) bts[k].setAttribute('aria-pressed', String(sim[id] === k)); card.classList.toggle('done', !!sim[id]); };
-      for (const [tm, p] of [[j.visitante, j.p_visitante], [j.mandante, j.p_mandante]]) {
-        const b = el('button', { type: 'button', class: 'opt', 'aria-pressed': 'false', title: 'Clique de novo para limpar o palpite' }, q);
-        const on = el('span', { class: 'on' }, b); on.appendChild(selo(tm)); el('span', {}, on, tm.split(' ').slice(-1)[0]); el('span', { class: 'pc' }, b, pct(p));
-        b.addEventListener('click', () => { if (sim[id] === tm) delete sim[id]; else sim[id] = tm; salvar(); marca(); simTabela(); });
+      const marca = () => {
+        const r = res(j);
+        for (const k in bts) bts[k].setAttribute('aria-pressed', String(!!r && r.w === k));
+        card.classList.toggle('done', !!r); card.classList.toggle('placar', !!r && r.pv !== undefined);
+      };
+      // quadrinhos: preenchidos com o placar salvo; esvaziados quando o palpite vira um botão
+      const enche = () => { const x = sim[id]; const o = x && typeof x === 'object'; iv.value = o ? x.v : ''; im.value = o ? x.m : ''; };
+      const digita = () => {
+        const v = iv.value.trim(), m = im.value.trim();
+        if (v !== '' && m !== '') sim[id] = { v: Math.max(0, Math.round(+v)), m: Math.max(0, Math.round(+m)) };
+        else if (sim[id] && typeof sim[id] === 'object') delete sim[id];
+        salvar(); marca(); simTabela();
+      };
+      iv.addEventListener('input', digita); im.addEventListener('input', digita);
+      const opcoes = [[j.visitante, pct(j.p_visitante)], [EMP, 'raro'], [j.mandante, pct(j.p_mandante)]];
+      for (const [tm, txt] of opcoes) {
+        const b = el('button', { type: 'button', class: 'opt' + (tm === EMP ? ' emp' : ''), 'aria-pressed': 'false', title: 'Clique de novo para limpar o palpite' }, q);
+        const on = el('span', { class: 'on' }, b);
+        if (tm === EMP) el('span', {}, on, 'Empate'); else { on.appendChild(selo(tm)); el('span', {}, on, tm.split(' ').slice(-1)[0]); }
+        el('span', { class: 'pc' }, b, txt);
+        b.addEventListener('click', () => { const r = res(j); if (r && r.w === tm) delete sim[id]; else sim[id] = tm; salvar(); enche(); marca(); simTabela(); });
         bts[tm] = b;
       }
-      marca();
+      enche(); marca();
       el('span', { class: 'hint' }, q, (j.rival ? 'Rivalidade histórica · ' : j.divisional ? 'Jogo de divisão · ' : '') + `projeção: ${j.vencedor}`);
     }
   }
@@ -932,7 +978,7 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
     let seedsDe, aviso = '';
     if (!D.jogos.length) seedsDe = (cf) => D.tabela.filter((r) => r.conf === cf && r.seed_final).sort((a, b) => a.seed_final - b.seed_final).map((r) => r.time);
     else {
-      const n = D.jogos.filter((j) => sim[gid(j)]).length; const t = calcSim();
+      const n = D.jogos.filter((j) => res(j)).length; const t = calcSim();
       seedsDe = (cf) => t[cf].filter((r) => r.seed).sort((a, b) => a.seed - b.seed).map((r) => r.time);
       aviso = n < D.jogos.length ? `Base: sua tabela do simulador, com ${n} de ${D.jogos.length} jogos preenchidos (os vazios ficam de fora). Preencha ou sorteie na aba Simulador.` : 'Base: sua tabela do simulador, com todos os jogos preenchidos.';
     }
