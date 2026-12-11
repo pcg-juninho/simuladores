@@ -24,7 +24,9 @@ import io
 import json
 import os
 import re
+import time
 import unicodedata
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -85,8 +87,21 @@ def slug(s):
 
 
 def baixa(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
-        return r.read()
+    """Baixa com calma nos sites da Wikimedia (limite de pedidos) e tenta de novo em 429/503."""
+    wiki = "wikipedia.org" in url or "wikimedia.org" in url
+    for tentativa in range(5):
+        if wiki:
+            time.sleep(1.2)
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 503) and tentativa < 4:
+                espera = int(e.headers.get("Retry-After") or 0) or 15 * (tentativa + 1)
+                print(f"  {e.code} em {url[:60]}...; aguardando {espera}s")
+                time.sleep(min(espera, 120))
+                continue
+            raise
 
 
 def json_de(url):
@@ -201,8 +216,8 @@ def main():
             print(f"+ f1: {equipe}")
 
     for nome in sorted(ind["bandeiras"]):
-        if nome in ind["selecoes"]:
-            continue
+        if ind["selecoes"].get(nome, "").startswith("selecoes/"):
+            continue  # já tem escudo (quem está só com a bandeira é tentado de novo)
         titulos = [f"{nome} men's national football team", f"{nome} national football team",
                    f"{nome} men's national soccer team", f"{nome} national soccer team"]
         rel = tenta(logo_wiki(titulos, ("badge", "logo")), f"selecoes/{slug(nome)}.png")
