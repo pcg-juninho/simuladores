@@ -43,6 +43,10 @@ LIGAS = [
     ("soccer/conmebol.libertadores", "Libertadores", "clubes"),
     ("soccer/conmebol.sudamericana", "Sul-Americana", "clubes"),
     ("soccer/esp.1", "LaLiga", "clubes"),
+    ("soccer/eng.1", "Premier League", "clubes"),
+    ("soccer/ita.1", "Serie A", "clubes"),
+    ("soccer/ger.1", "Bundesliga", "clubes"),
+    ("soccer/fra.1", "Ligue 1", "clubes"),
     ("soccer/esp.copa_del_rey", "Copa do Rei", "clubes"),
     ("soccer/esp.super_cup", "Supercopa da Espanha", "clubes"),
     ("soccer/uefa.champions", "Champions League", "clubes"),
@@ -61,14 +65,14 @@ F1 = {
     "McLaren": ["McLaren Racing", "McLaren"],
     "Ferrari": ["Scuderia Ferrari"],
     "Red Bull": ["Red Bull Racing"],
-    "Mercedes": ["Mercedes-Benz in Formula One", "Mercedes AMG Petronas F1 Team"],
-    "Aston Martin": ["Aston Martin in Formula One", "Aston Martin Aramco F1 Team"],
+    "Mercedes": ["Mercedes-AMG Petronas F1 Team", "Mercedes AMG Petronas F1 Team", "Mercedes-Benz in Formula One"],
+    "Aston Martin": ["Aston Martin F1 Team", "Aston Martin Aramco F1 Team", "Aston Martin in Formula One"],
     "Alpine": ["Alpine F1 Team"],
     "Williams": ["Williams Racing"],
-    "Racing Bulls": ["Racing Bulls", "Visa Cash App Racing Bulls F1 Team"],
+    "Racing Bulls": ["Racing Bulls", "Visa Cash App Racing Bulls F1 Team", "RB Formula One Team"],
     "Haas": ["Haas F1 Team"],
-    "Audi": ["Audi in Formula One", "Audi F1 Team"],
-    "Cadillac": ["Cadillac in Formula One", "Cadillac Formula 1 Team"],
+    "Audi": ["Audi F1 Team", "Audi in Formula One", "Sauber Motorsport"],
+    "Cadillac": ["Cadillac Formula 1 Team", "Cadillac F1 Team", "Cadillac in Formula One"],
 }
 COMPETICOES_WIKI = {"Fórmula 1": ["Formula One"]}
 
@@ -110,16 +114,26 @@ def existe(rel):
 
 
 def logo_wiki(titulos):
+    """URLs de logo a partir do campo "logo" (ou "image") do quadro da página na Wikipedia."""
+    urls = []
     for t in titulos:
         try:
-            d = json_de("https://en.wikipedia.org/api/rest_v1/page/summary/" + urllib.parse.quote(t.replace(" ", "_")))
-            img = (d.get("thumbnail") or d.get("originalimage") or {}).get("source")
-            if img:
-                img = re.sub(r"/(\d+)px-", "/400px-", img)
-                return [img]
+            q = urllib.parse.urlencode({"action": "parse", "page": t, "prop": "wikitext", "section": 0,
+                                        "redirects": 1, "format": "json", "formatversion": 2})
+            texto = json_de("https://en.wikipedia.org/w/api.php?" + q)["parse"]["wikitext"]
+            for campo in ("logo",):
+                m = re.search(r"\|\s*" + campo + r"\s*=\s*(?:\[\[)?(?:File:|Image:)?([^\n|\]]+\.(?:svg|png|jpg|jpeg))",
+                              texto, re.I)
+                if m:
+                    arq = m.group(1).strip().replace(" ", "_")
+                    urls.append("https://commons.wikimedia.org/wiki/Special:FilePath/" + urllib.parse.quote(arq) + "?width=400")
+                    urls.append("https://en.wikipedia.org/wiki/Special:FilePath/" + urllib.parse.quote(arq) + "?width=400")
+                    break
         except Exception as e:  # noqa: BLE001
             print(f"  wikipedia {t}: {e}")
-    return []
+        if urls:
+            return urls
+    return urls
 
 
 def main():
