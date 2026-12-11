@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+"""Biblioteca de logos para os ESTUDOS PRÉ-JOGO em PNG (tarefas agendadas do Claude).
+
+As tarefas agendadas rodam num ambiente sem acesso aos sites de logos, mas conseguem
+clonar este repositório. Por isso este script (rodado pelo GitHub Actions) baixa os
+logos para estudos/logos/ e grava estudos/logos/indice.json:
+
+{
+  "clubes":      {"Corinthians": "clubes/corinthians.png", ...},
+  "selecoes":    {"Brazil": "selecoes/brazil.png", ...},
+  "nba":         {"Boston Celtics": "nba/boston-celtics.png", ...},
+  "f1":          {"McLaren": "f1/mclaren.png", ...},
+  "competicoes": {"Brasileirão": "competicoes/bra-1.png", ...},
+  "apelidos":    {"COR": "Corinthians", "Barça": "Barcelona", ...}
+}
+
+Fontes: API pública da ESPN (times e logos das ligas) e Wikipedia (equipes de F1).
+Só baixa o que ainda falta. PNGs reduzidos para 200 px. Escudos da NFL e da Champions
+continuam em nfl/escudos e champions/escudos (os estudos usam essas pastas também).
+"""
+import io
+import json
+import os
+import re
+import unicodedata
+import urllib.parse
+import urllib.request
+
+from PIL import Image
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DEST = os.path.join(RAIZ, "estudos", "logos")
+INDICE = os.path.join(DEST, "indice.json")
+LADO = 200
+UA = {"User-Agent": "pcg-juninho-simuladores/1.0 (github.com/pcg-juninho/simuladores)"}
+ESPN = "https://site.api.espn.com/apis/site/v2/sports"
+
+# (esporte/liga na ESPN, nome da competição no estudo, categoria dos times)
+LIGAS = [
+    ("soccer/bra.1", "Brasileirão", "clubes"),
+    ("soccer/bra.copa_do_brazil", "Copa do Brasil", "clubes"),
+    ("soccer/bra.camp.paulista", "Paulistão", "clubes"),
+    ("soccer/conmebol.libertadores", "Libertadores", "clubes"),
+    ("soccer/conmebol.sudamericana", "Sul-Americana", "clubes"),
+    ("soccer/esp.1", "LaLiga", "clubes"),
+    ("soccer/esp.copa_del_rey", "Copa do Rei", "clubes"),
+    ("soccer/esp.super_cup", "Supercopa da Espanha", "clubes"),
+    ("soccer/uefa.champions", "Champions League", "clubes"),
+    ("soccer/fifa.cwc", "Mundial de Clubes", "clubes"),
+    ("soccer/fifa.world", "Copa do Mundo", "selecoes"),
+    ("soccer/fifa.worldq.conmebol", "Eliminatórias", "selecoes"),
+    ("soccer/fifa.friendly", "Amistoso internacional", "selecoes"),
+    ("soccer/conmebol.america", "Copa América", "selecoes"),
+    ("basketball/nba", "NBA", "nba"),
+    ("football/nfl", "NFL", None),          # times da NFL já ficam em nfl/escudos
+    ("racing/f1", "Fórmula 1", None),
+]
+
+# Equipes de F1: títulos de páginas da Wikipedia (em ordem de tentativa)
+F1 = {
+    "McLaren": ["McLaren Racing", "McLaren"],
+    "Ferrari": ["Scuderia Ferrari"],
+    "Red Bull": ["Red Bull Racing"],
+    "Mercedes": ["Mercedes-Benz in Formula One", "Mercedes AMG Petronas F1 Team"],
+    "Aston Martin": ["Aston Martin in Formula One", "Aston Martin Aramco F1 Team"],
+    "Alpine": ["Alpine F1 Team"],
+    "Williams": ["Williams Racing"],
+    "Racing Bulls": ["Racing Bulls", "Visa Cash App Racing Bulls F1 Team"],
+    "Haas": ["Haas F1 Team"],
+    "Audi": ["Audi in Formula One", "Audi F1 Team"],
+    "Cadillac": ["Cadillac in Formula One", "Cadillac Formula 1 Team"],
+}
+COMPETICOES_WIKI = {"Fórmula 1": ["Formula One"]}
+
+
+def slug(s):
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
+def baixa(url):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+        return r.read()
+
+
+def json_de(url):
+    return json.loads(baixa(url))
+
+
+def salva_png(conteudo, rel):
+    im = Image.open(io.BytesIO(conteudo)).convert("RGBA")
+    im.thumbnail((LADO, LADO))
+    caminho = os.path.join(DEST, rel)
+    os.makedirs(os.path.dirname(caminho), exist_ok=True)
+    im.save(caminho)
+    return rel
+
+
+def tenta(urls, rel):
+    for u in urls:
+        try:
+            return salva_png(baixa(u), rel)
+        except Exception as e:  # noqa: BLE001
+            print(f"  falhou {u} ({e})")
+    return None
+
+
+def existe(rel):
+    return rel and os.path.exists(os.path.join(DEST, rel))
+
+
+def logo_wiki(titulos):
+    for t in titulos:
+        try:
+            d = json_de("https://en.wikipedia.org/api/rest_v1/page/summary/" + urllib.parse.quote(t.replace(" ", "_")))
+            img = (d.get("thumbnail") or d.get("originalimage") or {}).get("source")
+            if img:
+                img = re.sub(r"/(\d+)px-", "/400px-", img)
+                return [img]
+        except Exception as e:  # noqa: BLE001
+            print(f"  wikipedia {t}: {e}")
+    return []
+
+
+def main():
+    os.makedirs(DEST, exist_ok=True)
+    ind = json.load(open(INDICE, encoding="utf-8")) if os.path.exists(INDICE) else {}
+    for k in ("clubes", "selecoes", "nba", "f1", "competicoes", "apelidos"):
+        ind.setdefault(k, {})
+    for cat in ("clubes", "selecoes", "nba", "f1", "competicoes"):
+        ind[cat] = {n: f for n, f in ind[cat].items() if existe(f)}
+
+    for caminho, comp, cat in LIGAS:
+        # logo da competição (vem no "scoreboard" da liga)
+        if comp not in ind["competicoes"]:
+            urls = []
+            try:
+                for lg in json_de(f"{ESPN}/{caminho}/scoreboard").get("leagues", []):
+                    urls += [l["href"] for l in lg.get("logos", []) if l.get("href")]
+            except Exception as e:  # noqa: BLE001
+                print(f"{comp}: scoreboard indisponível ({e})")
+            urls += logo_wiki(COMPETICOES_WIKI.get(comp, []))
+            rel = tenta(urls, f"competicoes/{slug(comp)}.png")
+            if rel:
+                ind["competicoes"][comp] = rel
+                print(f"+ competição {comp}")
+        if not cat:
+            continue
+        try:
+            times = json_de(f"{ESPN}/{caminho}/teams?limit=500")["sports"][0]["leagues"][0]["teams"]
+        except Exception as e:  # noqa: BLE001
+            print(f"{comp}: lista de times indisponível ({e})")
+            continue
+        for item in times:
+            t = item.get("team", {})
+            nome = t.get("displayName") or t.get("name")
+            if not nome:
+                continue
+            for ap in {t.get("shortDisplayName"), t.get("abbreviation"), t.get("name"), t.get("location")}:
+                if ap and ap != nome and ap not in ind["apelidos"]:
+                    ind["apelidos"][ap] = nome
+            if nome in ind[cat]:
+                continue
+            logos = [l["href"] for l in t.get("logos", []) if l.get("href")]
+            rel = tenta(logos, f"{cat}/{slug(nome)}.png") if logos else None
+            if rel:
+                ind[cat][nome] = rel
+                print(f"+ {cat}: {nome}")
+
+    for equipe, titulos in F1.items():
+        if equipe in ind["f1"]:
+            continue
+        rel = tenta(logo_wiki(titulos), f"f1/{slug(equipe)}.png")
+        if rel:
+            ind["f1"][equipe] = rel
+            print(f"+ f1: {equipe}")
+
+    # apelidos em português usados nos estudos
+    for ap, nome in {"Barça": "Barcelona", "Timão": "Corinthians", "Seleção Brasileira": "Brazil",
+                     "Brasil": "Brazil"}.items():
+        ind["apelidos"].setdefault(ap, nome)
+
+    for k in ind:
+        ind[k] = dict(sorted(ind[k].items()))
+    json.dump(ind, open(INDICE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print({k: len(v) for k, v in ind.items()})
+
+
+if __name__ == "__main__":
+    main()
