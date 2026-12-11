@@ -36,4 +36,4 @@ Para rodar na hora: aba **Actions**, escolha o simulador e clique em **Run workf
 
 Conferência dos placares (desde 09/12/2026): cada placar só entra quando duas fontes concordam (Champions: football-data.org e ESPN; NFL: ESPN e TheSportsDB). Se só uma fonte publicou, o script espera; depois de 6 horas sem a segunda fonte, o placar entra marcado como "conferido em uma fonte só". Se as fontes discordam, o jogo fica de fora e o GitHub avisa por e-mail.
 
-Simulador da NFL (desde 11/12/2026): na aba **Simulador** dá para escolher vencedor, **Empate** ou digitar o **placar** de cada jogo. Empate conta meia vitória (também na divisão e na conferência); com placar, o saldo de pontos usa a diferença digitada.
+Simulador da NFL (desde 11/12/2026): na aba **Simulador** dá para escolher vencedor, **Empate** ou digitar o **placar** de cada jogo. Ao clicar num resultado, o placar é preenchido sozinho (placar projetado; zebra vence por 3; empate no meio-termo), como na Champions. Empate conta meia vitória (também na divisão e na conferência); com placar, o saldo de pontos usa a diferença digitada.

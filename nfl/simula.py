@@ -172,6 +172,17 @@ def main():
     p_seed = np.stack([(sd == s).mean(0) for s in range(1, 8)], 1)
     w_med = S["W"].mean(0); g_fim = S["G"].mean(0)
     jogos = []
+    def media(t, k):
+        G = T[t]["W"] + T[t]["L"] + T[t]["T"]
+        return T[t][k] / G if G else 22.0
+    def placar_proj(x, marg, win_h):
+        """Placar projetado (11/12/2026): total = média de pontos feitos e sofridos dos dois times na temporada;
+        a diferença segue a margem esperada do jogo (mín. 1), com o vencedor projetado à frente."""
+        h, a = x["mandante"], x["visitante"]
+        tot = (media(h, "PF") + media(a, "PA")) / 2 + (media(a, "PF") + media(h, "PA")) / 2
+        dif = max(1, round(abs(marg)))
+        perd = max(0, round((tot - dif) / 2)); venc = perd + dif
+        return (perd, venc) if win_h else (venc, perd)   # (visitante, mandante)
     for gi, x in enumerate(jr):
         hw = int(hw_cnt[gi]); aw = N - hw; win_h = hw >= aw
         lm = linha.get((x["visitante"], x["mandante"]))
@@ -180,7 +191,8 @@ def main():
                           spread=lm["spread_mandante"] if lm else None, fonte_linha=lm.get("fonte", "") if lm else "",
                           sim_vit_mandante=hw, sim_vit_visitante=aw,
                           p_mandante=round(hw / N * 100, 1), p_visitante=round(aw / N * 100, 1),
-                          vencedor=x["mandante"] if win_h else x["visitante"], divisional=bool(eh_div[gi]), rival=rival[gi]))
+                          vencedor=x["mandante"] if win_h else x["visitante"], divisional=bool(eh_div[gi]), rival=rival[gi],
+                          placar_projetado="%dx%d" % placar_proj(x, mu_med[gi], win_h)))
 
     # ---- classificação projetada pela MÉDIA: campeões de divisão e seeds pela ordem das vitórias médias
     seed_proj = np.zeros(n, int); camp_proj = np.zeros(n, bool)
@@ -587,7 +599,7 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
   <div class="view" id="v-sim" role="tabpanel" aria-labelledby="tab-sim" hidden>
     <section class="panel">
       <h2>Simulador: escolha os resultados</h2>
-      <p class="sub">Clique no vencedor de cada jogo (a porcentagem é a chance na simulação) ou em "Empate", ou digite o placar nos quadrinhos ao lado dos nomes, e veja a classificação e os seeds mudarem na hora. Com placar, o saldo de pontos usa a diferença digitada; placar igual conta como empate (meia vitória, como na NFL). "Sortear resultados" sorteia todos os jogos restantes pelas chances de cada um; a cada clique sai uma temporada diferente. Clique de novo para limpar. Jogos sem palpite ficam de fora. O que você escolhe fica salvo só neste navegador.</p>
+      <p class="sub">Clique no vencedor de cada jogo (a porcentagem é a chance na simulação) ou em "Empate", ou digite o placar nos quadrinhos ao lado dos nomes, e veja a classificação e os seeds mudarem na hora. Com placar, o saldo de pontos usa a diferença digitada; placar igual conta como empate (meia vitória, como na NFL). Ao clicar num resultado, o placar é preenchido sozinho: o placar projetado quando o resultado bate com a projeção, vitória por 3 pontos na zebra e o meio-termo no empate; dá para ajustar depois. "Sortear resultados" sorteia todos os jogos restantes pelas chances de cada um; a cada clique sai uma temporada diferente. Clique de novo para limpar. Jogos sem palpite ficam de fora. O que você escolhe fica salvo só neste navegador.</p>
       <div class="sim-tools">
         <button type="button" class="btn pri" id="sim-fill-empty">Completar vazios com a projeção</button>
         <button type="button" class="btn" id="sim-fill-all" title="Cada clique sorteia de novo todos os jogos restantes, pelas chances de cada jogo">Sortear resultados</button>
@@ -871,9 +883,31 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
     }
     return x === EMP || x === j.mandante || x === j.visitante ? { w: x } : null;
   };
-  $('sim-fill-empty').onclick = () => { for (const j of D.jogos) if (!res(j)) sim[gid(j)] = j.vencedor; salvar(); simJogos(); simTabela(); };
+  // placar projetado (visitante x mandante) e placar sugerido ao clicar num resultado, como na Champions (11/12/2026)
+  const proj = (j) => (j.placar_projetado || '').split('x').map(Number);
+  function placarDe(j, r) {
+    const pj = proj(j); if (pj.length !== 2 || pj.some(isNaN)) return null;
+    const [pv, pm] = pj, alto = Math.max(pv, pm), baixo = Math.min(pv, pm);
+    if (r === EMP) { const e = Math.round((pv + pm) / 2); return { v: e, m: e }; }
+    if (r === j.vencedor) return { v: pv, m: pm };
+    const perde = Math.max(0, alto - 3);  // zebra: vence pelo placar maior, por 3 pontos (um field goal)
+    return r === j.visitante ? { v: alto, m: perde } : { v: perde, m: alto };
+  }
+  const preenche = (j, r) => placarDe(j, r) || r;
+  $('sim-fill-empty').onclick = () => { for (const j of D.jogos) if (!res(j)) sim[gid(j)] = preenche(j, j.vencedor); salvar(); simJogos(); simTabela(); };
   // Sorteio: vencedor de cada jogo pelas chances da simulação; cada clique sorteia de novo.
-  $('sim-fill-all').onclick = () => { for (const j of D.jogos) sim[gid(j)] = Math.random() * (j.p_mandante + j.p_visitante) < j.p_mandante ? j.mandante : j.visitante; salvar(); simJogos(); simTabela(); };
+  // Sorteio com placar: margem ~ Normal(margem esperada, desvio do modelo) com o sinal do vencedor sorteado; total perto do projetado.
+  const normal = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  function sorteiaPlacar(j) {
+    const vm = Math.random() * (j.p_mandante + j.p_visitante) < j.p_mandante;
+    const pj = proj(j); if (pj.length !== 2 || pj.some(isNaN)) return vm ? j.mandante : j.visitante;
+    let d = 0; for (let t = 0; t < 200; t++) { d = Math.round(j.margem + normal() * M.sd); if (vm ? d > 0 : d < 0) break; }
+    if (vm ? d <= 0 : d >= 0) d = vm ? 3 : -3;
+    const tot = Math.max(Math.abs(d), Math.round(pj[0] + pj[1] + normal() * 8));
+    const pm = Math.round((tot + d) / 2), pv = pm - d;
+    return pv < 0 ? { v: 0, m: d } : { v: pv, m: pm };
+  }
+  $('sim-fill-all').onclick = () => { for (const j of D.jogos) sim[gid(j)] = sorteiaPlacar(j); salvar(); simJogos(); simTabela(); };
   $('sim-clear').onclick = () => { sim = {}; salvar(); simJogos(); simTabela(); };
   const divOf = Object.fromEntries(D.tabela.map((r) => [r.time, r.div]));
   const parse = (s) => s.split('-').map(Number).concat([0, 0, 0]).slice(0, 3);
@@ -953,11 +987,11 @@ button .badge.esc img { display:none } button .badge.esc .sg { display:inline }
         const on = el('span', { class: 'on' }, b);
         if (tm === EMP) el('span', {}, on, 'Empate'); else { on.appendChild(selo(tm)); el('span', {}, on, tm.split(' ').slice(-1)[0]); }
         el('span', { class: 'pc' }, b, txt);
-        b.addEventListener('click', () => { const r = res(j); if (r && r.w === tm) delete sim[id]; else sim[id] = tm; salvar(); enche(); marca(); simTabela(); });
+        b.addEventListener('click', () => { const r = res(j); if (r && r.w === tm) delete sim[id]; else sim[id] = preenche(j, tm); salvar(); enche(); marca(); simTabela(); });
         bts[tm] = b;
       }
       enche(); marca();
-      el('span', { class: 'hint' }, q, (j.rival ? 'Rivalidade histórica · ' : j.divisional ? 'Jogo de divisão · ' : '') + `projeção: ${j.vencedor}`);
+      el('span', { class: 'hint' }, q, (j.rival ? 'Rivalidade histórica · ' : j.divisional ? 'Jogo de divisão · ' : '') + `projeção: ${j.vencedor}` + (j.placar_projetado ? ` (${j.placar_projetado.replace('x', ' × ')})` : ''));
     }
   }
 
