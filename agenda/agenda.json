@@ -1,21 +1,20 @@
 {
-  "gerado_em": "2026-12-14T14:32-03:00",
-  "janela_ate": "2026-12-24T14:32-03:00",
+  "gerado_em": "2026-12-14T14:33-03:00",
+  "janela_ate": "2026-12-24T14:33-03:00",
   "avisos": [
-    "ESPN nfl: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
-    "ESPN nba: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
-    "ESPN bra.1: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
-    "ESPN conmebol.libertadores: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
-    "ESPN bra.copa_do_brazil: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
-    "ESPN conmebol.sudamericana: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
-    "ESPN esp.1: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
-    "ESPN esp.copa_del_rey: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
-    "ESPN uefa.champions: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
-    "ESPN fifa.friendly: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
-    "ESPN conmebol.worldq: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
-    "ESPN fifa.world: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
-    "ESPN conmebol.america: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
-    "OpenF1: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+    "ESPN nfl: HTTP Error 400: Bad Request",
+    "ESPN nba: HTTP Error 400: Bad Request",
+    "ESPN bra.1: HTTP Error 400: Bad Request",
+    "ESPN conmebol.libertadores: HTTP Error 400: Bad Request",
+    "ESPN bra.copa_do_brazil: HTTP Error 400: Bad Request",
+    "ESPN conmebol.sudamericana: HTTP Error 400: Bad Request",
+    "ESPN esp.1: HTTP Error 400: Bad Request",
+    "ESPN esp.copa_del_rey: HTTP Error 400: Bad Request",
+    "ESPN uefa.champions: HTTP Error 400: Bad Request",
+    "ESPN fifa.friendly: HTTP Error 400: Bad Request",
+    "ESPN conmebol.worldq: HTTP Error 400: Bad Request",
+    "ESPN fifa.world: HTTP Error 400: Bad Request",
+    "ESPN conmebol.america: HTTP Error 400: Bad Request"
   ],
   "eventos": []
 }
