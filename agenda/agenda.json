@@ -1,18 +1,8 @@
 {
-  "gerado_em": "2026-12-14T14:35-03:00",
-  "janela_ate": "2026-12-24T14:35-03:00",
+  "gerado_em": "2026-12-14T15:05-03:00",
+  "janela_ate": "2026-12-24T15:05-03:00",
   "avisos": [
-    "ESPN conmebol.worldq 20261214: HTTP Error 400: Bad Request",
-    "ESPN conmebol.worldq 20261215: HTTP Error 400: Bad Request",
-    "ESPN conmebol.worldq 20261216: HTTP Error 400: Bad Request",
-    "ESPN conmebol.worldq 20261217: HTTP Error 400: Bad Request",
-    "ESPN conmebol.worldq 20261218: HTTP Error 400: Bad Request",
-    "ESPN conmebol.worldq 20261219: HTTP Error 400: Bad Request",
-    "ESPN conmebol.worldq 20261220: HTTP Error 400: Bad Request",
-    "ESPN conmebol.worldq 20261221: HTTP Error 400: Bad Request",
-    "ESPN conmebol.worldq 20261222: HTTP Error 400: Bad Request",
-    "ESPN conmebol.worldq 20261223: HTTP Error 400: Bad Request",
-    "ESPN conmebol.worldq 20261224: HTTP Error 400: Bad Request"
+    "ESPN conmebol.worldq: campeonato não encontrado (400); ajustar o nome em LIGAS_FUTEBOL"
   ],
   "eventos": [
     {
