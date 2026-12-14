@@ -814,6 +814,9 @@ details.method[open] summary { margin-bottom:6px }
       const im = el('img', { src: ESC[c], alt: '', loading: 'lazy', decoding: 'async' }, sp);
       im.onerror = () => { sp.classList.remove('esc'); sp.textContent = s[0]; };
     }
+    // clicar no escudo filtra o time (como na NFL e na Champions); dentro de botões vale a ação do botão
+    sp.style.cursor = 'pointer';
+    sp.addEventListener('click', (e) => { if (sp.closest('button, select, a')) return; e.stopPropagation(); const liga = st.time !== c; setTime(c); if (liga) window.scrollTo({ top: 0, behavior: 'smooth' }); });
     return sp;
   }
   let ESC = {};

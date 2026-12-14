@@ -36,6 +36,13 @@
       if (ESC[c]) { ic = document.createElement('img'); ic.src = ESC[c]; ic.alt = ''; ic.loading = 'lazy'; ic.onerror = () => ic.replaceWith(mk('i', '', sigla(c))); }
       else ic = mk('i', '', sigla(c));
       if (dir) { t.append(nm, ic); } else { t.append(ic, nm); }
+      // clicar no escudo ou no nome filtra o time (clicar de novo tira o filtro)
+      t.style.cursor = 'pointer'; t.title = 'Filtrar ' + c;
+      t.addEventListener('click', () => {
+        const f = $('#f-time'); if (!f) return;
+        f.value = f.value === c ? '' : c; f.dispatchEvent(new Event('change'));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
       return t;
     }
     const nfl = D.jogos.some((j) => j.semana != null);
@@ -73,7 +80,9 @@
     }
     try { fetch('escudos/escudos.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).then((m) => { ESC = m || {}; desenha(); }).catch(() => {}); } catch (e) {}
     desenha();
-    const ft = $('#f-time'); if (ft) ft.addEventListener('change', () => setTimeout(desenha, 0));
+    // o filtro de time da página (inclusive ao clicar num escudo) também atualiza esta lista
+    const ft = $('#f-time');
+    if (ft) { const orig = ft.onchange; ft.onchange = function (e) { if (orig) orig.call(this, e); setTimeout(desenha, 0); }; }
     const fr = $('#f-reset'); if (fr) fr.addEventListener('click', () => setTimeout(desenha, 0));
   }
 
