@@ -354,6 +354,10 @@ td.forte { font-weight:700 } td.mut { color:var(--app-mut) }
 .ser .sd { color:var(--app-mut); font-size:.72rem; margin-right:2px }
 .hm { min-width:34px } .hm b { font-weight:600 }
 .vazio { color:var(--app-mut); font-size:.9rem }
+[data-t] { cursor:pointer } button [data-t] { cursor:inherit }
+tr.sel td { background:color-mix(in srgb, var(--accent) 14%, transparent) } .ser.sel { outline:2px solid var(--accent); outline-offset:2px; border-radius:12px }
+#ftime { display:flex; align-items:center; gap:8px; margin:0 0 12px; font-size:.9rem } #ftime[hidden] { display:none }
+#ftime button { all:unset; cursor:pointer; display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:999px; background:var(--accent); color:#fff; font-weight:600 }
 .method { color:var(--app-mut); font-size:.82rem; display:grid; gap:6px }
 .method p { margin:0 }
 @media (max-width:520px) { .esc-cel { display:none } }
@@ -387,6 +391,7 @@ td.forte { font-weight:700 } td.mut { color:var(--app-mut) }
     <button type="button" data-v="po">Playoffs</button>
     <button type="button" data-v="sim">Simulador</button>
   </nav>
+  <div id="ftime" hidden><span class="sub">Filtrando:</span><button type="button" id="ftime-x" title="Tirar o filtro"></button></div>
   <section class="view" id="v-class"><div class="duas" id="classif"></div></section>
   <section class="view" id="v-jogos" hidden><section class="panel"><h2>Próximos jogos</h2><div class="jg-lista" id="jogos"></div></section></section>
   <section class="view" id="v-chances" hidden><div class="cards" id="cards"></div><div class="duas" id="chances"></div></section>
@@ -430,12 +435,15 @@ td.forte { font-weight:700 } td.mut { color:var(--app-mut) }
   const el = (tag, cls, txt, pai) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; if (pai) pai.appendChild(e); return e; };
   const pct = (p) => p == null ? '—' : p >= 99.95 ? '>99,9%' : p > 0 && p < 0.05 ? '<0,1%' : p === 0 ? '—' : p.toLocaleString('pt-BR', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + '%';
   const ptn = (x) => Number(x).toLocaleString('pt-BR');
-  let ESC = {}; const T = Object.fromEntries(D.tabela.map((r) => [r.time, r]));
+  let ESC = {}, FT = ''; try { FT = sessionStorage.getItem('nba-filtro') || ''; } catch (e) {}
+  const T = Object.fromEntries(D.tabela.map((r) => [r.time, r]));
   const apelido = (t) => t === 'Portland Trail Blazers' ? 'Trail Blazers' : t.split(' ').pop();
   function tm(t, pai, curto) {
     const s = el('span', 'tm', null, pai);
     if (ESC[t]) { const im = el('img', null, null, s); im.src = ESC[t]; im.alt = ''; im.loading = 'lazy'; }
-    el('span', null, curto ? apelido(t) : t, s); s.title = t; return s;
+    el('span', null, curto ? apelido(t) : t, s); s.title = 'Filtrar ' + t; s.dataset.t = t;
+    if (FT === t) { const tr = pai.closest && pai.closest('tr'); if (tr) tr.classList.add('sel'); }
+    return s;
   }
   $('base').textContent = `Atualizado em ${M.gerado} · ${ptn(M.jogos_feitos)} jogos disputados, ${ptn(M.jogos_faltam)} a disputar${M.nota ? ' · ' + M.nota : ''}`;
   $('m1').textContent = `Modelo ${M.versao}. A temporada regular é sorteada ${ptn(M.N)} vezes; em cada uma, a classificação final define o play-in e a chave dos playoffs, que também são sorteados.`;
@@ -474,9 +482,17 @@ td.forte { font-weight:700 } td.mut { color:var(--app-mut) }
   }
   function jogos() {
     const box = $('jogos'); box.replaceChildren();
-    if (!D.prox.length) { el('p', 'vazio', 'Nenhum jogo nos próximos 3 dias.', box); return; }
+    $('v-jogos').querySelector('h2').textContent = FT ? `Próximos jogos · ${FT}` : 'Próximos jogos';
+    let lista = D.prox;
+    if (FT) {                                  // time filtrado: os próximos 8 jogos dele (com linha de aposta nos próximos 3 dias)
+      const ja = new Map(D.prox.map((j) => [j.inicio + j.mandante, j]));
+      lista = JG.filter((g) => S.times[g.h] === FT || S.times[g.a] === FT).slice(0, 8).map((g) => ja.get(g.ini + S.times[g.h]) ||
+        { inicio: g.ini, mandante: S.times[g.h], visitante: S.times[g.a], p_mandante: Math.round(g.p * 1000) / 10, p_visitante: Math.round((1 - g.p) * 1000) / 10 });
+      if (!lista.length) { el('p', 'vazio', 'Nenhum jogo restante deste time.', box); return; }
+    }
+    if (!lista.length) { el('p', 'vazio', 'Nenhum jogo nos próximos 3 dias.', box); return; }
     const DIAS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']; let dia = null;
-    for (const j of D.prox) {
+    for (const j of lista) {
       const dt = new Date(j.inicio + ':00-03:00');
       const fd = `${DIAS[dt.getDay()]} ${String(dt.getDate()).padStart(2, '0')}/${String(dt.getMonth() + 1).padStart(2, '0')}`;
       if (fd !== dia) { dia = fd; el('div', 'jg-dia', fd, box); }
@@ -521,7 +537,7 @@ td.forte { font-weight:700 } td.mut { color:var(--app-mut) }
     const box = $('series'); box.replaceChildren();
     const seedDe = {}; for (const cf of ['East', 'West']) (PO.seeds[cf] || []).forEach((t, i) => { seedDe[t] = i + 1; });
     function confronto(pai, id, a, b, tipo) {  // tipo: 'jogo' (play-in) ou 'serie'
-      const card = el('div', 'ser', null, pai);
+      const card = el('div', 'ser' + (FT && (a === FT || b === FT) ? ' sel' : ''), null, pai);
       if (!a || !b) { el('div', 'tm', a ? apelido(a) : 'A definir', card); el('div', 'p', '', card); el('div', 'tm r', b ? apelido(b) : 'A definir', card); return null; }
       const [h, v] = tipo === 'final' ? (T[a].V >= T[b].V ? [a, b] : [b, a]) : (seedDe[a] <= seedDe[b] ? [a, b] : [b, a]);
       let fixo = null, txt, ph;
@@ -714,8 +730,21 @@ td.forte { font-weight:700 } td.mut { color:var(--app-mut) }
   }
   for (const b of $('abas').children) b.addEventListener('click', () => mostra(b.dataset.v));
   function render() { cards(); classif(); jogos(); chances(); series(); simJogos(); simTab(); }
+  // clicar no escudo ou no nome de um time filtra o time em todas as abas (clicar de novo tira o filtro)
+  function filtra(t) {
+    FT = t || ''; try { sessionStorage.setItem('nba-filtro', FT); } catch (e) {}
+    $('ftime').hidden = !FT; $('ftime-x').textContent = FT ? FT + ' ✕' : '';
+    if (S.times.includes(FT) || !FT) { $('s-time').value = FT; limite = 80; }
+    render();
+  }
+  document.addEventListener('click', (e) => {
+    const s = e.target.closest && e.target.closest('[data-t]'); if (!s || s.closest('button')) return;
+    filtra(FT === s.dataset.t ? '' : s.dataset.t);
+  });
+  $('ftime-x').onclick = () => filtra('');
+  $('s-time').onchange = () => filtra($('s-time').value);
   fetch('escudos/escudos.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).then((m) => { ESC = m || {}; render(); }).catch(() => {});
-  render(); mostra(['class', 'jogos', 'chances', 'po', 'sim'].includes(aba) ? aba : 'class');
+  filtra(FT); mostra(['class', 'jogos', 'chances', 'po', 'sim'].includes(aba) ? aba : 'class');
 })();
 </script>
 <script>window.PALPITES = {"simulador": "nba", "chaves": ["nba-sim:2027", "nba-po:2027"], "ancora": "#s-link"};</script>
