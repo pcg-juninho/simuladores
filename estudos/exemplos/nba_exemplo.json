@@ -1,0 +1,164 @@
+{
+  "tipo": "nba",
+  "competicao": "NBA",
+  "subtitulo": "Playoffs • Semifinal do Leste • Jogo 4 • Exemplo de layout",
+  "titulo": "BOSTON CELTICS @ NEW YORK KNICKS",
+  "local": "Madison Square Garden • Nova York, NY • NBA Playoffs",
+  "canais": "no Brasil, exemplo • nos EUA, exemplo",
+  "horario_brt": "20h30",
+  "data": "14/05/2027",
+  "cor": "#0F172A",
+  "cor_destaque": "#C2410C",
+  "logo_competicao": "estudos/logos/competicoes/nba.png",
+  "times": [
+    {
+      "sigla": "BOS",
+      "nome": "BOSTON CELTICS",
+      "cor": "#007A33",
+      "cor2": "#BA9653",
+      "logo": "estudos/logos/nba/boston-celtics.png",
+      "campanha": "0-0",
+      "posicao": "Seed de exemplo"
+    },
+    {
+      "sigla": "NYK",
+      "nome": "NEW YORK KNICKS",
+      "cor": "#006BB6",
+      "cor2": "#F58426",
+      "logo": "estudos/logos/nba/new-york-knicks.png",
+      "campanha": "0-0",
+      "posicao": "Seed de exemplo"
+    }
+  ],
+  "panorama": {
+    "prob": [
+      45,
+      55
+    ],
+    "rotulos": [
+      "BOS",
+      "NYK"
+    ],
+    "fonte_prob": "fonte de exemplo"
+  },
+  "serie": {
+    "titulo": "Série melhor de 7",
+    "a": 2,
+    "b": 1,
+    "para_vencer": 4
+  },
+  "conteudo": {
+    "titulo": "DUELO DE ESTRELAS"
+  },
+  "duelo": [
+    {
+      "nome": "Estrela exemplo 1",
+      "linha": "0,0 pts • 0,0 reb • 0,0 ast",
+      "detalhe": "Linha curta de exemplo"
+    },
+    {
+      "nome": "Estrela exemplo 2",
+      "linha": "0,0 pts • 0,0 reb • 0,0 ast",
+      "detalhe": "Linha curta de exemplo"
+    }
+  ],
+  "titulares": {
+    "titulo": "Prováveis titulares",
+    "a": [
+      "Jogador A1 (PG)",
+      "Jogador A2 (SG)",
+      "Jogador A3 (SF)",
+      "Jogador A4 (PF)",
+      "Jogador A5 (C)"
+    ],
+    "b": [
+      "Jogador B1 (PG)",
+      "Jogador B2 (SG)",
+      "Jogador B3 (SF)",
+      "Jogador B4 (PF)",
+      "Jogador B5 (C)"
+    ]
+  },
+  "comparacao_titulo": "NÚMEROS NOS PLAYOFFS",
+  "comparacao": [
+    {
+      "rotulo": "Pontos/jogo",
+      "a": 110.0,
+      "b": 108.0,
+      "fmt": "{:.1f}"
+    },
+    {
+      "rotulo": "Rebotes/jogo",
+      "a": 44.0,
+      "b": 46.0,
+      "fmt": "{:.1f}"
+    },
+    {
+      "rotulo": "Assistências/jogo",
+      "a": 25.0,
+      "b": 23.0,
+      "fmt": "{:.1f}"
+    },
+    {
+      "rotulo": "Arremessos (%)",
+      "a": 47.0,
+      "b": 46.0,
+      "fmt": "{:.1f}"
+    }
+  ],
+  "linhas": [
+    {
+      "rotulo": "Spread",
+      "valor": "exemplo"
+    },
+    {
+      "rotulo": "Total de pontos",
+      "valor": "exemplo"
+    },
+    {
+      "rotulo": "Moneyline",
+      "valor": "exemplo"
+    }
+  ],
+  "departamento_medico": [
+    "Exemplo de lesão e situação (não verificado)."
+  ],
+  "chave": "Parágrafo curto de exemplo sobre a chave tática do jogo.",
+  "de_olho": [
+    {
+      "nome": "Jogador exemplo 1",
+      "time": "BOS • posição",
+      "texto": "Destaque de exemplo."
+    },
+    {
+      "nome": "Jogador exemplo 2",
+      "time": "NYK • posição",
+      "texto": "Destaque de exemplo."
+    },
+    {
+      "nome": "Jogador exemplo 3",
+      "time": "NYK • posição",
+      "texto": "Destaque de exemplo."
+    }
+  ],
+  "veredito": {
+    "texto": "Análise de exemplo em uma linha.",
+    "placar": {
+      "A": "108",
+      "B": "112"
+    },
+    "rotulos": [
+      "BOS",
+      "NYK"
+    ],
+    "extra": "Série vai a 2 x 2"
+  },
+  "rodape": {
+    "data_apuracao": "14/12/2026",
+    "hora": "14h",
+    "fontes": [
+      "exemplo"
+    ]
+  },
+  "legenda": "NBA • Celtics @ Knicks • 20h30 (Brasília) • Palpite: exemplo"
+}

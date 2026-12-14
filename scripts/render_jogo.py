@@ -6,6 +6,13 @@ Campos novos opcionais no JSON (se ausentes, o bloco some):
   qbs: [{nome, linha, detalhe}]  (mesma ordem de times)
   comparacao: [{rotulo, a, b, maior_melhor, fmt}]
   linhas: [{rotulo, valor}]
+  duelo: igual a qbs (cartões de dois jogadores, qualquer esporte)
+  serie: {titulo, a, b, para_vencer}  (placar de série em bolinhas, ex.: NBA)
+  titulares: {titulo, a: [5 nomes], b: [5 nomes]}
+  comparacao_titulo: título do bloco de barras
+  separador: texto entre os nomes no cabeçalho ("@" por padrão; "x" no futebol)
+  jogos: [{a: time, b: time, info, prob, palpite ou placar, nota, destaque}]  (grade, ex.: Champions)
+  veredito.titulo, veredito.rotulo_placar; rodape.texto (substitui a frase padrão do rodapé)
 Caminhos de logo podem ser relativos à raiz do repositório (ex.: "nfl/escudos/pittsburgh-steelers.png"),
 relativos à pasta do JSON ou absolutos. Logo ausente vira selo com a sigla na cor do time.
 """
@@ -36,6 +43,20 @@ def hx(v, p="#111827"):
         return HexColor(v)
     except Exception:
         return HexColor(p)
+
+
+def clara(v):
+    """True se a cor for clara (texto branco por cima fica ilegível)."""
+    try:
+        h = HexColor(v)
+        return 0.299 * h.red + 0.587 * h.green + 0.114 * h.blue > 0.72
+    except Exception:
+        return False
+
+
+def cor_texto(t):
+    """Cor para escrever a sigla do time sobre fundo claro."""
+    return hx(t.get("cor2", "#111827")) if clara(t.get("cor", "")) else hx(t.get("cor", "#111827"))
 
 
 def quebra(t, f, s, w):
@@ -101,10 +122,86 @@ def selo(c, t, x, y, tam):
         c.drawCentredString(x, y - tam * 0.1, t.get("sigla", ""))
 
 
+def barra_prob(c, x, y, w, h, probs, cores, rotulos, s=11):
+    """Barra de probabilidade com 2 ou 3 faixas (a 3ª do meio é o empate)."""
+    total = float(sum(probs)) or 1.0
+    c.setFillColor(cores[-1])
+    c.roundRect(x, y, w, h, min(6, h / 2), fill=1, stroke=0)
+    c.setFillColor(cores[0])
+    wa = w * probs[0] / total
+    c.roundRect(x, y, wa, h, min(6, h / 2), fill=1, stroke=0)
+    c.rect(x + wa - 6, y, 6, h, fill=1, stroke=0)
+    if len(probs) == 3:
+        we = w * probs[1] / total
+        c.setFillColor(CINZA_SUAVE)
+        c.rect(x + wa, y, we, h, fill=1, stroke=0)
+    if s:
+        c.setFont(FB, s)
+        ty = y + (h - s * 0.72) / 2
+        c.setFillColor(ESCURO if clara("#" + cores[0].hexval()[2:]) else white)
+        c.drawString(x + 8, ty, f"{rotulos[0]}  {probs[0]}%")
+        c.setFillColor(ESCURO if clara("#" + cores[-1].hexval()[2:]) else white)
+        c.drawRightString(x + w - 8, ty, f"{probs[-1]}%  {rotulos[-1]}")
+        c.setFillColor(white)
+        if len(probs) == 3 and w * probs[1] / total > stringWidth(f"Empate {probs[1]}%", FB, s) + 6:
+            c.drawCentredString(x + wa + w * probs[1] / total / 2, ty, f"Empate {probs[1]}%")
+
+
+def cartao_jogo(c, x, top, w, h, j, destaque_cor):
+    """Cartão de um jogo na grade: escudos, siglas, placar ou palpite, info, barra e nota."""
+    a, b = j.get("a", {}), j.get("b", {})
+    dest = j.get("destaque")
+    c.setFillColor(BLOCO)
+    c.roundRect(x, top - h, w, h, 6, fill=1, stroke=0)
+    if dest:
+        c.setStrokeColor(destaque_cor)
+        c.setLineWidth(2)
+        c.roundRect(x, top - h, w, h, 6, fill=0, stroke=1)
+        c.setFillColor(destaque_cor)
+        c.roundRect(x + w / 2 - 42, top - 7, 84, 13, 4, fill=1, stroke=0)
+        c.setFillColor(white)
+        c.setFont(FB, 7.5)
+        c.drawCentredString(x + w / 2, top - 3, "JOGO DO DIA")
+    tam = 30 if dest else 24
+    yl = top - 8 - tam / 2 - (4 if dest else 0)
+    selo(c, a, x + 8 + tam / 2, yl, tam)
+    selo(c, b, x + w - 8 - tam / 2, yl, tam)
+    c.setFont(FB, 11 if dest else 10)
+    c.setFillColor(cor_texto(a))
+    c.drawString(x + 14 + tam, yl - 4, a.get("sigla", ""))
+    c.setFillColor(cor_texto(b))
+    c.drawRightString(x + w - 14 - tam, yl - 4, b.get("sigla", ""))
+    centro = j.get("placar") or j.get("palpite") or ""
+    c.setFillColor(ESCURO)
+    c.setFont(FB, 15 if dest else 13)
+    c.drawCentredString(x + w / 2, yl - 2, centro)
+    c.setFont(FB, 6.5)
+    c.setFillColor(CINZA_TEXTO)
+    c.drawCentredString(x + w / 2, yl - 11, "PLACAR" if j.get("placar") else ("PALPITE" if centro else ""))
+    yy = top - tam - 16 - (4 if dest else 0)
+    if j.get("info"):
+        c.setFont(F, 7.5)
+        c.drawCentredString(x + w / 2, yy, j["info"])
+        yy -= 4
+    if j.get("prob"):
+        yy -= 11
+        barra_prob(c, x + 8, yy, w - 16, 10, j["prob"],
+                   [hx(a.get("cor", "#111827")), hx(b.get("cor", "#6B7280"))],
+                   [a.get("sigla", ""), b.get("sigla", "")], s=6.5)
+    if j.get("nota"):
+        escreve(c, x + 8, yy - 1, j["nota"], s=7.5, w=w - 16, cor=CINZA_TEXTO, ent=9.5, lim=top - h + 2)
+
+
 def desenha(d, pdf):
     c = canvas.Canvas(pdf, pagesize=A4)
     times = d.get("times", [])
-    ta, tb = (times + [{}, {}])[:2]
+    jogos = d.get("jogos", [])
+    if not times and jogos:
+        jd = next((j for j in jogos if j.get("destaque")), jogos[0])
+        times_ref = [jd.get("a", {}), jd.get("b", {})]
+    else:
+        times_ref = times
+    ta, tb = (times_ref + [{}, {}])[:2]
     ca, cb = hx(ta.get("cor", d["cor"])), hx(tb.get("cor", d["cor_destaque"]))
     cdest = hx(d["cor_destaque"])
     LW = W - 2 * M
@@ -117,7 +214,7 @@ def desenha(d, pdf):
     c.setFont(FB, 10)
     c.drawString(M, H - 26, d["competicao"].upper() + (" • " + d["subtitulo"].upper() if d.get("subtitulo") else ""))
     if d.get("logo_competicao"):
-        logo(c, d["logo_competicao"], W - M - 12, H - 22, 24)
+        logo(c, d["logo_competicao"], W - M - 12, H - 24, 22, circulo=True)
     # logos + nomes
     yl = H - 72
     if times:
@@ -132,17 +229,21 @@ def desenha(d, pdf):
         c.drawString(xn, yl + 4, nomes[0])
         c.setFillColor(DOURADO)
         c.setFont(FB, 11)
-        c.drawString(xn, yl - 12, "@")
+        c.drawString(xn, yl - 12, d.get("separador", "@"))
         c.setFillColor(white)
         c.setFont(FB, tam)
-        c.drawString(xn + 16, yl - 14, nomes[1])
-        xb = xn + 16 + stringWidth(nomes[1], FB, tam) + 34
+        sep_w = stringWidth(d.get("separador", "@"), FB, 11) + 6
+        c.drawString(xn + sep_w, yl - 14, nomes[1])
+        xb = xn + sep_w + stringWidth(nomes[1], FB, tam) + 34
         xb = max(xb, xn + stringWidth(nomes[0], FB, tam) + 34)
         selo(c, tb, min(xb, W - 190), yl, 44)
     else:
         c.setFillColor(white)
-        c.setFont(FB, 22)
-        c.drawString(M, yl, d["titulo"])
+        tam = 24
+        while stringWidth(d["titulo"], FB, tam) > W - 2 * M - 150 and tam > 14:
+            tam -= 1
+        c.setFont(FB, tam)
+        c.drawString(M, yl - 6, d["titulo"])
     c.setFont(F, 9.5)
     c.setFillColor(CINZA_CLARO)
     c.drawString(M, H - 112, d.get("local", ""))
@@ -169,19 +270,10 @@ def desenha(d, pdf):
     if pan:
         y = titulo(c, M, y, "PANORAMA", cdest)
         probs = pan.get("prob")
-        if probs and len(probs) == 2:
+        if probs and len(probs) in (2, 3):
             y -= 28
-            a = LW * probs[0] / float(sum(probs))
-            c.setFillColor(ca)
-            c.roundRect(M, y, LW, 24, 6, fill=1, stroke=0)
-            c.setFillColor(cb)
-            c.roundRect(M + a, y, LW - a, 24, 6, fill=1, stroke=0)
-            c.rect(M + a, y, 8, 24, fill=1, stroke=0)
             rot = pan.get("rotulos", [ta.get("sigla", ""), tb.get("sigla", "")])
-            c.setFillColor(white)
-            c.setFont(FB, 11)
-            c.drawString(M + 10, y + 8, f"{rot[0]}  {probs[0]}%")
-            c.drawRightString(W - M - 10, y + 8, f"{probs[1]}%  {rot[1]}")
+            barra_prob(c, M, y, LW, 24, probs, [ca, cb], [rot[0], rot[-1]])
             if pan.get("fonte_prob"):
                 c.setFont(F, 7.5)
                 c.setFillColor(CINZA_TEXTO)
@@ -214,14 +306,54 @@ def desenha(d, pdf):
                     c.setFont(FB, 8)
                     c.drawCentredString(cx, y - 25, r)
             y -= 54
+        serie = d.get("serie")
+        if serie:
+            y -= 4
+            c.setFillColor(BLOCO)
+            c.roundRect(M, y - 40, LW, 40, 6, fill=1, stroke=0)
+            n = int(serie.get("para_vencer", 4))
+            for i, (t, v) in enumerate(((ta, serie.get("a", 0)), (tb, serie.get("b", 0)))):
+                lado = 1 if i == 0 else -1
+                x_logo = M + 20 if i == 0 else W - M - 20
+                logo(c, t.get("logo"), x_logo, y - 20, 22)
+                for k in range(n):
+                    cx = (M + 50 + k * 22) if i == 0 else (W - M - 50 - k * 22)
+                    c.setFillColor(hx(t.get("cor", "#111827")) if k < int(v) else CINZA_CLARO)
+                    c.circle(cx, y - 20, 8, fill=1, stroke=0)
+            c.setFillColor(ESCURO)
+            c.setFont(FB, 18)
+            c.drawCentredString(W / 2, y - 22, f"{serie.get('a', 0)}  x  {serie.get('b', 0)}")
+            c.setFont(FB, 7.5)
+            c.setFillColor(CINZA_TEXTO)
+            c.drawCentredString(W / 2, y - 34, serie.get("titulo", "SÉRIE").upper())
+            y -= 42
         if pan.get("situacao"):
             y = escreve(c, M, y, pan["situacao"], s=8.5, cor=CINZA_TEXTO)
         y -= 4
 
     # ---------- Duelo de QBs ----------
-    qbs = d.get("qbs")
+    qbs = d.get("qbs") or d.get("duelo")
     cont = d.get("conteudo", {})
-    if qbs:
+    if jogos:
+        y = titulo(c, M, y, cont.get("titulo", "JOGOS").upper(), cdest)
+        y -= 4
+        destaques = [j for j in jogos if j.get("destaque")]
+        outros = [j for j in jogos if not j.get("destaque")]
+        for j in destaques[:1]:
+            y -= 6
+            alt_d = 86 if j.get("nota") else 74
+            cartao_jogo(c, M, y, LW, alt_d, j, cdest)
+            y -= alt_d + 8
+        cw = (LW - 10) / 2
+        alt = 62 if any(j.get("nota") for j in outros) else 54
+        for k, j in enumerate(outros):
+            x0 = M + (k % 2) * (cw + 10)
+            cartao_jogo(c, x0, y, cw, alt, j, cdest)
+            if k % 2 == 1 or k == len(outros) - 1:
+                y -= alt + 8
+        if cont.get("texto"):
+            y = escreve(c, M, y, cont["texto"], s=8.5, cor=CINZA_TEXTO)
+    elif qbs:
         y = titulo(c, M, y, cont.get("titulo", "DUELO DE QUARTERBACKS").upper(), cdest)
         colw = (LW - 10) / 2
         alt = 50
@@ -246,10 +378,26 @@ def desenha(d, pdf):
         y = titulo(c, M, y, cont.get("titulo", "CONTEÚDO PRINCIPAL").upper(), cdest)
         y = escreve(c, M, y, cont["texto"], s=8.5, cor=CINZA_TEXTO)
 
+    # ---------- Titulares ----------
+    tit = d.get("titulares")
+    if tit:
+        y = titulo(c, M, y, tit.get("titulo", "PROVÁVEIS TITULARES").upper(), cdest)
+        colw = (LW - 10) / 2
+        fim = y
+        for i, (t, nomes) in enumerate(((ta, tit.get("a", [])), (tb, tit.get("b", [])))):
+            x0 = M + i * (colw + 10)
+            c.setFillColor(hx(t.get("cor", "#111827")))
+            c.roundRect(x0, y - 20, colw, 16, 4, fill=1, stroke=0)
+            c.setFillColor(ESCURO if clara(t.get("cor", "")) else white)
+            c.setFont(FB, 9)
+            c.drawString(x0 + 8, y - 15, t.get("nome", t.get("sigla", "")))
+            fim = min(fim, escreve(c, x0 + 4, y - 20, " • ".join(nomes[:5]), s=8.5, w=colw - 8, cor=ESCURO))
+        y = fim - 1
+
     # ---------- Comparação ----------
     comp = d.get("comparacao")
     if comp:
-        y = titulo(c, M, y - 2, "TEMPORADA LADO A LADO", cdest)
+        y = titulo(c, M, y - 2, d.get("comparacao_titulo", "TEMPORADA LADO A LADO"), cdest)
         y -= 6
         cx = W / 2
         meia = 150
@@ -306,16 +454,22 @@ def desenha(d, pdf):
 
     # ---------- Médico + chave ----------
     dm, chave = d.get("departamento_medico", []), d.get("chave")
-    if dm or chave:
+    if dm and chave:
         topo = y
         meia = (LW - 20) / 2
         ye = titulo(c, M, topo, "DEPARTAMENTO MÉDICO", cdest)
         for ln in dm:
             ye = escreve(c, M, ye, "• " + ln, s=8.5, w=meia) - 2
         yd = titulo(c, M + meia + 20, topo, "A CHAVE", cdest)
-        if chave:
-            yd = escreve(c, M + meia + 20, yd, chave, s=8.5, w=meia)
+        yd = escreve(c, M + meia + 20, yd, chave, s=8.5, w=meia)
         y = min(ye, yd) - 2
+    elif dm:
+        y = titulo(c, M, y, "DEPARTAMENTO MÉDICO", cdest)
+        for ln in dm:
+            y = escreve(c, M, y, "• " + ln, s=8.5) - 2
+    elif chave:
+        y = titulo(c, M, y, "A CHAVE", cdest)
+        y = escreve(c, M, y, chave, s=8.5) - 2
 
     # ---------- De olho ----------
     de_olho = d.get("de_olho", [])[:3]
@@ -324,7 +478,10 @@ def desenha(d, pdf):
         cw = (LW - 20) / 3
         alt = 56
         top = y - 4
-        sig = {t.get("sigla"): t for t in times}
+        sig = {t.get("sigla"): t for t in times_ref}
+        for j in jogos:
+            for lado in ("a", "b"):
+                sig.setdefault(j.get(lado, {}).get("sigla"), j.get(lado, {}))
         for i, j in enumerate(de_olho):
             x0 = M + i * (cw + 10)
             t = sig.get(str(j.get("time", "")).split(" ")[0], {})
@@ -347,7 +504,8 @@ def desenha(d, pdf):
     if ver:
         rod_topo = 62
         alt = y - rod_topo - 8
-        if alt < 78:
+        pl = ver.get("placar", {})
+        if alt < (80 if pl else 52):
             FALHAS.append("veredito não cabe na página")
         alt = min(alt, 150)
         yb = y - alt
@@ -355,10 +513,9 @@ def desenha(d, pdf):
         c.roundRect(M, yb, LW, alt, 8, fill=1, stroke=0)
         c.setFillColor(DOURADO)
         c.setFont(FB, 11)
-        c.drawString(M + 14, y - 18, "VEREDITO DO COMENTARISTA")
-        escreve(c, M + 14, y - 22, ver.get("texto", ""), s=9, w=LW - 28, cor=white, lim=yb + 44)
-        pl = ver.get("placar", {})
-        rot = ver.get("rotulos", ["A", "B"])
+        c.drawString(M + 14, y - 18, ver.get("titulo", "VEREDITO DO COMENTARISTA").upper())
+        escreve(c, M + 14, y - 22, ver.get("texto", ""), s=9, w=LW - 28, cor=white, lim=yb + (44 if pl else 6))
+        rot = ver.get("rotulos", [ta.get("sigla", "A"), tb.get("sigla", "B")])
         if pl:
             bw, bh = 190, 32
             for i, (t, k) in enumerate(((ta, "A"), (tb, "B"))):
@@ -375,14 +532,14 @@ def desenha(d, pdf):
                 c.drawRightString(x0 + bw - 14, yb + 19, str(pl.get(k, "")))
             c.setFillColor(DOURADO)
             c.setFont(FB, 9)
-            c.drawCentredString(W / 2, yb + 32, "PALPITE")
+            c.drawCentredString(W / 2, yb + 32, ver.get("rotulo_placar", "PALPITE"))
             c.setFillColor(white)
             c.setFont(F, 8)
             if ver.get("extra"):
                 c.drawCentredString(W / 2, yb + 20, ver["extra"])
 
     rod = d["rodape"]
-    tr = f"Informações apuradas em {rod.get('data_apuracao', d['data'])}, às {rod.get('hora','')} (Brasília), antes do início."
+    tr = rod.get("texto") or f"Informações apuradas em {rod.get('data_apuracao', d['data'])}, às {rod.get('hora','')} (Brasília), antes do início."
     if rod.get("fontes"):
         tr += " Fontes: " + "; ".join(rod["fontes"]) + "."
     escreve(c, M, 56, tr, s=7, cor=CINZA_TEXTO, lim=12, ent=9.5)

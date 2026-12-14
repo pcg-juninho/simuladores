@@ -1,0 +1,222 @@
+{
+  "tipo": "ucl",
+  "competicao": "UEFA Champions League",
+  "subtitulo": "Fase de liga • Rodada 7 • Resumão • Exemplo de layout",
+  "titulo": "RESUMÃO DA RODADA 7",
+  "local": "Rodada de 20 a 21/01/2027",
+  "canais": "no Brasil, exemplo",
+  "horario_brt": "22h",
+  "data": "20/01/2027",
+  "cor": "#0A1A4A",
+  "cor_destaque": "#3FA9F5",
+  "logo_competicao": "logos/champions.png",
+  "panorama": {
+    "situacao": "Texto curto de exemplo sobre o que mudou na tabela."
+  },
+  "conteudo": {
+    "titulo": "RESULTADOS",
+    "texto": "Tabela compacta de exemplo: 1º Time A 18 pts, 2º Time B 16 pts, 3º Time C 15 pts... Zona de oitavas: 1º a 8º; playoff: 9º a 24º."
+  },
+  "jogos": [
+    {
+      "a": {
+        "sigla": "RMA",
+        "nome": "Real Madrid",
+        "cor": "#00529F",
+        "cor2": "#FEBE10",
+        "logo": "champions/escudos/real-madrid.png"
+      },
+      "b": {
+        "sigla": "BAR",
+        "nome": "Barcelona",
+        "cor": "#A50044",
+        "cor2": "#004D98",
+        "logo": "champions/escudos/barcelona.png"
+      },
+      "info": "17h • Estádio de exemplo",
+      "nota": "Gols de exemplo: Autor 12', Autor 67'",
+      "placar": "2 x 1"
+    },
+    {
+      "a": {
+        "sigla": "ARS",
+        "nome": "Arsenal",
+        "cor": "#EF0107",
+        "cor2": "#063672",
+        "logo": "champions/escudos/arsenal.png"
+      },
+      "b": {
+        "sigla": "BAY",
+        "nome": "Bayern",
+        "cor": "#DC052D",
+        "cor2": "#0066B2",
+        "logo": "champions/escudos/bayern-munich.png"
+      },
+      "info": "17h • Estádio de exemplo",
+      "placar": "2 x 1",
+      "nota": "Gols de exemplo: Autor 12', Autor 67'"
+    },
+    {
+      "a": {
+        "sigla": "LIV",
+        "nome": "Liverpool",
+        "cor": "#C8102E",
+        "cor2": "#00B2A9",
+        "logo": "champions/escudos/liverpool.png"
+      },
+      "b": {
+        "sigla": "PSG",
+        "nome": "PSG",
+        "cor": "#004170",
+        "cor2": "#DA291C",
+        "logo": "champions/escudos/paris-saint-germain.png"
+      },
+      "info": "17h • Estádio de exemplo",
+      "placar": "2 x 1",
+      "nota": "Gols de exemplo: Autor 12', Autor 67'"
+    },
+    {
+      "a": {
+        "sigla": "INT",
+        "nome": "Inter",
+        "cor": "#0068A8",
+        "cor2": "#000000",
+        "logo": "champions/escudos/inter-milan.png"
+      },
+      "b": {
+        "sigla": "MCI",
+        "nome": "Man City",
+        "cor": "#6CABDD",
+        "cor2": "#1C2C5B",
+        "logo": "champions/escudos/manchester-city.png"
+      },
+      "info": "17h • Estádio de exemplo",
+      "placar": "2 x 1",
+      "nota": "Gols de exemplo: Autor 12', Autor 67'"
+    },
+    {
+      "a": {
+        "sigla": "BVB",
+        "nome": "Dortmund",
+        "cor": "#FDE100",
+        "cor2": "#000000",
+        "logo": "champions/escudos/borussia-dortmund.png"
+      },
+      "b": {
+        "sigla": "NAP",
+        "nome": "Napoli",
+        "cor": "#12A0D7",
+        "cor2": "#003C82",
+        "logo": "champions/escudos/napoli.png"
+      },
+      "info": "17h • Estádio de exemplo",
+      "placar": "2 x 1",
+      "nota": "Gols de exemplo: Autor 12', Autor 67'"
+    },
+    {
+      "a": {
+        "sigla": "ATM",
+        "nome": "Atlético",
+        "cor": "#CB3524",
+        "cor2": "#272E61",
+        "logo": "champions/escudos/atletico-madrid.png"
+      },
+      "b": {
+        "sigla": "POR",
+        "nome": "Porto",
+        "cor": "#00428C",
+        "cor2": "#FFFFFF",
+        "logo": "champions/escudos/porto.png"
+      },
+      "info": "17h • Estádio de exemplo",
+      "placar": "2 x 1",
+      "nota": "Gols de exemplo: Autor 12', Autor 67'"
+    },
+    {
+      "a": {
+        "sigla": "SCP",
+        "nome": "Sporting",
+        "cor": "#008057",
+        "cor2": "#FFFFFF",
+        "logo": "champions/escudos/sporting-cp.png"
+      },
+      "b": {
+        "sigla": "PSV",
+        "nome": "PSV",
+        "cor": "#ED1C24",
+        "cor2": "#FFFFFF",
+        "logo": "champions/escudos/psv-eindhoven.png"
+      },
+      "info": "17h • Estádio de exemplo",
+      "placar": "2 x 1",
+      "nota": "Gols de exemplo: Autor 12', Autor 67'"
+    },
+    {
+      "a": {
+        "sigla": "GAL",
+        "nome": "Galatasaray",
+        "cor": "#A90432",
+        "cor2": "#FDB912",
+        "logo": "champions/escudos/galatasaray.png"
+      },
+      "b": {
+        "sigla": "ROM",
+        "nome": "Roma",
+        "cor": "#8E1F2F",
+        "cor2": "#F0BC42",
+        "logo": "champions/escudos/roma.png"
+      },
+      "info": "17h • Estádio de exemplo",
+      "placar": "2 x 1",
+      "nota": "Gols de exemplo: Autor 12', Autor 67'"
+    },
+    {
+      "a": {
+        "sigla": "AVL",
+        "nome": "Aston Villa",
+        "cor": "#670E36",
+        "cor2": "#95BFE5",
+        "logo": "champions/escudos/aston-villa.png"
+      },
+      "b": {
+        "sigla": "CLB",
+        "nome": "Brugge",
+        "cor": "#0057A6",
+        "cor2": "#000000",
+        "logo": "champions/escudos/club-brugge.png"
+      },
+      "info": "17h • Estádio de exemplo",
+      "placar": "2 x 1",
+      "nota": "Gols de exemplo: Autor 12', Autor 67'"
+    }
+  ],
+  "de_olho": [
+    {
+      "nome": "Craque exemplo",
+      "time": "RMA • craque da rodada",
+      "texto": "Destaque de exemplo."
+    },
+    {
+      "nome": "Zebra exemplo",
+      "time": "CLB • zebra",
+      "texto": "Destaque de exemplo."
+    },
+    {
+      "nome": "Decepção exemplo",
+      "time": "MCI • decepção",
+      "texto": "Destaque de exemplo."
+    }
+  ],
+  "veredito": {
+    "titulo": "Análise do comentarista",
+    "texto": "Frase de exemplo um. Frase de exemplo dois. Frase de exemplo três."
+  },
+  "rodape": {
+    "texto": "Rodada de 20 a 21/01/2027 • Informações apuradas em 21/01/2027, às 22h (Brasília).",
+    "fontes": [
+      "exemplo"
+    ]
+  },
+  "legenda": "Champions • Resumão da rodada 7 • Destaque: exemplo",
+  "departamento_medico": []
+}

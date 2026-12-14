@@ -64,7 +64,21 @@ Se o JSON tiver `times`, o script usa o layout de jogo: logos no cabeçalho, bar
 - `comparacao`: lista com `rotulo`, `a`, `b` (números), `fmt` (ex.: "{:.1f}") e `maior_melhor` (false quando menor é melhor, como pontos sofridos).
 - `linhas`: até quatro caixas com `rotulo` e `valor` (ex.: spread, over/under, moneyline, clima).
 - `veredito.extra`: linha curta embaixo de "PALPITE" (ex.: "Under 37,5").
-Textos curtos: se o script disser que algo não cabe, encurte os textos (veredito em uma linha, médico em duas linhas por time).
+- `panorama.prob` aceita dois valores (vitória A, vitória B) ou três (vitória A, empate, vitória B, no futebol).
+- `duelo`: igual a `qbs`, para outros esportes (ex.: duelo de estrelas na NBA).
+- `serie`: placar de série em bolinhas, com `titulo`, `a`, `b` e `para_vencer` (ex.: 4 na melhor de 7).
+- `titulares`: `titulo`, `a` e `b` (listas de até cinco nomes, ex.: "Jalen Brunson (PG)").
+- `comparacao_titulo`: título das barras (padrão "TEMPORADA LADO A LADO").
+- `separador`: o que vai entre os nomes no cabeçalho ("@" por padrão).
+Textos curtos: se o script disser que algo não cabe, encurte os textos (veredito em uma linha, médico em duas linhas por time) ou tire o bloco menos importante.
+
+### Layout de grade (vários jogos, com escudos)
+Se o JSON tiver `jogos`, o script desenha uma grade de cartões, um por jogo, com escudos, siglas, placar ou palpite, linha de informação, barra de probabilidade e nota. O jogo com `destaque: true` sai em cartão largo com o selo "JOGO DO DIA", e o veredito usa os escudos dele.
+- `jogos`: lista com `a` e `b` (mandante primeiro, no futebol; cada um com `sigla`, `nome`, `cor`, `cor2` e `logo`), `info` (ex.: "17h • Emirates"), `prob` (2 ou 3 valores), `palpite` ou `placar` (ex.: "2 x 1"), `nota` (uma linha curta, ex.: autores dos gols) e `destaque`.
+- `veredito.titulo` troca o título da caixa escura (ex.: "Análise do comentarista"); sem `placar`, a caixa traz só o texto. `veredito.rotulo_placar` troca a palavra "PALPITE".
+- `rodape.texto` substitui a frase padrão do rodapé (ex.: no resumão da rodada).
+- Sem `departamento_medico`, "A chave" ocupa a largura toda (e vice-versa).
+Cabem até nove jogos (um destaque e oito na grade) com os outros blocos curtos.
 
 Use somente texto. Se um dado não foi confirmado, não o invente e não o publique: escreva o valor entre colchetes, como "[dado a confirmar]". O script recusa o JSON enquanto houver colchetes, então o estudo não sai até o dado ser confirmado.
 

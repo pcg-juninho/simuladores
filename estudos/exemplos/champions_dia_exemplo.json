@@ -1,0 +1,263 @@
+{
+  "tipo": "ucl",
+  "competicao": "UEFA Champions League",
+  "subtitulo": "Fase de liga • Rodada 7 • Exemplo de layout",
+  "titulo": "ESTUDO DO DIA • 9 JOGOS",
+  "local": "Terça-feira • horários de Brasília em cada jogo",
+  "canais": "no Brasil, exemplo",
+  "horario_brt": "14h45",
+  "data": "20/01/2027",
+  "cor": "#0A1A4A",
+  "cor_destaque": "#3FA9F5",
+  "logo_competicao": "logos/champions.png",
+  "panorama": {
+    "situacao": "Texto curto de exemplo sobre a situação da tabela antes da rodada."
+  },
+  "conteudo": {
+    "titulo": "JOGOS DO DIA"
+  },
+  "jogos": [
+    {
+      "a": {
+        "sigla": "RMA",
+        "nome": "Real Madrid",
+        "cor": "#00529F",
+        "cor2": "#FEBE10",
+        "logo": "champions/escudos/real-madrid.png"
+      },
+      "b": {
+        "sigla": "BAR",
+        "nome": "Barcelona",
+        "cor": "#A50044",
+        "cor2": "#004D98",
+        "logo": "champions/escudos/barcelona.png"
+      },
+      "info": "17h • Estádio de exemplo",
+      "prob": [
+        40,
+        25,
+        35
+      ],
+      "palpite": "1 x 1",
+      "destaque": true,
+      "nota": "Linha curta de exemplo sobre o jogo do dia."
+    },
+    {
+      "a": {
+        "sigla": "ARS",
+        "nome": "Arsenal",
+        "cor": "#EF0107",
+        "cor2": "#063672",
+        "logo": "champions/escudos/arsenal.png"
+      },
+      "b": {
+        "sigla": "BAY",
+        "nome": "Bayern",
+        "cor": "#DC052D",
+        "cor2": "#0066B2",
+        "logo": "champions/escudos/bayern-munich.png"
+      },
+      "info": "17h • Estádio de exemplo",
+      "prob": [
+        40,
+        25,
+        35
+      ],
+      "palpite": "1 x 1"
+    },
+    {
+      "a": {
+        "sigla": "LIV",
+        "nome": "Liverpool",
+        "cor": "#C8102E",
+        "cor2": "#00B2A9",
+        "logo": "champions/escudos/liverpool.png"
+      },
+      "b": {
+        "sigla": "PSG",
+        "nome": "PSG",
+        "cor": "#004170",
+        "cor2": "#DA291C",
+        "logo": "champions/escudos/paris-saint-germain.png"
+      },
+      "info": "17h • Estádio de exemplo",
+      "prob": [
+        40,
+        25,
+        35
+      ],
+      "palpite": "1 x 1"
+    },
+    {
+      "a": {
+        "sigla": "INT",
+        "nome": "Inter",
+        "cor": "#0068A8",
+        "cor2": "#000000",
+        "logo": "champions/escudos/inter-milan.png"
+      },
+      "b": {
+        "sigla": "MCI",
+        "nome": "Man City",
+        "cor": "#6CABDD",
+        "cor2": "#1C2C5B",
+        "logo": "champions/escudos/manchester-city.png"
+      },
+      "info": "17h • Estádio de exemplo",
+      "prob": [
+        40,
+        25,
+        35
+      ],
+      "palpite": "1 x 1"
+    },
+    {
+      "a": {
+        "sigla": "BVB",
+        "nome": "Dortmund",
+        "cor": "#FDE100",
+        "cor2": "#000000",
+        "logo": "champions/escudos/borussia-dortmund.png"
+      },
+      "b": {
+        "sigla": "NAP",
+        "nome": "Napoli",
+        "cor": "#12A0D7",
+        "cor2": "#003C82",
+        "logo": "champions/escudos/napoli.png"
+      },
+      "info": "17h • Estádio de exemplo",
+      "prob": [
+        40,
+        25,
+        35
+      ],
+      "palpite": "1 x 1"
+    },
+    {
+      "a": {
+        "sigla": "ATM",
+        "nome": "Atlético",
+        "cor": "#CB3524",
+        "cor2": "#272E61",
+        "logo": "champions/escudos/atletico-madrid.png"
+      },
+      "b": {
+        "sigla": "POR",
+        "nome": "Porto",
+        "cor": "#00428C",
+        "cor2": "#FFFFFF",
+        "logo": "champions/escudos/porto.png"
+      },
+      "info": "17h • Estádio de exemplo",
+      "prob": [
+        40,
+        25,
+        35
+      ],
+      "palpite": "1 x 1"
+    },
+    {
+      "a": {
+        "sigla": "SCP",
+        "nome": "Sporting",
+        "cor": "#008057",
+        "cor2": "#FFFFFF",
+        "logo": "champions/escudos/sporting-cp.png"
+      },
+      "b": {
+        "sigla": "PSV",
+        "nome": "PSV",
+        "cor": "#ED1C24",
+        "cor2": "#FFFFFF",
+        "logo": "champions/escudos/psv-eindhoven.png"
+      },
+      "info": "17h • Estádio de exemplo",
+      "prob": [
+        40,
+        25,
+        35
+      ],
+      "palpite": "1 x 1"
+    },
+    {
+      "a": {
+        "sigla": "GAL",
+        "nome": "Galatasaray",
+        "cor": "#A90432",
+        "cor2": "#FDB912",
+        "logo": "champions/escudos/galatasaray.png"
+      },
+      "b": {
+        "sigla": "ROM",
+        "nome": "Roma",
+        "cor": "#8E1F2F",
+        "cor2": "#F0BC42",
+        "logo": "champions/escudos/roma.png"
+      },
+      "info": "17h • Estádio de exemplo",
+      "prob": [
+        40,
+        25,
+        35
+      ],
+      "palpite": "1 x 1"
+    },
+    {
+      "a": {
+        "sigla": "AVL",
+        "nome": "Aston Villa",
+        "cor": "#670E36",
+        "cor2": "#95BFE5",
+        "logo": "champions/escudos/aston-villa.png"
+      },
+      "b": {
+        "sigla": "CLB",
+        "nome": "Brugge",
+        "cor": "#0057A6",
+        "cor2": "#000000",
+        "logo": "champions/escudos/club-brugge.png"
+      },
+      "info": "17h • Estádio de exemplo",
+      "prob": [
+        40,
+        25,
+        35
+      ],
+      "palpite": "1 x 1"
+    }
+  ],
+  "chave": "Parágrafo curto de exemplo.",
+  "de_olho": [
+    {
+      "nome": "Jogador exemplo 1",
+      "time": "RMA • posição",
+      "texto": "Destaque de exemplo."
+    },
+    {
+      "nome": "Jogador exemplo 2",
+      "time": "BAR • posição",
+      "texto": "Destaque de exemplo."
+    },
+    {
+      "nome": "Jogador exemplo 3",
+      "time": "ARS • posição",
+      "texto": "Destaque de exemplo."
+    }
+  ],
+  "veredito": {
+    "texto": "Análise de exemplo do jogo do dia em uma linha.",
+    "placar": {
+      "A": "2",
+      "B": "1"
+    }
+  },
+  "rodape": {
+    "data_apuracao": "14/12/2026",
+    "hora": "14h",
+    "fontes": [
+      "exemplo"
+    ]
+  },
+  "legenda": "Champions • Estudo do dia • 14h45 (Brasília) • Jogo do dia: exemplo"
+}
