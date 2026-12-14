@@ -11854,13 +11854,13 @@
   }
  ],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 14/12/2026 16:20 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 14/12/2026 16:26 (Brasília)",
   "jogos": [
    {
     "mandante": "Charlotte Hornets",
     "visitante": "Toronto Raptors",
     "inicio": "2026-12-14T21:00",
-    "spread_mandante": -1.5,
+    "spread_mandante": 1.5,
     "fonte": "DraftKings via ESPN, 14/12"
    },
    {
@@ -11902,7 +11902,7 @@
     "mandante": "Memphis Grizzlies",
     "visitante": "Golden State Warriors",
     "inicio": "2026-12-14T22:00",
-    "spread_mandante": 1.5,
+    "spread_mandante": -1.5,
     "fonte": "DraftKings via ESPN, 14/12"
    },
    {
