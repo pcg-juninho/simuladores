@@ -1,0 +1,199 @@
+#!/usr/bin/env python3
+"""Gera agenda/agenda.json: os eventos dos próximos DIAS dias que pedem estudo em PNG.
+
+Roda no GitHub Actions (duas vezes por dia). Cada evento já sai com o horário de
+Brasília e com o horário em que o estudo deve ser enviado (início menos 2h, ou o
+horário próprio dos resumões). O planejador diário lê esse arquivo e cria as tarefas
+de envio único; nenhuma tarefa fica rodando de hora em hora.
+
+    python3 scripts/gera_agenda.py [dias]
+
+Fontes: placares públicos da ESPN (NFL, NBA, Champions, Brasileirão, Libertadores,
+Copa do Brasil, LaLiga, seleções) e a grade oficial de sessões da F1 (OpenF1).
+Quando uma fonte não responde, o script registra o aviso e segue com as outras.
+"""
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.request
+from datetime import datetime, timedelta, timezone
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SAIDA = os.path.join(RAIZ, "agenda", "agenda.json")
+BRT = timezone(timedelta(hours=-3))
+ET = timezone(timedelta(hours=-5))  # ET no inverno; a diferença de 1h só afeta a faixa de domingo
+ESPN = "https://site.api.espn.com/apis/site/v2/sports/{esporte}/{liga}/scoreboard?dates={ini}-{fim}"
+OPENF1 = "https://api.openf1.org/v1/sessions?year={ano}"
+
+# Ligas da ESPN e o tipo de estudo que cada uma gera.
+LIGAS_FUTEBOL = [
+    "bra.1", "conmebol.libertadores", "bra.copa_do_brazil", "conmebol.sudamericana",
+    "esp.1", "esp.copa_del_rey", "uefa.champions",
+    "fifa.friendly", "conmebol.worldq", "fifa.world", "conmebol.america",
+]
+TIMES = {"Corinthians": "corinthians", "Barcelona": "barcelona", "Brazil": "selecao"}
+
+ALERTAS = []
+
+
+def baixa(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "simuladores-agenda/1.0"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+
+def parse_iso(texto):
+    return datetime.fromisoformat(texto.replace("Z", "+00:00"))
+
+
+def slug(texto):
+    s = re.sub(r"[^a-z0-9]+", "-", texto.lower()).strip("-")
+    return s
+
+
+def eventos_espn(esporte, liga, ini, fim):
+    try:
+        dados = baixa(ESPN.format(esporte=esporte, liga=liga, ini=ini, fim=fim))
+    except (urllib.error.URLError, ValueError) as erro:
+        ALERTAS.append(f"ESPN {liga}: {erro}")
+        return []
+    saida = []
+    for ev in dados.get("events", []):
+        comp = (ev.get("competitions") or [{}])[0]
+        times = {c.get("homeAway"): c.get("team", {}).get("displayName", "") for c in comp.get("competitors", [])}
+        saida.append({
+            "liga": liga,
+            "nome": ev.get("name", ""),
+            "inicio": parse_iso(ev["date"]),
+            "mandante": times.get("home", ""),
+            "visitante": times.get("away", ""),
+            "temporada_tipo": (ev.get("season") or {}).get("type"),
+            "semana": (ev.get("week") or {}).get("number"),
+            "pais": ((comp.get("venue") or {}).get("address") or {}).get("country", ""),
+        })
+    return saida
+
+
+def eventos_f1(ano):
+    try:
+        sessoes = baixa(OPENF1.format(ano=ano))
+    except (urllib.error.URLError, ValueError) as erro:
+        ALERTAS.append(f"OpenF1: {erro}")
+        return []
+    mapa = {"Practice 1": "f1_tl1", "Sprint": "f1_sprint", "Race": "f1_corrida"}
+    saida = []
+    for s in sessoes:
+        tipo = mapa.get(s.get("session_name"))
+        if not tipo:
+            continue
+        saida.append({
+            "tipo": tipo,
+            "inicio": parse_iso(s["date_start"]),
+            "gp": s.get("meeting_name", ""),
+        })
+    return saida
+
+
+def evento(tipo, competicao, inicio, titulo, estudo=None):
+    inicio_brt = inicio.astimezone(BRT)
+    estudo_brt = estudo.astimezone(BRT) if estudo else inicio_brt - timedelta(hours=2)
+    return {
+        "id": f"{tipo}-{inicio_brt.strftime('%Y%m%d%H%M')}-{slug(titulo)[:40]}",
+        "tipo": tipo,
+        "competicao": competicao,
+        "titulo": titulo,
+        "inicio_brt": inicio_brt.isoformat(timespec="minutes"),
+        "estudo_brt": estudo_brt.isoformat(timespec="minutes"),
+    }
+
+
+def monta(dias):
+    agora = datetime.now(BRT)
+    limite = agora + timedelta(days=dias)
+    ini = agora.strftime("%Y%m%d")
+    fim = limite.strftime("%Y%m%d")
+    eventos = []
+
+    # NFL: prime time, internacionais e playoffs geram estudo; os demais de domingo à tarde
+    # viram um resumão por faixa (13h ET e 16h ET).
+    faixas = {}
+    for j in eventos_espn("football", "nfl", ini, fim):
+        dia_et = j["inicio"].astimezone(ET)
+        prime = dia_et.weekday() in (1, 2, 3, 4, 5) or (dia_et.weekday() in (0, 6) and dia_et.hour >= 19)
+        internacional = bool(j["pais"]) and j["pais"] not in ("USA", "United States")
+        mata_mata = j["temporada_tipo"] == 3
+        titulo = f"{j['visitante']} @ {j['mandante']}"
+        if prime or internacional or mata_mata:
+            rotulo = "playoffs" if mata_mata else "internacional" if internacional else "prime"
+            eventos.append(evento("nfl", "NFL", j["inicio"], f"{titulo} ({rotulo})"))
+        elif j["temporada_tipo"] == 2:
+            faixa = "13h" if dia_et.hour < 15 else "16h"
+            chave = (dia_et.date().isoformat(), faixa)
+            faixas.setdefault(chave, []).append(j["inicio"])
+    for (dia, faixa), inicios in faixas.items():
+        primeiro = min(inicios)
+        eventos.append(evento("nfl_faixa", "NFL", primeiro, f"Faixa de domingo {faixa} ET ({dia})"))
+
+    # NBA: tudo que não é temporada regular (All-Star, play-in, playoffs e finais).
+    for j in eventos_espn("basketball", "nba", ini, fim):
+        if j["temporada_tipo"] != 2:
+            eventos.append(evento("nba", "NBA", j["inicio"], f"{j['visitante']} @ {j['mandante']}"))
+
+    # Futebol: Champions (estudo do dia e resumão), e jogos de Corinthians, Barcelona e Brasil.
+    dias_champions = {}
+    semanas_champions = {}
+    for liga in LIGAS_FUTEBOL:
+        for j in eventos_espn("soccer", liga, ini, fim):
+            titulo = f"{j['mandante']} x {j['visitante']}"
+            if liga == "uefa.champions":
+                dia = j["inicio"].astimezone(BRT).date()
+                dias_champions.setdefault(dia, []).append(j["inicio"])
+                if j["semana"] is not None:
+                    semanas_champions.setdefault(j["semana"], []).append(j["inicio"])
+            for nome, tipo in TIMES.items():
+                if nome in (j["mandante"], j["visitante"]):
+                    comp = "Seleção" if tipo == "selecao" else liga
+                    eventos.append(evento(tipo, comp, j["inicio"], titulo))
+                    break
+
+    for dia, inicios in dias_champions.items():
+        eventos.append(evento("champions_dia", "UEFA Champions League", min(inicios), f"Jogos de {dia.isoformat()}"))
+    for semana, inicios in semanas_champions.items():
+        ultimo = max(inicios).astimezone(BRT).date()
+        resumo_em = datetime(ultimo.year, ultimo.month, ultimo.day, 8, 0, tzinfo=BRT) + timedelta(days=1)
+        eventos.append(evento("champions_resumao", "UEFA Champions League", resumo_em,
+                              f"Resumão da rodada {semana}", estudo=resumo_em))
+
+    # F1: TL1, largada da Sprint e largada da corrida (todos com estudo 2h antes).
+    for s in eventos_f1(agora.year):
+        if s["inicio"] >= agora - timedelta(hours=1) and s["inicio"] <= limite:
+            nomes = {"f1_tl1": "TL1", "f1_sprint": "Sprint", "f1_corrida": "Corrida"}
+            eventos.append(evento(s["tipo"], "Fórmula 1", s["inicio"], f"{s['gp']} — {nomes[s['tipo']]}"))
+
+    # Só o que ainda não passou e cujo estudo cai na janela.
+    eventos = [e for e in eventos if datetime.fromisoformat(e["inicio_brt"]) > agora]
+    eventos.sort(key=lambda e: e["estudo_brt"])
+    return {
+        "gerado_em": agora.isoformat(timespec="minutes"),
+        "janela_ate": limite.isoformat(timespec="minutes"),
+        "avisos": ALERTAS,
+        "eventos": eventos,
+    }
+
+
+def main():
+    dias = int(sys.argv[1]) if len(sys.argv) > 1 else 10
+    agenda = monta(dias)
+    os.makedirs(os.path.dirname(SAIDA), exist_ok=True)
+    with open(SAIDA, "w", encoding="utf-8") as f:
+        json.dump(agenda, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    print(f"{len(agenda['eventos'])} eventos; avisos: {len(ALERTAS)}")
+    for a in ALERTAS:
+        print("AVISO:", a)
+
+
+if __name__ == "__main__":
+    main()
