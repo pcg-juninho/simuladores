@@ -36,7 +36,7 @@ Quando o time tiver cor própria no jogo, use as cores reais do clube ou da sele
 
 ## Nome do arquivo e legenda (padrão)
 - Arquivo: `<COMPETICAO>_<AAAA-MM-DD>_<HHhMM>_<titulo-resumido>.png`, em que COMPETICAO é uma sigla: `COR`, `BAR`, `SEL`, `UCL`, `NFL`, `NBA`, `F1` ou `RESUMAO`. Use sem acentos e sem espaços.
-- Legenda: `<Competição> • <Partida> • <HHhMM> (Brasília) • Palpite: <X a Y>` (nos resumões, troque o palpite pelo destaque).
+- Legenda: `<Competição> • <Partida> • <HHhMM> (Brasília) • Palpite: <X a Y>` (nos resumões, troque o palpite pelo destaque), seguida de três hashtags da competição (ex.: #NFL #Steelers #Jaguars). Inclua também, no campo `legenda` do JSON, um texto alternativo curto da imagem (uma frase com o título e o palpite).
 
 ## Como gerar o PNG (padrão atual)
 1. Monte um JSON com os campos do estudo (modelo em `estudos/exemplos/nfl_exemplo.json`). Textos curtos, sem código de desenho.
@@ -52,7 +52,7 @@ Quando o time tiver cor própria no jogo, use as cores reais do clube ou da sele
 - `departamento_medico`: lista de linhas. `chave`: parágrafo curto.
 - `de_olho`: lista de até três itens com `nome`, `time` e `texto`.
 - `veredito`: `texto`, `placar` (`A` e `B`) e `rotulos` (ex.: ["PIT", "JAX"]).
-- `rodape`*: `data_apuracao`, `hora` e `fontes` (lista).
+- `rodape`*: `data_apuracao`, `hora` e `fontes` (lista). Cada fonte deve trazer o nome do site e o endereço, por exemplo "ESPN (espn.com/nfl/...)".
 - `legenda`*: a legenda padrão, em uma linha.
 
 Use somente texto. Se um dado não foi confirmado, não o invente e não o publique: escreva o valor entre colchetes, como "[dado a confirmar]". O script recusa o JSON enquanto houver colchetes, então o estudo não sai até o dado ser confirmado.
@@ -62,4 +62,4 @@ Use somente texto. Se um dado não foi confirmado, não o invente e não o publi
 2. Envie SOMENTE o PNG com `SendUserFile` (status "proactive"), com a legenda padrão. Nunca envie o PDF.
 3. Logo depois, envie um aviso com `PushNotification` (status "proactive"), em português, com menos de 200 caracteres. Esse é o único canal de notificação. Não use Telegram, e-mail nem mensagem a terceiros.
 4. A resposta final é uma linha curta em português, seguida de `<routine_summary>...</routine_summary>` com o resumo (menos de 200 caracteres).
-5. Se o PNG não puder ser gerado, envie só um `SendUserMessage` curto explicando o erro.
+5. Se o PNG não puder ser gerado (o script recusou o JSON ou faltou algum dado), envie um `PushNotification` (status "proactive") no formato "Estudo NÃO gerado: <evento>. Motivo: <motivo curto>." e não envie nada mais.

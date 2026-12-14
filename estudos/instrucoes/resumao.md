@@ -17,3 +17,4 @@ Leia também `comum.md` e `logos.md`. Resumo de resultados do último fim de sem
 - Rodapé: "Resultados do fim de semana de DD a DD/MM/AAAA • Informações apuradas em DD/MM/AAAA, às HHh (Brasília)" + fontes.
 - Nome: `RESUMAO_<AAAA-MM-DD>_<HHhMM>_fim-de-semana.png`.
 - Se não houve nada no período, encerre sem enviar nada.
+- Destaque da semana por critério fixo: o resultado com a maior zebra, isto é, a maior diferença entre a probabilidade pré-jogo do vencedor e o resultado previsto. Se não houver probabilidade pré-jogo confirmada, use o jogo mais decidido em cima da hora e diga o critério no rodapé.

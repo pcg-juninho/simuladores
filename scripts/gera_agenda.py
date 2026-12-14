@@ -31,7 +31,7 @@ OPENF1 = "https://api.openf1.org/v1/sessions?year={ano}"
 LIGAS_FUTEBOL = [
     "bra.1", "conmebol.libertadores", "bra.copa_do_brazil", "conmebol.sudamericana",
     "esp.1", "esp.copa_del_rey", "uefa.champions",
-    "fifa.friendly", "conmebol.worldq", "fifa.world", "conmebol.america",
+    "fifa.friendly", "fifa.worldq.conmebol", "conmebol.worldq", "fifa.world", "conmebol.america",
 ]
 TIMES = {"Corinthians": "corinthians", "Barcelona": "barcelona", "Brazil": "selecao"}
 
@@ -62,6 +62,13 @@ def eventos_espn(esporte, liga, ini, fim):
         inicio += timedelta(days=1)
         try:
             dados = baixa(ESPN.format(esporte=esporte, liga=liga, dia=dia))
+        except urllib.error.HTTPError as erro:
+            if erro.code == 400:
+                # slug desconhecido na ESPN: registra uma vez e não repete a consulta nos outros dias
+                ALERTAS.append(f"ESPN {liga}: campeonato não encontrado (400); ajustar o nome em LIGAS_FUTEBOL")
+                break
+            ALERTAS.append(f"ESPN {liga} {dia}: HTTP {erro.code}")
+            continue
         except (urllib.error.URLError, ValueError) as erro:
             ALERTAS.append(f"ESPN {liga} {dia}: {erro}")
             continue
