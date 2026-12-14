@@ -1,22 +1,46 @@
 # Regras comuns a todos os estudos
 
-Usuário: Juninho, fala português. Todos os estudos são imagens PNG para postar.
+Usuário: Juninho, fala português. Todos os estudos são imagens PNG para postar. Este arquivo define o padrão visual e de entrega; os arquivos de cada tipo definem só o conteúdo.
 
 ## Pesquisa e horários
 - Faça as buscas necessárias sobre o evento (escalações, desfalques, forma, tabela, árbitro, estádio, onde assistir no Brasil, palpites da imprensa).
 - Todo horário vai para Brasília (UTC-3). Agregadores às vezes mostram UTC ou CET: converta. Só aceite um horário quando duas fontes confiáveis o confirmarem, ou quando a fonte for oficial. Se houver remarcação, vale o horário novo.
 - Probabilidades: use um modelo publicado ou odds convertidas em probabilidades implícitas, com a fonte indicada. Se não houver nada, rotule "Estimativa do comentarista".
 
-## Olhar e conteúdo
-- Olhar de renomado comentarista. Imagem para postar: informação precisa, visual limpo, sem letra miúda. Nenhum texto menor que 7 pt; se não couber, corte detalhes secundários.
-- Só fontes Helvetica embutidas, sem caracteres sobrescritos Unicode.
-- Logos e escudos seguem o arquivo `logos.md`. Nunca baixe logos de outros sites nem desenhe imitação de escudo.
-- Uma página A4, sem sobreposição, sem texto vazando e sem grande espaço vazio. Gere uma prévia com `pdftoppm`, confira lendo a imagem (inclusive os logos) e ajuste.
-- Rodapé obrigatório com o período de referência: "Informações apuradas em DD/MM/AAAA, às HHh (Brasília), antes do início" + lista de fontes.
+## Layout padrão (vale para todos os estudos)
+- Página A4 em retrato, uma página só, sem sobreposição e sem grande espaço vazio.
+- Fonte Helvetica embutida, sem caracteres sobrescritos Unicode. Títulos de 20 pt ou mais, texto de 9 a 10 pt. Nenhum texto menor que 7 pt.
+- Blocos sempre nesta ordem:
+  1. **Cabeçalho** em fundo #111827: linha 1 com a competição ou fase em dourado (#F2B705); linha 2 com o título grande (ex.: "MANDANTE x VISITANTE") e os escudos ou logos ao lado; linha 3 com local, data e a competição; selo à direita com o horário de Brasília e os canais.
+  2. **Faixa fina** com as cores da competição (tabela abaixo).
+  3. **Panorama**: barra de probabilidade e situação (tabela, ranking, campanha ou forma nos últimos cinco jogos, em bolinhas V/E/D).
+  4. **Conteúdo principal**: o que muda por tipo (campinho, grade de cartões, grade de resultados, barras, grid).
+  5. **Departamento médico** (desfalques e suspensões, quando houver) e **A chave** (parágrafo curto).
+  6. **De olho neles**: três cartões com jogadores-chave.
+  7. **Veredito do comentarista**: caixa escura com análise curta e o placar ou palpite em dois blocos coloridos.
+  8. **Rodapé obrigatório**: "Informações apuradas em DD/MM/AAAA, às HHh (Brasília), antes do início" + lista de fontes.
+
+## Cores por competição (faixa e destaques)
+| Competição | Cor principal | Cor de destaque |
+|---|---|---|
+| Corinthians | #000000 | #D9D9D9 |
+| Barcelona | #A50044 | #004D98 |
+| Seleção Brasileira | #009C3B | #FFDF00 |
+| UEFA Champions League | #0A1A4A | #3FA9F5 |
+| NFL | #0B1B3F | #D50A0A |
+| NBA | #0F172A | #C2410C |
+| Fórmula 1 | #15151E | #E10600 |
+| Resumão | #111827 | #16A34A |
+
+Quando o time tiver cor própria no jogo, use as cores reais do clube ou da seleção.
+
+## Nome do arquivo e legenda (padrão)
+- Arquivo: `<COMPETICAO>_<AAAA-MM-DD>_<HHhMM>_<titulo-resumido>.png`, em que COMPETICAO é uma sigla: `COR`, `BAR`, `SEL`, `UCL`, `NFL`, `NBA`, `F1` ou `RESUMAO`. Use sem acentos e sem espaços.
+- Legenda: `<Competição> • <Partida> • <HHhMM> (Brasília) • Palpite: <X a Y>` (nos resumões, troque o palpite pelo destaque).
 
 ## Entrega
 1. Converta em PNG de alta resolução: `pdftoppm -png -r 200 -singlefile`.
-2. Envie SOMENTE o PNG com `SendUserFile` (status "proactive"), com legenda curta. Nunca envie o PDF.
-3. Logo depois, envie um aviso com `PushNotification` (status "proactive"), em português, com menos de 200 caracteres. Esse é o único canal de notificação. Não use Telegram nem e-mail nem mensagem a terceiros.
+2. Envie SOMENTE o PNG com `SendUserFile` (status "proactive"), com a legenda padrão. Nunca envie o PDF.
+3. Logo depois, envie um aviso com `PushNotification` (status "proactive"), em português, com menos de 200 caracteres. Esse é o único canal de notificação. Não use Telegram, e-mail nem mensagem a terceiros.
 4. A resposta final é uma linha curta em português, seguida de `<routine_summary>...</routine_summary>` com o resumo (menos de 200 caracteres).
-5. Se o PNG não puder ser gerado, não envie nada além de um `SendUserMessage` curto explicando o erro.
+5. Se o PNG não puder ser gerado, envie só um `SendUserMessage` curto explicando o erro.

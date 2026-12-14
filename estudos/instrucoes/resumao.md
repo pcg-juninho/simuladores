@@ -10,10 +10,10 @@ Leia também `comum.md` e `logos.md`. Resumo de resultados do último fim de sem
 5. NBA: só se houve All-Star, play-in ou playoffs. Na temporada regular, não entra.
 6. Data FIFA (jogos oficiais de seleções na janela de quinta a domingo): bloco "Destaques das seleções", com o Brasil primeiro e depois as demais campeãs do mundo e resultados marcantes. Esse bloco substitui o futebol europeu e o brasileiro quando os clubes não jogaram. Se as ligas europeias estiverem paradas, deixe só uma faixa "Ligas europeias voltam DD/MM".
 
-## Página
-- Cabeçalho escuro (#111827) com detalhe verde (#16A34A): "RESUMÃO DO FIM DE SEMANA • DD a DD/MM/AAAA" e selo "Destaque da semana".
-- Blocos por categoria com faixa de título colorida: NFL (azul #013369), F1 (vermelho #E10600), Brasil (verde #16A34A), Seleções (âmbar #B45309), Europa (roxo #4C1D95), NBA (laranja #C2410C).
-- "Análise do comentarista": caixa escura com três frases (melhor do fim de semana, decepção, o que vem pela frente).
-- Rodapé obrigatório: "Resultados do fim de semana de DD a DD/MM/AAAA • Informações apuradas em DD/MM/AAAA, às HHh (Brasília)" + fontes.
-- Nome: `Resumao_Esportivo_AAAA-MM-DD.png`.
+## Página (layout padrão de comum.md)
+- Título "RESUMÃO DO FIM DE SEMANA • DD a DD/MM/AAAA" e selo "Destaque da semana" no cabeçalho, com a cor de RESUMAO.
+- Blocos por categoria, cada um com faixa de título na cor da liga: NFL (#0B1B3F), F1 (#E10600), Brasil (#16A34A), Seleções (#B45309), Europa (#4C1D95), NBA (#C2410C).
+- "Análise do comentarista" no lugar do veredito: três frases (melhor do fim de semana, decepção, o que vem pela frente).
+- Rodapé: "Resultados do fim de semana de DD a DD/MM/AAAA • Informações apuradas em DD/MM/AAAA, às HHh (Brasília)" + fontes.
+- Nome: `RESUMAO_<AAAA-MM-DD>_<HHhMM>_fim-de-semana.png`.
 - Se não houve nada no período, encerre sem enviar nada.
