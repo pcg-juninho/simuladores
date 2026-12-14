@@ -73,3 +73,5 @@ Palpites com login (14/12/2026, `comum/palpites.js`): no lugar do "Copiar link d
 
 NBA, modo playoffs (14/12/2026): a partir de 12/04/2027 o `scripts/atualiza_nba.py` também lê na ESPN os jogos do play-in (13 a 16/04/2027) e dos playoffs (desde 17/04/2027), com a mesma conferência de placar, e grava em `playoffs` no `dados.json`. Com a temporada regular encerrada, o `nba/simula.py` fixa os seeds reais, usa o vencedor real de cada jogo de play-in e simula cada série a partir do placar real (ex.: 2 a 1). A página abre na aba Playoffs com a chave real: placar de cada série, chance de cada time seguir e escolha de quem avança nos confrontos ainda abertos (salva no @ com PIN). O simulador de jogos da temporada regular sai de cena.
 
+
+Gerenciar @ (14/12/2026): página `admin/` (não linkada, noindex) protegida por senha de administrador guardada com bcrypt na tabela `admin_config` do Supabase (5 erros bloqueiam 30 min). Funções `admin_listar`, `admin_acao` (excluir, resetar_pin, desbloquear) e `admin_trocar_senha`. A senha nunca vai para o repositório.

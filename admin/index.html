@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gerenciar @ · Simuladores</title>
+<link rel="stylesheet" href="../comum/app.css?v=20261214b">
+<style>
+body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--app-bg,#f3f4f6); color:var(--app-fg,#111827) }
+.wrap { max-width:760px; margin:0 auto; padding:20px 14px 40px }
+h1 { font-size:1.6rem; margin:6px 0 4px } .sub { color:var(--app-mut,#6b7280); font-size:.9rem; margin:0 0 14px }
+.panel { background:#fff; border-radius:16px; padding:16px; margin:0 0 14px; box-shadow:0 1px 2px rgba(0,0,0,.05) }
+input { font:inherit; padding:10px 12px; border:1px solid #d1d5db; border-radius:10px; width:100%; box-sizing:border-box }
+.lin { display:flex; gap:8px; align-items:center; flex-wrap:wrap } .lin input { flex:1; min-width:160px; width:auto }
+button { font:inherit; font-weight:600; padding:9px 14px; border-radius:10px; border:1px solid #d1d5db; background:#fff; cursor:pointer }
+button.pri { background:var(--accent,#c8102e); border-color:var(--accent,#c8102e); color:#fff } button.perigo { color:#b91c1c; border-color:#fca5a5 }
+button:disabled { opacity:.5; cursor:default }
+.msg { margin:10px 0 0; font-size:.9rem } .msg.erro { color:#b91c1c } .msg.ok { color:#15803d }
+.u { border-top:1px solid #eef0f3; padding:12px 0; display:grid; gap:8px } .u:first-child { border-top:0 }
+.u .nm { font-weight:700; font-size:1.05rem } .u .info { color:var(--app-mut,#6b7280); font-size:.85rem }
+.tag { display:inline-block; font-size:.75rem; font-weight:600; padding:2px 8px; border-radius:999px; background:#eef0f3; margin-right:4px }
+.tag.bloq { background:#fee2e2; color:#b91c1c } .tag.sem { background:#fef3c7; color:#92400e }
+.acoes { display:flex; gap:6px; flex-wrap:wrap } .acoes button { padding:6px 10px; font-size:.85rem }
+a { color:inherit }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="sub"><a href="../">← Simuladores</a></p>
+  <h1>Gerenciar @</h1>
+  <p class="sub">Página só para o administrador. Ela não aparece no site e não é indexada.</p>
+
+  <section class="panel" id="entrar">
+    <form class="lin" id="f-entrar">
+      <input type="password" id="senha" placeholder="Senha de administrador" autocomplete="current-password" required>
+      <button class="pri" type="submit">Entrar</button>
+    </form>
+    <p class="msg" id="m-entrar"></p>
+  </section>
+
+  <div id="painel" hidden>
+    <section class="panel">
+      <div class="lin"><input type="search" id="busca" placeholder="Buscar @"><button type="button" id="atualizar">Atualizar</button><button type="button" id="sair">Sair</button></div>
+      <p class="sub" id="resumo" style="margin:10px 0 0"></p>
+    </section>
+    <section class="panel" id="lista"></section>
+    <section class="panel">
+      <details><summary><b>Trocar a senha de administrador</b></summary>
+        <form class="lin" id="f-senha" style="margin-top:10px">
+          <input type="password" id="nova" placeholder="Nova senha (mínimo 8 caracteres)" minlength="8" autocomplete="new-password" required>
+          <button type="submit">Trocar</button>
+        </form>
+        <p class="msg" id="m-senha"></p>
+      </details>
+    </section>
+    <p class="sub"><b>Excluir</b> apaga o @, o PIN e todos os palpites; o @ fica livre para qualquer pessoa criar de novo. <b>Resetar PIN</b> mantém os palpites: no próximo login, quem entrar com o @ cria um PIN novo. <b>Desbloquear</b> zera as tentativas erradas de PIN.</p>
+  </div>
+</div>
+<script>
+(function () {
+  const URL = 'https://snrbohrcjmckehxhfpiw.supabase.co/rest/v1/rpc/';
+  const CHAVE = 'sb_publishable_HptFVk_Luhw5vOIGnfLPow_D7UnEkSq';
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, txt, pai) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; if (pai) pai.appendChild(e); return e; };
+  const NOMES = { nfl: 'NFL', champions: 'Champions', nba: 'NBA', brasileirao: 'Brasileirão' };
+  let senha = ''; try { senha = sessionStorage.getItem('adm-senha') || ''; } catch (e) {}
+  let usuarios = [];
+  async function rpc(fn, corpo) {
+    const r = await fetch(URL + fn, { method: 'POST', headers: { apikey: CHAVE, Authorization: 'Bearer ' + CHAVE, 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }
+  const erroTxt = (r) => r.erro === 'SENHA_ERRADA' ? `Senha errada. Restam ${r.restantes} tentativa(s) antes de bloquear por 30 minutos.`
+    : r.erro === 'BLOQUEADO' ? `Muitas tentativas erradas. Tente de novo ${r.ate ? 'depois das ' + r.ate : 'mais tarde'}.`
+    : r.erro === 'SENHA_CURTA' ? 'A nova senha precisa de pelo menos 8 caracteres.' : 'Erro: ' + (r.erro || 'desconhecido');
+  const dt = (s) => s ? new Date(s).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
+
+  async function carregar() {
+    const m = $('m-entrar'); m.className = 'msg'; m.textContent = 'Carregando…';
+    try {
+      const r = await rpc('admin_listar', { p_senha: senha });
+      if (!r.ok) { m.className = 'msg erro'; m.textContent = erroTxt(r); senha = ''; try { sessionStorage.removeItem('adm-senha'); } catch (e) {} $('painel').hidden = true; $('entrar').hidden = false; return; }
+      try { sessionStorage.setItem('adm-senha', senha); } catch (e) {}
+      usuarios = r.usuarios || []; m.textContent = ''; $('entrar').hidden = true; $('painel').hidden = false; desenha();
+    } catch (e) { m.className = 'msg erro'; m.textContent = 'Sem conexão com o servidor. Tente de novo.'; }
+  }
+  function desenha() {
+    const q = $('busca').value.trim().toLowerCase().replace(/^@/, '');
+    const box = $('lista'); box.replaceChildren();
+    const lista = usuarios.filter((u) => !q || u.usuario.includes(q));
+    $('resumo').textContent = `${usuarios.length} @ cadastrado(s)` + (q ? ` · ${lista.length} na busca` : '');
+    if (!lista.length) { el('p', 'sub', q ? 'Nenhum @ encontrado.' : 'Nenhum @ cadastrado ainda.', box); return; }
+    for (const u of lista) {
+      const d = el('div', 'u', null, box);
+      el('div', 'nm', '@' + u.usuario, d);
+      const tags = el('div', null, null, d);
+      for (const s of u.simuladores || []) el('span', 'tag', NOMES[s] || s, tags);
+      if (!(u.simuladores || []).length) el('span', 'tag', 'sem palpites', tags);
+      const bloq = u.bloqueado_ate && new Date(u.bloqueado_ate) > new Date();
+      if (bloq) el('span', 'tag bloq', 'bloqueado até ' + new Date(u.bloqueado_ate).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }), tags);
+      else if (u.erros > 0) el('span', 'tag bloq', `${u.erros} erro(s) de PIN`, tags);
+      if (!u.tem_pin) el('span', 'tag sem', 'sem PIN', tags);
+      el('div', 'info', `Criado em ${dt(u.criado)} · último palpite em ${dt(u.ultimo)}`, d);
+      const ac = el('div', 'acoes', null, d);
+      const botao = (txt, acao, cls, pergunta) => {
+        const b = el('button', cls || null, txt, ac); b.type = 'button';
+        b.onclick = async () => {
+          if (!confirm(pergunta)) return;
+          b.disabled = true;
+          try { const r = await rpc('admin_acao', { p_senha: senha, p_acao: acao, p_usuario: u.usuario }); if (!r.ok) alert(erroTxt(r)); }
+          catch (e) { alert('Sem conexão com o servidor. Tente de novo.'); }
+          carregar();
+        };
+      };
+      if (bloq || u.erros > 0) botao('Desbloquear', 'desbloquear', null, `Desbloquear @${u.usuario}?`);
+      if (u.tem_pin) botao('Resetar PIN', 'resetar_pin', null, `Resetar o PIN de @${u.usuario}? Os palpites ficam; no próximo login a pessoa cria um PIN novo.`);
+      botao('Excluir', 'excluir', 'perigo', `Excluir @${u.usuario} e todos os palpites? Não dá para desfazer.`);
+    }
+  }
+  $('f-entrar').onsubmit = (e) => { e.preventDefault(); senha = $('senha').value; $('senha').value = ''; carregar(); };
+  $('busca').oninput = desenha;
+  $('atualizar').onclick = carregar;
+  $('sair').onclick = () => { senha = ''; try { sessionStorage.removeItem('adm-senha'); } catch (e) {} $('painel').hidden = true; $('entrar').hidden = false; };
+  $('f-senha').onsubmit = async (e) => {
+    e.preventDefault(); const m = $('m-senha'); const nova = $('nova').value;
+    try {
+      const r = await rpc('admin_trocar_senha', { p_senha: senha, p_nova: nova });
+      if (r.ok) { senha = nova; try { sessionStorage.setItem('adm-senha', senha); } catch (e2) {} $('nova').value = ''; m.className = 'msg ok'; m.textContent = 'Senha trocada.'; }
+      else { m.className = 'msg erro'; m.textContent = erroTxt(r); }
+    } catch (e2) { m.className = 'msg erro'; m.textContent = 'Sem conexão com o servidor. Tente de novo.'; }
+  };
+  if (senha) carregar();
+})();
+</script>
+</body>
+</html>
