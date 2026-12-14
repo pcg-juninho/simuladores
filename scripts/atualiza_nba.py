@@ -135,7 +135,10 @@ def main():
                                                       or (velhos.get(g["id"]) or {}).get("provisorio"))]
     dias = sorted({(datetime.fromisoformat(g["inicio"]) + timedelta(days=k)).strftime("%Y-%m-%d") for g in pend for k in (-1, 0, 1)})
     tsdb = {}
-    for dia in dias[-12:]:
+    limite = (agora - timedelta(days=4)).strftime("%Y-%m-%d")
+    for dia in [x for x in dias if x >= limite][-5:]:
+        if am is None:
+            import time; time.sleep(2)                    # o TheSportsDB limita pedidos seguidos (erro 429)
         try:
             for ev in baixa(TSDB_DIA.format(dia=dia), os.path.join(am, f"tsdb_{dia}.json") if am else None).get("events") or []:
                 h, v = nome(ev.get("strHomeTeam") or ""), nome(ev.get("strAwayTeam") or "")
