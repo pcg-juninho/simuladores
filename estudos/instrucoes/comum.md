@@ -38,8 +38,12 @@ Quando o time tiver cor própria no jogo, use as cores reais do clube ou da sele
 - Arquivo: `<COMPETICAO>_<AAAA-MM-DD>_<HHhMM>_<titulo-resumido>.png`, em que COMPETICAO é uma sigla: `COR`, `BAR`, `SEL`, `UCL`, `NFL`, `NBA`, `F1` ou `RESUMAO`. Use sem acentos e sem espaços.
 - Legenda: `<Competição> • <Partida> • <HHhMM> (Brasília) • Palpite: <X a Y>` (nos resumões, troque o palpite pelo destaque).
 
+## Como gerar o PNG (padrão atual)
+1. Monte um JSON com os campos do estudo (modelo em `estudos/exemplos/nfl_exemplo.json`). Textos curtos, sem código de desenho.
+2. Gere o PNG com `python3 scripts/render_estudo.py entrada.json saida.png`. O script recusa o JSON se faltar campo obrigatório ou se ainda houver placeholder entre colchetes, e devolve o motivo.
+
 ## Entrega
-1. Converta em PNG de alta resolução: `pdftoppm -png -r 200 -singlefile`.
+1. O PNG já sai em alta resolução (200 dpi) pelo script.
 2. Envie SOMENTE o PNG com `SendUserFile` (status "proactive"), com a legenda padrão. Nunca envie o PDF.
 3. Logo depois, envie um aviso com `PushNotification` (status "proactive"), em português, com menos de 200 caracteres. Esse é o único canal de notificação. Não use Telegram, e-mail nem mensagem a terceiros.
 4. A resposta final é uma linha curta em português, seguida de `<routine_summary>...</routine_summary>` com o resumo (menos de 200 caracteres).

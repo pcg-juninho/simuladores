@@ -1,0 +1,36 @@
+{
+  "tipo": "nfl",
+  "competicao": "NFL",
+  "subtitulo": "Semana 15 • Exemplo de layout",
+  "titulo": "PITTSBURGH STEELERS @ JACKSONVILLE JAGUARS",
+  "local": "EverBank Stadium • Jacksonville, FL",
+  "canais": "exemplo",
+  "horario_brt": "22h15",
+  "data": "14/12/2026",
+  "cor": "#0B1B3F",
+  "cor_destaque": "#D50A0A",
+  "panorama": {
+    "prob": [50, 50],
+    "rotulos": ["PIT", "JAX"],
+    "situacao": "Campanha e forma nos últimos cinco jogos: valor de exemplo, não é dado verificado."
+  },
+  "conteudo": {
+    "titulo": "DUELO DE QUARTERBACKS",
+    "texto": "Texto de exemplo para revisar o espaçamento. Num estudo real, este bloco traz a comparação da temporada e o duelo principal.",
+    "itens": ["Pontos por jogo: valor de exemplo", "Jardas por jogo: valor de exemplo"]
+  },
+  "departamento_medico": ["Exemplo de lesão e situação (não verificado)."],
+  "chave": "Parágrafo curto de exemplo sobre a chave tática do jogo, para revisar o alinhamento.",
+  "de_olho": [
+    {"nome": "Jogador exemplo 1", "time": "PIT • posição", "texto": "Destaque de exemplo."},
+    {"nome": "Jogador exemplo 2", "time": "JAX • posição", "texto": "Destaque de exemplo."},
+    {"nome": "Jogador exemplo 3", "time": "JAX • posição", "texto": "Destaque de exemplo."}
+  ],
+  "veredito": {
+    "texto": "Análise de exemplo, de três ou quatro linhas, só para testar a quebra de texto dentro da caixa escura.",
+    "placar": {"A": "24", "B": "21"},
+    "rotulos": ["PIT", "JAX"]
+  },
+  "rodape": {"data_apuracao": "14/12/2026", "hora": "14h", "fontes": ["exemplo"]},
+  "legenda": "NFL • Pittsburgh @ Jacksonville • 22h15 (Brasília) • Palpite: exemplo"
+}
