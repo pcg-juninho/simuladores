@@ -228,7 +228,6 @@ def sincroniza_supabase(agenda):
         method="POST",
         headers={
             "apikey": chave,
-            "Authorization": f"Bearer {chave}",
             "Content-Type": "application/json",
             "Prefer": "resolution=merge-duplicates,return=minimal",
         },
