@@ -16,10 +16,20 @@ O que faz:
 5. Roda o champions/simula.py (que também preenche o histórico de previsões)
    e copia a página nova para champions/index.html.
 
+Placar provisório (14/12/2026): se só uma fonte publicou, o jogo entra na página e na simulação como
+provisório ("aguardando a 2ª fonte"), sem ser gravado como definitivo; fica em "provisorios" no dados.json.
+
+Mata-mata (14/12/2026): quando a fase de liga acaba, o script passa a ler os jogos do mata-mata no
+football-data.org (confrontos sorteados, datas e placares), confere cada placar também na ESPN e grava tudo em
+"mata_mata" no dados.json (confrontos, jogos e classificado). A ordem completa da chave depois do sorteio das
+oitavas pode ser informada em "mata_mata" -> "chave" (8 cabeças na ordem da chave da UEFA); sem ela, o
+simulador sorteia os lados que ainda não se sabe.
+
 Se nenhum jogo novo terminou e as cotações não mudaram, não muda nada.
 Para testar sem a API: --arquivo resposta.json (um JSON no formato da API).
 """
 import argparse
+import copy
 import difflib
 import json
 import os
@@ -39,7 +49,11 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PASTA = os.path.join(RAIZ, "champions")
 DADOS = os.path.join(PASTA, "dados.json")
 APELIDOS = os.path.join(RAIZ, "scripts", "apelidos_champions.json")
-URL = "https://api.football-data.org/v4/competitions/CL/matches?status=FINISHED"
+URL = "https://api.football-data.org/v4/competitions/CL/matches"   # todos (encerrados e marcados), para o mata-mata
+FASES_FD = {"PLAYOFFS": "playoff", "KNOCKOUT_ROUND_PLAY_OFFS": "playoff", "PLAYOFF_ROUND": "playoff",
+            "LAST_16": "oitavas", "ROUND_OF_16": "oitavas", "QUARTER_FINALS": "quartas", "SEMI_FINALS": "semi",
+            "FINAL": "final"}
+NOME_FASE = {"playoff": "Playoff", "oitavas": "Oitavas", "quartas": "Quartas", "semi": "Semifinal", "final": "Final"}
 BRT = timezone(timedelta(hours=-3))
 ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates={dia}"
 ESPN_ODDS = "https://sports.core.api.espn.com/v2/sports/soccer/leagues/uefa.champions/events/{ev}/competitions/{comp}/odds"
@@ -212,31 +226,36 @@ def recalcula(clubes, resultados):
     return c
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--arquivo", help="usar um JSON salvo no lugar da API (teste)")
-    ap.add_argument("--amostras-espn", help="pasta com ucl_AAAAMMDD.json e odds_ID.json no lugar da ESPN (teste)")
-    a = ap.parse_args()
-
-    d = json.load(open(DADOS, encoding="utf-8"))
-    restantes = d.get("jogos_restantes", [])
-    if not restantes:
-        print("Fase de liga encerrada: nada a atualizar.")
-        return
-
+def carrega_api(a):
     if a.arquivo:
-        api = json.load(open(a.arquivo, encoding="utf-8"))
-    else:
-        token = os.environ.get("FOOTBALL_DATA_TOKEN", "").strip()
-        if not token:
-            sys.exit("ERRO: falta o segredo FOOTBALL_DATA_TOKEN (Settings > Secrets and variables > Actions).")
-        api = busca_api(token)
+        return json.load(open(a.arquivo, encoding="utf-8"))
+    token = os.environ.get("FOOTBALL_DATA_TOKEN", "").strip()
+    if not token:
+        sys.exit("ERRO: falta o segredo FOOTBALL_DATA_TOKEN (Settings > Secrets and variables > Actions).")
+    return busca_api(token)
 
-    clubes = set(d["classificacao"])
-    apelidos = carrega_apelidos()
+
+def grava_linhas(d, linhas, pend, agora):
+    """Atualiza "linhas_mercado" se as cotações dos jogos pendentes mudaram. Devolve True se mudou."""
+    antigas = d.get("linhas_mercado") or {}
+    ck = lambda x: (x["mandante"], x["visitante"], x["p_mandante"], x["p_empate"], x["p_visitante"])
+    mudou = sorted(map(ck, linhas)) != sorted(map(ck, [x for x in antigas.get("jogos", [])
+                                                     if (x["mandante"], x["visitante"]) in pend]))
+    if mudou or (antigas.get("jogos") and not linhas):
+        d["linhas_mercado"] = dict(
+            descricao="cotações 1X2 convertidas em chances (somam 100%); gol esperado = mistura modelo + mercado "
+                      "(peso ajustado pelo acerto de cada um)",
+            fonte=f"DraftKings via ESPN, consultado em {agora:%d/%m/%Y %H:%M} (Brasília)" if linhas else "",
+            data=f"{agora:%d/%m/%Y}", jogos=linhas)
+        print(f"Cotações: {len(linhas)} jogo(s).")
+        return True
+    return False
+
+
+def parte_liga(d, api, clubes, apelidos, agora, amostras):
+    """Fase de liga. Devolve (novos definitivos, provisórios, mudou_linha, pend)."""
+    restantes = d["jogos_restantes"]
     pend = {(j["mandante"], j["visitante"]): j for j in restantes}
-    agora = datetime.fromisoformat(os.environ["AGORA_TESTE"]) if os.environ.get("AGORA_TESTE") else datetime.now(BRT)
-    estado_antes = json.dumps(d.get("conferencia", {}), sort_keys=True)
 
     # fonte 1: football-data.org
     fd, desconhecidos = {}, set()
@@ -258,13 +277,13 @@ def main():
             fd[(h, v)] = (int(ft["home"]), int(ft["away"]))
 
     # fonte 2: ESPN
-    es = resultados_espn(pend, clubes, apelidos, agora, a.amostras_espn, desconhecidos)
+    es = resultados_espn(pend, clubes, apelidos, agora, amostras, desconhecidos)
 
     if desconhecidos and pend:
         alerta("Champions: times que não reconheci (adicione em scripts/apelidos_champions.json): "
                + ", ".join(sorted(desconhecidos)))
 
-    novos = []
+    novos, prov = [], []
     for (h, v), j in list(pend.items()):
         sit, placar, obs = decide(d, f"{h}|{v}", {"football-data.org": fd.get((h, v)), "ESPN": es.get((h, v))}, agora)
         if sit in ("ok", "uma_fonte"):
@@ -276,40 +295,193 @@ def main():
         elif sit == "conflito":
             alerta(f"Champions: placares diferentes para {h} x {v} ({obs}); o jogo ficou de fora até conferir.")
         elif sit == "espera":
-            print(f"Aguardando a segunda fonte: {h} x {v} ({obs})")
-    mudou_estado = json.dumps(d.get("conferencia", {}), sort_keys=True) != estado_antes
+            print(f"Provisório, aguardando a segunda fonte: {h} {placar[0]} x {placar[1]} {v} ({obs})")
+            prov.append(dict(rodada=j["rodada"], data=j["data"], mandante=h, visitante=v, gm=placar[0], gv=placar[1],
+                             provisorio=obs))
 
-    linhas = busca_cotacoes(pend, clubes, apelidos, agora, a.amostras_espn)
-    antigas = d.get("linhas_mercado") or {}
-    ck = lambda x: (x["mandante"], x["visitante"], x["p_mandante"], x["p_empate"], x["p_visitante"])
-    mudou_linha = sorted(map(ck, linhas)) != sorted(map(ck, [x for x in antigas.get("jogos", [])
-                                                           if (x["mandante"], x["visitante"]) in pend]))
-    if mudou_linha or (antigas.get("jogos") and not linhas):
-        d["linhas_mercado"] = dict(
-            descricao="cotações 1X2 convertidas em chances (somam 100%); gol esperado = 50% modelo + 50% mercado",
-            fonte=f"DraftKings via ESPN, consultado em {agora:%d/%m/%Y %H:%M} (Brasília)" if linhas else "",
-            data=f"{agora:%d/%m/%Y}", jogos=linhas)
-        print(f"Cotações: {len(linhas)} jogo(s).")
-
-    if not novos and not mudou_linha:
-        print("Nenhum jogo novo conferido e cotações iguais.")
-        if mudou_estado:
-            json.dump(d, open(DADOS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        return
+    futuros = {k: j for k, j in pend.items() if k not in {(r["mandante"], r["visitante"]) for r in prov}}
+    linhas = busca_cotacoes(futuros, clubes, apelidos, agora, amostras)
+    mudou_linha = grava_linhas(d, linhas, futuros, agora)
 
     novos.sort(key=lambda r: (r["rodada"], datetime.strptime(r["data"], "%d/%m/%Y"), r["mandante"]))
     if novos:
         atualiza_base(d, novos, pend, restantes, clubes)
+        for r in novos:
+            print(f"+ R{r['rodada']} {r['data']}: {r['mandante']} {r['gm']} x {r['gv']} {r['visitante']}"
+                  + (f" [{r['conferido']}]" if r.get("conferido") else " [conferido em 2 fontes]"))
+    return novos, prov, mudou_linha, pend
+
+
+def parte_mata(d, api, clubes, apelidos, agora, amostras):
+    """Mata-mata: confrontos sorteados, datas, placares (conferidos em duas fontes) e classificados. Devolve mudou."""
+    mm = d.setdefault("mata_mata", {})
+    antes = json.dumps(mm, sort_keys=True, ensure_ascii=False)
+    velhos = {}
+    for c in mm.get("confrontos", []):
+        for jg in c.get("jogos", []):
+            if jg.get("gm") is not None and not jg.get("provisorio"):
+                velhos[(c["fase"], jg["mandante"], jg["visitante"])] = jg
+    ties, desconhecidos = {}, set()
+    for m in api.get("matches", []):
+        fase = FASES_FD.get(m.get("stage"))
+        if not fase:
+            continue
+        nomes = [(m.get(k) or {}).get("name") for k in ("homeTeam", "awayTeam")]
+        if not all(nomes):
+            continue                                     # time ainda a definir
+        h = identifica(m["homeTeam"], clubes, apelidos); v = identifica(m["awayTeam"], clubes, apelidos)
+        if h is None or v is None:
+            desconhecidos.update(n for n, x in zip(nomes, (h, v)) if x is None)
+            continue
+        quando = datetime.fromisoformat(m["utcDate"].replace("Z", "+00:00")).astimezone(BRT)
+        sc = m.get("score") or {}; ft = sc.get("fullTime") or {}
+        fin = m.get("status") == "FINISHED" and ft.get("home") is not None and ft.get("away") is not None
+        ties.setdefault((fase, frozenset((h, v))), []).append(dict(
+            mandante=h, visitante=v, data=f"{quando:%d/%m/%Y}", inicio=f"{quando:%Y-%m-%dT%H:%M}",
+            fd=(int(ft["home"]), int(ft["away"])) if fin else None, vencedor_fd=sc.get("winner") if fin else None))
+    if desconhecidos:
+        alerta("Champions (mata-mata): times que não reconheci (adicione em scripts/apelidos_champions.json): "
+               + ", ".join(sorted(desconhecidos)))
+
+    # placares: confere na ESPN os jogos já com data passada que ainda não foram confirmados
+    pend = {}
+    for (fase, _), legs in ties.items():
+        for lg in legs:
+            if (fase, lg["mandante"], lg["visitante"]) in velhos:
+                continue
+            if datetime.strptime(lg["data"], "%d/%m/%Y").date() <= agora.date():
+                pend[(lg["mandante"], lg["visitante"])] = dict(data=lg["data"], rodada=NOME_FASE[fase])
+    es = resultados_espn(pend, clubes, apelidos, agora, amostras, set()) if pend else {}
+
+    confrontos = []
+    for (fase, _), legs in sorted(ties.items(), key=lambda kv: (list(NOME_FASE).index(kv[0][0]), min(l["inicio"] for l in kv[1]))):
+        legs.sort(key=lambda l: l["inicio"])
+        jogos = []
+        for lg in legs:
+            jg = dict(mandante=lg["mandante"], visitante=lg["visitante"], data=lg["data"], inicio=lg["inicio"], gm=None, gv=None)
+            v_ = velhos.get((fase, lg["mandante"], lg["visitante"]))
+            if v_:
+                jg.update({k: v_[k] for k in ("gm", "gv", "conferido") if k in v_})
+            elif (lg["mandante"], lg["visitante"]) in pend:
+                sit, placar, obs = decide(d, f"{fase}|{lg['mandante']}|{lg['visitante']}",
+                                          {"football-data.org": lg["fd"], "ESPN": es.get((lg["mandante"], lg["visitante"]))}, agora)
+                if sit in ("ok", "uma_fonte"):
+                    jg.update(gm=placar[0], gv=placar[1])
+                    if sit == "uma_fonte":
+                        jg["conferido"] = f"uma fonte só ({obs})"
+                elif sit == "espera":
+                    jg.update(gm=placar[0], gv=placar[1], provisorio=obs)
+                elif sit == "conflito":
+                    alerta(f"Champions: placares diferentes para {lg['mandante']} x {lg['visitante']} ({obs}); "
+                           "o jogo ficou de fora até conferir.")
+            jogos.append(jg)
+        c = dict(fase=fase, a=jogos[0]["visitante"] if fase != "final" else jogos[0]["mandante"],
+                 b=jogos[0]["mandante"] if fase != "final" else jogos[0]["visitante"], jogos=jogos)
+        n_legs = 1 if fase == "final" else 2
+        if len(jogos) >= n_legs and all(j["gm"] is not None for j in jogos):
+            gols = {c["a"]: 0, c["b"]: 0}
+            for j in jogos:
+                gols[j["mandante"]] += j["gm"]; gols[j["visitante"]] += j["gv"]
+            if gols[c["a"]] != gols[c["b"]]:
+                c["vencedor"] = max(gols, key=gols.get)
+            else:                                        # empate no agregado: pênaltis (football-data.org)
+                w = legs[-1]["vencedor_fd"]
+                if w in ("HOME_TEAM", "AWAY_TEAM"):
+                    c["vencedor"] = jogos[-1]["mandante"] if w == "HOME_TEAM" else jogos[-1]["visitante"]
+        confrontos.append(c)
+    mm["confrontos"] = confrontos
+
+    # cotações dos próximos jogos do mata-mata
+    futuros = {}
+    for c in confrontos:
+        for j in c["jogos"]:
+            if j["gm"] is None:
+                futuros[(j["mandante"], j["visitante"])] = dict(data=j["data"], rodada=NOME_FASE[c["fase"]])
+    mudou_linha = grava_linhas(d, busca_cotacoes(futuros, clubes, apelidos, agora, amostras), futuros, agora)
+
+    mudou = json.dumps(mm, sort_keys=True, ensure_ascii=False) != antes
+    if mudou or mudou_linha:
+        feitos = [(c, j) for c in confrontos for j in c["jogos"] if j["gm"] is not None]
+        aberta = next((c["fase"] for c in confrontos if not c.get("vencedor")), confrontos[-1]["fase"] if confrontos else "playoff")
+        d["data_base"] = f"{agora:%d/%m/%Y}"
+        d["rodada_base"] = f"mata-mata: {NOME_FASE[aberta].lower()}" if confrontos else "fase de liga encerrada"
+        d["nota_base"] = (f"fase de liga completa (8 rodadas); mata-mata: {len(feitos)} jogo(s) disputado(s), atualizado "
+                          f"automaticamente em {agora:%d/%m/%Y}; cada placar conferido no football-data.org e na ESPN"
+                          if confrontos else "fase de liga completa (8 rodadas); confrontos do playoff ainda não sorteados")
+        pv = [f"{j['mandante']} {j['gm']} x {j['gv']} {j['visitante']}" for _, j in feitos if j.get("provisorio")]
+        if pv:
+            d["nota_base"] += "; placar provisório, aguardando a 2ª fonte: " + ", ".join(pv)
+        for c in confrontos:
+            print(f"{NOME_FASE[c['fase']]}: {c['a']} x {c['b']} — "
+                  + "; ".join(f"{j['mandante']} {j['gm'] if j['gm'] is not None else '-'} x "
+                              f"{j['gv'] if j['gv'] is not None else '-'} {j['visitante']}" for j in c["jogos"])
+                  + (f" — classificado: {c['vencedor']}" if c.get("vencedor") else ""))
+    return mudou or mudou_linha
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--arquivo", help="usar um JSON salvo no lugar da API (teste)")
+    ap.add_argument("--amostras-espn", help="pasta com ucl_AAAAMMDD.json e odds_ID.json no lugar da ESPN (teste)")
+    ap.add_argument("--sorteios", default=None, help="número de simulações (padrão do simula.py)")
+    a = ap.parse_args()
+
+    d = json.load(open(DADOS, encoding="utf-8"))
+    if d.get("mata_mata", {}).get("confrontos") and all(c.get("vencedor") for c in d["mata_mata"]["confrontos"]
+                                                         if c["fase"] == "final") \
+            and any(c["fase"] == "final" for c in d["mata_mata"]["confrontos"]):
+        print("Champions encerrada: nada a atualizar.")
+        return
+    api = carrega_api(a)
+    clubes = set(d["classificacao"])
+    apelidos = carrega_apelidos()
+    agora = datetime.fromisoformat(os.environ["AGORA_TESTE"]) if os.environ.get("AGORA_TESTE") else datetime.now(BRT)
+    estado_antes = json.dumps(d.get("conferencia", {}), sort_keys=True)
+    prov_antes = json.dumps(d.get("provisorios", []), sort_keys=True, ensure_ascii=False)
+
+    novos, prov, mudou_linha, pend = [], [], False, {}
+    if d.get("jogos_restantes"):
+        novos, prov, mudou_linha, pend = parte_liga(d, api, clubes, apelidos, agora, a.amostras_espn)
+    d["provisorios"] = prov
+    mudou_mata = False
+    if not d.get("jogos_restantes"):
+        mudou_mata = parte_mata(d, api, clubes, apelidos, agora, a.amostras_espn)
+    mudou_prov = json.dumps(prov, sort_keys=True, ensure_ascii=False) != prov_antes
+    mudou_estado = json.dumps(d.get("conferencia", {}), sort_keys=True) != estado_antes
+
+    if not (novos or mudou_linha or mudou_prov or mudou_mata):
+        print("Nenhum jogo novo, nenhum placar provisório novo e cotações iguais.")
+        if mudou_estado:
+            json.dump(d, open(DADOS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        return
     json.dump(d, open(DADOS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    roda_simulacao(d, prov, pend, clubes, a.sorteios)
+    print(f"Página atualizada: {len(novos)} jogo(s) novo(s), {len(prov)} provisório(s).")
 
-    for r in novos:
-        print(f"+ R{r['rodada']} {r['data']}: {r['mandante']} {r['gm']} x {r['gv']} {r['visitante']}"
-              + (f" [{r['conferido']}]" if r.get("conferido") else " [conferido em 2 fontes]"))
 
+def roda_simulacao(d, prov, pend, clubes, sorteios=None):
+    """Roda o simula.py. Com placares provisórios, simula numa cópia com eles aplicados e traz de volta só o
+    histórico de previsões (sem o placar provisório) e a evolução das chances."""
     with tempfile.TemporaryDirectory() as out:
-        subprocess.run([sys.executable, os.path.join(PASTA, "simula.py"), DADOS, out], check=True)
+        arq = DADOS
+        if prov:
+            t = copy.deepcopy(d)
+            chaves = {(r["mandante"], r["visitante"]) for r in prov}
+            atualiza_base(t, prov, {k: v for k, v in pend.items() if k not in chaves}, t["jogos_restantes"], clubes)
+            arq = os.path.join(out, "dados_com_provisorios.json")
+            json.dump(t, open(arq, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        cmd = [sys.executable, os.path.join(PASTA, "simula.py"), arq, out] + ([str(sorteios)] if sorteios else [])
+        subprocess.run(cmd, check=True)
         shutil.copy(os.path.join(out, "ucl_simulacao.html"), os.path.join(PASTA, "index.html"))
-    print(f"Página atualizada: {len(novos)} jogo(s) novo(s).")
+        if prov:
+            t = json.load(open(arq, encoding="utf-8"))
+            chaves = {(str(r["rodada"]), r["mandante"], r["visitante"]) for r in prov}
+            for x in t.get("historico_previsoes", []):
+                if (str(x["rodada"]), x["mandante"], x["visitante"]) in chaves:
+                    x["gm"] = x["gv"] = None
+            d["historico_previsoes"] = t.get("historico_previsoes", [])
+            d["historico_chances"] = t.get("historico_chances", [])
+            json.dump(d, open(DADOS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
 def atualiza_base(d, novos, pend, restantes, clubes):
@@ -334,6 +506,10 @@ def atualiza_base(d, novos, pend, restantes, clubes):
     if uma:
         d["nota_base"] += "; conferidos em uma fonte só: " + ", ".join(
             f"{r['mandante']} {r['gm']} x {r['gv']} {r['visitante']}" for r in uma)
+    pv = [r for r in d["resultados"] if r.get("provisorio")]
+    if pv:
+        d["nota_base"] += "; placar provisório, aguardando a 2ª fonte: " + ", ".join(
+            f"{r['mandante']} {r['gm']} x {r['gv']} {r['visitante']}" for r in pv)
     d["fonte"] = ("football-data.org e ESPN (resultados conferidos nas duas fontes, atualização automática no GitHub); "
                   "tabela calculada a partir dos resultados")
 

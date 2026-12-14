@@ -3,7 +3,9 @@
 
 Fonte 1: football-data.org (lista de times da Champions, campo "crest").
 Fonte 2: ESPN (lista pública de times da Champions, campo "logos").
-Só baixa os clubes que ainda não têm escudo. PNGs grandes são reduzidos para 160 px.
+Baixa os clubes que ainda não têm escudo e troca os que estão menores que 160 px (14/12/2026): entre as
+fontes, fica a imagem de maior resolução. Todos são gravados num quadrado de 160 x 160 px (centralizados,
+fundo transparente) e em PNG leve (scripts/imagem.py).
 Grava champions/escudos/escudos.json com {clube: "escudos/arquivo"}; a página lê esse
 arquivo e, para quem não tiver escudo, continua usando o selo de sigla.
 
@@ -19,6 +21,7 @@ import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from atualiza_champions import DADOS, PASTA, carrega_apelidos, identifica  # noqa: E402
+from imagem import salva_png as grava_png  # noqa: E402
 
 ESC = os.path.join(PASTA, "escudos")
 MAPA = os.path.join(ESC, "escudos.json")
@@ -64,15 +67,40 @@ def candidatos(clubes, apelidos, token):
     return urls
 
 
+def eh_svg(conteudo, url):
+    return url.lower().split("?")[0].endswith(".svg") or conteudo.lstrip()[:5] in (b"<?xml", b"<svg ")
+
+
+def lado_atual(arq):
+    """Maior lado do escudo gravado (SVG conta como grande)."""
+    if arq.endswith(".svg"):
+        return 10 ** 4
+    try:
+        from PIL import Image
+        return max(Image.open(os.path.join(PASTA, arq)).size)
+    except Exception:  # noqa: BLE001
+        return 0
+
+
+def quadrado(im):
+    from PIL import Image
+    im = im.convert("RGBA")
+    caixa = im.getbbox()
+    if caixa:
+        im = im.crop(caixa)                      # tira margem transparente antes de centralizar
+    im.thumbnail((LADO, LADO))
+    tela = Image.new("RGBA", (LADO, LADO), (0, 0, 0, 0))
+    tela.paste(im, ((LADO - im.width) // 2, (LADO - im.height) // 2), im)
+    return tela
+
+
 def salva(c, conteudo, url):
     base = os.path.join(ESC, slug(c))
-    if url.lower().split("?")[0].endswith(".svg") or conteudo.lstrip()[:5] in (b"<?xml", b"<svg "):
+    if eh_svg(conteudo, url):
         open(base + ".svg", "wb").write(conteudo)
         return slug(c) + ".svg"
     from PIL import Image
-    im = Image.open(io.BytesIO(conteudo)).convert("RGBA")
-    im.thumbnail((LADO, LADO))
-    im.save(base + ".png", optimize=True)
+    grava_png(quadrado(Image.open(io.BytesIO(conteudo))), base + ".png")
     return slug(c) + ".png"
 
 
@@ -82,21 +110,29 @@ def main():
     clubes = set(d["classificacao"])
     mapa = json.load(open(MAPA, encoding="utf-8")) if os.path.exists(MAPA) else {}
     mapa = {c: f for c, f in mapa.items() if os.path.exists(os.path.join(PASTA, f))}
-    faltam = sorted(c for c in clubes if c not in mapa)
+    faltam = sorted(c for c in clubes if c not in mapa or lado_atual(mapa[c]) < LADO)
     if not faltam:
-        print("Todos os clubes já têm escudo.")
+        print("Todos os clubes já têm escudo de 160 px.")
         return
     urls = candidatos(clubes, carrega_apelidos(), os.environ.get("FOOTBALL_DATA_TOKEN", "").strip())
+    from PIL import Image
     for c in faltam:
+        melhor = None                            # (lado, conteúdo, url): a maior imagem entre as fontes
         for u in urls.get(c, []):
             try:
-                mapa[c] = "escudos/" + salva(c, baixa(u), u)
-                print(f"+ {c}: {u}")
-                break
+                conteudo = baixa(u)
+                lado = 10 ** 4 if eh_svg(conteudo, u) else max(Image.open(io.BytesIO(conteudo)).size)
+                if melhor is None or lado > melhor[0]:
+                    melhor = (lado, conteudo, u)
             except Exception as e:  # noqa: BLE001
                 print(f"  {c}: falhou {u} ({e})")
+        if melhor is None:
+            print(f"- {c}: sem escudo (continua com {'o atual' if c in mapa else 'o selo'})")
+        elif c in mapa and melhor[0] <= lado_atual(mapa[c]):
+            print(f"= {c}: nenhuma fonte tem escudo maior que o atual")
         else:
-            print(f"- {c}: sem escudo (continua com o selo)")
+            mapa[c] = "escudos/" + salva(c, melhor[1], melhor[2])
+            print(f"+ {c}: {melhor[2]} ({melhor[0]} px)")
     json.dump(dict(sorted(mapa.items())), open(MAPA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 

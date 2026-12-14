@@ -2,10 +2,11 @@
 
 Regras (pedido do Juninho em 09/12/2026):
 - as duas fontes têm o placar e concordam            -> entra no simulador;
-- só uma fonte tem o placar                            -> espera a próxima execução; se depois de
-  6 horas (mudou de 24 para 6 em 09/12/2026) a outra fonte ainda não publicou, entra marcado como "conferido em uma fonte só";
+- só uma fonte tem o placar                            -> entra como PROVISÓRIO (14/12/2026): aparece na página e na
+  simulação marcado "aguardando a 2ª fonte", mas não é gravado como definitivo; se depois de 6 horas (mudou de 24 para
+  6 em 09/12/2026) a outra fonte ainda não publicou, entra de vez marcado como "conferido em uma fonte só";
 - as fontes discordam                                  -> não entra e a execução falha no fim
-  (o GitHub manda e-mail).
+  (o GitHub manda e-mail e a automação abre uma "issue" de alerta no repositório).
 
 O estado de espera fica em dados["conferencia"]["aguardando"].
 """
@@ -20,6 +21,7 @@ def decide(d, chave, placares, agora):
     """placares: {nome_da_fonte: (gols_mandante, gols_visitante) ou None}.
 
     Devolve (situacao, placar, observacao), situacao em: "ok", "uma_fonte", "espera", "conflito", "nada".
+    Em "espera" o placar da fonte que já publicou também vem (para o placar provisório).
     """
     aguardando = d.setdefault("conferencia", {}).setdefault("aguardando", {})
     tem = {f: tuple(p) for f, p in placares.items() if p is not None}
@@ -39,9 +41,9 @@ def decide(d, chave, placares, agora):
         if agora - desde >= ESPERA:
             aguardando.pop(chave, None)
             return "uma_fonte", placar, fonte
-        return "espera", None, f"só {fonte} desde {desde:%d/%m %H:%M}"
+        return "espera", placar, f"só {fonte} desde {desde:%d/%m %H:%M}"
     aguardando[chave] = dict(placar=list(placar), fonte=fonte, desde=agora.isoformat(timespec="minutes"))
-    return "espera", None, f"só {fonte} por enquanto"
+    return "espera", placar, f"só {fonte} por enquanto"
 
 
 def alerta(texto):

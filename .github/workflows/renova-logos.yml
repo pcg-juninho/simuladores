@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: atualiza-simuladores
@@ -20,7 +21,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pillow
+      - run: pip install pillow numpy imagequant pyoxipng
       - name: Conferir e atualizar todos os logos
         env:
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
@@ -34,3 +35,8 @@ jobs:
           git commit -m "Renovação mensal dos logos"
           git pull --rebase origin main
           git push origin main
+      - name: Issue de alerta (abre se deu problema, fecha quando voltar ao normal)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/aviso_issue.sh "renovação mensal dos logos" "${{ job.status }}"

@@ -1,11 +1,11 @@
 # Simuladores esportivos
 
-Simulações Monte Carlo (10.000 sorteios) de duas competições da temporada 2026, com página interativa para cada uma.
+Simulações Monte Carlo (50.000 sorteios desde 14/12/2026; antes 10.000) de duas competições da temporada 2026, com página interativa para cada uma.
 
 | Simulador | Pasta | Site |
 |---|---|---|
 | NFL 2026 (temporada regular e playoffs) | [`nfl/`](nfl/) | https://pcg-juninho.github.io/simuladores/nfl/ |
-| Champions League 2026/27 (fase de liga) | [`champions/`](champions/) | https://pcg-juninho.github.io/simuladores/champions/ |
+| Champions League 2026/27 (fase de liga e mata-mata) | [`champions/`](champions/) | https://pcg-juninho.github.io/simuladores/champions/ |
 
 Desde 09/12/2026 os simuladores ficam só aqui (as páginas no Claude foram excluídas).
 
@@ -29,8 +29,8 @@ Site: https://pcg-juninho.github.io/simuladores/
 
 Atualização automática (GitHub Actions, sem depender do Claude):
 
-- **Champions** (desde 09/12/2026): `.github/workflows/atualiza-champions.yml` roda a cada 6 horas (02h05, 08h05, 14h05 e 20h05 de Brasília). O script `scripts/atualiza_champions.py` busca os resultados na API do football-data.org (chave no segredo `FOOTBALL_DATA_TOKEN`) e as cotações 1X2 dos jogos dos próximos 7 dias (DraftKings, via placar público da ESPN), atualiza o `dados.json`, roda a simulação e publica. Modelo v7: nos jogos com cotação, o gol esperado é 50% modelo + 50% mercado. Se a fonte usar um nome de time diferente, acrescente em `scripts/apelidos_champions.json`.
-- **NFL** (desde 09/12/2026): `.github/workflows/atualiza-nfl.yml` roda a cada 6 horas (02h20, 08h20, 14h20 e 20h20 de Brasília). O script `scripts/atualiza_nfl.py` busca placares e linhas de aposta (spread da DraftKings) no placar público da ESPN, atualiza o `dados.json` (campanha, divisão, conferência, sequência, histórico de previsões), roda a simulação e publica. Nos jogos com linha, a margem esperada é 50% modelo + 50% linha.
+- **Champions** (desde 09/12/2026): `.github/workflows/atualiza-champions.yml` (agenda por jogo desde 14/12/2026, ver abaixo). O script `scripts/atualiza_champions.py` busca os resultados na API do football-data.org (chave no segredo `FOOTBALL_DATA_TOKEN`) e as cotações 1X2 dos jogos dos próximos 7 dias (DraftKings, via placar público da ESPN), atualiza o `dados.json`, roda a simulação e publica. Modelo v7: nos jogos com cotação, o gol esperado é 50% modelo + 50% mercado. Se a fonte usar um nome de time diferente, acrescente em `scripts/apelidos_champions.json`.
+- **NFL** (desde 09/12/2026): `.github/workflows/atualiza-nfl.yml` (agenda por jogo desde 14/12/2026, ver abaixo). O script `scripts/atualiza_nfl.py` busca placares e linhas de aposta (spread da DraftKings) no placar público da ESPN, atualiza o `dados.json` (campanha, divisão, conferência, sequência, histórico de previsões), roda a simulação e publica. Nos jogos com linha, a margem esperada é 50% modelo + 50% linha.
 
 Para rodar na hora: aba **Actions**, escolha o simulador e clique em **Run workflow**. Se uma execução falhar, o GitHub avisa por e-mail.
 
@@ -45,3 +45,16 @@ Melhorias de 11/12/2026:
 - **Evolução das chances**: `historico_chances` no `dados.json` ganha uma entrada a cada atualização com resultado novo (com o histórico anterior recuperado do Git).
 - **Compartilhar palpite**: "Copiar link do palpite" no Simulador gera um link `#p=...` que abre o palpite em outro aparelho.
 - **Layout**: topo compacto, abas presas no topo, tabela enxuta no celular, cartões de jogo menores agrupados por horário, barra fixa com o resultado do Simulador no celular, página inicial com resumo dos dois simuladores.
+
+Melhorias de 14/12/2026:
+
+- **Champions, mata-mata pelo regulamento** (`champions/mata_mata.py`): pares de posições no playoff (9º/10º x 23º/24º, 11º/12º x 21º/22º, 13º/14º x 19º/20º, 15º/16º x 17º/18º), vencedores contra 7º/8º, 5º/6º, 3º/4º e 1º/2º nas oitavas, 1º e 2º em lados opostos e os outros pares sorteados um para cada lado; volta em casa para a melhor posição de chave (quem elimina um cabeça herda a posição). Quando a fase de liga acaba (27/01/2027), o simulador continua: lê os confrontos sorteados, as datas e os placares do mata-mata no football-data.org (conferidos na ESPN) e grava em `mata_mata` no `dados.json`. A página abre direto na aba Mata-mata. A ordem completa da chave depois do sorteio das oitavas pode ir em `mata_mata.chave` (8 cabeças na ordem da chave da UEFA); sem ela, os lados ainda não conhecidos são sorteados.
+- **NFL, modo playoffs**: quando a temporada regular acaba, os seeds reais saem da classificação final (desempate oficial) e só a chave é simulada; jogos de playoff disputados entram com o resultado real (ESPN + TheSportsDB) e ficam em `playoffs` no `dados.json`. A página abre direto na aba Playoffs, com os jogos de cada rodada.
+- **Peso do mercado automático**: cada previsão gravada guarda a chance só do modelo e só do mercado. Com os resultados, o peso do mercado vai para o lado de quem acerta mais (menor Brier), aos poucos (começa em 50%, limite 25% a 85%). A seção "Como a simulação funciona" mostra o Brier do modelo, do mercado e da mistura.
+- **50.000 sorteios** (antes 10.000): margem de erro de cada porcentagem cai de cerca de ±1 para ±0,4 ponto.
+- **NFL, quarterback**: para os jogos dos próximos 8 dias, o relatório de lesões da ESPN diz se o QB titular (líder de jardas passadas) está fora; o time perde 4 pontos de força (3 se dúvida), só naquele jogo ou até o fim se ele foi para a lista de lesionados. Fica em `qb` no `dados.json` e aparece no cartão do jogo.
+- **Agenda por jogo** (`scripts/agenda.py`): as automações acordam de hora em hora, mas só buscam dados quando há jogo que já deve ter acabado e ainda está sem placar, placar esperando a 2ª fonte, jogos nos próximos 7 dias (uma vez por dia, às 09h, para linhas e lesões), mata-mata/playoffs esperando o sorteio (09h) ou a conferência geral de segunda (09h). Placar sai cerca de 2h30 depois do início do jogo, em vez de esperar o próximo horário fixo de 6 em 6 horas.
+- **Placar provisório**: se só uma fonte publicou, o jogo já entra na página e na simulação como provisório ("aguardando a 2ª fonte"), sem ser gravado como definitivo (`provisorios` no `dados.json`); quando a segunda fonte confirma, vira definitivo. A regra das 6 horas continua: sem a segunda fonte depois de 6 horas, entra como "conferido em uma fonte só".
+- **Issue de alerta**: se uma automação encontra problema (placares diferentes nas fontes, time não reconhecido, erro), ela abre uma issue "Alerta: ..." no repositório (o GitHub avisa por e-mail e no app) e fecha sozinha quando volta a rodar sem problema (`scripts/aviso_issue.sh`).
+- **Logos mais leves** (`scripts/imagem.py`): todos os PNGs são gravados com paleta de até 256 cores (libimagequant) e recompressão sem perda (oxipng), só quando o resultado fica visualmente igual. Os 822 logos do repositório caíram de 17,0 MB para 6,5 MB. Os escudos da Champions menores que 160 px são trocados pela maior imagem disponível nas fontes e todos ficam num quadrado de 160 x 160 px.
+

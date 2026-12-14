@@ -2,7 +2,7 @@
 """
 Simulação da fase de liga da UEFA Champions League 2026-27  (v6 (23/11/2026) — PADRÃO DOS SIMULADORES v6)
 
-USO:  python3 ucl.py dados.json pasta_saida [sorteios_por_jogo=10000]
+USO:  python3 ucl.py dados.json pasta_saida [sorteios=50000]
 
 dados.json:
   data_base, rodada_base, nota_base, fonte,
@@ -28,30 +28,35 @@ MODELO
   ataque ×1,06 e defesa ×0,94 (+6%); quem já está eliminado (não alcança mais o 24º) tem ataque ×0,95 e defesa
   ×1,05 (−5%; antes −12%); quem já tem o top 8 garantido NÃO sofre redução (1º a 8º ainda define o lado da chave e
   o mando no jogo de volta), nem quem já tem o playoff garantido sem chance de top 8.
-- TABELA FINAL PROJETADA (v6) = MÉDIA de 10 000 fases de liga sorteadas rodada a rodada: "Final proj." mostra os
+- TABELA FINAL PROJETADA (v6) = MÉDIA de N (50 000) fases de liga sorteadas rodada a rodada: "Final proj." mostra os
   pontos médios (1 casa decimal) e a posição pela ordem da média de pontos (desempate pela posição média). Cartões e
   o mata-mata com base "Projeção" seguem essa ordem.
-- Jogo a jogo (só informação de cada jogo e botões "projeção" do Simulador): cada jogo sorteado 10 000 vezes; o
+- Jogo a jogo (só informação de cada jogo e botões "projeção" do Simulador): cada jogo sorteado N (50 000) vezes; o
   resultado mais frequente com o placar mais frequente desse resultado alimenta a fase dos times nas rodadas seguintes.
 - Confronto direto (pedido do Juninho): mesmo cálculo do painel do Brasileirão — histórico oficial entre os dois
   clubes (geral 30%, na casa do mandante 20%, últimos jogos 30%, mata-matas/finais 20%), puxado para o
   equilíbrio quando há poucos jogos; clubes que nunca se enfrentaram ficam neutros. Gols esperados do mandante
   × exp(e) e do visitante × exp(−e). v6: o efeito total do confronto direto (vantagem + rivalidade) no gol esperado
   de cada time fica limitado a ±5%. Fica em "confrontos" no dados.json (fixo; jogos já disputados são ignorados).
-- Fase final (mata-mata), simulada a partir de cada uma das 10 000 fases de liga: playoff 9º×24º, 10º×23º,
-  11º×22º, 12º×21º, 13º×20º, 14º×19º, 15º×18º, 16º×17º; oitavas 1º×(16/17), 2º×(15/18), 3º×(14/19), 4º×(13/20),
-  5º×(12/21), 6º×(11/22), 7º×(10/23), 8º×(9/24); quartas 1/8×4/5 e 2/7×3/6; semifinais entre esses lados; final
-  em campo neutro. Confrontos de ida e volta (melhor campanha decide em casa), prorrogação com 1/3 dos gols
-  esperados e pênaltis 50%. O sorteio real dos cruzamentos não é reproduzido (chave fixa simplificada). Força no
-  mata-mata = força ao fim da fase de liga, sem motivação nem confronto direto.
+- Fase final (mata-mata, v8 14/12/2026), simulada a partir de cada fase de liga sorteada, com o chaveamento do
+  regulamento (art. 19 e Anexo B; ver champions/mata_mata.py): pares de posições com sorteio (9/10 x 23/24 ... 15/16 x
+  17/18; oitavas contra 7/8, 5/6, 3/4 e 1/2), 1º e 2º em lados opostos, 3/4, 5/6 e 7/8 sorteados um para cada lado;
+  volta em casa para a melhor posição de chave (quem elimina um cabeça herda a posição dele); final em campo neutro.
+  Prorrogação com 1/3 dos gols esperados e pênaltis 50%. Força no mata-mata = força ao fim da fase de liga; jogos com
+  cotação usam a mesma mistura modelo + mercado. Depois do sorteio, os confrontos reais ("mata_mata" no dados.json)
+  ficam fixos; jogos disputados entram com o placar real e confrontos encerrados com o classificado real. Quando a
+  fase de liga acaba (sem jogos restantes), o script roda só o mata-mata a partir da classificação final.
 - Classificação (v6, Regulamento da UEFA Champions League 2026/27, art. 18, em vigor desde 29/07/2026): pontos;
   saldo de gols; gols marcados; gols marcados fora de casa; vitórias; vitórias fora de casa (persistindo, sorteio
   no modelo). Gols e vitórias fora são acumulados em cada sorteio e no Simulador da página. Top 8 vai às oitavas,
   9º–24º aos playoffs, 25º–36º eliminados.
 - Mercado (v7, 09/12/2026): nos jogos com cotação publicada (1X2 da DraftKings, via ESPN), as cotações viram
   probabilidades (normalizadas para somar 100%) e o modelo acha os gols esperados de Poisson que reproduzem essas
-  chances; o gol esperado usado é 50% modelo + 50% mercado. Fica em "linhas_mercado" no dados.json (opcional);
-  jogos sem cotação usam só o modelo. Não vale no mata-mata simulado.
+  chances; o gol esperado usado é uma mistura modelo + mercado. Fica em "linhas_mercado" no dados.json (opcional);
+  jogos sem cotação usam só o modelo.
+- Peso do mercado automático (v8, 14/12/2026): cada previsão gravada guarda também a chance só do modelo e só do
+  mercado. Com os resultados, o peso que daria o menor Brier é puxado para 50% conforme o número de jogos avaliados
+  (n/(n+50)) e limitado a 25%-85%. Sem jogos avaliados, fica em 50%.
 - Calibração (v6): as probabilidades (mandante/empate/visitante) dos jogos da próxima rodada são gravadas em
   "historico_previsoes" antes dos jogos; com resultados, Brier médio = média de Σ(p − resultado)² nas 3 saídas
   (chutar 1/3 para tudo dá 0,667), mostrado em "Como a simulação funciona".
@@ -59,12 +64,13 @@ MODELO
 import json, sys, os, csv, math
 from datetime import datetime, timezone, timedelta
 import numpy as np
+from mata_mata import FASES, NOME_FASE, le_reais, simula as simula_mata
 
 POTE = {1: 0.30, 2: 0.10, 3: -0.05, 4: -0.22}
 LIGA = {"ENG": .12, "ESP": .08, "GER": .05, "ITA": .05, "FRA": 0, "POR": -.02, "NED": -.04, "BEL": -.06, "TUR": -.07,
         "UKR": -.08, "NOR": -.10, "CZE": -.10, "GRE": -.10, "AUT": -.12, "SVK": -.18, "AZE": -.18}
 CASA = 1.12; MU_REF = 1.45; K_FASE = 6; LAMBDA_SOFT = 2.5; SEED = 2026
-MOT_ALTO = (1.06, 0.94); MOT_ELIM = (0.95, 1.05); H2H_MAX = 0.05; VERSAO = "v7 (09/12/2026)"; PESO_MERCADO = 0.5
+MOT_ALTO = (1.06, 0.94); MOT_ELIM = (0.95, 1.05); H2H_MAX = 0.05; VERSAO = "v8 (14/12/2026)"; PESO_PADRAO = 0.5
 FAIXAS = {"top8": 8, "top24": 24}
 
 
@@ -127,6 +133,28 @@ def poisson_do_mercado(ph, pe, pa):
     return float(g[i]), float(g[j])
 
 
+def p1x2(lh, la):
+    """Chances (mandante, empate, visitante) de dois Poisson independentes, sem sorteio."""
+    k = np.arange(16); f = np.cumprod(np.r_[1, k[1:]]).astype(float)
+    J = np.outer(np.exp(-lh) * lh ** k / f, np.exp(-la) * la ** k / f)
+    return float(np.tril(J, -1).sum()), float(np.trace(J)), float(np.triu(J, 1).sum())
+
+
+def peso_do_mercado(hist):
+    """Peso do mercado (v8): o que daria o menor Brier nas previsões já avaliadas, puxado para 50% com poucos jogos."""
+    av = [x for x in hist if x.get("gm") is not None and x.get("p_modelo") and x.get("p_mercado")]
+    if not av:
+        return PESO_PADRAO, dict(n=0)
+    O = np.array([[x["gm"] > x["gv"], x["gm"] == x["gv"], x["gm"] < x["gv"]] for x in av], float)
+    PM = np.array([x["p_modelo"] for x in av]) / 100; PK = np.array([x["p_mercado"] for x in av]) / 100
+    ws = np.round(np.arange(0, 1.0001, 0.05), 2)
+    b = [float((((1 - w) * PM + w * PK - O) ** 2).sum(1).mean()) for w in ws]
+    wo = float(ws[int(np.argmin(b))]); n = len(av)
+    w = float(np.clip(PESO_PADRAO + (wo - PESO_PADRAO) * n / (n + 50), 0.25, 0.85))
+    return round(w, 2), dict(n=n, brier_modelo=round(b[0], 3), brier_mercado=round(b[-1], 3), brier_mistura=round(min(b), 3),
+                             peso_otimo=wo)
+
+
 def suave(l):
     return np.where(l > LAMBDA_SOFT, LAMBDA_SOFT + (l - LAMBDA_SOFT) * 0.5, l)
 
@@ -152,7 +180,7 @@ def rotulo(em, ac, pp, t):
 
 def main():
     dp, out = sys.argv[1], sys.argv[2]
-    N = int(sys.argv[3]) if len(sys.argv) > 3 else 10000
+    N = int(sys.argv[3]) if len(sys.argv) > 3 else 50000
     os.makedirs(out, exist_ok=True)
     d = json.load(open(dp, encoding="utf-8"))
     cl = d["classificacao"]; clubes = sorted(cl); n = len(clubes); idx = {c: i for i, c in enumerate(clubes)}
@@ -164,8 +192,9 @@ def main():
             rest[j[k]] += 1
     erros = {c: cl[c]["J"] + rest[c] for c in clubes if cl[c]["J"] + rest[c] != 8}
     if erros: sys.exit(f"ERRO: J + restantes != 8: {erros}")
-    if not jr: sys.exit("ERRO: fase de liga encerrada")
+    liga_acabou = not jr                     # v8: sem jogos restantes, roda só o mata-mata
     rodadas = sorted({j["rodada"] for j in jr})
+    PESO_MERCADO, info_peso = peso_do_mercado(d.get("historico_previsoes", []))
     g = lambda k: np.array([cl[c][k] for c in clubes], dtype=float)
     falta = [c for c in clubes if "GPF" not in cl[c] or "VF" not in cl[c]]
     if falta: sys.exit(f"ERRO: faltam GPF/VF (gols e vitórias fora) em: {falta}")
@@ -221,13 +250,13 @@ def main():
         return (1 - PESO_MERCADO) * lh + PESO_MERCADO * m_["lh"], (1 - PESO_MERCADO) * la + PESO_MERCADO * m_["la"]
     rem = {r: np.array([sum(1 for j in jr if j["rodada"] >= r and c in (j["mandante"], j["visitante"])) for c in clubes], float)
            for r in rodadas}
-    em0, _, ac0, pp0 = disputa(base["P"].copy(), rem[rodadas[0]])
+    em0, _, ac0, pp0 = disputa(base["P"].copy(), rem[rodadas[0]] if rodadas else np.zeros(n))
     briga = {c: rotulo(em0, ac0, pp0, t) for t, c in enumerate(clubes)}
     NIV = {2: "briga por vaga (+6%)", 1: "normal", 0: "eliminado (−5%)"}
 
     # ---- jogo a jogo
     st = {k: v.copy() for k, v in base.items()}
-    evol = {str(rodadas[0] - 1): snapshot(st)}; jogos = []
+    evol = {str(rodadas[0] - 1 if rodadas else 8): snapshot(st)}; jogos = []
     for r in rodadas:
         att, dfn = forcas(st); emj, niv, ac, pp = disputa(st["P"], rem[r]); att, dfn = motiva(att, dfn, niv)
         res = []
@@ -249,6 +278,7 @@ def main():
                               briga_mandante=rotulo(emj, ac, pp, h), briga_visitante=rotulo(emj, ac, pp, a),
                               motiv_mandante=NIV[int(niv[h])], motiv_visitante=NIV[int(niv[a])], confronto=cf[gi][2],
                               xg_modelo=[round(lh_mod, 2), round(la_mod, 2)],
+                              p_modelo=[round(x_ * 100, 1) for x_ in p1x2(lh_mod, la_mod)],
                               mercado=({k_: mk[gi][k_] for k_ in ("p_mandante", "p_empate", "p_visitante", "fonte")} if mk[gi] else None)))
             res.append((h, a, sh, sa))
         for h, a, sh, sa in res: aplica(st, h, a, sh, sa)
@@ -272,7 +302,8 @@ def main():
     I = lambda k, hi: np.clip(S[k], 0, hi).astype(np.int64)
     key = I("P", 24)
     for k_, b_ in ((np.clip(S["GP"] - S["GC"] + 200, 0, 400).astype(np.int64), 401), (I("GP", 127), 128), (I("GPF", 63), 64),
-                   (I("V", 8), 9), (I("VF", 4), 5), (rng.integers(0, 100, size=(N, n)), 100)):
+                   (I("V", 8), 9), (I("VF", 4), 5),
+                   (np.tile(rng.integers(0, 100, size=(1, n)), (N, 1)) if liga_acabou else rng.integers(0, 100, size=(N, n)), 100)):
         key = key * b_ + k_
     order = np.argsort(-key, axis=1); ranks = np.empty_like(order); ranks[np.arange(N)[:, None], order] = np.arange(n)[None, :]
     prob = np.stack([np.bincount(ranks[:, t], minlength=n) for t in range(n)]) / N
@@ -298,41 +329,53 @@ def main():
                              times=[[clubes[t], "top 8" if sw8[t] >= sw24[t] else "top 24"] + [r1(x) for x in (c8 if sw8[t] >= sw24[t] else c24)[:, t]] for t in top]))
     impactos.sort(key=lambda z: -z["peso"])
 
-    # ---- fase final (mata-mata) em cada uma das N fases de liga
+    # ---- fase final (mata-mata, v8) em cada uma das N fases de liga, com o chaveamento do regulamento
     attK, dfnK = forcas(S); R = np.arange(N)
-    def jogo(h, a, neutro=False, fator=1.0):
+    pend_liga = {(j["mandante"], j["visitante"]) for j in jr}
+    LMK = {}
+    for x in LM.get("jogos", []):
+        if x["mandante"] in idx and x["visitante"] in idx and (x["mandante"], x["visitante"]) not in pend_liga:
+            LMK[(idx[x["mandante"]], idx[x["visitante"]])] = (poisson_do_mercado(x["p_mandante"] / 100, x["p_empate"] / 100,
+                                                                                  x["p_visitante"] / 100), x)
+    def lam_ko(h, a, neutro=False):
         c1 = 1.0 if neutro else CASA
-        lh = suave(mu * c1 * attK[R, h] * dfnK[R, a]) * fator; la = suave(mu / c1 * attK[R, a] * dfnK[R, h]) * fator
-        return rng.poisson(lh), rng.poisson(la)
-    def ida_volta(hi, lo):          # hi = melhor campanha, decide em casa
-        g1l, g1h = jogo(lo, hi); g2h, g2l = jogo(hi, lo)
-        dh = g1h + g2h - g1l - g2l
-        eh, el = jogo(hi, lo, fator=1/3); dh2 = dh + np.where(dh == 0, eh - el, 0)
-        pen = rng.random(N) < 0.5
-        win_hi = (dh2 > 0) | ((dh2 == 0) & pen)
-        return np.where(win_hi, hi, lo)
-    def unico(x, y):
-        gx, gy = jogo(x, y, neutro=True); ex, ey = jogo(x, y, neutro=True, fator=1/3)
-        d_ = gx - gy; d2 = d_ + np.where(d_ == 0, ex - ey, 0); pen = rng.random(N) < 0.5
-        return np.where((d2 > 0) | ((d2 == 0) & pen), x, y)
-    P_ = lambda k: order[:, k - 1]       # time na posição k em cada simulação
-    rk = ranks                          # posição (0-based) de cada time em cada sim
-    def melhor(x, y): return np.where(rk[R, x] < rk[R, y], x, y), np.where(rk[R, x] < rk[R, y], y, x)
-    po = {s_: ida_volta(P_(s_), P_(33 - s_)) for s_ in range(9, 17)}   # 9x24 ... 16x17
-    r16 = {}
-    for top, s_ in zip(range(1, 9), [16, 15, 14, 13, 12, 11, 10, 9]):
-        r16[top] = ida_volta(P_(top), po[s_])
-    def tie(x, y):
-        a_, b_ = melhor(x, y); return ida_volta(a_, b_)
-    qf = {1: tie(r16[1], r16[8]), 2: tie(r16[4], r16[5]), 3: tie(r16[2], r16[7]), 4: tie(r16[3], r16[6])}
-    sf = {1: tie(qf[1], qf[2]), 2: tie(qf[3], qf[4])}
-    campeao = unico(sf[1], sf[2])
-    def conta(arrs):
-        m = np.zeros(n)
-        for a_ in arrs: m += np.bincount(a_, minlength=n)
-        return m / N
-    ko = dict(oitavas=conta([P_(k) for k in range(1, 9)] + list(po.values())),
-              quartas=conta(list(r16.values())), semi=conta(list(qf.values())), final=conta(list(sf.values())), campeao=conta([campeao]))
+        return suave(mu * c1 * attK[R, h] * dfnK[R, a]), suave(mu / c1 * attK[R, a] * dfnK[R, h])
+    def jogo(h, a, neutro=False, fator=1.0):
+        lh, la = lam_ko(h, a, neutro)
+        if fator == 1.0:
+            for (H, A), ((mh, ma), _) in LMK.items():
+                m = (h == H) & (a == A)
+                if m.any():
+                    lh = np.where(m, (1 - PESO_MERCADO) * lh + PESO_MERCADO * mh, lh)
+                    la = np.where(m, (1 - PESO_MERCADO) * la + PESO_MERCADO * ma, la)
+        return rng.poisson(lh * fator), rng.poisson(la * fator)
+    mm = d.get("mata_mata") or {}
+    reais, chave_real = le_reais(mm, idx)
+    ko, p_real, validas = simula_mata(order, jogo, rng, reais, chave_real)
+    # próximos jogos do mata-mata já marcados (chances 1X2 sem sorteio) e confrontos reais para a página
+    proximos, conf_out = [], []
+    for c in mm.get("confrontos", []):
+        if c.get("a") not in idx or c.get("b") not in idx: continue
+        a_, b_ = idx[c["a"]], idx[c["b"]]
+        p_ = p_real.get((a_, b_)); p_ = p_ if p_ is not None else (1 - p_real[(b_, a_)] if (b_, a_) in p_real else None)
+        conf_out.append(dict(fase=c["fase"], a=c["a"], b=c["b"], jogos=c.get("jogos", []), vencedor=c.get("vencedor"),
+                             p_a=None if p_ is None else round(p_ * 100, 1)))
+        if c.get("vencedor"): continue
+        for k_, jg in enumerate(c.get("jogos", [])):
+            if jg.get("gm") is not None or jg["mandante"] not in idx or jg["visitante"] not in idx: continue
+            h_, v_ = idx[jg["mandante"]], idx[jg["visitante"]]; neutro = c["fase"] == "final"
+            lh_m, la_m = (float(x_[0]) for x_ in lam_ko(np.array([h_]), np.array([v_]), neutro))
+            lh_, la_ = lh_m, la_m; mk_ = LMK.get((h_, v_))
+            if mk_:
+                lh_ = (1 - PESO_MERCADO) * lh_m + PESO_MERCADO * mk_[0][0]; la_ = (1 - PESO_MERCADO) * la_m + PESO_MERCADO * mk_[0][1]
+            perna = "jogo único" if neutro else ("ida" if k_ == 0 else "volta")
+            proximos.append(dict(rodada=f'{NOME_FASE[c["fase"]]} ({perna})', fase=c["fase"], data=jg.get("data", ""),
+                                 mandante=jg["mandante"], visitante=jg["visitante"],
+                                 p_mandante=round(p1x2(lh_, la_)[0] * 100, 1), p_empate=round(p1x2(lh_, la_)[1] * 100, 1),
+                                 p_visitante=round(p1x2(lh_, la_)[2] * 100, 1), xg=[round(lh_, 2), round(la_, 2)],
+                                 p_modelo=[round(x_ * 100, 1) for x_ in p1x2(lh_m, la_m)],
+                                 mercado=({k2: mk_[1][k2] for k2 in ("p_mandante", "p_empate", "p_visitante", "fonte")} if mk_ else None)))
+            break                                # só a próxima perna de cada confronto
 
     # v6: tabela final projetada = média das N fases de liga (pontos médios; desempate pela posição média)
     med = {k: S[k].mean(0) for k in ("V", "GP", "GC", "GPF", "VF")}
@@ -357,19 +400,28 @@ def main():
                 "prob_top8", "prob_playoff", "prob_elim"]
         w = csv.writer(f); w.writerow(cols); [w.writerow([r[k] for k in cols]) for r in tabela]
     with open(os.path.join(out, "jogos_restantes.csv"), "w", newline="", encoding="utf-8") as f:
-        cols = list(jogos[0].keys()); w = csv.writer(f); w.writerow(cols); [w.writerow([r[k] for k in cols]) for r in jogos]
+        if jogos:
+            cols = list(jogos[0].keys()); w = csv.writer(f); w.writerow(cols); [w.writerow([r[k] for k in cols]) for r in jogos]
     # ---- calibração (v6): grava previsões da próxima rodada antes dos jogos; Brier com os resultados disponíveis
     hist = d.setdefault("historico_previsoes", [])
-    hk = lambda x: (int(x["rodada"]), x["mandante"], x["visitante"])
+    hk = lambda x: (str(x["rodada"]), x["mandante"], x["visitante"])
     ja = {hk(x) for x in hist}
     hoje = datetime.now(timezone(timedelta(hours=-3))).strftime("%d/%m/%Y")
     novos = 0
-    for j in jogos:
-        if j["rodada"] == rodadas[0] and hk(j) not in ja:
+    for j in [j for j in jogos if rodadas and j["rodada"] == rodadas[0]] + proximos:
+        if hk(j) not in ja:
+            mk_j = j.get("mercado")
             hist.append(dict(rodada=j["rodada"], data=j["data"], mandante=j["mandante"], visitante=j["visitante"],
                              p_mandante=j["p_mandante"], p_empate=j["p_empate"], p_visitante=j["p_visitante"],
-                             gravado_em=hoje, modelo=VERSAO, gm=None, gv=None)); novos += 1
+                             p_modelo=j.get("p_modelo"),
+                             p_mercado=[mk_j["p_mandante"], mk_j["p_empate"], mk_j["p_visitante"]] if mk_j else None,
+                             peso_mercado=PESO_MERCADO if mk_j else 0, gravado_em=hoje, modelo=VERSAO, gm=None, gv=None)); novos += 1
     resd = {hk(x): x for x in d.get("resultados", [])}
+    for c in mm.get("confrontos", []):
+        for k_, jg in enumerate(c.get("jogos", [])):
+            if jg.get("gm") is None: continue
+            perna = "jogo único" if c["fase"] == "final" else ("ida" if k_ == 0 else "volta")
+            resd[(f'{NOME_FASE[c["fase"]]} ({perna})', jg["mandante"], jg["visitante"])] = jg
     for x in hist:
         r_ = resd.get(hk(x))
         if r_ is not None and x.get("gm") is None: x["gm"], x["gv"] = r_["gm"], r_["gv"]
@@ -381,11 +433,12 @@ def main():
         bs.append(sum((pi - oi) ** 2 for pi, oi in zip(p, o)))
     pend = [x for x in hist if x.get("gm") is None]
     calib = dict(n=len(bs), brier=round(sum(bs) / len(bs), 3) if bs else None, gravados=len(hist), pendentes=len(pend),
-                 rodadas_pend=sorted({int(x["rodada"]) for x in pend}), gravado_em=(pend[0]["gravado_em"] if pend else None))
+                 peso_mercado=PESO_MERCADO, mercado=info_peso,
+                 rodadas_pend=sorted({str(x["rodada"]) for x in pend}), gravado_em=(pend[0]["gravado_em"] if pend else None))
     # evolução das chances (11/12/2026): uma entrada por base (data + rodada); a mesma base é substituída
     base_txt = f'{d["data_base"]} · {d["rodada_base"]}'
-    hc = [x for x in d.get("historico_chances", []) if x.get("base") != base_txt]
-    hc.append(dict(base=base_txt, rotulo=f'R{str(d["rodada_base"]).split("ª")[0]} {d["data_base"][:5]}',
+    hc = [x for x in d.get("historico_chances", []) if x.get("base") != base_txt or liga_acabou]
+    if not liga_acabou: hc.append(dict(base=base_txt, rotulo=f'R{str(d["rodada_base"]).split("ª")[0]} {d["data_base"][:5]}',
                    chances={clubes[t]: [round(float(prob[t, :8].sum()) * 100, 1), round(float(prob[t, :24].sum()) * 100, 1)] for t in range(n)}))
     d["historico_chances"] = hc
     json.dump(d, open(dp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -398,9 +451,11 @@ def main():
     agora = datetime.now(timezone(timedelta(hours=-3))).strftime("%d/%m/%Y %H:%M")
     D = dict(meta=dict(data_base=d["data_base"], rodada_base=d["rodada_base"], nota=d.get("nota_base", ""), fonte=d.get("fonte", ""),
                        N=N, gerado=agora, mu=round(mu, 3), casa=CASA, versao=VERSAO, calib=calib,
-                       n_linhas=sum(1 for x in mk if x), linhas_fonte=LM.get("fonte", "")), tabela=tabela, jogos=jogos, evol=evol, precisa=precisa, impactos=impactos[:6], historico=hc,
-             forca={c: [round(float(fa), 4), round(float(fd), 4)] for c, fa, fd in zip(clubes, *forcas(st))})
-    html = TEMPLATE.replace("__DATA__", json.dumps(D, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
+                       n_linhas=sum(1 for x in mk if x), linhas_fonte=LM.get("fonte", ""),
+                       peso_mercado=PESO_MERCADO, liga_encerrada=liga_acabou), tabela=tabela, jogos=jogos, evol=evol, precisa=precisa, impactos=impactos[:6], historico=hc,
+             forca={c: [round(float(fa), 4), round(float(fd), 4)] for c, fa, fd in zip(clubes, *forcas(st))},
+             mata=dict(confrontos=conf_out, chaves_validas=validas, chave=mm.get("chave"), proximos=proximos))
+    html = TEMPLATE.replace("__NSIM__", f"{N:,}".replace(",", ".")).replace("__DATA__", json.dumps(D, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
     open(os.path.join(out, "ucl_simulacao.html"), "w", encoding="utf-8").write(html)
     print(json.dumps(resumo, ensure_ascii=False)[:600])
 
@@ -601,6 +656,9 @@ details.method[open] summary { margin-bottom:6px }
 .tie button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px }
 .tie .cl .nm { white-space:normal }
 .tie .sd { font-size:.68rem; color:var(--muted); margin-right:2px }
+#p-ko-prox .rod, #ko-prox, #ko-prox li { min-width:0 } #ko-prox li { overflow:hidden } #ko-prox .teams { grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) }
+.tie .legs { font-size:.7rem; color:var(--muted); padding:4px 8px; border-top:1px dashed var(--line); font-variant-numeric:tabular-nums }
+.tie .tag { font-size:.62rem; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); font-weight:700; padding:4px 8px 0 }
 .campeao { border:2px solid var(--gold); border-radius:10px; padding:10px; display:grid; gap:6px; justify-items:start }
 @media (prefers-reduced-motion: no-preference) { .chart rect, .chart path { transition:opacity .2s } }
 
@@ -776,8 +834,8 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
 <script type="application/json" id="br-data">__DATA__</script>
 <div class="wrap">
   <header>
-    <div class="eyebrow">UEFA Champions League 2026-27 · fase de liga · média de 10.000 simulações</div>
-    <h1>Champions League: fase de liga</h1>
+    <div class="eyebrow" id="eyebrow">UEFA Champions League 2026-27 · fase de liga · média de __NSIM__ simulações</div>
+    <h1 id="titulo">Champions League: fase de liga</h1>
     <details class="base"><summary id="base-sum">Atualizado</summary><p class="sub" id="base-txt"></p></details>
   </header>
 
@@ -803,7 +861,7 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
 
     <section class="panel" id="p-prec" hidden>
       <h2 id="prec-tit">O que cada time precisa</h2>
-      <p class="sub">Chance de top 8 (direto às oitavas) e, embaixo, de top 24 (vaga no playoff) conforme o resultado do jogo da próxima rodada, nas 10.000 fases de liga sorteadas. Toque num clube para filtrar.</p>
+      <p class="sub">Chance de top 8 (direto às oitavas) e, embaixo, de top 24 (vaga no playoff) conforme o resultado do jogo da próxima rodada, nas __NSIM__ fases de liga sorteadas. Toque num clube para filtrar.</p>
       <div class="prec" id="prec"></div>
     </section>
     <section class="panel" id="p-imp" hidden>
@@ -827,7 +885,7 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
         <thead><tr><th>#</th><th class="l">Clube</th><th>Pts</th><th>J</th><th>V-E-D</th><th>SG</th><th class="l">Briga por</th><th>Final proj.</th><th>Top 8</th><th>Playoff</th><th>Fora</th></tr></thead>
         <tbody id="tb"></tbody>
       </table></div>
-      <p class="sub">"Final proj." são os pontos médios ao fim da 8ª rodada em 10.000 fases de liga sorteadas e a posição pela ordem dessa média (empate na média: decide a posição média). Top 8, Playoff (9º–24º) e Fora (25º–36º) são as chances em 10.000 fases de liga sorteadas. Clique num time para filtrar.</p>
+      <p class="sub">"Final proj." são os pontos médios ao fim da 8ª rodada em __NSIM__ fases de liga sorteadas e a posição pela ordem dessa média (empate na média: decide a posição média). Top 8, Playoff (9º–24º) e Fora (25º–36º) são as chances em __NSIM__ fases de liga sorteadas. Clique num time para filtrar.</p>
     </section>
   </div>
 
@@ -863,20 +921,26 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
 
   <div class="view" id="v-ko" role="tabpanel" aria-labelledby="tab-ko" hidden>
     <div class="cards" id="ko-cards"></div>
+    <section class="panel" id="p-ko-prox" hidden>
+      <h2>Próximos jogos do mata-mata</h2>
+      <p class="sub">Chance de cada resultado no tempo normal (mandante, empate, visitante). Jogos com cotação publicada misturam o modelo com o mercado.</p>
+      <div class="rod"><ul id="ko-prox"></ul></div>
+    </section>
     <section class="panel">
       <h2>Chave do mata-mata</h2>
-      <p class="sub">Cruzamentos montados a partir da sua tabela do simulador (quando a fase de liga terminar, da classificação final). Só a primeira rodada vem preenchida: clique em quem avança em cada confronto (clique de novo para desfazer), ou use os botões para completar com o favorito de cada confronto ou sortear tudo pelas chances. A porcentagem é a chance de cada time avançar. Ida e volta até a semifinal, com a melhor campanha decidindo em casa; final em jogo único. A chave usa cruzamentos fixos (o sorteio real dos lados não é reproduzido).</p>
+      <p class="sub">Chave montada com as regras do regulamento: pares de posições no playoff (9º/10º x 23º/24º, 11º/12º x 21º/22º, 13º/14º x 19º/20º, 15º/16º x 17º/18º), vencedores contra 7º/8º, 5º/6º, 3º/4º e 1º/2º nas oitavas, 1º e 2º em lados opostos. O que a UEFA decide no sorteio (quem pega quem dentro de cada par e de que lado fica cada um) aparece como uma das possibilidades; "Sortear chave" mostra outra. Depois do sorteio real, os confrontos e placares reais ficam fixos. Clique em quem avança em cada confronto (clique de novo para desfazer). A porcentagem é a chance de cada time avançar. A volta é na casa de quem tem a melhor posição de chave (quem elimina um cabeça herda a posição dele); final em jogo único.</p>
       <div class="sim-tools">
         <button type="button" class="btn pri" id="ko-fill-empty">Completar vazios com a projeção</button>
         <button type="button" class="btn" id="ko-sorteia" title="Cada clique sorteia de novo todos os confrontos, pelas chances de cada um">Sortear resultados</button>
         <button type="button" class="btn" id="ko-clear">Limpar tudo</button>
+        <button type="button" class="btn" id="ko-draw" title="Sorteia de novo o que a UEFA ainda vai sortear">Sortear chave</button>
         <span class="sub" id="ko-aviso"></span>
       </div>
       <div class="bracket" id="bracket"></div>
     </section>
     <section class="panel">
       <h2>Chance de chegar a cada fase</h2>
-      <p class="sub">Em 10.000 simulações completas: fase de liga e, a partir dela, o mata-mata inteiro.</p>
+      <p class="sub">Em __NSIM__ simulações completas: fase de liga e, a partir dela, o mata-mata inteiro.</p>
       <div class="tbl-wrap"><table>
         <thead><tr><th class="l">Clube</th><th>Top 8</th><th>Oitavas</th><th>Quartas</th><th>Semi</th><th>Final</th><th>Campeão</th></tr></thead>
         <tbody id="tb-ko"></tbody>
@@ -888,11 +952,11 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
     <summary>Como a simulação funciona</summary>
     <p id="m1"></p>
     <p>Simulador: Clique no resultado de cada jogo (a porcentagem é a chance na simulação) ou digite o placar, e veja a tabela final mudar na hora. "Sortear resultados" sorteia todos os jogos restantes pelas chances de cada um; a cada clique sai uma fase de liga diferente. Clique de novo na mesma opção para limpar o palpite. Jogos sem palpite ficam de fora. O que você preenche fica salvo só neste navegador. "Copiar link do palpite" gera um link para abrir em outro aparelho ou mandar para alguém.</p>
-    <p>"O que cada time precisa" e "Jogos que mais mexem": nas 10.000 fases de liga sorteadas, separadas pelo resultado de cada jogo da próxima rodada (vitória do mandante, empate, vitória do visitante), compara a chance de top 8 e de top 24 de cada clube. "Garante" quer dizer que aconteceu em todas as fases sorteadas com aquele resultado (quase certo, não matemático).</p>
-    <p>Tabela projetada: é a média das 10.000 fases de liga sorteadas. "Final proj." mostra os pontos médios de cada time (com uma casa decimal) e a posição pela ordem dessa média; se dois times empatam na média, fica à frente quem tem a melhor posição média. Os cartões e a chave do mata-mata com base "Projeção" seguem essa ordem. O placar que aparece em cada jogo é só o resultado mais frequente daquele jogo (também usado nos botões de projeção do Simulador), não entra na tabela projetada.</p>
+    <p>"O que cada time precisa" e "Jogos que mais mexem": nas __NSIM__ fases de liga sorteadas, separadas pelo resultado de cada jogo da próxima rodada (vitória do mandante, empate, vitória do visitante), compara a chance de top 8 e de top 24 de cada clube. "Garante" quer dizer que aconteceu em todas as fases sorteadas com aquele resultado (quase certo, não matemático).</p>
+    <p>Tabela projetada: é a média das __NSIM__ fases de liga sorteadas. "Final proj." mostra os pontos médios de cada time (com uma casa decimal) e a posição pela ordem dessa média; se dois times empatam na média, fica à frente quem tem a melhor posição média. Os cartões e a chave do mata-mata com base "Projeção" seguem essa ordem. O placar que aparece em cada jogo é só o resultado mais frequente daquele jogo (também usado nos botões de projeção do Simulador), não entra na tabela projetada.</p>
     <p>Força de cada time: uma base que vem do pote do sorteio (que reflete o coeficiente UEFA dos últimos 5 anos) e da força da liga do país, mesclada com o desempenho nesta Champions (gols feitos e sofridos por jogo). Com 4 jogos disputados, a fase na competição vale 40% e a base 60%; esse peso cresce a cada rodada.</p>
     <p>Motivação: antes de cada rodada, o modelo vê pela tabela o que cada time ainda disputa. Quem briga por vaga (top 8 ou top 24) joga com ataque 6% maior e defesa 6% mais firme; quem já está eliminado joga com ataque 5% menor e defesa 5% mais vulnerável. Quem já garantiu o top 8 não sofre redução, porque a posição de 1º a 8º ainda define o lado da chave e o mando no jogo de volta.</p>
-    <p>Confronto direto: cada jogo leva em conta o histórico oficial entre os dois clubes (retrospecto geral, em casa, últimos jogos e mata-matas e finais europeias, com decisões recentes valendo mais). O efeito total no gol esperado de cada time fica limitado a 5% para mais ou para menos. Clubes que nunca se enfrentaram ficam neutros. Mata-mata: a partir de cada uma das 10.000 fases de liga sorteadas, o modelo joga o playoff, oitavas, quartas, semifinal e final, com a força de cada time ao fim da fase de liga.</p>
+    <p>Confronto direto: cada jogo leva em conta o histórico oficial entre os dois clubes (retrospecto geral, em casa, últimos jogos e mata-matas e finais europeias, com decisões recentes valendo mais). O efeito total no gol esperado de cada time fica limitado a 5% para mais ou para menos. Clubes que nunca se enfrentaram ficam neutros. Mata-mata: a partir de cada uma das __NSIM__ fases de liga sorteadas, o modelo joga o playoff, oitavas, quartas, semifinal e final, com a força de cada time ao fim da fase de liga.</p>
     <p>Classificação e desempate, conforme o Regulamento da UEFA Champions League 2026/27 (art. 18, em vigor desde 29/07/2026): pontos; saldo de gols; gols marcados; gols marcados fora de casa; vitórias; vitórias fora de casa. Gols e vitórias fora são contados em cada sorteio e no Simulador; se ainda assim houver empate, o modelo sorteia. Top 8 vai direto às oitavas, 9º a 24º disputam os playoffs, 25º a 36º estão fora.</p>
     <p id="m-mercado"></p>
     <p id="m-calib"></p>
@@ -1041,10 +1105,13 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
   $('m1').textContent = `As rodadas são simuladas em ordem, ${ptn(M.N)} vezes: em cada fase de liga sorteada, os gols de cada jogo seguem uma distribuição de Poisson e a fase dos times é atualizada antes da rodada seguinte. Média de gols usada: ${M.mu.toLocaleString('pt-BR')} por time por jogo, com 12% a mais para o mandante.`;
   const dec = (x, n = 1) => Number(x).toLocaleString('pt-BR', { minimumFractionDigits: n, maximumFractionDigits: n });
   const C = M.calib || {};
-  $('m-calib').textContent = C.n ? `Acerto do modelo até agora: ${C.n} jogos, Brier ${dec(C.brier, 3)} (quanto menor, melhor; chutar 1/3 para tudo dá 0,667).` + (C.pendentes ? ` Previsões de mais ${C.pendentes} jogos já gravadas antes de serem disputados.` : '')
-    : `Acerto do modelo: as chances dos ${C.pendentes || 0} jogos da ${(C.rodadas_pend || []).join('ª, ')}ª rodada foram gravadas em ${C.gravado_em || M.gerado.slice(0, 10)}, antes dos jogos. Quando houver resultados, aparece aqui o Brier médio (quanto menor, melhor; chutar 1/3 para tudo dá 0,667).`;
+  const rotRod = (r) => /^\d+$/.test(String(r)) ? r + 'ª rodada' : String(r);
+  const CM = C.mercado || {};
+  $('m-calib').textContent = (C.n ? `Acerto do modelo até agora: ${C.n} jogos, Brier ${dec(C.brier, 3)} (quanto menor, melhor; chutar 1/3 para tudo dá 0,667).` + (C.pendentes ? ` Previsões de mais ${C.pendentes} jogos já gravadas antes de serem disputados.` : '')
+    : `Acerto do modelo: as chances dos ${C.pendentes || 0} jogos (${(C.rodadas_pend || []).map(rotRod).join(', ')}) foram gravadas em ${C.gravado_em || M.gerado.slice(0, 10)}, antes dos jogos. Quando houver resultados, aparece aqui o Brier médio (quanto menor, melhor; chutar 1/3 para tudo dá 0,667).`)
+    + (CM.n ? ` Modelo x mercado (desde 14/12/2026, ${CM.n} jogos com cotação já disputados): só o modelo teria Brier ${dec(CM.brier_modelo, 3)}, só o mercado ${dec(CM.brier_mercado, 3)} e a melhor mistura ${dec(CM.brier_mistura, 3)}.` : '');
   $('m-versao').textContent = `Modelo ${M.versao || ''}.`;
-  $('m-mercado').textContent = M.n_linhas ? `Mercado: nos ${M.n_linhas} jogos com cotação publicada, as cotações (1, X, 2) viram chances e o gol esperado usado é 50% do modelo e 50% do que o mercado indica. Fonte: ${M.linhas_fonte}. Jogos sem cotação usam só o modelo.` : 'Mercado: nenhuma cotação publicada para os próximos jogos nesta atualização; todos os jogos usam só o modelo. As cotações costumam sair poucos dias antes de cada rodada.';
+  $('m-mercado').textContent = M.n_linhas ? `Mercado: nos ${M.n_linhas} jogos com cotação publicada, as cotações (1, X, 2) viram chances e o gol esperado usado é ${Math.round(100 - 100 * (M.peso_mercado ?? 0.5))}% do modelo e ${Math.round(100 * (M.peso_mercado ?? 0.5))}% do que o mercado indica. Esse peso é ajustado sozinho: a cada jogo disputado, o modelo compara quem acertou mais (o próprio modelo ou o mercado) e move o peso aos poucos, entre 25% e 85% (começa em 50%). Fonte: ${M.linhas_fonte}. Jogos sem cotação usam só o modelo.` : 'Mercado: nenhuma cotação publicada para os próximos jogos nesta atualização; todos os jogos usam só o modelo. As cotações costumam sair poucos dias antes de cada rodada.';
 
   // ---- briga por
   const CHIP = { 'Top 8': 'g6', 'Top 8 / Playoff': 'tit', 'Vaga no playoff': 'z4', 'Top 8 garantido': 'camp', 'Eliminado': 'reb', 'Playoff garantido': '' };
@@ -1159,7 +1226,7 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
   let aba = 'proj';
   try { aba = ['sim', 'ko'].includes(localStorage.getItem('ucl-aba')) ? localStorage.getItem('ucl-aba') : 'proj'; } catch (e) {}
   function setAba(a) {
-    aba = a; try { localStorage.setItem('ucl-aba', a); } catch (e) {}
+    aba = a; try { localStorage.setItem(M.liga_encerrada ? 'ucl-aba-mm' : 'ucl-aba', a); } catch (e) {}
     for (const k of ['proj', 'sim', 'ko']) { $('v-' + k).hidden = k !== a; $('tab-' + k).setAttribute('aria-selected', String(k === a)); }
     document.body.classList.toggle('aba-sim', a === 'sim');
     render();
@@ -1392,6 +1459,22 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
   $('ko-clear').onclick = () => { picks = {}; salvaK(); koRender(); };
   $('ko-fill-empty').onclick = () => { koModo = 'proj'; koRender(); };
   $('ko-sorteia').onclick = () => { picks = {}; koModo = 'sorteio'; koRender(); };
+  // chaveamento do regulamento (v8, 14/12/2026)
+  const MATA = D.mata || { confrontos: [], chaves_validas: [0, 1, 2, 3, 4, 5, 6, 7] };
+  const REAIS = {}; for (const c of MATA.confrontos) REAIS[c.fase + '|' + [c.a, c.b].sort().join('|')] = c;
+  const real = (fase, x, y) => (x && y ? REAIS[fase + '|' + [x, y].sort().join('|')] : null);
+  const GRUPOS = [[[9, 10], [24, 23], [7, 8]], [[11, 12], [22, 21], [5, 6]], [[13, 14], [20, 19], [3, 4]], [[15, 16], [18, 17], [1, 2]]];
+  const CFGS = []; for (const b34 of [0, 1]) for (const b56 of [0, 1]) for (const b78 of [0, 1]) {
+    const [a34, o34] = b34 ? [4, 3] : [3, 4], [a56, o56] = b56 ? [6, 5] : [5, 6], [a78, o78] = b78 ? [8, 7] : [7, 8];
+    CFGS.push([[1, a78], [a34, a56], [2, o78], [o34, o56]]);
+  }
+  const DKEY = 'ucl-sorteio:' + M.data_base;
+  const validas = (MATA.chaves_validas && MATA.chaves_validas.length) ? MATA.chaves_validas : [0, 1, 2, 3, 4, 5, 6, 7];
+  const novoSorteio = () => ({ po: GRUPOS.map(() => Math.random() < 0.5), r16: GRUPOS.map(() => Math.random() < 0.5), cfg: validas[Math.floor(Math.random() * validas.length)] });
+  let sorteio = null; try { sorteio = JSON.parse(localStorage.getItem(DKEY) || 'null'); } catch (e) {}
+  if (!sorteio || !validas.includes(sorteio.cfg)) sorteio = { po: [false, false, false, false], r16: [false, false, false, false], cfg: validas[0] };
+  $('ko-draw').onclick = () => { sorteio = novoSorteio(); try { localStorage.setItem(DKEY, JSON.stringify(sorteio)); } catch (e) {} koRender(); };
+  const fmtLeg = (j) => j.gm == null ? `${j.data ? j.data.slice(0, 5) + ' ' : ''}${j.mandante} x ${j.visitante}` : `${j.mandante} ${j.gm} x ${j.gv} ${j.visitante}`;
   function koRender() {
     let base, aviso = '';
     if (!D.jogos.length) base = D.tabela.map((r) => r.clube);
@@ -1402,10 +1485,12 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
     }
     $('ko-aviso').textContent = aviso;
     const pos = Object.fromEntries(base.map((c, i) => [c, i + 1]));
+    const slot = { ...pos };                 // posição de chave: quem elimina um cabeça herda a posição dele
     const box = $('bracket'); box.replaceChildren();
     const col = (titulo) => { const c = el('div', { class: 'bcol' }, box); el('h3', {}, c, titulo); return c; };
-    function tie(colEl, id, a, b, final) {
+    function tie(colEl, id, a, b, fase, rotulo) {
       const card = el('div', { class: 'tie' }, colEl);
+      if (rotulo) el('div', { class: 'tag' }, card, rotulo);
       if (!a || !b) {
         for (const tm of (a ? [a, null] : b ? [b, null] : [null, null])) {
           const bt = el('button', { type: 'button', disabled: 'true', style: 'cursor:default' }, card);
@@ -1415,34 +1500,71 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
         }
         return null;
       }
-      const [hi, lo] = final ? [a, b] : (pos[a] < pos[b] ? [a, b] : [b, a]);
-      const ph = final ? pFinal(hi, lo) : pAvanca(hi, lo);
+      const final = fase === 'final';
+      const [hi, lo] = final ? [a, b] : (slot[a] <= slot[b] ? [a, b] : [b, a]);
+      const R_ = real(fase, hi, lo);
+      let ph = final ? pFinal(hi, lo) : pAvanca(hi, lo);
+      if (R_ && R_.p_a != null) ph = (R_.a === hi ? R_.p_a : 100 - R_.p_a) / 100;
       let pk = picks[id];
+      if (R_ && R_.vencedor) pk = picks[id] = R_.vencedor;
       if (pk !== hi && pk !== lo) {
         pk = koModo === 'proj' ? (ph >= 0.5 ? hi : lo) : koModo === 'sorteio' ? (Math.random() < ph ? hi : lo) : null;
         if (pk) picks[id] = pk; else delete picks[id];
       }
       for (const [tm, p] of [[hi, ph], [lo, 1 - ph]]) {
-        const bt = el('button', { type: 'button', class: pk === tm ? 'win pick' : '', title: 'Clique para escolher quem avança' }, card);
+        const fixo = !!(R_ && R_.vencedor);
+        const bt = el('button', { type: 'button', class: pk === tm ? 'win pick' : '', title: fixo ? 'Confronto encerrado' : 'Clique para escolher quem avança' }, card);
+        if (fixo) bt.setAttribute('disabled', 'true');
         const nmw = el('span', {}, bt); el('span', { class: 'sd' }, nmw, pos[tm] + 'º '); nome(nmw, tm);
-        el('span', { class: 'pp' }, bt, Math.round(p * 100) + '%');
-        bt.addEventListener('click', () => { if (picks[id] === tm) delete picks[id]; else picks[id] = tm; salvaK(); koRender(); });
+        el('span', { class: 'pp' }, bt, fixo ? (tm === R_.vencedor ? 'classificado' : '') : Math.round(p * 100) + '%');
+        if (!fixo) bt.addEventListener('click', () => { if (picks[id] === tm) delete picks[id]; else picks[id] = tm; salvaK(); koRender(); });
         if (st.time === tm) bt.style.background = 'var(--sel)';
       }
+      if (R_ && R_.jogos && R_.jogos.length) el('div', { class: 'legs' }, card, (R_.vencedor ? '' : 'Real · ') + R_.jogos.map(fmtLeg).join(' · '));
+      if (pk) slot[pk] = Math.min(slot[hi], slot[lo]);
       return pk || null;
     }
     const P = (k) => base[k - 1];
-    const c1 = col('Playoff'); const po = {};
-    for (let s = 9; s <= 16; s++) po[s] = tie(c1, 'po' + s, P(s), P(33 - s));
-    const c2 = col('Oitavas'); const r16 = {};
-    [16, 15, 14, 13, 12, 11, 10, 9].forEach((s, i) => { r16[i + 1] = tie(c2, 'r16-' + (i + 1), P(i + 1), po[s]); });
+    const poReais = MATA.confrontos.filter((c) => c.fase === 'playoff');
+    const r16Reais = MATA.confrontos.filter((c) => c.fase === 'oitavas');
+    // playoff
+    const c1 = col('Playoff'); const W = {};
+    GRUPOS.forEach(([cab, nao], g) => {
+      cab.forEach((s, i) => {
+        let opp = sorteio.po[g] ? P(nao[1 - i]) : P(nao[i]);
+        const rr = poReais.find((c) => c.a === P(s) || c.b === P(s));
+        if (rr) opp = rr.a === P(s) ? rr.b : rr.a;
+        W[g + '-' + i] = tie(c1, 'po' + s, P(s), opp, 'playoff', `${s}º x ${pos[opp] || '?'}º`);
+      });
+    });
+    // oitavas
+    const R16 = {};
+    const advDe = (s) => {
+      const g = GRUPOS.findIndex((x) => x[2].includes(s)); const i = GRUPOS[g][2].indexOf(s);
+      const rr = r16Reais.find((c) => c.a === P(s) || c.b === P(s));
+      if (rr) return rr.a === P(s) ? rr.b : rr.a;
+      return sorteio.r16[g] ? W[g + '-' + (1 - i)] : W[g + '-' + i];
+    };
+    const cfg = CFGS[validas.length === 1 ? validas[0] : sorteio.cfg];
+    const ordemR16 = cfg.flat();
+    const c2 = col('Oitavas');
+    for (const s of ordemR16) R16[s] = tie(c2, 'r16-' + s, P(s), advDe(s), 'oitavas', `Chave do ${s}º`);
     const c3 = col('Quartas');
-    const qf = [tie(c3, 'qf1', r16[1], r16[8]), tie(c3, 'qf2', r16[4], r16[5]), tie(c3, 'qf3', r16[2], r16[7]), tie(c3, 'qf4', r16[3], r16[6])];
+    const qf = cfg.map(([x, y], k) => tie(c3, 'qf' + (k + 1), R16[x], R16[y], 'quartas'));
     const c4 = col('Semifinais');
-    const sf = [tie(c4, 'sf1', qf[0], qf[1]), tie(c4, 'sf2', qf[2], qf[3])];
+    const sf = [tie(c4, 'sf1', qf[0], qf[1], 'semi'), tie(c4, 'sf2', qf[2], qf[3], 'semi')];
     const c5 = col('Final');
-    const camp = tie(c5, 'final', sf[0], sf[1], true);
+    const camp = tie(c5, 'final', sf[0], sf[1], 'final');
     if (koModo) { koModo = null; salvaK(); }
+    const prox = (MATA.proximos || []).filter((j) => !st.time || j.mandante === st.time || j.visitante === st.time);
+    $('p-ko-prox').hidden = !prox.length; const ul = $('ko-prox'); ul.replaceChildren();
+    for (const j of prox) {
+      const li = el('li', {}, ul); el('div', { class: 'cnt' }, li, `${j.rodada}${j.data ? ' · ' + j.data : ''}`);
+      const tm = el('div', { class: 'teams' }, li); nome(el('span', {}, tm), j.mandante); el('span', { class: 'sc' }, tm, 'x'); nome(el('span', {}, tm), j.visitante, true);
+      const bar = el('div', { class: 'bar' }, li);
+      for (const [k, cl] of [['p_mandante', 'bm'], ['p_empate', 'be'], ['p_visitante', 'bv']]) { const i_ = el('i', { class: cl, style: `width:${j[k]}%` }, bar, j[k] >= 9 ? Math.round(j[k]) + '%' : ''); }
+      if (j.mercado) el('div', { class: 'cnt' }, li, `Mercado: ${Math.round(j.mercado.p_mandante)}% / ${Math.round(j.mercado.p_empate)}% / ${Math.round(j.mercado.p_visitante)}% (${j.mercado.fonte})`);
+    }
     const cc = el('div', { class: 'campeao' }, c5); el('div', { class: 'lbl' }, cc, 'Campeão nesta chave');
     if (camp) nome(el('div', { class: 'big' }, cc), camp); else el('div', { class: 'small' }, cc, 'A definir');
     // cartões e tabela de chances
@@ -1503,6 +1625,12 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
     if (aba === 'proj') { cards(); jogosTime(); precisa(); impactos(); evolucao(); tabelaPrincipal(); }
     else if (aba === 'sim') { simJogos(); simTabela(); }
     else koRender();
+  }
+  if (M.liga_encerrada) {                  // v8: fase de liga encerrada -> abre no mata-mata
+    $('titulo').textContent = 'Champions League: mata-mata';
+    $('eyebrow').textContent = `UEFA Champions League 2026-27 · mata-mata · ${ptn(M.N)} simulações`;
+    let salva = null; try { salva = localStorage.getItem('ucl-aba-mm'); } catch (e) {}
+    aba = ['proj', 'ko'].includes(salva) ? salva : 'ko';
   }
   setAba(aba);
   let rt, lastW = 0; new ResizeObserver((ents) => { const w = Math.round(ents[0].contentRect.width); if (w === lastW) return; lastW = w; clearTimeout(rt); rt = setTimeout(() => {}, 120); }).observe(document.querySelector('.wrap'));

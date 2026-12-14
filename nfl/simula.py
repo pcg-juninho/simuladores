@@ -2,7 +2,7 @@
 """
 Simulação da temporada regular da NFL 2026 e dos playoffs (seeds)  — PADRÃO DOS SIMULADORES v6 (23/11/2026)
 
-USO:  python3 simula.py dados.json pasta_saida [sorteios=10000]
+USO:  python3 simula.py dados.json pasta_saida [sorteios=50000]
 
 dados.json:
   data_base, semana_base, nota_base, fonte,
@@ -22,14 +22,23 @@ MODELO (v6)
   Rivalidade: jogo de divisão × 0,85; rivalidade histórica (lista RIVAIS) × 0,75.
 - Motivação, recalculada antes de cada semana: eliminado da briga por playoff ou com seed 1 garantido −1 ponto;
   ainda brigando por vaga +0,5.
-- Mercado: jogos com linha de aposta publicada usam margem = 50% modelo + 50% (−spread do mandante).
-- Resultado ~ Normal(margem, desvio 13,5). 10.000 temporadas completas.
+- Mercado: jogos com linha de aposta publicada usam margem = (1 − peso) × modelo + peso × (−spread do mandante).
+  Peso automático (v7, 14/12/2026): o que daria o menor Brier nas previsões já avaliadas (modelo sozinho x linha),
+  puxado para 50% conforme o número de jogos (n/(n+40)) e limitado a 25%-85%.
+- Quarterback (v7, 14/12/2026): "qb" no dados.json (preenchido pelo atualiza_nfl.py a partir do relatório de lesões da
+  ESPN): se o QB titular (líder de jardas passadas do time) está fora, o time perde 4 pontos de força (dúvida: 3);
+  "ate_fim" vale para todos os jogos restantes, senão só para o jogo daquela semana. O efeito cai aos poucos com as
+  semanas (mín. 30%), porque o saldo de pontos passa a refletir o reserva.
+- Resultado ~ Normal(margem, desvio 13,5). 50.000 temporadas completas.
 - Classificação final projetada = MÉDIA das 10.000 temporadas: vitórias médias; seeds montados pela ordem das
   vitórias médias (campeão de divisão = maior média na divisão; desempate pela chance de playoff).
   Probabilidade de cada jogo = fração das temporadas em que cada time venceu; o mais provável é só informação do jogo.
 - Seeds dentro de cada temporada sorteada: desempate OFICIAL da NFL desde 11/12/2026 (confronto direto, divisão, jogos
   comuns, conferência, força das vitórias, força da tabela, saldo, sorteio). Prorrogação: placar igual vira empate 1 vez em 10.
-- Playoffs: nas mesmas 10 000 temporadas, wild card (2x7, 3x6, 4x5, seed 1 folga), divisional (seed 1 x pior vivo),
+- Modo playoffs (v7): quando a temporada regular acaba (sem jogos restantes), os seeds reais saem da classificação
+  final com o desempate oficial e só a chave é simulada; jogos de playoff já disputados ("playoffs" no dados.json)
+  entram com o resultado real e os marcados usam linha de aposta e QB como os da temporada regular.
+- Playoffs: nas mesmas temporadas, wild card (2x7, 3x6, 4x5, seed 1 folga), divisional (seed 1 x pior vivo),
   final de conferência (melhor seed em casa) e Super Bowl em campo neutro, com a força do fim da fase regular.
 - Calibração: Brier médio das previsões gravadas antes dos jogos, comparadas com o resultado.
 """
@@ -38,6 +47,49 @@ from datetime import datetime, timezone, timedelta
 import numpy as np
 
 HFA = 1.5; SD = 13.5; RIV = 0.85; RIV_HIST = 0.75; SEED = 2026
+PESO_PADRAO = 0.5; QB_FORA = 4.0; VERSAO = "v7 (14/12/2026)"
+RODADA_PO = {19: "Wild card", 20: "Divisional", 21: "Final de conferência", 22: "Super Bowl"}
+STATUS_PT = {"Out": "fora", "Doubtful": "dúvida", "Injured Reserve": "lista de lesionados", "Suspension": "suspenso",
+             "Physically Unable to Perform": "lista de lesionados"}
+
+
+def Phi(z):
+    from math import erf, sqrt
+    return 0.5 * (1 + erf(z / sqrt(2)))
+
+
+def peso_do_mercado(hist):
+    """Peso da linha (v7): menor Brier entre modelo sozinho e linha nas previsões avaliadas, puxado para 50%."""
+    av = [h for h in hist if h.get("resultado") is not None and h.get("spread") is not None and h.get("margem") is not None]
+    if not av:
+        return PESO_PADRAO, dict(n=0)
+    mod = np.array([h["margem_modelo"] if h.get("margem_modelo") is not None else 2 * h["margem"] + h["spread"] for h in av])
+    mk = -np.array([h["spread"] for h in av], float); y = np.array([h["resultado"] for h in av], float)
+    ws = np.round(np.arange(0, 1.0001, 0.05), 2)
+    from math import erf
+    phi = np.vectorize(lambda z: 0.5 * (1 + erf(z / 2 ** 0.5)))
+    b = [float(((phi(((1 - w) * mod + w * mk) / SD) - y) ** 2).mean()) for w in ws]
+    wo = float(ws[int(np.argmin(b))]); n = len(av)
+    w = float(np.clip(PESO_PADRAO + (wo - PESO_PADRAO) * n / (n + 40), 0.25, 0.85))
+    return round(w, 2), dict(n=n, brier_modelo=round(b[0], 3), brier_mercado=round(b[-1], 3), brier_mistura=round(min(b), 3),
+                             peso_otimo=wo)
+
+
+def ajuste_qb(d, hoje):
+    """{time: (pontos a menos, semana em que vale ou None = até o fim, texto)}"""
+    from datetime import date
+    out = {}
+    for t, q in (d.get("qb") or {}).items():
+        st = q.get("status", "")
+        f = 0.75 if st.lower().startswith("doubtful") else 1.0
+        try:
+            dias = (hoje - date.fromisoformat(q["desde"])).days
+        except Exception:
+            dias = 0
+        dec = max(0.3, 1 - max(dias, 0) / 7 / 8)
+        out[t] = (round(QB_FORA * f * dec, 2), None if q.get("ate_fim") else q.get("semana"),
+                  f'QB titular {q.get("jogador", "?")} {STATUS_PT.get(st, st.lower())}')
+    return out
 # Rivalidades históricas de divisão: jogo ainda mais equilibrado (diferença de força × 0,75 em vez de × 0,85)
 RIVAIS = {frozenset(p): nome for p, nome in [
     (("Green Bay Packers", "Chicago Bears"), "Packers x Bears, a mais antiga da liga"),
@@ -160,7 +212,7 @@ def seeds_oficiais(c, divs_de_conf):
 
 def main():
     dp, out = sys.argv[1], sys.argv[2]
-    N = int(sys.argv[3]) if len(sys.argv) > 3 else 10000
+    N = int(sys.argv[3]) if len(sys.argv) > 3 else 50000
     os.makedirs(out, exist_ok=True)
     d = json.load(open(dp, encoding="utf-8"))
     T = d["times"]; times = sorted(T); n = len(times); idx = {t: i for i, t in enumerate(times)}
@@ -169,7 +221,10 @@ def main():
     c = Counter([g["visitante"] for g in jr] + [g["mandante"] for g in jr])
     bad = {t: T[t]["W"] + T[t]["L"] + T[t]["T"] + c[t] for t in times if T[t]["W"] + T[t]["L"] + T[t]["T"] + c[t] != 17}
     if bad: sys.exit(f"ERRO: jogos != 17: {bad}")
-    if not jr: sys.exit("ERRO: temporada regular encerrada")
+    fim_regular = not jr                     # v7: temporada regular encerrada -> modo playoffs
+    hoje_ = datetime.now(timezone(timedelta(hours=-3))).date()
+    PESO, info_peso = peso_do_mercado(d.get("historico_previsoes", []))
+    QB = {t: v for t, v in ajuste_qb(d, hoje_).items() if t in T}
     div = [T[t]["div"] for t in times]; conf = [x.split()[0] for x in div]
     divs = sorted(set(div)); confs = ["AFC", "NFC"]
     div_i = np.array([divs.index(x) for x in div]); conf_i = np.array([confs.index(x) for x in conf])
@@ -187,9 +242,14 @@ def main():
     LM = d.get("linhas_mercado") or {}
     linha = {(x["visitante"], x["mandante"]): x for x in LM.get("jogos", [])}
     spread = [linha.get((x["visitante"], x["mandante"]), {}).get("spread_mandante") for x in jr]
+    def qb_pen(t, semana):
+        q = QB.get(t)
+        return q[0] if q and (q[1] is None or q[1] == semana) else 0.0
+    qbh = [qb_pen(x["mandante"], x["semana"]) for x in jr]; qba = [qb_pen(x["visitante"], x["semana"]) for x in jr]
+    qb_txt = [[QB[t][2] + f" ({t})" for t in (x["visitante"], x["mandante"]) if qb_pen(t, x["semana"])] for x in jr]
     def margem(gi, rh, ra):
-        mu = (rh - ra) * comp[gi] + HFA
-        return mu if spread[gi] is None else 0.5 * mu + 0.5 * (-spread[gi])
+        mu = ((rh - qbh[gi]) - (ra - qba[gi])) * comp[gi] + HFA
+        return mu if spread[gi] is None else (1 - PESO) * mu + PESO * (-spread[gi])
     # confrontos já disputados (nfl/resultados.json), para o desempate oficial; jogos ainda em jogos_restantes ficam de fora
     falta = {(x["semana"], x["visitante"], x["mandante"]) for x in jr}
     HW0 = [[0] * n for _ in range(n)]; HG0 = [[0] * n for _ in range(n)]
@@ -282,7 +342,7 @@ def main():
             if x["semana"] != w: continue
             h, a = jogos_idx[gi]
             mu = margem(gi, r[:, h], r[:, a])
-            mod_med[gi] = float(((r[:, h] - r[:, a]) * comp[gi] + HFA).mean()); mu_med[gi] = float(mu.mean())
+            mod_med[gi] = float((((r[:, h] - qbh[gi]) - (r[:, a] - qba[gi])) * comp[gi] + HFA).mean()); mu_med[gi] = float(mu.mean())
             raw = rng.normal(mu, SD); m = np.round(raw)
             # prorrogação (11/12/2026): placar igual no tempo normal vira empate só 1 vez em 10; nas outras, field goal de 3
             z = m == 0
@@ -297,7 +357,11 @@ def main():
     rnd_all = rng.random((N, n))
     jogos_i = [(h, a) for h, a in jogos_idx]
     sd = np.zeros((N, n), int); ch = np.zeros((N, n), bool)
-    for i in range(N):
+    if fim_regular:                          # seeds reais: uma vez só, iguais em todas as simulações
+        a_, b_ = seeds_temporada(S["W"][0], S["G"][0], S["DW"][0], S["DG"][0], S["CW"][0], S["CG"][0], S["PD"][0], [],
+                                 np.random.default_rng(SEED).random(n))
+        sd[:] = a_; ch[:] = b_
+    for i in range(0 if fim_regular else N):
         a_, b_ = seeds_temporada(S["W"][i], S["G"][i], S["DW"][i], S["DG"][i], S["CW"][i], S["CG"][i], S["PD"][i],
                                  [(h, a, int(RES[i, gi])) for gi, (h, a) in enumerate(jogos_i)], rnd_all[i])
         sd[i] = a_; ch[i] = b_
@@ -345,6 +409,7 @@ def main():
                           sim_vit_mandante=hw, sim_vit_visitante=aw,
                           p_mandante=round(hw / N * 100, 1), p_visitante=round(aw / N * 100, 1), p_empate=round(ew / N * 100, 1),
                           vencedor=x["mandante"] if win_h else x["visitante"], divisional=bool(eh_div[gi]), rival=rival[gi],
+                          qb=qb_txt[gi],
                           placar_projetado="%dx%d" % placar_proj(x, mu_med[gi], win_h)))
 
     # ---- classificação projetada pela MÉDIA: campeões de divisão e seeds pela ordem das vitórias médias
@@ -358,35 +423,58 @@ def main():
         cs = sorted([t for t in m if camp_proj[t]], key=chave, reverse=True)
         rs = sorted([t for t in m if not camp_proj[t]], key=chave, reverse=True)
         for k, t in enumerate(cs + rs[:3]): seed_proj[t] = k + 1
+    if fim_regular:                          # seeds e campeões reais
+        seed_proj = sd[0].copy(); camp_proj = ch[0].copy()
 
     # ---- calibração (Brier) e previsões novas
     hist = list(d.get("historico_previsoes", []))
     aval = [h_ for h_ in hist if h_.get("resultado") is not None]
     brier = round(float(np.mean([(h_["p_mandante"] / 100 - h_["resultado"]) ** 2 for h_ in aval])), 3) if aval else None
     ja = {(h_["semana"], h_["visitante"], h_["mandante"]) for h_ in hist}
-    grava_sem = semanas[:2] if sum(1 for x in jr if x["semana"] == semanas[0]) <= 2 and len(semanas) > 1 else semanas[:1]
+    grava_sem = (semanas[:2] if sum(1 for x in jr if x["semana"] == semanas[0]) <= 2 and len(semanas) > 1 else semanas[:1]) if semanas else []
     agora_iso = datetime.now(timezone(timedelta(hours=-3))).strftime("%d/%m/%Y %H:%M")
     for j in jogos:
         if j["semana"] in grava_sem and (j["semana"], j["visitante"], j["mandante"]) not in ja:
             hist.append(dict(semana=j["semana"], data=j["data"], visitante=j["visitante"], mandante=j["mandante"],
-                             p_mandante=j["p_mandante"], margem=j["margem"], spread=j["spread"], gravado_em=agora_iso,
+                             p_mandante=j["p_mandante"], margem=j["margem"], margem_modelo=j["margem_modelo"], peso_mercado=PESO if j["spread"] is not None else 0,
+                             spread=j["spread"], gravado_em=agora_iso,
                              base=d["data_base"], resultado=None))
     d2 = dict(d); d2["historico_previsoes"] = hist
     # evolução das chances (11/12/2026): uma entrada por base de dados (data + semana); a mesma base é substituída
     import re as _re
     hc = [x for x in d.get("historico_chances", []) if x.get("base") != f'{d["data_base"]} · {d["semana_base"]}']
     nsem = _re.search(r"\d+", str(d["semana_base"]))
-    hc.append(dict(base=f'{d["data_base"]} · {d["semana_base"]}', rotulo=("S" + nsem.group(0) if nsem else d["data_base"][:5]) + " " + d["data_base"][:5],
+    if not fim_regular: hc.append(dict(base=f'{d["data_base"]} · {d["semana_base"]}', rotulo=("S" + nsem.group(0) if nsem else d["data_base"][:5]) + " " + d["data_base"][:5],
                    chances={times[t]: round(float(p_po[t]) * 100, 1) for t in range(n)}))
     d2["historico_chances"] = hc
     json.dump(d2, open(os.path.join(out, "dados_atualizado.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     # ---- playoffs (mata-mata) sobre as mesmas 10 000 temporadas, com a força de cada uma no fim da fase regular
     rf = forca(S); ar = np.arange(N)
-    def jogo(h, a, neutro=False):
-        mu = rf[ar, h] - rf[ar, a] + (0 if neutro else HFA)
+    PO = []                                  # jogos de playoff reais (v7): resultado, linha e semana (19 a 22)
+    for x in (d.get("playoffs") or {}).get("jogos", []):
+        if x["mandante"] in idx and x["visitante"] in idx:
+            lm_ = linha.get((x["visitante"], x["mandante"]), {})
+            PO.append(dict(x, H=idx[x["mandante"]], A=idx[x["visitante"]], spread=lm_.get("spread_mandante"), fonte_linha=lm_.get("fonte", "")))
+    def pen_po(t, rodada):
+        q = QB.get(times[t]); return q[0] if q and (q[1] is None or q[1] == rodada) else 0.0
+    PEN = {rd: np.array([pen_po(t, rd) for t in range(n)]) for rd in RODADA_PO}
+    def jogo(h, a, neutro=False, rodada=19):
+        mu = (rf[ar, h] - PEN[rodada][h]) - (rf[ar, a] - PEN[rodada][a]) + (0 if neutro else HFA)
+        fixo = np.full(N, -1)
+        for g in PO:
+            m1 = (h == g["H"]) & (a == g["A"]); m2 = (h == g["A"]) & (a == g["H"])
+            if not (m1.any() or m2.any()): continue
+            if g.get("pm") is not None:
+                hv = g["pm"] > g["pv"] if g["pm"] != g["pv"] else None
+                if hv is not None:
+                    fixo[m1] = int(hv); fixo[m2] = int(not hv)
+            elif g["spread"] is not None:
+                mu = np.where(m1, (1 - PESO) * mu + PESO * (-g["spread"]), mu)
+                mu = np.where(m2, (1 - PESO) * mu + PESO * g["spread"], mu)
         m = rng.normal(mu, SD)
-        return np.where(m > 0, True, np.where(m < 0, False, rng.random(N) < 0.5))
+        w = np.where(m > 0, True, np.where(m < 0, False, rng.random(N) < 0.5))
+        return np.where(fixo >= 0, fixo == 1, w)
     fase = {k: np.zeros(n) for k in ("wc", "div", "conf", "sb", "campeao")}
     finalistas = []
     for ci in range(2):
@@ -397,16 +485,37 @@ def main():
         for s_ in range(2, 8): np.add.at(fase["wc"], ts[:, s_], 1)
         vivos = [np.full(N, 1)]
         for hs, as_ in ((2, 7), (3, 6), (4, 5)):
-            vivos.append(np.where(jogo(ts[:, hs], ts[:, as_]), hs, as_))
+            vivos.append(np.where(jogo(ts[:, hs], ts[:, as_], rodada=19), hs, as_))
         V = np.sort(np.stack(vivos, 1), axis=1)            # seeds vivos, do melhor ao pior
         for j in range(4): np.add.at(fase["div"], ts[ar, V[:, j]], 1)
-        w1 = np.where(jogo(ts[ar, V[:, 0]], ts[ar, V[:, 3]]), V[:, 0], V[:, 3])
-        w2 = np.where(jogo(ts[ar, V[:, 1]], ts[ar, V[:, 2]]), V[:, 1], V[:, 2])
+        w1 = np.where(jogo(ts[ar, V[:, 0]], ts[ar, V[:, 3]], rodada=20), V[:, 0], V[:, 3])
+        w2 = np.where(jogo(ts[ar, V[:, 1]], ts[ar, V[:, 2]], rodada=20), V[:, 1], V[:, 2])
         hi, lo = np.minimum(w1, w2), np.maximum(w1, w2)
         for x in (hi, lo): np.add.at(fase["conf"], ts[ar, x], 1)
-        wc_ = np.where(jogo(ts[ar, hi], ts[ar, lo]), hi, lo)
+        wc_ = np.where(jogo(ts[ar, hi], ts[ar, lo], rodada=21), hi, lo)
         fin = ts[ar, wc_]; np.add.at(fase["sb"], fin, 1); finalistas.append(fin)
-    camp = np.where(jogo(finalistas[0], finalistas[1], True), finalistas[0], finalistas[1])
+    camp = np.where(jogo(finalistas[0], finalistas[1], True, rodada=22), finalistas[0], finalistas[1])
+    # jogos de playoff para a página (v7): disputados e marcados, com a chance do mandante sem sorteio
+    po_jogos = []
+    rmed = rf.mean(0)
+    for g in PO:
+        neutro = g.get("semana") == 22
+        mod = (rmed[g["H"]] - PEN[g["semana"]][g["H"]]) - (rmed[g["A"]] - PEN[g["semana"]][g["A"]]) + (0 if neutro else HFA)
+        mu = mod if g["spread"] is None else (1 - PESO) * mod + PESO * (-g["spread"])
+        po_jogos.append(dict(semana=g["semana"], rodada=RODADA_PO.get(g["semana"], ""), data=g.get("data", ""), inicio=g.get("inicio", ""),
+                             visitante=g["visitante"], mandante=g["mandante"], pm=g.get("pm"), pv=g.get("pv"),
+                             provisorio=g.get("provisorio"), p_mandante=round(Phi(mu / SD) * 100, 1),
+                             margem=round(float(mu), 1), margem_modelo=round(float(mod), 1), spread=g["spread"], fonte_linha=g["fonte_linha"],
+                             qb=[QB[t][2] + f" ({t})" for t in (g["visitante"], g["mandante"]) if pen_po(idx[t], g["semana"])]))
+    if fim_regular:                          # previsões dos jogos de playoff marcados (calibração)
+        ja2 = {(h_["semana"], h_["visitante"], h_["mandante"]) for h_ in d2["historico_previsoes"]}
+        for j in po_jogos:
+            if j["pm"] is None and (j["semana"], j["visitante"], j["mandante"]) not in ja2:
+                d2["historico_previsoes"].append(dict(semana=j["semana"], data=j["data"], visitante=j["visitante"], mandante=j["mandante"],
+                                                      p_mandante=j["p_mandante"], margem=j["margem"], margem_modelo=j["margem_modelo"],
+                                                      peso_mercado=PESO if j["spread"] is not None else 0, spread=j["spread"],
+                                                      gravado_em=agora_iso, base=d["data_base"], resultado=None))
+        json.dump(d2, open(os.path.join(out, "dados_atualizado.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     np.add.at(fase["campeao"], camp, 1)
     fase = {k: v / N for k, v in fase.items()}
     rating_fim = rf.mean(0)
@@ -432,7 +541,8 @@ def main():
         cols = ["time", "div", "W", "L", "T", "W_final", "L_final", "seed_final", "W_medio", "prob_playoff", "prob_div", "prob_seed1", "briga"]
         wr = csv.writer(fh); wr.writerow(cols); [wr.writerow([r[k] for k in cols]) for r in tabela]
     with open(os.path.join(out, "jogos_restantes.csv"), "w", newline="", encoding="utf-8") as fh:
-        cols = list(jogos[0].keys()); wr = csv.writer(fh); wr.writerow(cols); [wr.writerow([r[k] for k in cols]) for r in jogos]
+        if jogos:
+            cols = list(jogos[0].keys()); wr = csv.writer(fh); wr.writerow(cols); [wr.writerow([r[k] for k in cols]) for r in jogos]
     resumo = {cf: [x["time"] for x in sorted([r for r in tabela if r["conf"] == cf and r["seed_final"]], key=lambda r: r["seed_final"])]
               for cf in confs}
     json.dump(resumo, open(os.path.join(out, "resumo.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -440,10 +550,11 @@ def main():
     D = dict(meta=dict(data_base=d["data_base"], semana_base=d["semana_base"], nota=d.get("nota_base", ""), fonte=d.get("fonte", ""),
                        N=N, gerado=agora, hfa=HFA, sd=SD,
                        linhas_fonte=LM.get("fonte", ""), linhas_data=LM.get("data", ""), n_linhas=sum(1 for x in spread if x is not None),
-                       brier=brier, brier_n=len(aval), n_gravadas=len(hist), versao="v6 (23/11/2026)"), tabela=tabela, jogos=jogos, divs=divs, precisa=precisa, impactos=impactos[:6], historico=hc,
+                       brier=brier, brier_n=len(aval), n_gravadas=len(hist), versao=VERSAO, peso_mercado=PESO, mercado=info_peso,
+                       fim_regular=fim_regular), tabela=tabela, po_jogos=po_jogos, jogos=jogos, divs=divs, precisa=precisa, impactos=impactos[:6], historico=hc,
              feitos=[[x["mandante"], x["visitante"], 2 if x["pm"] > x["pv"] else 1 if x["pm"] == x["pv"] else 0] for x in res_lidos
                      if (x["semana"], x["visitante"], x["mandante"]) not in falta and x["mandante"] in idx and x["visitante"] in idx])
-    html = TEMPLATE.replace("__DATA__", json.dumps(D, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
+    html = TEMPLATE.replace("__NSIM__", f"{N:,}".replace(",", ".")).replace("__DATA__", json.dumps(D, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
     open(os.path.join(out, "nfl_simulacao.html"), "w", encoding="utf-8").write(html)
     print(json.dumps(resumo, ensure_ascii=False))
     print(sorted([(r['po_campeao'], r['time']) for r in tabela])[-6:], sum(r['po_campeao'] for r in tabela), sum(r['po_sb'] for r in tabela), sum(r['po_div'] for r in tabela))
@@ -836,8 +947,8 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
 <script type="application/json" id="br-data">__DATA__</script>
 <div class="wrap">
   <header>
-    <div class="eyebrow">NFL 2026 · temporada regular e playoffs · simulação jogo a jogo</div>
-    <h1>NFL: Rumo aos Playoffs</h1>
+    <div class="eyebrow" id="eyebrow">NFL 2026 · temporada regular e playoffs · simulação jogo a jogo</div>
+    <h1 id="titulo">NFL: Rumo aos Playoffs</h1>
     <details class="base"><summary id="base-sum">Atualizado</summary><p class="sub" id="base-txt"></p></details>
   </header>
 
@@ -865,7 +976,7 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
 
     <section class="panel" id="p-prec" hidden>
       <h2 id="prec-tit">O que cada time precisa</h2>
-      <p class="sub">Chance de playoff se o time vencer ou perder o jogo desta semana, nas 10.000 temporadas sorteadas. Toque num time para filtrar.</p>
+      <p class="sub">Chance de playoff se o time vencer ou perder o jogo desta semana, nas __NSIM__ temporadas sorteadas. Toque num time para filtrar.</p>
       <div class="prec" id="prec"></div>
     </section>
     <section class="panel" id="p-imp" hidden>
@@ -882,7 +993,7 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
 
     <p class="sub so-cel">Na tabela do celular aparecem só a campanha e as chances de playoff e de divisão. Toque num time para ver a projeção completa.</p>
     <div class="divgrid" id="confs" style="grid-template-columns:minmax(0,1fr)"></div>
-    <p class="sub">Contorno dourado: campeão de divisão projetado; azul: wild card projetado. "Briga por" segue as chances: quase certo acima de 99,5%, praticamente fora abaixo de 0,5%. "Fim proj." é a média de vitórias e derrotas nas 10.000 temporadas sorteadas; os seeds projetados seguem a ordem dessas médias (campeão de divisão = maior média na divisão; empate decidido pela chance de playoff). Playoff, Divisão e Seed 1 são as chances em 10.000 temporadas sorteadas. Clique num time para filtrar.</p>
+    <p class="sub">Contorno dourado: campeão de divisão projetado; azul: wild card projetado. "Briga por" segue as chances: quase certo acima de 99,5%, praticamente fora abaixo de 0,5%. "Fim proj." é a média de vitórias e derrotas nas __NSIM__ temporadas sorteadas; os seeds projetados seguem a ordem dessas médias (campeão de divisão = maior média na divisão; empate decidido pela chance de playoff). Playoff, Divisão e Seed 1 são as chances em __NSIM__ temporadas sorteadas. Clique num time para filtrar.</p>
   </div>
 
   <div class="view" id="v-sim" role="tabpanel" aria-labelledby="tab-sim" hidden>
@@ -910,9 +1021,14 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
 
   <div class="view" id="v-po" role="tabpanel" aria-labelledby="tab-po" hidden>
     <div class="cards" id="po-cards"></div>
+    <section class="panel" id="p-po-jogos" hidden>
+      <h2>Jogos dos playoffs</h2>
+      <p class="sub">Chance de vitória de cada time (modelo misturado com a linha de aposta quando ela já saiu). Jogos disputados mostram o placar.</p>
+      <div id="po-jogos"></div>
+    </section>
     <section class="panel">
       <h2>Chave dos playoffs</h2>
-      <p class="sub">Seeds montados a partir da sua tabela do simulador (quando a temporada regular terminar, da classificação final). Só a rodada de wild card vem preenchida: clique em quem vence cada jogo (clique de novo para desfazer), ou use os botões para completar com o favorito de cada jogo ou sortear tudo pelas chances. A porcentagem é a chance de vitória, pela força do fim da temporada regular (o melhor seed joga em casa; Super Bowl em campo neutro). Na rodada divisional o seed 1 pega o pior seed que sobrou.</p>
+      <p class="sub">Seeds montados a partir da sua tabela do simulador (quando a temporada regular terminar, da classificação final; jogos de playoff já disputados ficam fixos com o resultado real). Só a rodada de wild card vem preenchida: clique em quem vence cada jogo (clique de novo para desfazer), ou use os botões para completar com o favorito de cada jogo ou sortear tudo pelas chances. A porcentagem é a chance de vitória, pela força do fim da temporada regular (o melhor seed joga em casa; Super Bowl em campo neutro). Na rodada divisional o seed 1 pega o pior seed que sobrou.</p>
       <div class="sim-tools">
         <button type="button" class="btn pri" id="po-fill-empty">Completar vazios com a projeção</button>
         <button type="button" class="btn" id="po-sorteia" title="Cada clique sorteia de novo todos os jogos, pelas chances de cada um">Sortear resultados</button>
@@ -928,7 +1044,7 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
     </section>
     <section class="panel">
       <h2>Chance de chegar a cada fase</h2>
-      <p class="sub">Nas mesmas 10.000 temporadas sorteadas: fase regular e, a partir dela, os playoffs inteiros.</p>
+      <p class="sub">Nas mesmas __NSIM__ temporadas sorteadas: fase regular e, a partir dela, os playoffs inteiros.</p>
       <div class="tbl-wrap"><table>
         <thead><tr><th class="l">Time</th><th>Playoff</th><th>Folga (seed 1)</th><th>Divisional</th><th>Final de conf.</th><th>Super Bowl</th><th>Campeão</th></tr></thead>
         <tbody id="tb-po"></tbody>
@@ -943,12 +1059,13 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
     <p>Rivalidade: em jogos de divisão, a diferença de força cai 15%; nas rivalidades históricas (Packers x Bears, Cowboys x Eagles, Steelers x Ravens, Chiefs x Raiders, 49ers x Seahawks e outras) cai 25%. Motivação: antes de cada semana, quem já está eliminado da briga por playoff ou já garantiu o seed 1 perde 1 ponto de força; quem ainda briga por vaga ganha meio ponto.</p>
     <p id="m-mercado"></p>
     <p>Simulador: toque no vencedor de cada jogo (a porcentagem é a chance na simulação) ou em Empate, ou digite o placar. Ao tocar num resultado, o placar é preenchido sozinho: o placar projetado quando o resultado bate com a projeção, vitória por 3 pontos na zebra e o meio-termo no empate; dá para ajustar depois. Com placar, o saldo de pontos usa a diferença digitada; placar igual conta como empate (meia vitória). "Sortear resultados" sorteia todos os jogos restantes pelas chances de cada um, com placar; a cada toque sai uma temporada diferente. Toque de novo no mesmo resultado para limpar. Jogos sem palpite ficam de fora. O palpite fica salvo só neste navegador; "Copiar link do palpite" gera um link para abrir em outro aparelho ou mandar para alguém.</p>
-    <p>"O que cada time precisa" e "Jogos que mais mexem": nas 10.000 temporadas sorteadas, separadas pelo resultado de cada jogo da semana, compara a chance de playoff de cada time quando o mandante vence e quando o visitante vence. "Garante vaga se vencer" quer dizer que o time foi aos playoffs em todas as temporadas sorteadas em que venceu (o modelo não testa todas as combinações possíveis, então é quase certo, não matemático).</p>
-    <p>Classificação projetada: é a média das 10.000 temporadas. "Fim proj." mostra as vitórias médias; o campeão de cada divisão é quem tem a maior média de vitórias na divisão, e os seeds seguem a ordem das médias (empate decidido pela chance de playoff). O vencedor mais provável de cada jogo aparece só como informação do jogo e nos botões de projeção do Simulador.</p>
+    <p>"O que cada time precisa" e "Jogos que mais mexem": nas __NSIM__ temporadas sorteadas, separadas pelo resultado de cada jogo da semana, compara a chance de playoff de cada time quando o mandante vence e quando o visitante vence. "Garante vaga se vencer" quer dizer que o time foi aos playoffs em todas as temporadas sorteadas em que venceu (o modelo não testa todas as combinações possíveis, então é quase certo, não matemático).</p>
+    <p>Classificação projetada: é a média das __NSIM__ temporadas. "Fim proj." mostra as vitórias médias; o campeão de cada divisão é quem tem a maior média de vitórias na divisão, e os seeds seguem a ordem das médias (empate decidido pela chance de playoff). O vencedor mais provável de cada jogo aparece só como informação do jogo e nos botões de projeção do Simulador.</p>
     <p>Seeds dentro de cada temporada sorteada: os 4 campeões de divisão de cada conferência ficam com os seeds 1 a 4 e os 3 melhores restantes com 5 a 7; só o seed 1 folga na primeira rodada. O desempate segue a regra oficial da NFL (desde 11/12/2026): confronto direto, campanha na divisão, jogos comuns, campanha na conferência, força das vitórias (aproveitamento dos times derrotados), força da tabela (aproveitamento de todos os adversários) e saldo de pontos; só os critérios de ranking de pontos e touchdowns ficam de fora. Placar igual depois do tempo normal vira empate em 1 de cada 10 jogos (nos outros, a prorrogação decide).</p>
-    <p>Playoffs: em cada uma das 10.000 temporadas, a chave é jogada com a força de cada time no fim da fase regular. Wild card: 2 x 7, 3 x 6 e 4 x 5, com o seed 1 de folga. Divisional: o seed 1 recebe o pior seed vivo e os outros dois se enfrentam. Final de conferência na casa do melhor seed. Super Bowl em campo neutro.</p>
+    <p>Playoffs: em cada uma das __NSIM__ temporadas, a chave é jogada com a força de cada time no fim da fase regular. Wild card: 2 x 7, 3 x 6 e 4 x 5, com o seed 1 de folga. Divisional: o seed 1 recebe o pior seed vivo e os outros dois se enfrentam. Final de conferência na casa do melhor seed. Super Bowl em campo neutro.</p>
     <p id="m-brier"></p>
-    <p>É uma estimativa estatística, não uma previsão: lesões, quarterbacks reservas e clima não entram no modelo.</p>
+    <p>Quarterback: se o relatório de lesões da ESPN indica que o QB titular (o líder de jardas passadas do time) está fora, o time perde 4 pontos de força naquele jogo (3 se ele for dúvida); se ele foi para a lista de lesionados, vale para todos os jogos seguintes. O efeito diminui com as semanas (até 30%), porque o saldo de pontos passa a mostrar o time com o reserva. O jogo afetado mostra o aviso.</p>
+    <p>É uma estimativa estatística, não uma previsão: outras lesões, escalações e clima não entram no modelo.</p>
   </details>
 </div>
 <script>
@@ -1030,7 +1147,8 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
   for (const c of times) el('option', { value: c }, $('f-time'), c);
   const semanas = [...new Set(D.jogos.map((j) => j.semana))];
   for (const w of semanas) el('option', { value: String(w) }, $('f-rod'), 'Semana ' + w);
-  const semPadrao = String(semanas.find((w) => D.jogos.filter((j) => j.semana === w).length > 2) ?? semanas[0]);
+  const semPadrao = semanas.length ? String(semanas.find((w) => D.jogos.filter((j) => j.semana === w).length > 2) ?? semanas[0]) : '';
+  if (!semanas.length) $('f-rod').closest('label').hidden = true;
   st.rod = semPadrao;
   const slug = (c) => c.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   function lerHash() { const h = decodeURIComponent(location.hash.slice(1)); if (h.startsWith('p=')) return; st.time = times.find((x) => slug(x) === h) || ''; }
@@ -1053,8 +1171,12 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
     poeDicas(); new MutationObserver(poeDicas).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class', 'style'] }); window.addEventListener('resize', poeDicas);
   } catch (e) {}
   $('m1').textContent = `Modelo ${M.versao}. São sorteadas ${ptn(M.N)} temporadas completas, semana a semana; dentro de cada uma, a força dos times é atualizada antes da semana seguinte. A chance de cada jogo é a fração das temporadas em que cada time venceu.`;
-  $('m-mercado').textContent = M.n_linhas ? `Mercado: nos ${M.n_linhas} jogos com linha de aposta publicada (próxima semana e o Monday Night pendente), a margem esperada é 50% do modelo e 50% do spread do mandante com o sinal trocado. Fonte das linhas: ${M.linhas_fonte}. Semanas sem linha publicada usam só o modelo.` : 'Mercado: nenhuma linha de aposta registrada nesta atualização; todos os jogos usam só o modelo.';
+  $('m-mercado').textContent = M.n_linhas ? `Mercado: nos ${M.n_linhas} jogos com linha de aposta publicada (próxima semana e o Monday Night pendente), a margem esperada é ${Math.round(100 - 100 * (M.peso_mercado ?? 0.5))}% do modelo e ${Math.round(100 * (M.peso_mercado ?? 0.5))}% do spread do mandante com o sinal trocado. Esse peso é ajustado sozinho: a cada jogo disputado, o modelo compara quem acertou mais (o próprio modelo ou a linha) e move o peso aos poucos, entre 25% e 85% (começou em 50%). Fonte das linhas: ${M.linhas_fonte}. Semanas sem linha publicada usam só o modelo.` : 'Mercado: nenhuma linha de aposta registrada nesta atualização; todos os jogos usam só o modelo.';
   $('m-brier').textContent = M.brier_n ? `Acerto do modelo até agora: ${ptn(M.brier_n)} jogos, Brier ${M.brier.toLocaleString('pt-BR', { minimumFractionDigits: 3 })} (quanto menor, melhor; chutar 50% para tudo dá 0,25).` : `Acerto do modelo até agora: 0 jogos avaliados. As chances dos ${ptn(M.n_gravadas)} jogos da próxima rodada foram gravadas antes de serem disputados (a partir de 23/11/2026); o Brier (quanto menor, melhor; chutar 50% para tudo dá 0,25) aparece quando houver resultados.`;
+  { const CM = M.mercado || {}; if (CM.n) $('m-brier').textContent += ` Modelo x linha (${ptn(CM.n)} jogos com linha já disputados): só o modelo teria Brier ${CM.brier_modelo.toLocaleString('pt-BR', { minimumFractionDigits: 3 })}, só a linha ${CM.brier_mercado.toLocaleString('pt-BR', { minimumFractionDigits: 3 })} e a melhor mistura ${CM.brier_mistura.toLocaleString('pt-BR', { minimumFractionDigits: 3 })}.`; }
+  if (M.fim_regular) {                     // v7: temporada regular encerrada -> abre nos playoffs
+    $('titulo').textContent = 'NFL: Playoffs'; $('eyebrow').textContent = `NFL 2026 · playoffs · ${ptn(M.N)} simulações da chave`;
+  }
   /* linhas-txt removido com a seção Jogos que faltam (09/12/2026) */
 
   const CHIP = { 'Seed 1 quase certo': 'camp', 'Playoff quase certo': 'camp', 'Praticamente fora': 'reb', 'Divisão': 'tit', 'Wild card': 'g6' };
@@ -1145,6 +1267,7 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
       el('i', { class: 'bm', style: `width:${j.p_mandante}%` }, b, j.p_mandante >= 12 ? Math.round(j.p_mandante) + '%' : '');
       const h = el('div', { class: 'side r' + (j.vencedor === j.mandante ? ' w' : '') }, row); nome(h, j.mandante, true); chip(h, T[j.mandante].briga);
       const info = el('div', { class: 'h2h' }, row);
+      for (const q of (j.qb || [])) el('span', { class: 'chip riv' }, info, q);
       if (j.rival) el('span', { class: 'chip hist' }, info, 'Rivalidade histórica: ' + j.rival);
       else if (j.divisional) el('span', { class: 'chip riv' }, info, 'Jogo de divisão');
       const nf = (x) => Math.abs(x).toLocaleString('pt-BR');
@@ -1156,9 +1279,9 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
 
   // ---- abas
   let aba = 'proj';
-  try { const a0 = localStorage.getItem('nfl-aba'); aba = ['sim', 'po'].includes(a0) ? a0 : 'proj'; } catch (e) {}
+  try { const a0 = localStorage.getItem(M.fim_regular ? 'nfl-aba-po' : 'nfl-aba'); aba = M.fim_regular ? (a0 === 'proj' ? 'proj' : 'po') : (['sim', 'po'].includes(a0) ? a0 : 'proj'); } catch (e) { if (M.fim_regular) aba = 'po'; }
   function setAba(a) {
-    aba = a; try { localStorage.setItem('nfl-aba', a); } catch (e) {}
+    aba = a; try { localStorage.setItem(M.fim_regular ? 'nfl-aba-po' : 'nfl-aba', a); } catch (e) {}
     for (const k of ['proj', 'sim', 'po']) { $('v-' + k).hidden = k !== a; $('tab-' + k).setAttribute('aria-selected', String(k === a)); }
     document.body.classList.toggle('aba-sim', a === 'sim');
     render();
@@ -1428,7 +1551,32 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
   $('po-clear').onclick = () => { picksP = {}; salvaP(); poRender(); };
   $('po-fill-empty').onclick = () => { poModo = 'proj'; poRender(); };
   $('po-sorteia').onclick = () => { picksP = {}; poModo = 'sorteio'; poRender(); };
+  const POJ = D.po_jogos || [];
+  const poReal = (x, y) => POJ.find((g) => (g.mandante === x && g.visitante === y) || (g.mandante === y && g.visitante === x));
+  function poJogos() {
+    const box = $('po-jogos'); box.replaceChildren();
+    const lista = POJ.filter((j) => !st.time || j.mandante === st.time || j.visitante === st.time);
+    $('p-po-jogos').hidden = !lista.length;
+    let w = null;
+    for (const j of lista) {
+      if (j.rodada !== w) { w = j.rodada; el('h3', {}, box, w); }
+      const row = el('div', { class: 'jrow' }, box);
+      const a = el('div', { class: 'side' + (j.pm != null && j.pv > j.pm ? ' w' : '') }, row); nome(a, j.visitante);
+      const mid = el('div', { class: 'mid' }, row);
+      if (j.pm != null) { el('div', { class: 'sc' }, mid, `${j.pv} x ${j.pm}`); el('div', { class: 'cnt' }, mid, j.provisorio ? 'provisório (aguardando a 2ª fonte)' : 'final'); }
+      else {
+        el('div', { class: 'sc' }, mid, '@'); el('div', { class: 'cnt' }, mid, j.inicio ? j.inicio.slice(8, 10) + '/' + j.inicio.slice(5, 7) + ' ' + j.inicio.slice(11) : (j.data || ''));
+        const pv = Math.round(100 - j.p_mandante), pm = Math.round(j.p_mandante);
+        const b = el('div', { class: 'bar' }, mid); el('i', { class: 'bv', style: `width:${100 - j.p_mandante}%` }, b, pv >= 12 ? pv + '%' : ''); el('i', { class: 'bm', style: `width:${j.p_mandante}%` }, b, pm >= 12 ? pm + '%' : '');
+      }
+      const h = el('div', { class: 'side r' + (j.pm != null && j.pm > j.pv ? ' w' : '') }, row); nome(h, j.mandante, true);
+      const info = el('div', { class: 'h2h' }, row);
+      for (const q of (j.qb || [])) el('span', { class: 'chip riv' }, info, q);
+      if (j.pm == null && j.spread != null) el('span', {}, info, `Linha: ${j.spread === 0 ? "pick'em" : (j.spread < 0 ? j.mandante : j.visitante) + ' −' + Math.abs(j.spread).toLocaleString('pt-BR')} (${j.fonte_linha}).`);
+    }
+  }
   function poRender() {
+    poJogos();
     let seedsDe, aviso = '';
     if (!D.jogos.length) seedsDe = (cf) => D.tabela.filter((r) => r.conf === cf && r.seed_final).sort((a, b) => a.seed_final - b.seed_final).map((r) => r.time);
     else {
@@ -1448,19 +1596,24 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
     }
     function jogo(colEl, id, a, b, sa, sb, neutro) {
       if (!a || !b) return vazio(colEl, a || b, a ? sa : sb);
-      const [h, v, sh, sv] = neutro || sa < sb ? [a, b, sa, sb] : [b, a, sb, sa];
-      const ph = pVence(h, v, neutro);
+      let [h, v, sh, sv] = neutro || sa < sb ? [a, b, sa, sb] : [b, a, sb, sa];
+      const R_ = poReal(h, v);
+      if (R_ && R_.mandante !== h) [h, v, sh, sv] = [v, h, sv, sh];
+      const ph = R_ ? R_.p_mandante / 100 : pVence(h, v, neutro);
       let pk = picksP[id];
+      const fixo = R_ && R_.pm != null && R_.pm !== R_.pv;
+      if (fixo) pk = picksP[id] = R_.pm > R_.pv ? R_.mandante : R_.visitante;
       if (pk !== h && pk !== v) {
         pk = poModo === 'proj' ? (ph >= 0.5 ? h : v) : poModo === 'sorteio' ? (Math.random() < ph ? h : v) : null;
         if (pk) picksP[id] = pk; else delete picksP[id];
       }
       const card = el('div', { class: 'tie' }, colEl);
       for (const [tm, p, sd] of [[h, ph, sh], [v, 1 - ph, sv]]) {
-        const bt = el('button', { type: 'button', class: pk === tm ? 'win pick' : '', title: 'Clique para escolher quem vence' }, card);
+        const bt = el('button', { type: 'button', class: pk === tm ? 'win pick' : '', title: fixo ? 'Jogo encerrado' : 'Clique para escolher quem vence' }, card);
+        if (fixo) bt.setAttribute('disabled', 'true');
         const nmw = el('span', {}, bt); if (sd) el('span', { class: 'sd' }, nmw, sd + 'º '); nome(nmw, tm);
-        el('span', { class: 'pp' }, bt, Math.round(p * 100) + '%');
-        bt.addEventListener('click', () => { if (picksP[id] === tm) delete picksP[id]; else picksP[id] = tm; salvaP(); poRender(); });
+        el('span', { class: 'pp' }, bt, fixo ? String(tm === R_.mandante ? R_.pm : R_.pv) : Math.round(p * 100) + '%');
+        if (!fixo) bt.addEventListener('click', () => { if (picksP[id] === tm) delete picksP[id]; else picksP[id] = tm; salvaP(); poRender(); });
         if (st.time === tm) bt.style.background = 'var(--sel)';
       }
       return pk || null;

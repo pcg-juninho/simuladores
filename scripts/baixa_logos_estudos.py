@@ -32,6 +32,10 @@ import urllib.request
 
 from PIL import Image
 
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from imagem import salva_png as grava_png  # noqa: E402  (PNG leve, 14/12/2026)
+
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEST = os.path.join(RAIZ, "estudos", "logos")
 INDICE = os.path.join(DEST, "indice.json")
@@ -113,7 +117,7 @@ def salva_png(conteudo, rel):
     im.thumbnail((LADO, LADO))
     caminho = os.path.join(DEST, rel)
     os.makedirs(os.path.dirname(caminho), exist_ok=True)
-    im.save(caminho)
+    grava_png(im, caminho)
     return rel
 
 

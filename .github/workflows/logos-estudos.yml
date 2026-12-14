@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: atualiza-simuladores
@@ -24,7 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pillow
+      - run: pip install pillow numpy imagequant pyoxipng
       - run: python3 scripts/baixa_logos_estudos.py
       - name: Publicar se mudou
         run: |
@@ -35,3 +36,8 @@ jobs:
           git commit -m "Logos para os estudos pré-jogo"
           git pull --rebase origin main
           git push origin main
+      - name: Issue de alerta (abre se deu problema, fecha quando voltar ao normal)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/aviso_issue.sh "logos dos estudos pré-jogo" "${{ job.status }}"

@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - scripts/baixa_escudos.py
+      - scripts/imagem.py
       - scripts/baixa_logos_nfl.py
       - scripts/resultados_nfl.py
       - scripts/baixa_logos_ligas.py
@@ -12,6 +13,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: atualiza-simuladores
@@ -25,7 +27,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pillow
+      - run: pip install pillow numpy imagequant pyoxipng
       - name: Baixar escudos
         env:
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
@@ -45,3 +47,8 @@ jobs:
           git commit -m "Escudos, logos e jogos disputados"
           git pull --rebase origin main
           git push origin main
+      - name: Issue de alerta (abre se deu problema, fecha quando voltar ao normal)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/aviso_issue.sh "baixa de escudos e logos" "${{ job.status }}"

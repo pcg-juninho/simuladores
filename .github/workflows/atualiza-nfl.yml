@@ -2,18 +2,21 @@ name: Atualiza simulador da NFL
 
 on:
   schedule:
-    # A cada 6 horas: 02h20, 08h20, 14h20 e 20h20 de Brasília (horários do GitHub em UTC)
-    - cron: "20 5,11,17,23 * * *"
+    # Acorda de hora em hora (minuto 22), mas só busca dados quando há jogo para conferir,
+    # placar esperando a 2ª fonte, linhas/lesões do dia (09h) ou a conferência de segunda (scripts/agenda.py).
+    - cron: "22 * * * *"
   workflow_dispatch: {}
-  # roda também quando o código do simulador muda, para a página sair atualizada na hora (10/12/2026)
+  # roda também quando o código do simulador muda, para a página sair atualizada na hora (14/12/2026)
   push:
     branches: [main]
     paths:
       - nfl/simula.py
       - scripts/atualiza_nfl.py
+      - scripts/conferencia.py
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: atualiza-simuladores
@@ -25,25 +28,35 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Precisa rodar agora?
+        id: agenda
+        run: python3 scripts/agenda.py nfl
+
       - uses: actions/setup-python@v5
+        if: steps.agenda.outputs.rodar == 'true'
         with:
           python-version: "3.12"
 
       - name: Instalar dependências
-        run: pip install numpy pillow
+        if: steps.agenda.outputs.rodar == 'true'
+        run: pip install numpy pillow imagequant pyoxipng
 
       - name: Baixar logos que faltam
+        if: steps.agenda.outputs.rodar == 'true'
         continue-on-error: true
         run: python3 scripts/baixa_logos_nfl.py
 
       - name: Jogos já disputados (lista da primeira aba)
+        if: steps.agenda.outputs.rodar == 'true'
         continue-on-error: true
         run: python3 scripts/resultados_nfl.py
 
-      - name: Buscar placares e linhas e rodar a simulação
+      - name: Buscar placares, linhas e lesões e rodar a simulação
+        if: steps.agenda.outputs.rodar == 'true'
         run: python3 scripts/atualiza_nfl.py
 
       - name: Publicar se mudou
+        if: steps.agenda.outputs.rodar == 'true'
         run: |
           if git diff --quiet -- nfl; then
             echo "Sem mudanças."
@@ -56,7 +69,14 @@ jobs:
           git pull --rebase origin main
           git push origin main
 
+      - name: Issue de alerta (abre se deu problema, fecha quando voltar ao normal)
+        if: always() && steps.agenda.outputs.rodar == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/aviso_issue.sh "simulador da NFL" "${{ job.status }}"
+
       - name: Avisar se houve problema na conferência
+        if: steps.agenda.outputs.rodar == 'true'
         run: |
           if [ -f alertas.txt ]; then
             echo "### Problemas encontrados" >> "$GITHUB_STEP_SUMMARY"

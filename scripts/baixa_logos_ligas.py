@@ -6,6 +6,10 @@ import urllib.request
 
 from PIL import Image
 
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from imagem import salva_png as grava_png  # noqa: E402  (PNG leve, 14/12/2026)
+
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEST = os.path.join(RAIZ, "logos")
 LOGOS = {
@@ -25,7 +29,7 @@ def main():
                 with urllib.request.urlopen(req, timeout=60) as r:
                     im = Image.open(io.BytesIO(r.read())).convert("RGBA")
                 im.thumbnail((160, 160))
-                im.save(os.path.join(DEST, arq), optimize=True)
+                grava_png(im, os.path.join(DEST, arq))
                 print(f"+ {arq}: {u}")
                 break
             except Exception as e:  # noqa: BLE001

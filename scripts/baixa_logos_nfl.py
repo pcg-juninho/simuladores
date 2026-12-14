@@ -12,6 +12,9 @@ import json
 import os
 import re
 import urllib.request
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from imagem import salva_png as grava_png  # noqa: E402  (PNG leve, 14/12/2026)
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PASTA = os.path.join(RAIZ, "nfl")
@@ -54,7 +57,7 @@ def main():
             im = Image.open(io.BytesIO(baixa(u))).convert("RGBA")
             im.thumbnail((LADO, LADO))
             arq = re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-") + ".png"
-            im.save(os.path.join(ESC, arq), optimize=True)
+            grava_png(im, os.path.join(ESC, arq))
             mapa[t] = "escudos/" + arq
             print(f"+ {t}: {u}")
         except Exception as e:  # noqa: BLE001
