@@ -6,6 +6,7 @@ Simulações Monte Carlo (50.000 sorteios desde 14/12/2026; antes 10.000) de dua
 |---|---|---|
 | NFL 2026 (temporada regular e playoffs) | [`nfl/`](nfl/) | https://pcg-juninho.github.io/simuladores/nfl/ |
 | Champions League 2026/27 (fase de liga e mata-mata) | [`champions/`](champions/) | https://pcg-juninho.github.io/simuladores/champions/ |
+| NBA 2026-27 (temporada regular, play-in e playoffs) | [`nba/`](nba/) | https://pcg-juninho.github.io/simuladores/nba/ |
 | Brasileirão Série A 2027 (começa em 27/01/2027) | [`brasileirao/`](brasileirao/) | https://pcg-juninho.github.io/simuladores/brasileirao/ (aparece quando a tabela sair) |
 
 Desde 09/12/2026 os simuladores ficam só aqui (as páginas no Claude foram excluídas).
@@ -65,4 +66,6 @@ Mais melhorias de 14/12/2026:
 - **Brasileirão 2027** (`brasileirao/`, `scripts/atualiza_brasileirao.py`, `.github/workflows/atualiza-brasileirao.yml`): Série A de 27/01 a 01/12/2027, com os 16 que ficaram e Novorizontino, Juventude, Fortaleza e Vila Nova. Enquanto a tabela de 2027 não aparece no football-data.org (competição BSA), a automação confere uma vez por dia e não faz nada; quando aparecer, monta os 380 jogos, gera a página e passa a seguir a agenda por jogo, com placar conferido no football-data.org e na ESPN. Começo de temporada: a força de cada time usa 10 jogos de referência da campanha de 2026 (puxada 1/3 para a média; promovidos com perfil de quem briga contra o rebaixamento). Clássicos tratados como jogos mais equilibrados; mercado com peso automático; 50.000 temporadas. Faixas e desempate do regulamento de 2026 até a CBF publicar o de 2027.
 
 Layout novo (14/12/2026, "estilo app esportivo"): as três páginas e a página inicial usam `comum/app.css` e `comum/app.js`. Abas fixas no topo (Tabela, Jogos, Chances, Playoffs/Mata-mata, Simulador), cartões sem borda, menos cores, escudos nas listas e explicações longas recolhidas em "Como ler". A aba Jogos mostra os jogos da próxima rodada com a chance de cada resultado (ou os próximos jogos do time escolhido no filtro). O Brasileirão ganhou escudos (`brasileirao/escudos/`, copiados de `estudos/logos`).
+
+NBA (14/12/2026, `nba/`, `scripts/atualiza_nba.py`, `.github/workflows/atualiza-nba.yml`): calendário e placares de cada time na ESPN, conferidos no TheSportsDB; linhas de aposta da DraftKings via ESPN. Simula o resto da temporada regular (até 11/04/2027), o play-in (13 a 16/04/2027) e os playoffs (a partir de 17/04/2027), 50.000 vezes. Força = saldo de pontos por jogo puxado para zero no começo (saldo / (J + 8)), mando de 2,3 pontos, desvio de 12,5; mercado com peso automático; desempate simplificado (confronto direto, campanha na conferência, sorteio). Abas: Classificação, Jogos (próximos 3 dias), Chances e Playoffs (1ª rodada projetada).
 

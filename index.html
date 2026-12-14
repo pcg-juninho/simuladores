@@ -51,6 +51,11 @@
   <div class="res" id="ucl-res"></div>
   <span class="vai">Abrir o simulador da Champions →</span>
 </a>
+<a class="card" href="nba/" id="c-nba">
+  <div class="top"><b class="lg">🏀</b><span>NBA 2026-27<small id="nba-at">Classificação, play-in e playoffs</small></span></div>
+  <div class="res" id="nba-res"></div>
+  <span class="vai">Abrir o simulador da NBA →</span>
+</a>
 <a class="card" href="brasileirao/" id="c-bra">
   <div class="top"><b class="lg">⚽</b><span>Brasileirão 2027<small id="bra-at">Classificação e projeção até a 38ª rodada</small></span></div>
   <div class="res" id="bra-res"></div>
@@ -76,6 +81,16 @@
     bloco(box, 'Favorito ao Super Bowl', `<span><strong>${esc(sb.time)}</strong></span><span class="p">${pct(sb.po_campeao)}</span>`);
     const g = (D.impactos || [])[0];
     if (g) bloco(box, `Jogo que mais mexe · S${g.semana}`, `<span>${esc(g.visitante.split(' ').pop())} @ ${esc(g.mandante.split(' ').pop())}</span>`);
+  }).catch(() => {});
+  ler('nba/index.html').then((D) => {
+    if (!D) return; const box = document.getElementById('nba-res');
+    document.getElementById('nba-at').textContent = `Atualizado em ${D.meta.gerado} · ${D.meta.jogos_feitos} jogos disputados`;
+    const c = D.tabela.slice().sort((a, b) => b.p_titulo - a.p_titulo)[0];
+    bloco(box, 'Favorito ao título', `<span><strong>${esc(c.time)}</strong></span><span class="p">${pct(c.p_titulo)}</span>`);
+    for (const cf of ['East', 'West']) {
+      const l = D.tabela.filter((r) => r.conf === cf).sort((a, b) => a.seed_atual - b.seed_atual)[0];
+      bloco(box, `Líder do ${cf === 'East' ? 'Leste' : 'Oeste'}`, `<span><strong>${esc(l.time)}</strong> ${l.V}-${l.D}</span>`);
+    }
   }).catch(() => {});
   ler('brasileirao/index.html').then((D) => {
     const box = document.getElementById('bra-res');
