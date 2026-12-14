@@ -11854,7 +11854,7 @@
   }
  ],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 14/12/2026 16:26 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 14/12/2026 17:02 (Brasília)",
   "jogos": [
    {
     "mandante": "Charlotte Hornets",
@@ -11867,7 +11867,7 @@
     "mandante": "Detroit Pistons",
     "visitante": "Brooklyn Nets",
     "inicio": "2026-12-14T21:00",
-    "spread_mandante": -8.5,
+    "spread_mandante": -9.5,
     "fonte": "DraftKings via ESPN, 14/12"
    },
    {
@@ -11895,7 +11895,7 @@
     "mandante": "Dallas Mavericks",
     "visitante": "Milwaukee Bucks",
     "inicio": "2026-12-14T22:00",
-    "spread_mandante": -7.5,
+    "spread_mandante": -6.5,
     "fonte": "DraftKings via ESPN, 14/12"
    },
    {
