@@ -1,0 +1,175 @@
+{
+ "competicao": "Brasileirão Série A 2027",
+ "clubes": [
+  "Athletico-PR",
+  "Atlético-MG",
+  "Bahia",
+  "Bragantino",
+  "Corinthians",
+  "Coritiba",
+  "Cruzeiro",
+  "Flamengo",
+  "Fluminense",
+  "Fortaleza",
+  "Grêmio",
+  "Juventude",
+  "Mirassol",
+  "Novorizontino",
+  "Palmeiras",
+  "Santos",
+  "São Paulo",
+  "Vasco",
+  "Vila Nova",
+  "Vitória"
+ ],
+ "base_descricao": "10 jogos de referência por clube (14/12/2026): campanha do Brasileirão 2026 por jogo, puxada 1/3 para a média da liga; promovidos (Novorizontino, Juventude, Fortaleza e Vila Nova) com o perfil de quem briga contra o rebaixamento (≈ 40 pontos em 38 jogos)",
+ "base": {
+  "Flamengo": {
+   "P": 18.94,
+   "GP": 17.77,
+   "GC": 10.23,
+   "V": 5.43,
+   "J": 10
+  },
+  "Palmeiras": {
+   "P": 17.71,
+   "GP": 15.84,
+   "GC": 9.7,
+   "V": 4.91,
+   "J": 10
+  },
+  "Cruzeiro": {
+   "P": 17.19,
+   "GP": 15.49,
+   "GC": 13.56,
+   "V": 5.08,
+   "J": 10
+  },
+  "Fluminense": {
+   "P": 15.91,
+   "GP": 14.71,
+   "GC": 12.18,
+   "V": 4.47,
+   "J": 10
+  },
+  "Athletico-PR": {
+   "P": 14.73,
+   "GP": 14.44,
+   "GC": 13.38,
+   "V": 4.03,
+   "J": 10
+  },
+  "Bahia": {
+   "P": 14.73,
+   "GP": 13.91,
+   "GC": 13.03,
+   "V": 3.85,
+   "J": 10
+  },
+  "Santos": {
+   "P": 14.38,
+   "GP": 14.61,
+   "GC": 13.74,
+   "V": 3.85,
+   "J": 10
+  },
+  "Vasco": {
+   "P": 13.85,
+   "GP": 13.56,
+   "GC": 13.56,
+   "V": 3.85,
+   "J": 10
+  },
+  "Atlético-MG": {
+   "P": 13.85,
+   "GP": 12.68,
+   "GC": 12.33,
+   "V": 3.68,
+   "J": 10
+  },
+  "Bragantino": {
+   "P": 13.56,
+   "GP": 12.73,
+   "GC": 12.0,
+   "V": 3.75,
+   "J": 10
+  },
+  "São Paulo": {
+   "P": 13.15,
+   "GP": 12.16,
+   "GC": 11.98,
+   "V": 3.5,
+   "J": 10
+  },
+  "Corinthians": {
+   "P": 12.8,
+   "GP": 12.68,
+   "GC": 12.16,
+   "V": 3.33,
+   "J": 10
+  },
+  "Coritiba": {
+   "P": 12.8,
+   "GP": 12.16,
+   "GC": 14.09,
+   "V": 3.33,
+   "J": 10
+  },
+  "Vitória": {
+   "P": 12.28,
+   "GP": 12.16,
+   "GC": 14.96,
+   "V": 3.33,
+   "J": 10
+  },
+  "Grêmio": {
+   "P": 12.28,
+   "GP": 11.81,
+   "GC": 13.21,
+   "V": 3.15,
+   "J": 10
+  },
+  "Mirassol": {
+   "P": 12.28,
+   "GP": 11.81,
+   "GC": 13.21,
+   "V": 3.15,
+   "J": 10
+  },
+  "Novorizontino": {
+   "J": 10,
+   "P": 10.5,
+   "V": 2.7,
+   "GP": 10.5,
+   "GC": 14.5
+  },
+  "Juventude": {
+   "J": 10,
+   "P": 10.5,
+   "V": 2.7,
+   "GP": 10.5,
+   "GC": 14.5
+  },
+  "Fortaleza": {
+   "J": 10,
+   "P": 10.5,
+   "V": 2.7,
+   "GP": 10.5,
+   "GC": 14.5
+  },
+  "Vila Nova": {
+   "J": 10,
+   "P": 10.5,
+   "V": 2.7,
+   "GP": 10.5,
+   "GC": 14.5
+  }
+ },
+ "data_base": "",
+ "rodada_base": "antes da 1ª rodada",
+ "nota_base": "aguardando a tabela de 2027 no football-data.org",
+ "fonte": "football-data.org e ESPN",
+ "resultados": [],
+ "jogos_restantes": [],
+ "historico_previsoes": []
+}

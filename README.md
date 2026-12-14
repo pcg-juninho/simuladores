@@ -6,6 +6,7 @@ Simulações Monte Carlo (50.000 sorteios desde 14/12/2026; antes 10.000) de dua
 |---|---|---|
 | NFL 2026 (temporada regular e playoffs) | [`nfl/`](nfl/) | https://pcg-juninho.github.io/simuladores/nfl/ |
 | Champions League 2026/27 (fase de liga e mata-mata) | [`champions/`](champions/) | https://pcg-juninho.github.io/simuladores/champions/ |
+| Brasileirão Série A 2027 (começa em 27/01/2027) | [`brasileirao/`](brasileirao/) | https://pcg-juninho.github.io/simuladores/brasileirao/ (aparece quando a tabela sair) |
 
 Desde 09/12/2026 os simuladores ficam só aqui (as páginas no Claude foram excluídas).
 
@@ -57,4 +58,9 @@ Melhorias de 14/12/2026:
 - **Placar provisório**: se só uma fonte publicou, o jogo já entra na página e na simulação como provisório ("aguardando a 2ª fonte"), sem ser gravado como definitivo (`provisorios` no `dados.json`); quando a segunda fonte confirma, vira definitivo. A regra das 6 horas continua: sem a segunda fonte depois de 6 horas, entra como "conferido em uma fonte só".
 - **Issue de alerta**: se uma automação encontra problema (placares diferentes nas fontes, time não reconhecido, erro), ela abre uma issue "Alerta: ..." no repositório (o GitHub avisa por e-mail e no app) e fecha sozinha quando volta a rodar sem problema (`scripts/aviso_issue.sh`).
 - **Logos mais leves** (`scripts/imagem.py`): todos os PNGs são gravados com paleta de até 256 cores (libimagequant) e recompressão sem perda (oxipng), só quando o resultado fica visualmente igual. Os 822 logos do repositório caíram de 17,0 MB para 6,5 MB. Os escudos da Champions menores que 160 px são trocados pela maior imagem disponível nas fontes e todos ficam num quadrado de 160 x 160 px.
+
+Mais melhorias de 14/12/2026:
+
+- **Champions, calibração** (`scripts/calibra_champions.py`): teste de volta com os 108 jogos das rodadas 1 a 6, cada um previsto só com o que se sabia antes da rodada. O modelo tinha Brier 0,539 (chutar 1/3 dá 0,667); com peso da fase J/(J+10) em vez de J/(J+6), média de gols de referência 1,6 em vez de 1,45 e mando 1,15 em vez de 1,12, ficou em 0,528. A mudança também melhora as rodadas 5 e 6 quando escolhida só com as rodadas 1 a 4. O Brier alto gravado nas rodadas 5 e 6 (0,684) veio principalmente da 6ª rodada, cheia de zebras. Modelo v9.
+- **Brasileirão 2027** (`brasileirao/`, `scripts/atualiza_brasileirao.py`, `.github/workflows/atualiza-brasileirao.yml`): Série A de 27/01 a 01/12/2027, com os 16 que ficaram e Novorizontino, Juventude, Fortaleza e Vila Nova. Enquanto a tabela de 2027 não aparece no football-data.org (competição BSA), a automação confere uma vez por dia e não faz nada; quando aparecer, monta os 380 jogos, gera a página e passa a seguir a agenda por jogo, com placar conferido no football-data.org e na ESPN. Começo de temporada: a força de cada time usa 10 jogos de referência da campanha de 2026 (puxada 1/3 para a média; promovidos com perfil de quem briga contra o rebaixamento). Clássicos tratados como jogos mais equilibrados; mercado com peso automático; 50.000 temporadas. Faixas e desempate do regulamento de 2026 até a CBF publicar o de 2027.
 

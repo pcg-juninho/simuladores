@@ -20,10 +20,14 @@ MODELO
   nacional, em escala log: pote 1 +0,30, 2 +0,10, 3 −0,05, 4 −0,22; Inglaterra +0,12, Espanha +0,08,
   Alemanha/Itália +0,05, França 0, Portugal −0,02, Holanda −0,04, Bélgica −0,06, Turquia −0,07, Ucrânia −0,08,
   Noruega/Rep. Tcheca/Grécia −0,10, Áustria −0,12, Eslováquia/Azerbaijão −0,18.
-- Fase na Champions (força mantida da v1): gols pró e contra por jogo na competição, mesclados à força de base com peso J/(J+6)
-  (com 4 jogos, 40% fase e 60% base). Atualizado a cada jogo simulado.
-- Gols esperados: média de gols da competição (puxada 50% para 1,45) × ataque × defesa do adversário, mando ×1,12 /
-  visitante ÷1,12; acima de 2,5 gols esperados só metade do excesso conta. Gols ~ Poisson.
+- Fase na Champions: gols pró e contra por jogo na competição, mesclados à força de base com peso J/(J+10)
+  (com 4 jogos, 29% fase e 71% base; até 14/12/2026 era J/(J+6)). Atualizado a cada jogo simulado.
+- Gols esperados: média de gols da competição (puxada 50% para 1,6; antes 1,45) × ataque × defesa do adversário,
+  mando ×1,15 / visitante ÷1,15 (antes 1,12); acima de 2,5 gols esperados só metade do excesso conta. Gols ~ Poisson.
+- Calibração de 14/12/2026 (scripts/calibra_champions.py): teste de volta com os 108 jogos das rodadas 1 a 6, cada
+  um previsto só com o que se sabia antes da rodada. Brier 0,539 -> 0,528 (chutar 1/3 dá 0,667); a mudança também
+  melhorou as rodadas 5 e 6 quando ajustada só com as rodadas 1 a 4 (sem sobreajuste). Os números mais agressivos da
+  grade (peso 16-24, mando 1,18-1,24) pioravam fora da amostra e ficaram de fora.
 - Motivação (v6), recalculada antes de cada rodada pela tabela: quem ainda briga por vaga (top 8 ou top 24) tem
   ataque ×1,06 e defesa ×0,94 (+6%); quem já está eliminado (não alcança mais o 24º) tem ataque ×0,95 e defesa
   ×1,05 (−5%; antes −12%); quem já tem o top 8 garantido NÃO sofre redução (1º a 8º ainda define o lado da chave e
@@ -69,8 +73,8 @@ from mata_mata import FASES, NOME_FASE, le_reais, simula as simula_mata
 POTE = {1: 0.30, 2: 0.10, 3: -0.05, 4: -0.22}
 LIGA = {"ENG": .12, "ESP": .08, "GER": .05, "ITA": .05, "FRA": 0, "POR": -.02, "NED": -.04, "BEL": -.06, "TUR": -.07,
         "UKR": -.08, "NOR": -.10, "CZE": -.10, "GRE": -.10, "AUT": -.12, "SVK": -.18, "AZE": -.18}
-CASA = 1.12; MU_REF = 1.45; K_FASE = 6; LAMBDA_SOFT = 2.5; SEED = 2026
-MOT_ALTO = (1.06, 0.94); MOT_ELIM = (0.95, 1.05); H2H_MAX = 0.05; VERSAO = "v8 (14/12/2026)"; PESO_PADRAO = 0.5
+CASA = 1.15; MU_REF = 1.6; K_FASE = 10; LAMBDA_SOFT = 2.5; SEED = 2026
+MOT_ALTO = (1.06, 0.94); MOT_ELIM = (0.95, 1.05); H2H_MAX = 0.05; VERSAO = "v9 (14/12/2026)"; PESO_PADRAO = 0.5
 FAIXAS = {"top8": 8, "top24": 24}
 
 
@@ -954,7 +958,7 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
     <p>Simulador: Clique no resultado de cada jogo (a porcentagem é a chance na simulação) ou digite o placar, e veja a tabela final mudar na hora. "Sortear resultados" sorteia todos os jogos restantes pelas chances de cada um; a cada clique sai uma fase de liga diferente. Clique de novo na mesma opção para limpar o palpite. Jogos sem palpite ficam de fora. O que você preenche fica salvo só neste navegador. "Copiar link do palpite" gera um link para abrir em outro aparelho ou mandar para alguém.</p>
     <p>"O que cada time precisa" e "Jogos que mais mexem": nas __NSIM__ fases de liga sorteadas, separadas pelo resultado de cada jogo da próxima rodada (vitória do mandante, empate, vitória do visitante), compara a chance de top 8 e de top 24 de cada clube. "Garante" quer dizer que aconteceu em todas as fases sorteadas com aquele resultado (quase certo, não matemático).</p>
     <p>Tabela projetada: é a média das __NSIM__ fases de liga sorteadas. "Final proj." mostra os pontos médios de cada time (com uma casa decimal) e a posição pela ordem dessa média; se dois times empatam na média, fica à frente quem tem a melhor posição média. Os cartões e a chave do mata-mata com base "Projeção" seguem essa ordem. O placar que aparece em cada jogo é só o resultado mais frequente daquele jogo (também usado nos botões de projeção do Simulador), não entra na tabela projetada.</p>
-    <p>Força de cada time: uma base que vem do pote do sorteio (que reflete o coeficiente UEFA dos últimos 5 anos) e da força da liga do país, mesclada com o desempenho nesta Champions (gols feitos e sofridos por jogo). Com 4 jogos disputados, a fase na competição vale 40% e a base 60%; esse peso cresce a cada rodada.</p>
+    <p>Força de cada time: uma base que vem do pote do sorteio (que reflete o coeficiente UEFA dos últimos 5 anos) e da força da liga do país, mesclada com o desempenho nesta Champions (gols feitos e sofridos por jogo). Com 4 jogos disputados, a fase na competição vale 29% e a base 71%; esse peso cresce a cada rodada. Calibração de 14/12/2026: refazendo a previsão dos 108 jogos das rodadas 1 a 6, cada uma só com o que se sabia antes da rodada, o modelo teve Brier 0,528 (chutar 1/3 para tudo dá 0,667); as rodadas 5 e 6 foram as mais imprevisíveis da fase.</p>
     <p>Motivação: antes de cada rodada, o modelo vê pela tabela o que cada time ainda disputa. Quem briga por vaga (top 8 ou top 24) joga com ataque 6% maior e defesa 6% mais firme; quem já está eliminado joga com ataque 5% menor e defesa 5% mais vulnerável. Quem já garantiu o top 8 não sofre redução, porque a posição de 1º a 8º ainda define o lado da chave e o mando no jogo de volta.</p>
     <p>Confronto direto: cada jogo leva em conta o histórico oficial entre os dois clubes (retrospecto geral, em casa, últimos jogos e mata-matas e finais europeias, com decisões recentes valendo mais). O efeito total no gol esperado de cada time fica limitado a 5% para mais ou para menos. Clubes que nunca se enfrentaram ficam neutros. Mata-mata: a partir de cada uma das __NSIM__ fases de liga sorteadas, o modelo joga o playoff, oitavas, quartas, semifinal e final, com a força de cada time ao fim da fase de liga.</p>
     <p>Classificação e desempate, conforme o Regulamento da UEFA Champions League 2026/27 (art. 18, em vigor desde 29/07/2026): pontos; saldo de gols; gols marcados; gols marcados fora de casa; vitórias; vitórias fora de casa. Gols e vitórias fora são contados em cada sorteio e no Simulador; se ainda assim houver empate, o modelo sorteia. Top 8 vai direto às oitavas, 9º a 24º disputam os playoffs, 25º a 36º estão fora.</p>
@@ -1102,7 +1106,7 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
     });
     poeDicas(); new MutationObserver(poeDicas).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class', 'style'] }); window.addEventListener('resize', poeDicas);
   } catch (e) {}
-  $('m1').textContent = `As rodadas são simuladas em ordem, ${ptn(M.N)} vezes: em cada fase de liga sorteada, os gols de cada jogo seguem uma distribuição de Poisson e a fase dos times é atualizada antes da rodada seguinte. Média de gols usada: ${M.mu.toLocaleString('pt-BR')} por time por jogo, com 12% a mais para o mandante.`;
+  $('m1').textContent = `As rodadas são simuladas em ordem, ${ptn(M.N)} vezes: em cada fase de liga sorteada, os gols de cada jogo seguem uma distribuição de Poisson e a fase dos times é atualizada antes da rodada seguinte. Média de gols usada: ${M.mu.toLocaleString('pt-BR')} por time por jogo, com 15% a mais para o mandante.`;
   const dec = (x, n = 1) => Number(x).toLocaleString('pt-BR', { minimumFractionDigits: n, maximumFractionDigits: n });
   const C = M.calib || {};
   const rotRod = (r) => /^\d+$/.test(String(r)) ? r + 'ª rodada' : String(r);

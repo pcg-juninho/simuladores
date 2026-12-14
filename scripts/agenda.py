@@ -10,7 +10,7 @@ As automações acordam de hora em hora, mas só buscam dados e rodam a simulaç
 6. toda segunda às 09h -> roda de qualquer jeito (conferência geral).
 Fora disso, não roda (sem gasto e sem commit à toa).
 
-    python3 scripts/agenda.py champions|nfl
+    python3 scripts/agenda.py champions|nfl|brasileirao
 Escreve rodar=true/false em $GITHUB_OUTPUT (no GitHub Actions) e explica o motivo.
 """
 import json
@@ -49,8 +49,15 @@ def inicios_nfl(d):
     return out
 
 
+def inicios_brasileirao(d):
+    out = [(datetime.fromisoformat(j["inicio"]).replace(tzinfo=BRT), False) for j in d.get("jogos_restantes", []) if j.get("inicio")]
+    return out
+
+
 def esperando_rodada(sim, d):
     """Mata-mata/playoffs: fase de liga/temporada encerrada e nenhum jogo futuro marcado ainda."""
+    if sim == "brasileirao":                              # tabela de 2027 ainda não publicada
+        return not d.get("encerrado") and not d.get("jogos_restantes") and not d.get("resultados")
     if sim == "champions":
         if d.get("jogos_restantes"):
             return False
@@ -72,7 +79,9 @@ def decide(sim, agora, evento):
     d = json.load(open(os.path.join(RAIZ, sim, "dados.json"), encoding="utf-8"))
     if (d.get("conferencia") or {}).get("aguardando") or d.get("provisorios"):
         return True, "placar esperando a segunda fonte"
-    ini = inicios_champions(d) if sim == "champions" else inicios_nfl(d)
+    if d.get("encerrado"):
+        return False, "campeonato encerrado"
+    ini = {"champions": inicios_champions, "nfl": inicios_nfl, "brasileirao": inicios_brasileirao}[sim](d)
     for t, feito in ini:
         if not feito and t + timedelta(hours=2, minutes=30) <= agora <= t + timedelta(hours=72):
             return True, f"jogo de {t:%d/%m %H:%M} provavelmente encerrado e ainda sem placar"

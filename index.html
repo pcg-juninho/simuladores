@@ -41,7 +41,12 @@
   <div class="res" id="ucl-res"></div>
   <span class="vai">Abrir o simulador da Champions →</span>
 </a>
-<footer>Estimativas, não previsões. Resumo lido das páginas de cada simulador (11/12/2026).</footer>
+<a class="card" href="brasileirao/" id="c-bra">
+  <div class="top"><b class="lg">⚽</b><span>Brasileirão 2027<small id="bra-at">Classificação e projeção até a 38ª rodada</small></span></div>
+  <div class="res" id="bra-res"></div>
+  <span class="vai" id="bra-vai">Abrir o simulador do Brasileirão →</span>
+</a>
+<footer>Estimativas, não previsões. Resumo lido das páginas de cada simulador.</footer>
 <script>
 (function () {
   const pct = (p) => (p >= 99.95 ? '>99,9' : p < 0.1 ? '<0,1' : p.toLocaleString('pt-BR', { maximumFractionDigits: 1 })) + '%';
@@ -62,6 +67,23 @@
     const g = (D.impactos || [])[0];
     if (g) bloco(box, `Jogo que mais mexe · S${g.semana}`, `<span>${esc(g.visitante.split(' ').pop())} @ ${esc(g.mandante.split(' ').pop())}</span>`);
   }).catch(() => {});
+  ler('brasileirao/index.html').then((D) => {
+    const box = document.getElementById('bra-res');
+    if (!D) {                               // página ainda não gerada: tabela de 2027 não publicada
+      document.getElementById('bra-at').textContent = 'Começa em 27/01/2027 · aguardando a tabela no football-data.org';
+      document.getElementById('bra-vai').textContent = 'A página aparece sozinha quando a tabela sair';
+      document.getElementById('c-bra').removeAttribute('href'); return;
+    }
+    document.getElementById('bra-at').textContent = `Atualizado em ${D.meta.gerado} · ${D.meta.rodada_base}`;
+    const c = D.tabela.slice().sort((a, b) => b.prob_titulo - a.prob_titulo)[0];
+    bloco(box, 'Favorito ao título', `<span><strong>${esc(c.clube)}</strong></span><span class="p">${pct(c.prob_titulo)}</span>`);
+    const z = D.tabela.slice().sort((a, b) => b.prob_z4 - a.prob_z4)[0];
+    bloco(box, 'Mais ameaçado no Z4', `<span><strong>${esc(z.clube)}</strong></span><span class="p">${pct(z.prob_z4)}</span>`);
+  }).catch(() => {
+    document.getElementById('bra-at').textContent = 'Começa em 27/01/2027 · aguardando a tabela no football-data.org';
+    document.getElementById('bra-vai').textContent = 'A página aparece sozinha quando a tabela sair';
+    document.getElementById('c-bra').removeAttribute('href');
+  });
   ler('champions/index.html').then((D) => {
     if (!D) return; const box = document.getElementById('ucl-res');
     document.getElementById('ucl-at').textContent = `Atualizado em ${D.meta.gerado} · ${D.meta.rodada_base}`;
