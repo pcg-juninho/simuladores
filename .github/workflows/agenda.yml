@@ -24,6 +24,9 @@ jobs:
           python-version: "3.12"
 
       - name: Gerar agenda dos próximos 10 dias
+        env:
+          SUPABASE_URL: https://snrbohrcjmckehxhfpiw.supabase.co
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: python3 scripts/gera_agenda.py 10
 
       - name: Publicar se mudou
