@@ -161,7 +161,8 @@ def main():
             j.update(pm=g["espn"][0], pv=g["espn"][1], conferido="ESPN (carga inicial)")
         elif g["espn"]:
             dia_et = (datetime.fromisoformat(g["inicio"]) - timedelta(hours=2)).strftime("%Y-%m-%d")
-            t2 = next((tsdb[k] for k in ((g["mandante"], g["visitante"], dd) for dd in (dia_et, g["inicio"][:10])) if k in tsdb), None)
+            dia_utc = (datetime.fromisoformat(g["inicio"]) + timedelta(hours=3)).strftime("%Y-%m-%d")   # o TheSportsDB usa a data UTC
+            t2 = next((tsdb[k] for k in ((g["mandante"], g["visitante"], dd) for dd in (dia_utc, dia_et, g["inicio"][:10])) if k in tsdb), None)
             sit, pl, obs = decide(d, f"NBA|{gid}", {"ESPN": g["espn"], "TheSportsDB": t2}, agora)
             if sit in ("ok", "uma_fonte", "espera"):
                 j.update(pm=pl[0], pv=pl[1])
