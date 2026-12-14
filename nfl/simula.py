@@ -564,7 +564,7 @@ def _versao_comum(html):
     """Cache: acrescenta ?v=<hash> aos arquivos de comum/ (14/12/2026), para o navegador não usar a versão antiga."""
     import hashlib
     base = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "comum")
-    for nome in ("app.css", "app.js"):
+    for nome in ("app.css", "app.js", "palpites.js"):
         try:
             v = hashlib.md5(open(os.path.join(base, nome), "rb").read()).hexdigest()[:8]
             html = html.replace(f'../comum/{nome}"', f'../comum/{nome}?v={v}"')
@@ -1071,7 +1071,7 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
     <p>Força de cada time em pontos acima da média: 70% vem do saldo de pontos por jogo (puxado para zero quando há poucos jogos) e 30% do aproveitamento. Não há mais ajuste por sequência de vitórias ou derrotas. O mandante ganha 1,5 ponto. A margem de cada jogo segue uma curva normal com desvio de 13,5 pontos.</p>
     <p>Rivalidade: em jogos de divisão, a diferença de força cai 15%; nas rivalidades históricas (Packers x Bears, Cowboys x Eagles, Steelers x Ravens, Chiefs x Raiders, 49ers x Seahawks e outras) cai 25%. Motivação: antes de cada semana, quem já está eliminado da briga por playoff ou já garantiu o seed 1 perde 1 ponto de força; quem ainda briga por vaga ganha meio ponto.</p>
     <p id="m-mercado"></p>
-    <p>Simulador: toque no vencedor de cada jogo (a porcentagem é a chance na simulação) ou em Empate, ou digite o placar. Ao tocar num resultado, o placar é preenchido sozinho: o placar projetado quando o resultado bate com a projeção, vitória por 3 pontos na zebra e o meio-termo no empate; dá para ajustar depois. Com placar, o saldo de pontos usa a diferença digitada; placar igual conta como empate (meia vitória). "Sortear resultados" sorteia todos os jogos restantes pelas chances de cada um, com placar; a cada toque sai uma temporada diferente. Toque de novo no mesmo resultado para limpar. Jogos sem palpite ficam de fora. O palpite fica salvo só neste navegador; "Copiar link do palpite" gera um link para abrir em outro aparelho ou mandar para alguém.</p>
+    <p>Simulador: toque no vencedor de cada jogo (a porcentagem é a chance na simulação) ou em Empate, ou digite o placar. Ao tocar num resultado, o placar é preenchido sozinho: o placar projetado quando o resultado bate com a projeção, vitória por 3 pontos na zebra e o meio-termo no empate; dá para ajustar depois. Com placar, o saldo de pontos usa a diferença digitada; placar igual conta como empate (meia vitória). "Sortear resultados" sorteia todos os jogos restantes pelas chances de cada um, com placar; a cada toque sai uma temporada diferente. Toque de novo no mesmo resultado para limpar. Jogos sem palpite ficam de fora. Para guardar os palpites e ver em qualquer aparelho, entre com um @ (só o nome, sem e-mail nem senha) no campo do Simulador; cada mudança é salva sozinha. Quem digitar o mesmo @ vê e pode mudar os mesmos palpites.</p>
     <p>"O que cada time precisa" e "Jogos que mais mexem": nas __NSIM__ temporadas sorteadas, separadas pelo resultado de cada jogo da semana, compara a chance de playoff de cada time quando o mandante vence e quando o visitante vence. "Garante vaga se vencer" quer dizer que o time foi aos playoffs em todas as temporadas sorteadas em que venceu (o modelo não testa todas as combinações possíveis, então é quase certo, não matemático).</p>
     <p>Classificação projetada: é a média das __NSIM__ temporadas. "Fim proj." mostra as vitórias médias; o campeão de cada divisão é quem tem a maior média de vitórias na divisão, e os seeds seguem a ordem das médias (empate decidido pela chance de playoff). O vencedor mais provável de cada jogo aparece só como informação do jogo e nos botões de projeção do Simulador.</p>
     <p>Seeds dentro de cada temporada sorteada: os 4 campeões de divisão de cada conferência ficam com os seeds 1 a 4 e os 3 melhores restantes com 5 a 7; só o seed 1 folga na primeira rodada. O desempate segue a regra oficial da NFL (desde 11/12/2026): confronto direto, campanha na divisão, jogos comuns, campanha na conferência, força das vitórias (aproveitamento dos times derrotados), força da tabela (aproveitamento de todos os adversários) e saldo de pontos; só os critérios de ranking de pontos e touchdowns ficam de fora. Placar igual depois do tempo normal vira empate em 1 de cada 10 jogos (nos outros, a prorrogação decide).</p>
@@ -1302,7 +1302,7 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
   for (const k of ['proj', 'sim', 'po']) $('tab-' + k).addEventListener('click', () => setAba(k));
 
   // ---- simulador
-  const SKEY = 'nfl-sim:' + M.data_base + ':' + D.jogos.length;
+  const SKEY = 'nfl-sim:2026';   // fixa (14/12/2026): o palpite não some a cada atualização
   const gid = (j) => j.semana + '|' + j.visitante + '|' + j.mandante;
   let sim = {};
   try { sim = JSON.parse(localStorage.getItem(SKEY) || '{}') || {}; } catch (e) { sim = {}; }
@@ -1557,7 +1557,7 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
   const erf = (x) => { const t = 1 / (1 + 0.3275911 * Math.abs(x)); const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return x >= 0 ? y : -y; };
   const Phi = (z) => 0.5 * (1 + erf(z / Math.SQRT2));
   const pVence = (h, a, neutro) => Phi((RT[h] - RT[a] + (neutro ? 0 : HFA)) / SDV);
-  const PKEY = 'nfl-po:' + M.data_base;
+  const PKEY = 'nfl-po:2026';
   let picksP = {}; try { picksP = JSON.parse(localStorage.getItem(PKEY) || '{}') || {}; } catch (e) {}
   const salvaP = () => { try { localStorage.setItem(PKEY, JSON.stringify(picksP)); } catch (e) {} };
   let poModo = null;                       // 'proj' = completa vazios com o favorito; 'sorteio' = sorteia tudo
@@ -1792,6 +1792,8 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
 </script>
 <script>window.APP_TABS = {"chave": "nfl-app-aba", "proximos": true, "apelido": true, "tabs": [{"id": "tabela", "rotulo": "Tabela", "aba": "proj", "paineis": ["#confs", "#confs + p.sub"]}, {"id": "jogos", "rotulo": "Jogos", "aba": "proj", "paineis": ["#p-proximos", "#p-jogos", "#p-imp", "#p-prec"]}, {"id": "chances", "rotulo": "Chances", "aba": "proj", "paineis": ["#cards", "#seeds", "#p-evol"]}, {"id": "playoffs", "rotulo": "Playoffs", "aba": "po"}, {"id": "simulador", "rotulo": "Simulador", "aba": "sim"}]};</script>
 <script src="../comum/app.js"></script>
+<script>window.PALPITES = {"simulador": "nfl", "chaves": ["nfl-sim:2026", "nfl-po:2026"], "ancora": "#sim-share"};</script>
+<script src="../comum/palpites.js"></script>
 '''
 
 if __name__ == "__main__":

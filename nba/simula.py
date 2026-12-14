@@ -246,7 +246,7 @@ def main():
         wr = csv.writer(f); wr.writerow(cols); [wr.writerow([x[k] for k in cols]) for x in tabela]
     html = TEMPLATE.replace("__NSIM__", f"{N:,}".replace(",", ".")).replace("__DATA__", json.dumps(D, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
     base = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "comum")
-    for nome in ("app.css",):
+    for nome in ("app.css", "palpites.js"):
         try:
             v = hashlib.md5(open(os.path.join(base, nome), "rb").read()).hexdigest()[:8]
             html = html.replace(f'../comum/{nome}"', f'../comum/{nome}?v={v}"')
@@ -338,7 +338,7 @@ td.forte { font-weight:700 } td.mut { color:var(--app-mut) }
   <section class="view" id="v-sim" hidden>
     <section class="panel">
       <h2>Simulador</h2>
-      <details class="app-info"><summary>Como usar</summary><p class="sub">Toque no vencedor de cada jogo (a porcentagem é a chance no modelo) ou digite o placar; a classificação muda na hora. Ao tocar num time, o placar é preenchido sozinho: o placar projetado quando o vencedor é o favorito; na zebra, vitória por 3 pontos. Toque de novo para limpar. "Sortear resultados" sorteia de novo todos os jogos do filtro escolhido (período e time), pelas chances de cada um: a cada toque sai uma temporada diferente. "Completar com a projeção" só preenche os jogos sem palpite. O palpite fica salvo só neste navegador; "Copiar link do palpite" gera um link para abrir em outro aparelho. Desempate simplificado: confronto direto entre os empatados, campanha na conferência.</p></details>
+      <details class="app-info"><summary>Como usar</summary><p class="sub">Toque no vencedor de cada jogo (a porcentagem é a chance no modelo) ou digite o placar; a classificação muda na hora. Ao tocar num time, o placar é preenchido sozinho: o placar projetado quando o vencedor é o favorito; na zebra, vitória por 3 pontos. Toque de novo para limpar. "Sortear resultados" sorteia de novo todos os jogos do filtro escolhido (período e time), pelas chances de cada um: a cada toque sai uma temporada diferente. "Completar com a projeção" só preenche os jogos sem palpite. Para guardar os palpites e ver em qualquer aparelho, entre com um @ (só o nome, sem e-mail nem senha) no campo do Simulador; cada mudança é salva sozinha. Quem digitar o mesmo @ vê e pode mudar os mesmos palpites. Desempate simplificado: confronto direto entre os empatados, campanha na conferência.</p></details>
       <div class="sim-tools">
         <button type="button" class="btn pri" id="s-proj">Completar com a projeção</button>
         <button type="button" class="btn" id="s-sort">Sortear resultados</button>
@@ -596,6 +596,8 @@ td.forte { font-weight:700 } td.mut { color:var(--app-mut) }
   render(); mostra(['class', 'jogos', 'chances', 'po', 'sim'].includes(aba) ? aba : 'class');
 })();
 </script>
+<script>window.PALPITES = {"simulador": "nba", "chaves": ["nba-sim:2027"], "ancora": "#s-link"};</script>
+<script src="../comum/palpites.js"></script>
 </body>
 </html>
 '''

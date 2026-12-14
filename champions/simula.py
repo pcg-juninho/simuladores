@@ -468,7 +468,7 @@ def _versao_comum(html):
     """Cache: acrescenta ?v=<hash> aos arquivos de comum/ (14/12/2026), para o navegador não usar a versão antiga."""
     import hashlib
     base = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "comum")
-    for nome in ("app.css", "app.js"):
+    for nome in ("app.css", "app.js", "palpites.js"):
         try:
             v = hashlib.md5(open(os.path.join(base, nome), "rb").read()).hexdigest()[:8]
             html = html.replace(f'../comum/{nome}"', f'../comum/{nome}?v={v}"')
@@ -968,7 +968,7 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
   <details class="method" id="metodo">
     <summary>Como a simulação funciona</summary>
     <p id="m1"></p>
-    <p>Simulador: Clique no resultado de cada jogo (a porcentagem é a chance na simulação) ou digite o placar, e veja a tabela final mudar na hora. "Sortear resultados" sorteia todos os jogos restantes pelas chances de cada um; a cada clique sai uma fase de liga diferente. Clique de novo na mesma opção para limpar o palpite. Jogos sem palpite ficam de fora. O que você preenche fica salvo só neste navegador. "Copiar link do palpite" gera um link para abrir em outro aparelho ou mandar para alguém.</p>
+    <p>Simulador: Clique no resultado de cada jogo (a porcentagem é a chance na simulação) ou digite o placar, e veja a tabela final mudar na hora. "Sortear resultados" sorteia todos os jogos restantes pelas chances de cada um; a cada clique sai uma fase de liga diferente. Clique de novo na mesma opção para limpar o palpite. Jogos sem palpite ficam de fora. Sem entrar com um @, o que você preenche fica salvo só neste navegador; com o @ (campo logo abaixo dos botões), fica salvo e aparece em qualquer aparelho. Para guardar os palpites e ver em qualquer aparelho, entre com um @ (só o nome, sem e-mail nem senha) no campo do Simulador; cada mudança é salva sozinha. Quem digitar o mesmo @ vê e pode mudar os mesmos palpites.</p>
     <p>"O que cada time precisa" e "Jogos que mais mexem": nas __NSIM__ fases de liga sorteadas, separadas pelo resultado de cada jogo da próxima rodada (vitória do mandante, empate, vitória do visitante), compara a chance de top 8 e de top 24 de cada clube. "Garante" quer dizer que aconteceu em todas as fases sorteadas com aquele resultado (quase certo, não matemático).</p>
     <p>Tabela projetada: é a média das __NSIM__ fases de liga sorteadas. "Final proj." mostra os pontos médios de cada time (com uma casa decimal) e a posição pela ordem dessa média; se dois times empatam na média, fica à frente quem tem a melhor posição média. Os cartões e a chave do mata-mata com base "Projeção" seguem essa ordem. O placar que aparece em cada jogo é só o resultado mais frequente daquele jogo (também usado nos botões de projeção do Simulador), não entra na tabela projetada.</p>
     <p>Força de cada time: uma base que vem do pote do sorteio (que reflete o coeficiente UEFA dos últimos 5 anos) e da força da liga do país, mesclada com o desempenho nesta Champions (gols feitos e sofridos por jogo). Com 4 jogos disputados, a fase na competição vale 29% e a base 71%; esse peso cresce a cada rodada. Calibração de 14/12/2026: refazendo a previsão dos 108 jogos das rodadas 1 a 6, cada uma só com o que se sabia antes da rodada, o modelo teve Brier 0,528 (chutar 1/3 para tudo dá 0,667); as rodadas 5 e 6 foram as mais imprevisíveis da fase.</p>
@@ -1251,7 +1251,7 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
   for (const k of ['proj', 'sim', 'ko']) $('tab-' + k).addEventListener('click', () => setAba(k));
 
   // ---- simulador
-  const SKEY = 'ucl-sim:' + M.data_base + ':' + D.jogos.length;
+  const SKEY = 'ucl-sim:2026-27';   // fixa (14/12/2026)
   const gid = (j) => j.rodada + '|' + j.mandante + '|' + j.visitante;
   let sim = {};
   try { sim = JSON.parse(localStorage.getItem(SKEY) || '{}') || {}; } catch (e) { sim = {}; }
@@ -1469,7 +1469,7 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
     const [w, e] = difDist(pois(lam(x, y, 1)), pois(lam(y, x, 1))); const [we, ee] = difDist(pois(lam(x, y, 1, 1 / 3)), pois(lam(y, x, 1, 1 / 3)));
     return w + e * (we + ee * 0.5);
   }
-  const KKEY = 'ucl-ko:' + M.data_base;
+  const KKEY = 'ucl-ko:2026-27';
   let picks = {}; try { picks = JSON.parse(localStorage.getItem(KKEY) || '{}') || {}; } catch (e) {}
   const salvaK = () => { try { localStorage.setItem(KKEY, JSON.stringify(picks)); } catch (e) {} };
   let koModo = null;                       // 'proj' = completa vazios com o favorito; 'sorteio' = sorteia tudo
@@ -1485,7 +1485,7 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
     const [a34, o34] = b34 ? [4, 3] : [3, 4], [a56, o56] = b56 ? [6, 5] : [5, 6], [a78, o78] = b78 ? [8, 7] : [7, 8];
     CFGS.push([[1, a78], [a34, a56], [2, o78], [o34, o56]]);
   }
-  const DKEY = 'ucl-sorteio:' + M.data_base;
+  const DKEY = 'ucl-sorteio:2026-27';
   const validas = (MATA.chaves_validas && MATA.chaves_validas.length) ? MATA.chaves_validas : [0, 1, 2, 3, 4, 5, 6, 7];
   const novoSorteio = () => ({ po: GRUPOS.map(() => Math.random() < 0.5), r16: GRUPOS.map(() => Math.random() < 0.5), cfg: validas[Math.floor(Math.random() * validas.length)] });
   let sorteio = null; try { sorteio = JSON.parse(localStorage.getItem(DKEY) || 'null'); } catch (e) {}
@@ -1655,6 +1655,8 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
 </script>
 <script>window.APP_TABS = {"chave": "ucl-app-aba", "proximos": true, "tabs": [{"id": "tabela", "rotulo": "Tabela", "aba": "proj", "paineis": ["#p-tabela"]}, {"id": "jogos", "rotulo": "Jogos", "aba": "proj", "paineis": ["#p-proximos", "#p-jogos", "#p-imp", "#p-prec"]}, {"id": "chances", "rotulo": "Chances", "aba": "proj", "paineis": ["#cards", "#p-evol"]}, {"id": "mata", "rotulo": "Mata-mata", "aba": "ko"}, {"id": "simulador", "rotulo": "Simulador", "aba": "sim"}]};</script>
 <script src="../comum/app.js"></script>
+<script>window.PALPITES = {"simulador": "champions", "chaves": ["ucl-sim:2026-27", "ucl-ko:2026-27", "ucl-sorteio:2026-27"], "ancora": "#sim-share"};</script>
+<script src="../comum/palpites.js"></script>
 '''
 
 if __name__ == "__main__":

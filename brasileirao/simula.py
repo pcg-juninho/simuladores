@@ -469,7 +469,7 @@ def _versao_comum(html):
     """Cache: acrescenta ?v=<hash> aos arquivos de comum/ (14/12/2026), para o navegador não usar a versão antiga."""
     import hashlib
     base = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "comum")
-    for nome in ("app.css", "app.js"):
+    for nome in ("app.css", "app.js", "palpites.js"):
         try:
             v = hashlib.md5(open(os.path.join(base, nome), "rb").read()).hexdigest()[:8]
             html = html.replace(f'../comum/{nome}"', f'../comum/{nome}?v={v}"')
@@ -707,7 +707,7 @@ details.method[open] summary { margin-bottom:6px }
   <div class="view" id="v-sim" role="tabpanel" aria-labelledby="tab-sim" hidden>
     <section class="panel" id="p-sim-head">
       <h2>Simulador: escolha os resultados</h2>
-      <p class="sub">Clique no resultado de cada jogo (a porcentagem é a chance na simulação) ou digite o placar, e veja a tabela final mudar na hora. "Sortear resultados" sorteia todos os jogos restantes pelas chances de cada um; a cada clique sai um campeonato diferente. Clique de novo na mesma opção para limpar o palpite. Jogos sem palpite ficam de fora. O que você preenche fica salvo só neste navegador.</p>
+      <p class="sub">Clique no resultado de cada jogo (a porcentagem é a chance na simulação) ou digite o placar, e veja a tabela final mudar na hora. "Sortear resultados" sorteia todos os jogos restantes pelas chances de cada um; a cada clique sai um campeonato diferente. Clique de novo na mesma opção para limpar o palpite. Jogos sem palpite ficam de fora. Sem entrar com um @, o que você preenche fica salvo só neste navegador; com o @ (campo logo abaixo dos botões), fica salvo e aparece em qualquer aparelho.</p>
       <div class="sim-tools">
         <button type="button" class="btn pri" id="sim-fill-empty">Completar vazios com a projeção</button>
         <button type="button" class="btn" id="sim-fill-all" title="Cada clique sorteia de novo todos os jogos restantes, pelas chances de cada jogo">Sortear resultados</button>
@@ -980,7 +980,7 @@ details.method[open] summary { margin-bottom:6px }
   for (const k of ['proj', 'sim']) $('tab-' + k).addEventListener('click', () => setAba(k));
 
   // ---- simulador
-  const SKEY = 'br-sim:' + M.data_base + ':' + D.jogos.length;
+  const SKEY = 'br-sim:2027';   // fixa (14/12/2026)
   const gid = (j) => j.rodada + '|' + j.mandante + '|' + j.visitante;
   let sim = {};
   try { sim = JSON.parse(localStorage.getItem(SKEY) || '{}') || {}; } catch (e) { sim = {}; }
@@ -1090,6 +1090,8 @@ details.method[open] summary { margin-bottom:6px }
 </script>
 <script>window.APP_TABS = {"chave": "bra-app-aba", "proximos": true, "tabs": [{"id": "tabela", "rotulo": "Tabela", "aba": "proj", "paineis": ["#p-tabela"]}, {"id": "jogos", "rotulo": "Jogos", "aba": "proj", "paineis": ["#p-proximos"]}, {"id": "chances", "rotulo": "Chances", "aba": "proj", "paineis": ["#cards", "#p-heat"]}, {"id": "simulador", "rotulo": "Simulador", "aba": "sim"}]};</script>
 <script src="../comum/app.js"></script>
+<script>window.PALPITES = {"simulador": "brasileirao", "chaves": ["br-sim:2027"], "ancora": "#sim-clear"};</script>
+<script src="../comum/palpites.js"></script>
 '''
 
 
