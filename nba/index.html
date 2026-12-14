@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Simulador da NBA 2026-27</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --accent:#c8102e; --g6:#1d428a; --app-bg:#f3f4f6 }
+* { box-sizing:border-box }
+body { margin:0; padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)) }
+.wrap { max-width:1080px; margin:0 auto; display:grid; gap:14px }
+.panel { display:grid; gap:12px; min-width:0 }
+.panel h2 { margin:0 }
+.sub { margin:0; color:var(--app-mut) }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)) }
+.card { display:grid; gap:4px }
+.card .lbl { text-transform:uppercase; font-weight:600 }
+.card .big { display:flex; align-items:center; gap:10px }
+.tm { display:inline-flex; align-items:center; gap:8px; min-width:0; font-weight:600 }
+.tm img { width:26px; height:26px; object-fit:contain; flex:none }
+.tm span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.card .big .tm img { width:40px; height:40px }
+.tbl-wrap { overflow-x:auto }
+table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; font-size:.88rem }
+th { text-align:right; text-transform:uppercase; letter-spacing:.06em; white-space:nowrap }
+th.l, td.l { text-align:left }
+td { text-align:right; white-space:nowrap }
+td.pos { width:2.2em; text-align:center; font-weight:700; border-left:3px solid transparent }
+tr.z1 td.pos { border-left-color:var(--accent) } tr.z2 td.pos { border-left-color:#d9a400 } tr.sep td { border-top:2px solid var(--app-mut) !important }
+td.forte { font-weight:700 } td.mut { color:var(--app-mut) }
+.leg { display:flex; flex-wrap:wrap; gap:12px; font-size:.75rem; color:var(--app-mut) }
+.leg i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; vertical-align:-1px }
+.view { display:grid; gap:14px } .view[hidden] { display:none }
+.duas { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr)); gap:14px }
+.ser { display:grid; grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr); align-items:center; gap:8px; padding:10px 0; border-top:1px solid var(--app-line) }
+.ser:first-of-type { border-top:0 }
+.ser .r { justify-content:flex-end }
+.ser .p { text-align:center; font-weight:700; font-variant-numeric:tabular-nums; font-size:.85rem }
+.ser .sd { color:var(--app-mut); font-size:.72rem; margin-right:2px }
+.hm { min-width:34px } .hm b { font-weight:600 }
+.vazio { color:var(--app-mut); font-size:.9rem }
+.method { color:var(--app-mut); font-size:.82rem; display:grid; gap:6px }
+.method p { margin:0 }
+@media (max-width:520px) { .esc-cel { display:none } }
+</style>
+<link rel="stylesheet" href="../comum/app.css?v=df648bce">
+</head>
+<body>
+<script type="application/json" id="br-data">{"meta":{"data_base":"14/12/2026","nota":"13 placar(es) provisório(s), aguardando a 2ª fonte: Hornets 96 x 90 Wizards, Magic 118 x 100 76ers, Warriors 116 x 106 Cavaliers, Knicks 98 x 104 Heat, Timberwolves 131 x 119 Suns, Nuggets 137 x 123 Jazz, Hawks 121 x 114 Blazers, Celtics 115 x 105 Nets…","fonte":"ESPN e TheSportsDB (placares conferidos nas duas fontes); 356 jogos gravados","N":50000,"gerado":"14/12/2026 15:49","hfa":2.3,"sd":12.5,"peso_mercado":0.5,"mercado":{"n":0},"brier":null,"brier_n":0,"jogos_feitos":369,"jogos_faltam":861,"versao":"v1 (14/12/2026)","linhas_fonte":"DraftKings via ESPN, consultado em 14/12/2026 15:49 (Brasília)"},"tabela":[{"time":"Atlanta Hawks","conf":"East","div":"Sudeste","V":15,"D":9,"J":24,"pct":0.625,"saldo":2.8,"ult10":"7-3","seq":"V1","seed_atual":4,"V_final":48.6,"forca":2.09,"p_seed":[3.4,17.7,22.5,22.5,16.3,10.3,4.8,1.9,0.5,0.1],"p_top6":92.7,"p_playin":7.3,"p_playoffs":98.7,"p_r2":55.3,"p_cf":22.7,"p_final":7.9,"p_titulo":1.6},{"time":"Boston Celtics","conf":"East","div":"Atlântico","V":17,"D":8,"J":25,"pct":0.68,"saldo":8.6,"ult10":"6-4","seq":"V5","seed_atual":2,"V_final":56.8,"forca":6.55,"p_seed":[81.2,13.4,3.8,1.2,0.3,0.1,0.0,0.0,0.0,0.0],"p_top6":100.0,"p_playin":0.0,"p_playoffs":100.0,"p_r2":87.9,"p_cf":70.7,"p_final":55.1,"p_titulo":26.2},{"time":"Brooklyn Nets","conf":"East","div":"Atlântico","V":8,"D":16,"J":24,"pct":0.333,"saldo":-5.8,"ult10":"5-5","seq":"D1","seed_atual":13,"V_final":29.9,"forca":-4.31,"p_seed":[0.0,0.0,0.0,0.0,0.0,0.0,0.1,0.6,2.6,8.4],"p_top6":0.0,"p_playin":11.6,"p_playoffs":1.6,"p_r2":0.1,"p_cf":0.0,"p_final":0.0,"p_titulo":0.0},{"time":"Charlotte Hornets","conf":"East","div":"Sudeste","V":6,"D":17,"J":23,"pct":0.261,"saldo":-7.5,"ult10":"2-8","seq":"V1","seed_atual":14,"V_final":25.6,"forca":-5.58,"p_seed":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.2,1.0],"p_top6":0.0,"p_playin":1.2,"p_playoffs":0.1,"p_r2":0.0,"p_cf":0.0,"p_final":0.0,"p_titulo":0.0},{"time":"Chicago Bulls","conf":"East","div":"Central","V":10,"D":14,"J":24,"pct":0.417,"saldo":-5.4,"ult10":"6-4","seq":"V2","seed_atual":9,"V_final":32.3,"forca":-4.06,"p_seed":[0.0,0.0,0.0,0.0,0.0,0.1,0.7,2.4,7.1,17.6],"p_top6":0.1,"p_playin":27.8,"p_playoffs":5.0,"p_r2":0.3,"p_cf":0.0,"p_final":0.0,"p_titulo":0.0},{"time":"Cleveland Cavaliers","conf":"East","div":"Central","V":10,"D":15,"J":25,"pct":0.4,"saldo":-3.0,"ult10":"2-8","seq":"D3","seed_atual":10,"V_final":34.7,"forca":-2.3,"p_seed":[0.0,0.0,0.0,0.0,0.1,0.7,2.6,7.1,18.1,33.6],"p_top6":0.9,"p_playin":61.4,"p_playoffs":15.1,"p_r2":1.7,"p_cf":0.3,"p_final":0.1,"p_titulo":0.0},{"time":"Dallas Mavericks","conf":"West","div":"Sudoeste","V":13,"D":10,"J":23,"pct":0.565,"saldo":0.7,"ult10":"6-4","seq":"V1","seed_atual":8,"V_final":43.3,"forca":0.55,"p_seed":[0.0,0.0,0.1,0.6,2.6,10.5,18.0,22.2,23.6,19.4],"p_top6":13.8,"p_playin":83.2,"p_playoffs":54.1,"p_r2":7.1,"p_cf":1.3,"p_final":0.2,"p_titulo":0.0},{"time":"Denver Nuggets","conf":"West","div":"Noroeste","V":13,"D":10,"J":23,"pct":0.565,"saldo":-0.8,"ult10":"5-5","seq":"V1","seed_atual":9,"V_final":41.6,"forca":-0.61,"p_seed":[0.0,0.0,0.0,0.2,0.9,4.0,9.4,15.8,24.5,37.5],"p_top6":5.1,"p_playin":87.3,"p_playoffs":33.0,"p_r2":2.8,"p_cf":0.4,"p_final":0.1,"p_titulo":0.0},{"time":"Detroit Pistons","conf":"East","div":"Central","V":15,"D":9,"J":24,"pct":0.625,"saldo":4.7,"ult10":"5-5","seq":"D1","seed_atual":5,"V_final":51.1,"forca":3.53,"p_seed":[10.0,37.5,23.7,14.9,8.0,3.9,1.5,0.4,0.1,0.0],"p_top6":98.0,"p_playin":2.0,"p_playoffs":99.8,"p_r2":69.6,"p_cf":40.0,"p_final":17.1,"p_titulo":4.8},{"time":"Golden State Warriors","conf":"West","div":"Pacífico","V":14,"D":10,"J":24,"pct":0.583,"saldo":0.7,"ult10":"6-4","seq":"V3","seed_atual":7,"V_final":44.0,"forca":0.53,"p_seed":[0.0,0.0,0.2,0.7,3.1,11.7,21.1,23.3,21.9,15.7],"p_top6":15.7,"p_playin":82.0,"p_playoffs":58.3,"p_r2":7.7,"p_cf":1.4,"p_final":0.2,"p_titulo":0.1},{"time":"Houston Rockets","conf":"West","div":"Sudoeste","V":19,"D":6,"J":25,"pct":0.76,"saldo":8.8,"ult10":"8-2","seq":"D1","seed_atual":2,"V_final":57.8,"forca":6.64,"p_seed":[20.2,30.6,27.7,14.1,5.9,1.2,0.2,0.0,0.0,0.0],"p_top6":99.8,"p_playin":0.2,"p_playoffs":100.0,"p_r2":77.7,"p_cf":43.1,"p_final":21.2,"p_titulo":13.2},{"time":"Indiana Pacers","conf":"East","div":"Central","V":10,"D":15,"J":25,"pct":0.4,"saldo":-0.8,"ult10":"5-5","seq":"V1","seed_atual":11,"V_final":38.2,"forca":-0.58,"p_seed":[0.0,0.0,0.2,0.5,1.6,4.7,11.7,21.3,31.8,17.0],"p_top6":7.0,"p_playin":81.7,"p_playoffs":44.2,"p_r2":9.0,"p_cf":2.7,"p_final":0.6,"p_titulo":0.0},{"time":"LA Clippers","conf":"West","div":"Pacífico","V":5,"D":19,"J":24,"pct":0.208,"saldo":-5.9,"ult10":"1-9","seq":"D4","seed_atual":14,"V_final":26.6,"forca":-4.44,"p_seed":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.2],"p_top6":0.0,"p_playin":0.2,"p_playoffs":0.0,"p_r2":0.0,"p_cf":0.0,"p_final":0.0,"p_titulo":0.0},{"time":"Los Angeles Lakers","conf":"West","div":"Pacífico","V":18,"D":6,"J":24,"pct":0.75,"saldo":5.4,"ult10":"6-4","seq":"D1","seed_atual":3,"V_final":53.3,"forca":4.03,"p_seed":[2.0,7.2,15.7,30.2,28.8,11.0,3.5,1.1,0.4,0.1],"p_top6":95.0,"p_playin":5.0,"p_playoffs":99.2,"p_r2":45.2,"p_cf":15.0,"p_final":4.8,"p_titulo":2.2},{"time":"Memphis Grizzlies","conf":"West","div":"Sudoeste","V":17,"D":9,"J":26,"pct":0.654,"saldo":7.3,"ult10":"5-5","seq":"V1","seed_atual":5,"V_final":53.0,"forca":5.59,"p_seed":[1.9,6.6,14.7,28.8,32.5,10.5,3.4,1.1,0.4,0.1],"p_top6":95.0,"p_playin":5.0,"p_playoffs":99.3,"p_r2":59.0,"p_cf":25.3,"p_final":10.3,"p_titulo":5.7},{"time":"Miami Heat","conf":"East","div":"Sudeste","V":16,"D":8,"J":24,"pct":0.667,"saldo":2.4,"ult10":"8-2","seq":"V2","seed_atual":3,"V_final":49.0,"forca":1.81,"p_seed":[4.0,20.0,25.2,20.9,14.8,8.9,4.1,1.6,0.4,0.1],"p_top6":93.8,"p_playin":6.2,"p_playoffs":98.9,"p_r2":54.5,"p_cf":21.4,"p_final":6.9,"p_titulo":1.2},{"time":"Milwaukee Bucks","conf":"East","div":"Central","V":5,"D":21,"J":26,"pct":0.192,"saldo":-10.5,"ult10":"4-6","seq":"D3","seed_atual":15,"V_final":21.4,"forca":-8.0,"p_seed":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"p_top6":0.0,"p_playin":0.0,"p_playoffs":0.0,"p_r2":0.0,"p_cf":0.0,"p_final":0.0,"p_titulo":0.0},{"time":"Minnesota Timberwolves","conf":"West","div":"Noroeste","V":19,"D":7,"J":26,"pct":0.731,"saldo":8.9,"ult10":"8-2","seq":"V1","seed_atual":4,"V_final":57.4,"forca":6.82,"p_seed":[17.1,30.7,28.9,15.3,6.7,1.1,0.2,0.1,0.0,0.0],"p_top6":99.7,"p_playin":0.3,"p_playoffs":100.0,"p_r2":78.2,"p_cf":44.4,"p_final":22.7,"p_titulo":14.6},{"time":"New Orleans Pelicans","conf":"West","div":"Sudoeste","V":8,"D":18,"J":26,"pct":0.308,"saldo":-5.6,"ult10":"3-7","seq":"V1","seed_atual":12,"V_final":27.7,"forca":-4.29,"p_seed":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.2],"p_top6":0.0,"p_playin":0.3,"p_playoffs":0.0,"p_r2":0.0,"p_cf":0.0,"p_final":0.0,"p_titulo":0.0},{"time":"New York Knicks","conf":"East","div":"Atlântico","V":13,"D":12,"J":25,"pct":0.52,"saldo":3.0,"ult10":"4-6","seq":"D1","seed_atual":7,"V_final":45.5,"forca":2.24,"p_seed":[0.5,4.0,8.6,14.2,20.8,24.5,15.9,8.1,2.7,0.6],"p_top6":72.6,"p_playin":27.2,"p_playoffs":94.6,"p_r2":46.8,"p_cf":19.3,"p_final":7.0,"p_titulo":1.3},{"time":"Oklahoma City Thunder","conf":"West","div":"Noroeste","V":13,"D":12,"J":25,"pct":0.52,"saldo":2.5,"ult10":"4-6","seq":"V2","seed_atual":10,"V_final":44.4,"forca":1.91,"p_seed":[0.0,0.0,0.1,0.9,4.0,13.3,22.9,23.4,20.0,13.6],"p_top6":18.4,"p_playin":79.9,"p_playoffs":65.7,"p_r2":12.7,"p_cf":3.1,"p_final":0.7,"p_titulo":0.2},{"time":"Orlando Magic","conf":"East","div":"Sudeste","V":12,"D":11,"J":23,"pct":0.522,"saldo":-0.8,"ult10":"6-4","seq":"V1","seed_atual":6,"V_final":41.3,"forca":-0.58,"p_seed":[0.0,0.4,1.5,3.6,8.0,14.1,23.6,24.7,15.6,5.9],"p_top6":27.6,"p_playin":69.8,"p_playoffs":70.6,"p_r2":17.2,"p_cf":4.8,"p_final":1.0,"p_titulo":0.1},{"time":"Philadelphia 76ers","conf":"East","div":"Atlântico","V":18,"D":8,"J":26,"pct":0.692,"saldo":0.2,"ult10":"5-5","seq":"D3","seed_atual":1,"V_final":46.3,"forca":0.12,"p_seed":[0.8,6.6,13.0,18.6,23.1,19.3,11.3,5.3,1.5,0.4],"p_top6":81.5,"p_playin":18.5,"p_playoffs":95.4,"p_r2":34.1,"p_cf":9.3,"p_final":2.2,"p_titulo":0.3},{"time":"Phoenix Suns","conf":"West","div":"Pacífico","V":10,"D":14,"J":24,"pct":0.417,"saldo":-2.9,"ult10":"3-7","seq":"D3","seed_atual":11,"V_final":34.5,"forca":-2.16,"p_seed":[0.0,0.0,0.0,0.0,0.0,0.0,0.2,0.8,2.7,9.9],"p_top6":0.0,"p_playin":13.7,"p_playoffs":2.2,"p_r2":0.1,"p_cf":0.0,"p_final":0.0,"p_titulo":0.0},{"time":"Portland Trail Blazers","conf":"West","div":"Noroeste","V":15,"D":10,"J":25,"pct":0.6,"saldo":3.4,"ult10":"5-5","seq":"D3","seed_atual":6,"V_final":47.7,"forca":2.58,"p_seed":[0.0,0.3,1.3,5.2,14.3,36.3,21.1,12.2,6.5,2.7],"p_top6":57.4,"p_playin":42.4,"p_playoffs":88.2,"p_r2":22.2,"p_cf":6.0,"p_final":1.4,"p_titulo":0.5},{"time":"Sacramento Kings","conf":"West","div":"Pacífico","V":3,"D":21,"J":24,"pct":0.125,"saldo":-12.3,"ult10":"2-8","seq":"D1","seed_atual":15,"V_final":17.0,"forca":-9.22,"p_seed":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"p_top6":0.0,"p_playin":0.0,"p_playoffs":0.0,"p_r2":0.0,"p_cf":0.0,"p_final":0.0,"p_titulo":0.0},{"time":"San Antonio Spurs","conf":"West","div":"Sudoeste","V":21,"D":5,"J":26,"pct":0.808,"saldo":10.5,"ult10":"8-2","seq":"V4","seed_atual":1,"V_final":60.8,"forca":8.0,"p_seed":[58.9,24.5,11.3,4.1,1.1,0.1,0.0,0.0,0.0,0.0],"p_top6":100.0,"p_playin":0.0,"p_playoffs":100.0,"p_r2":87.4,"p_cf":60.1,"p_final":38.5,"p_titulo":27.6},{"time":"Toronto Raptors","conf":"East","div":"Atlântico","V":10,"D":14,"J":24,"pct":0.417,"saldo":1.2,"ult10":"5-5","seq":"D1","seed_atual":8,"V_final":41.2,"forca":0.94,"p_seed":[0.0,0.4,1.5,3.4,6.9,13.3,23.7,25.8,16.2,6.1],"p_top6":25.7,"p_playin":71.8,"p_playoffs":74.0,"p_r2":23.6,"p_cf":8.8,"p_final":2.3,"p_titulo":0.3},{"time":"Utah Jazz","conf":"West","div":"Noroeste","V":7,"D":19,"J":26,"pct":0.269,"saldo":-5.4,"ult10":"4-6","seq":"D1","seed_atual":13,"V_final":28.7,"forca":-4.12,"p_seed":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.1,0.5],"p_top6":0.0,"p_playin":0.6,"p_playoffs":0.0,"p_r2":0.0,"p_cf":0.0,"p_final":0.0,"p_titulo":0.0},{"time":"Washington Wizards","conf":"East","div":"Sudeste","V":9,"D":16,"J":25,"pct":0.36,"saldo":-6.0,"ult10":"5-5","seq":"D1","seed_atual":12,"V_final":30.2,"forca":-4.52,"p_seed":[0.0,0.0,0.0,0.0,0.0,0.0,0.2,0.8,3.0,9.5],"p_top6":0.0,"p_playin":13.4,"p_playoffs":2.0,"p_r2":0.1,"p_cf":0.0,"p_final":0.0,"p_titulo":0.0}],"proj":{"East":["Boston Celtics","Detroit Pistons","Miami Heat","Atlanta Hawks","Philadelphia 76ers","New York Knicks","Orlando Magic","Toronto Raptors","Indiana Pacers","Cleveland Cavaliers"],"West":["San Antonio Spurs","Houston Rockets","Minnesota Timberwolves","Los Angeles Lakers","Memphis Grizzlies","Portland Trail Blazers","Oklahoma City Thunder","Golden State Warriors","Dallas Mavericks","Denver Nuggets"]},"series":{"East":[{"a":"Boston Celtics","b":"Toronto Raptors","sa":1,"sb":8,"p_a":84.9},{"a":"Atlanta Hawks","b":"Philadelphia 76ers","sa":4,"sb":5,"p_a":65.6},{"a":"Miami Heat","b":"New York Knicks","sa":3,"sb":6,"p_a":49.3},{"a":"Detroit Pistons","b":"Orlando Magic","sa":2,"sb":7,"p_a":78.0}],"West":[{"a":"San Antonio Spurs","b":"Golden State Warriors","sa":1,"sb":8,"p_a":91.2},{"a":"Los Angeles Lakers","b":"Memphis Grizzlies","sa":4,"sb":5,"p_a":41.6},{"a":"Minnesota Timberwolves","b":"Portland Trail Blazers","sa":3,"sb":6,"p_a":78.7},{"a":"Houston Rockets","b":"Oklahoma City Thunder","sa":2,"sb":7,"p_a":81.0}]},"prox":[{"id":"401910105","inicio":"2026-12-14T21:00","data":"14/12/2026","mandante":"Detroit Pistons","visitante":"Brooklyn Nets","p_mandante":77.2,"p_visitante":22.8,"margem":9.3,"margem_modelo":10.1,"spread":-8.5},{"id":"401910104","inicio":"2026-12-14T21:00","data":"14/12/2026","mandante":"Charlotte Hornets","visitante":"Toronto Raptors","p_mandante":45.7,"p_visitante":54.3,"margem":-1.4,"margem_modelo":-4.2,"spread":-1.5},{"id":"401910106","inicio":"2026-12-14T21:00","data":"14/12/2026","mandante":"Orlando Magic","visitante":"Philadelphia 76ers","p_mandante":48.6,"p_visitante":51.4,"margem":-0.4,"margem_modelo":1.6,"spread":2.5},{"id":"401910107","inicio":"2026-12-14T21:30","data":"14/12/2026","mandante":"Boston Celtics","visitante":"Washington Wizards","p_mandante":79.8,"p_visitante":20.2,"margem":10.4,"margem_modelo":13.4,"spread":-7.5},{"id":"401910108","inicio":"2026-12-14T22:00","data":"14/12/2026","mandante":"Chicago Bulls","visitante":"Miami Heat","p_mandante":31.5,"p_visitante":68.5,"margem":-6.0,"margem_modelo":-3.6,"spread":8.5},{"id":"401910109","inicio":"2026-12-14T22:00","data":"14/12/2026","mandante":"Dallas Mavericks","visitante":"Milwaukee Bucks","p_mandante":76.9,"p_visitante":23.1,"margem":9.2,"margem_modelo":10.8,"spread":-7.5},{"id":"401910110","inicio":"2026-12-14T22:00","data":"14/12/2026","mandante":"Memphis Grizzlies","visitante":"Golden State Warriors","p_mandante":59.3,"p_visitante":40.7,"margem":2.9,"margem_modelo":7.4,"spread":1.5},{"id":"401910111","inicio":"2026-12-14T22:30","data":"14/12/2026","mandante":"Houston Rockets","visitante":"New York Knicks","p_mandante":67.3,"p_visitante":32.7,"margem":5.6,"margem_modelo":6.7,"spread":-4.5},{"id":"401910112","inicio":"2026-12-14T23:00","data":"14/12/2026","mandante":"Phoenix Suns","visitante":"Atlanta Hawks","p_mandante":49.3,"p_visitante":50.7,"margem":-0.2,"margem_modelo":-2.0,"spread":-1.5},{"id":"401910113","inicio":"2026-12-14T23:00","data":"14/12/2026","mandante":"Utah Jazz","visitante":"Minnesota Timberwolves","p_mandante":30.0,"p_visitante":70.0,"margem":-6.6,"margem_modelo":-8.6,"spread":4.5},{"id":"401910114","inicio":"2026-12-15T00:00","data":"15/12/2026","mandante":"Los Angeles Lakers","visitante":"New Orleans Pelicans","p_mandante":75.3,"p_visitante":24.7,"margem":8.6,"margem_modelo":10.6,"spread":-6.5},{"id":"401910115","inicio":"2026-12-15T22:00","data":"15/12/2026","mandante":"Cleveland Cavaliers","visitante":"San Antonio Spurs","p_mandante":26.1,"p_visitante":73.9,"margem":-8.0,"margem_modelo":-8.0,"spread":null},{"id":"401910116","inicio":"2026-12-16T01:00","data":"16/12/2026","mandante":"Portland Trail Blazers","visitante":"Denver Nuggets","p_mandante":67.0,"p_visitante":33.0,"margem":5.5,"margem_modelo":5.5,"spread":null},{"id":"401910117","inicio":"2026-12-16T21:00","data":"16/12/2026","mandante":"Boston Celtics","visitante":"Washington Wizards","p_mandante":79.8,"p_visitante":20.2,"margem":10.4,"margem_modelo":13.4,"spread":-7.5},{"id":"401910118","inicio":"2026-12-16T21:00","data":"16/12/2026","mandante":"Charlotte Hornets","visitante":"LA Clippers","p_mandante":53.7,"p_visitante":46.3,"margem":1.2,"margem_modelo":1.2,"spread":null},{"id":"401910121","inicio":"2026-12-16T21:00","data":"16/12/2026","mandante":"Orlando Magic","visitante":"Cleveland Cavaliers","p_mandante":62.6,"p_visitante":37.4,"margem":4.0,"margem_modelo":4.0,"spread":null},{"id":"401910119","inicio":"2026-12-16T21:00","data":"16/12/2026","mandante":"Detroit Pistons","visitante":"Phoenix Suns","p_mandante":73.9,"p_visitante":26.1,"margem":8.0,"margem_modelo":8.0,"spread":null},{"id":"401910120","inicio":"2026-12-16T21:00","data":"16/12/2026","mandante":"Indiana Pacers","visitante":"Golden State Warriors","p_mandante":53.8,"p_visitante":46.2,"margem":1.2,"margem_modelo":1.2,"spread":null},{"id":"401910122","inicio":"2026-12-16T21:30","data":"16/12/2026","mandante":"Brooklyn Nets","visitante":"Dallas Mavericks","p_mandante":41.9,"p_visitante":58.1,"margem":-2.6,"margem_modelo":-2.6,"spread":null},{"id":"401910123","inicio":"2026-12-16T21:30","data":"16/12/2026","mandante":"Toronto Raptors","visitante":"San Antonio Spurs","p_mandante":35.2,"p_visitante":64.8,"margem":-4.8,"margem_modelo":-4.8,"spread":null},{"id":"401910124","inicio":"2026-12-16T22:00","data":"16/12/2026","mandante":"Chicago Bulls","visitante":"Utah Jazz","p_mandante":57.5,"p_visitante":42.5,"margem":2.4,"margem_modelo":2.4,"spread":null},{"id":"401910125","inicio":"2026-12-16T22:00","data":"16/12/2026","mandante":"Memphis Grizzlies","visitante":"Miami Heat","p_mandante":68.7,"p_visitante":31.3,"margem":6.1,"margem_modelo":6.1,"spread":null},{"id":"401910126","inicio":"2026-12-16T22:00","data":"16/12/2026","mandante":"New Orleans Pelicans","visitante":"New York Knicks","p_mandante":36.7,"p_visitante":63.3,"margem":-4.2,"margem_modelo":-4.2,"spread":null},{"id":"401910127","inicio":"2026-12-16T22:00","data":"16/12/2026","mandante":"Oklahoma City Thunder","visitante":"Sacramento Kings","p_mandante":85.9,"p_visitante":14.1,"margem":13.4,"margem_modelo":13.4,"spread":null},{"id":"401910128","inicio":"2026-12-16T22:30","data":"16/12/2026","mandante":"Houston Rockets","visitante":"Milwaukee Bucks","p_mandante":91.2,"p_visitante":8.8,"margem":16.9,"margem_modelo":16.9,"spread":null},{"id":"401910129","inicio":"2026-12-16T23:30","data":"16/12/2026","mandante":"Minnesota Timberwolves","visitante":"Los Angeles Lakers","p_mandante":65.8,"p_visitante":34.2,"margem":5.1,"margem_modelo":5.1,"spread":null}]}</script>
+<div class="wrap">
+  <header><h1>NBA 2026-27</h1><p class="sub" id="base"></p></header>
+  <nav class="app-tabs" role="tablist" id="abas">
+    <button type="button" data-v="class">Classificação</button>
+    <button type="button" data-v="jogos">Jogos</button>
+    <button type="button" data-v="chances">Chances</button>
+    <button type="button" data-v="po">Playoffs</button>
+  </nav>
+  <section class="view" id="v-class"><div class="duas" id="classif"></div></section>
+  <section class="view" id="v-jogos" hidden><section class="panel"><h2>Próximos jogos</h2><div class="jg-lista" id="jogos"></div></section></section>
+  <section class="view" id="v-chances" hidden><div class="cards" id="cards"></div><div class="duas" id="chances"></div></section>
+  <section class="view" id="v-po" hidden><div class="duas" id="series"></div></section>
+  <details class="method">
+    <summary>Como a simulação funciona</summary>
+    <p id="m1"></p>
+    <p>Força de cada time: saldo de pontos por jogo, puxado para zero no começo da temporada (com 20 jogos, vale 71% do saldo; com 60, 88%). Margem do jogo = diferença de força + 2,3 pontos de mando; o resultado segue uma curva normal com desvio de 12,5 pontos.</p>
+    <p id="m-mercado"></p>
+    <p>Classificação por conferência pela campanha. Desempate simplificado do regulamento da NBA: confronto direto entre os empatados, campanha dentro da conferência e sorteio. 1º a 6º vão direto aos playoffs; 7º a 10º jogam o play-in (7 x 8: vencedor é o 7º; 9 x 10; perdedor de 7 x 8 contra vencedor de 9 x 10 pela 8ª vaga). Séries de melhor de 7, com mando de quadra para a melhor campanha (2-2-1-1-1).</p>
+    <p>Calendário 2026-27 (NBA.com): temporada regular até 11/04/2027; play-in de 13 a 16/04/2027; playoffs a partir de 17/04/2027.</p>
+    <p id="m-brier"></p>
+    <p>É uma estimativa estatística, não uma previsão: lesões, descanso de titulares e trocas não entram no modelo.</p>
+  </details>
+</div>
+<script>
+(function () {
+  const D = JSON.parse(document.getElementById('br-data').textContent); const M = D.meta;
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, txt, pai) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; if (pai) pai.appendChild(e); return e; };
+  const pct = (p) => p == null ? '—' : p >= 99.95 ? '>99,9%' : p > 0 && p < 0.05 ? '<0,1%' : p === 0 ? '—' : p.toLocaleString('pt-BR', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + '%';
+  const ptn = (x) => Number(x).toLocaleString('pt-BR');
+  let ESC = {}; const T = Object.fromEntries(D.tabela.map((r) => [r.time, r]));
+  const apelido = (t) => t === 'Portland Trail Blazers' ? 'Trail Blazers' : t.split(' ').pop();
+  function tm(t, pai, curto) {
+    const s = el('span', 'tm', null, pai);
+    if (ESC[t]) { const im = el('img', null, null, s); im.src = ESC[t]; im.alt = ''; im.loading = 'lazy'; }
+    el('span', null, curto ? apelido(t) : t, s); s.title = t; return s;
+  }
+  $('base').textContent = `Atualizado em ${M.gerado} · ${ptn(M.jogos_feitos)} jogos disputados, ${ptn(M.jogos_faltam)} a disputar${M.nota ? ' · ' + M.nota : ''}`;
+  $('m1').textContent = `Modelo ${M.versao}. A temporada regular é sorteada ${ptn(M.N)} vezes; em cada uma, a classificação final define o play-in e a chave dos playoffs, que também são sorteados.`;
+  $('m-mercado').textContent = `Mercado: nos jogos com linha de aposta, a margem é ${Math.round(100 - 100 * M.peso_mercado)}% do modelo e ${Math.round(100 * M.peso_mercado)}% da linha (spread) com o sinal trocado; o peso se ajusta sozinho conforme quem acerta mais (entre 25% e 85%, começa em 50%).` + (M.linhas_fonte ? ` Fonte: ${M.linhas_fonte}.` : '');
+  $('m-brier').textContent = M.brier_n ? `Acerto do modelo: ${ptn(M.brier_n)} jogos, Brier ${M.brier.toLocaleString('pt-BR', { minimumFractionDigits: 3 })} (chutar 50% dá 0,25).` : 'Acerto do modelo: as chances dos próximos jogos são gravadas antes de cada jogo; o Brier aparece quando houver resultados.';
+
+  function cards() {
+    const box = $('cards'); box.replaceChildren();
+    const fav = D.tabela.slice().sort((a, b) => b.p_titulo - a.p_titulo);
+    const c = el('div', 'card', null, box); el('div', 'lbl', 'Favorito ao título', c); tm(fav[0].time, el('div', 'big', null, c)); el('div', 'small', `${pct(fav[0].p_titulo)} de chance`, c);
+    for (const cf of ['East', 'West']) {
+      const f = D.tabela.filter((r) => r.conf === cf).sort((a, b) => b.p_final - a.p_final)[0];
+      const k = el('div', 'card', null, box); el('div', 'lbl', `Favorito no ${cf === 'East' ? 'Leste' : 'Oeste'}`, k); tm(f.time, el('div', 'big', null, k)); el('div', 'small', `${pct(f.p_final)} de chegar às Finais`, k);
+    }
+  }
+  function classif() {
+    const box = $('classif'); box.replaceChildren();
+    for (const cf of ['East', 'West']) {
+      const p = el('section', 'panel', null, box); el('h2', null, cf === 'East' ? 'Conferência Leste' : 'Conferência Oeste', p);
+      const lg = el('div', 'leg', null, p); const a = el('span', null, null, lg); el('i', null, null, a).style.background = 'var(--accent)'; a.append('Playoffs (1º-6º)');
+      const b = el('span', null, null, lg); el('i', null, null, b).style.background = '#d9a400'; b.append('Play-in (7º-10º)');
+      const tw = el('div', 'tbl-wrap', null, p); const t = el('table', null, null, tw);
+      const hr = el('tr', null, null, el('thead', null, null, t));
+      [['#', ''], ['Time', 'l'], ['V-D', ''], ['Últ. 10', 'esc-cel'], ['Saldo', 'esc-cel'], ['Fim proj.', 'esc-cel'], ['Playoffs', '']].forEach(([x, c]) => el('th', c, x, hr));
+      const tb = el('tbody', null, null, t);
+      for (const r of D.tabela.filter((x) => x.conf === cf).sort((x, y) => x.seed_atual - y.seed_atual)) {
+        const tr = el('tr', r.seed_atual <= 6 ? 'z1' : r.seed_atual <= 10 ? 'z2' : '', null, tb);
+        if (r.seed_atual === 11) tr.classList.add('sep');
+        el('td', 'pos', String(r.seed_atual), tr); tm(r.time, el('td', 'l', null, tr), true);
+        el('td', 'forte', `${r.V}-${r.D}`, tr); el('td', 'mut esc-cel', r.ult10, tr);
+        el('td', 'esc-cel', (r.saldo > 0 ? '+' : '') + r.saldo.toLocaleString('pt-BR'), tr);
+        el('td', 'mut esc-cel', `${r.V_final.toLocaleString('pt-BR')}-${(82 - r.V_final).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}`, tr);
+        el('td', 'forte', pct(r.p_playoffs), tr);
+      }
+    }
+  }
+  function jogos() {
+    const box = $('jogos'); box.replaceChildren();
+    if (!D.prox.length) { el('p', 'vazio', 'Nenhum jogo nos próximos 3 dias.', box); return; }
+    const DIAS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']; let dia = null;
+    for (const j of D.prox) {
+      const dt = new Date(j.inicio + ':00-03:00');
+      const fd = `${DIAS[dt.getDay()]} ${String(dt.getDate()).padStart(2, '0')}/${String(dt.getMonth() + 1).padStart(2, '0')}`;
+      if (fd !== dia) { dia = fd; el('div', 'jg-dia', fd, box); }
+      const row = el('div', 'jg ' + (j.p_visitante >= j.p_mandante ? 'fav-a' : 'fav-c'), null, box);
+      const a = el('div', 't', null, row); tm(j.visitante, a, true);
+      const m = el('div', 'm', null, row); el('span', null, `${dt.getHours()}h${dt.getMinutes() ? String(dt.getMinutes()).padStart(2, '0') : ''} · @`, m);
+      const pb = el('div', 'pb', null, m); el('b', 'a', null, pb).style.width = j.p_visitante + '%'; el('b', 'c', null, pb).style.width = j.p_mandante + '%';
+      const pp = el('div', 'pp', null, m); el('span', null, Math.round(j.p_visitante) + '%', pp); el('span', null, '', pp); el('span', null, Math.round(j.p_mandante) + '%', pp);
+      const h = el('div', 't r', null, row); const s = tm(j.mandante, h, true); s.style.flexDirection = 'row-reverse';
+      row.title = j.spread != null ? `Linha: ${j.spread < 0 ? j.mandante : j.visitante} −${Math.abs(j.spread)}` : '';
+    }
+  }
+  function chances() {
+    const box = $('chances'); box.replaceChildren();
+    for (const cf of ['East', 'West']) {
+      const p = el('section', 'panel', null, box); el('h2', null, cf === 'East' ? 'Leste' : 'Oeste', p);
+      el('p', 'sub', `Em ${ptn(M.N)} temporadas sorteadas: chance de cada fase.`, p);
+      const tw = el('div', 'tbl-wrap', null, p); const t = el('table', null, null, tw);
+      const hr = el('tr', null, null, el('thead', null, null, t));
+      [['Time', 'l'], ['Top 6', ''], ['Play-in', 'esc-cel'], ['Playoffs', ''], ['2ª rod.', 'esc-cel'], ['Final conf.', ''], ['Finais', ''], ['Título', '']].forEach(([x, c]) => el('th', c, x, hr));
+      const tb = el('tbody', null, null, t);
+      for (const r of D.tabela.filter((x) => x.conf === cf).sort((x, y) => y.p_titulo - x.p_titulo || y.p_playoffs - x.p_playoffs)) {
+        const tr = el('tr', null, null, tb); tm(r.time, el('td', 'l', null, tr), true);
+        el('td', null, pct(r.p_top6), tr); el('td', 'mut esc-cel', pct(r.p_playin), tr); el('td', null, pct(r.p_playoffs), tr);
+        el('td', 'esc-cel', pct(r.p_r2), tr); el('td', null, pct(r.p_cf), tr); el('td', null, pct(r.p_final), tr); el('td', 'forte', pct(r.p_titulo), tr);
+      }
+    }
+  }
+  function series() {
+    const box = $('series'); box.replaceChildren();
+    for (const cf of ['East', 'West']) {
+      const p = el('section', 'panel', null, box); el('h2', null, `1ª rodada projetada · ${cf === 'East' ? 'Leste' : 'Oeste'}`, p);
+      el('p', 'sub', 'Seeds pela média de vitórias nas temporadas sorteadas; 7º e 8º saem do play-in (aqui, os favoritos). A porcentagem é a chance de cada time vencer a série.', p);
+      for (const s of D.series[cf]) {
+        const row = el('div', 'ser', null, p);
+        const a = el('div', 'tm', null, row); el('span', 'sd', s.sa + 'º', a); tm(s.a, a, true);
+        el('div', 'p', `${Math.round(s.p_a)}% · ${Math.round(100 - s.p_a)}%`, row);
+        const b = el('div', 'tm r', null, row); tm(s.b, b, true); el('span', 'sd', s.sb + 'º', b);
+      }
+      const pi = el('p', 'sub', null, p); pi.textContent = `Play-in projetado: ${D.proj[cf].slice(6, 10).map((t, i) => `${i + 7}º ${apelido(t)}`).join(' · ')}.`;
+    }
+  }
+  let aba = 'class'; try { aba = localStorage.getItem('nba-aba') || 'class'; } catch (e) {}
+  function mostra(v) {
+    aba = v; try { localStorage.setItem('nba-aba', v); } catch (e) {}
+    for (const b of $('abas').children) b.setAttribute('aria-selected', String(b.dataset.v === v));
+    for (const k of ['class', 'jogos', 'chances', 'po']) $('v-' + k).hidden = k !== v;
+  }
+  for (const b of $('abas').children) b.addEventListener('click', () => mostra(b.dataset.v));
+  function render() { cards(); classif(); jogos(); chances(); series(); }
+  fetch('escudos/escudos.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).then((m) => { ESC = m || {}; render(); }).catch(() => {});
+  render(); mostra(['class', 'jogos', 'chances', 'po'].includes(aba) ? aba : 'class');
+})();
+</script>
+</body>
+</html>
