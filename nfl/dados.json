@@ -1073,7 +1073,7 @@
  ],
  "linhas_mercado": {
   "descricao": "spread do mandante (negativo = mandante favorito); margem esperada = 50% modelo + 50% (−spread)",
-  "fonte": "DraftKings via ESPN, consultado em 14/12/2026 04:22 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 14/12/2026 10:03 (Brasília)",
   "data": "14/12/2026",
   "jogos": [
    {
@@ -1108,7 +1108,7 @@
     "semana": 15,
     "visitante": "Miami Dolphins",
     "mandante": "Green Bay Packers",
-    "spread_mandante": -14.0,
+    "spread_mandante": -14.5,
     "fonte": "Draft Kings via ESPN, 14/12"
    },
    {
@@ -1157,7 +1157,7 @@
     "semana": 15,
     "visitante": "Jacksonville Jaguars",
     "mandante": "Houston Texans",
-    "spread_mandante": 2.5,
+    "spread_mandante": 3.0,
     "fonte": "Draft Kings via ESPN, 14/12"
    },
    {
@@ -1171,7 +1171,7 @@
     "semana": 15,
     "visitante": "Denver Broncos",
     "mandante": "Las Vegas Raiders",
-    "spread_mandante": 5.5,
+    "spread_mandante": 6.0,
     "fonte": "Draft Kings via ESPN, 14/12"
    },
    {
@@ -2070,33 +2070,33 @@
     "Baltimore Ravens": 0.0,
     "Buffalo Bills": 100.0,
     "Carolina Panthers": 90.1,
-    "Chicago Bears": 99.6,
-    "Cincinnati Bengals": 96.9,
-    "Cleveland Browns": 73.1,
+    "Chicago Bears": 99.5,
+    "Cincinnati Bengals": 96.6,
+    "Cleveland Browns": 73.8,
     "Dallas Cowboys": 2.7,
-    "Denver Broncos": 99.3,
+    "Denver Broncos": 99.2,
     "Detroit Lions": 94.5,
-    "Green Bay Packers": 19.7,
-    "Houston Texans": 1.7,
+    "Green Bay Packers": 19.2,
+    "Houston Texans": 1.9,
     "Indianapolis Colts": 0.0,
-    "Jacksonville Jaguars": 98.8,
-    "Kansas City Chiefs": 97.8,
+    "Jacksonville Jaguars": 98.9,
+    "Kansas City Chiefs": 97.6,
     "Las Vegas Raiders": 0.7,
     "Los Angeles Chargers": 0.0,
-    "Los Angeles Rams": 18.6,
+    "Los Angeles Rams": 19.4,
     "Miami Dolphins": 0.0,
-    "Minnesota Vikings": 99.6,
-    "New England Patriots": 42.9,
+    "Minnesota Vikings": 99.4,
+    "New England Patriots": 43.4,
     "New Orleans Saints": 0.0,
-    "New York Giants": 67.9,
+    "New York Giants": 68.2,
     "New York Jets": 0.0,
     "Philadelphia Eagles": 0.0,
-    "Pittsburgh Steelers": 88.7,
+    "Pittsburgh Steelers": 88.0,
     "San Francisco 49ers": 100.0,
-    "Seattle Seahawks": 66.4,
+    "Seattle Seahawks": 66.3,
     "Tampa Bay Buccaneers": 10.3,
     "Tennessee Titans": 0.0,
-    "Washington Commanders": 30.5
+    "Washington Commanders": 30.2
    }
   }
  ]
