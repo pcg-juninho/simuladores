@@ -35,7 +35,21 @@ def coleta():
                 "mandante": j["mandante"], "visitante": j["visitante"],
                 "placar_mandante": j["pm"], "placar_visitante": j["pv"], "fonte": "nba/dados.json",
             })
-    return linhas
+    # NFL: nfl/resultados.json traz dd/mm sem ano; a temporada 2026 vai de setembro a janeiro de 2027.
+    with open(os.path.join(RAIZ, "nfl", "resultados.json"), encoding="utf-8") as f:
+        for j in json.load(f):
+            dia, mes = (int(x) for x in j["data"].split("/"))
+            ano = 2026 if mes >= 9 else 2027
+            linhas.append({
+                "competicao": "NFL", "data": f"{ano:04d}-{mes:02d}-{dia:02d}",
+                "mandante": j["mandante"], "visitante": j["visitante"],
+                "placar_mandante": j["pm"], "placar_visitante": j["pv"], "fonte": "nfl/resultados.json",
+            })
+    # Uma linha por partida: o Postgres recusa duas linhas com a mesma chave no mesmo envio.
+    unicas = {}
+    for l in linhas:
+        unicas[(l["competicao"], l["data"], l["mandante"], l["visitante"])] = l
+    return list(unicas.values())
 
 
 def main():
