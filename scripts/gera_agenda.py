@@ -24,7 +24,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAIDA = os.path.join(RAIZ, "agenda", "agenda.json")
 BRT = timezone(timedelta(hours=-3))
 ET = timezone(timedelta(hours=-5))  # ET no inverno; a diferença de 1h só afeta a faixa de domingo
-ESPN = "https://site.api.espn.com/apis/site/v2/sports/{esporte}/{liga}/scoreboard?dates={ini}-{fim}"
+ESPN = "https://site.api.espn.com/apis/site/v2/sports/{esporte}/{liga}/scoreboard?dates={dia}"
 OPENF1 = "https://api.openf1.org/v1/sessions?year={ano}"
 
 # Ligas da ESPN e o tipo de estudo que cada uma gera.
@@ -54,25 +54,33 @@ def slug(texto):
 
 
 def eventos_espn(esporte, liga, ini, fim):
-    try:
-        dados = baixa(ESPN.format(esporte=esporte, liga=liga, ini=ini, fim=fim))
-    except (urllib.error.URLError, ValueError) as erro:
-        ALERTAS.append(f"ESPN {liga}: {erro}")
-        return []
-    saida = []
-    for ev in dados.get("events", []):
-        comp = (ev.get("competitions") or [{}])[0]
-        times = {c.get("homeAway"): c.get("team", {}).get("displayName", "") for c in comp.get("competitors", [])}
-        saida.append({
-            "liga": liga,
-            "nome": ev.get("name", ""),
-            "inicio": parse_iso(ev["date"]),
-            "mandante": times.get("home", ""),
-            "visitante": times.get("away", ""),
-            "temporada_tipo": (ev.get("season") or {}).get("type"),
-            "semana": (ev.get("week") or {}).get("number"),
-            "pais": ((comp.get("venue") or {}).get("address") or {}).get("country", ""),
-        })
+    """Lê o placar da ESPN dia a dia (a consulta por intervalo recusa alguns campeonatos)."""
+    saida, vistos = [], set()
+    inicio, final = datetime.strptime(ini, "%Y%m%d"), datetime.strptime(fim, "%Y%m%d")
+    while inicio <= final:
+        dia = inicio.strftime("%Y%m%d")
+        inicio += timedelta(days=1)
+        try:
+            dados = baixa(ESPN.format(esporte=esporte, liga=liga, dia=dia))
+        except (urllib.error.URLError, ValueError) as erro:
+            ALERTAS.append(f"ESPN {liga} {dia}: {erro}")
+            continue
+        for ev in dados.get("events", []):
+            if ev.get("id") in vistos:
+                continue
+            vistos.add(ev.get("id"))
+            comp = (ev.get("competitions") or [{}])[0]
+            times = {c.get("homeAway"): c.get("team", {}).get("displayName", "") for c in comp.get("competitors", [])}
+            saida.append({
+                "liga": liga,
+                "nome": ev.get("name", ""),
+                "inicio": parse_iso(ev["date"]),
+                "mandante": times.get("home", ""),
+                "visitante": times.get("away", ""),
+                "temporada_tipo": (ev.get("season") or {}).get("type"),
+                "semana": (ev.get("week") or {}).get("number"),
+                "pais": ((comp.get("venue") or {}).get("address") or {}).get("country", ""),
+            })
     return saida
 
 
