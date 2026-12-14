@@ -49,9 +49,11 @@
     function desenha() {
       lista.replaceChildren();
       const time = ($('#f-time') || {}).value || '';
+      const rf = ($('#f-rod') || {}).value || '';            // filtro de semana/rodada da página
       let js = D.jogos.slice().sort((a, b) => rod(a) - rod(b) || ((inicio(a) || 0) - (inicio(b) || 0)));
-      if (time) js = js.filter((j) => j.mandante === time || j.visitante === time).slice(0, 6);
-      else {
+      if (rf) js = js.filter((j) => String(rod(j)) === rf);
+      if (time) js = js.filter((j) => j.mandante === time || j.visitante === time).slice(0, rf ? 99 : 6);
+      else if (!rf) {
         const r0 = rod(js[0]); let rs = [r0];
         if (js.filter((j) => rod(j) === r0).length <= 2) rs.push(rod(js.find((j) => rod(j) !== r0) || js[0]));
         js = js.filter((j) => rs.includes(rod(j)));
@@ -76,13 +78,15 @@
           : `${j.mandante} ${Math.round(pe)}% · empate ${Math.round(pemp)}% · ${j.visitante} ${Math.round(pd)}%`;
         lista.appendChild(row);
       }
-      if (!js.length) lista.appendChild(mk('p', 'sub', 'Nenhum jogo restante.'));
+      if (!js.length) lista.appendChild(mk('p', 'sub', 'Nenhum jogo restante para este filtro.'));
+      const nr = nfl ? 'Semana ' : '', sr = nfl ? '' : 'ª rodada';
+      prox.querySelector('h2').textContent = rf ? `Jogos · ${nr}${rf}${sr}` : time ? `Próximos jogos · ${time}` : 'Próximos jogos';
     }
     try { fetch('escudos/escudos.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).then((m) => { ESC = m || {}; desenha(); }).catch(() => {}); } catch (e) {}
     desenha();
     // o filtro de time da página (inclusive ao clicar num escudo) também atualiza esta lista
     const ft = $('#f-time');
-    if (ft) { const orig = ft.onchange; ft.onchange = function (e) { if (orig) orig.call(this, e); setTimeout(desenha, 0); }; }
+    for (const f of [ft, $('#f-rod')]) if (f) { const orig = f.onchange; f.onchange = function (e) { if (orig) orig.call(this, e); setTimeout(desenha, 0); }; }
     const fr = $('#f-reset'); if (fr) fr.addEventListener('click', () => setTimeout(desenha, 0));
   }
 

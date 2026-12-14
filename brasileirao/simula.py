@@ -451,7 +451,7 @@ def main():
                   tabela=[(r["pos"], r["clube"], r["P_final"]) for r in tabela], brier=brier)
     json.dump(resumo, open(os.path.join(out, "resumo.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     open(os.path.join(out, "brasileirao_simulacao.html"), "w", encoding="utf-8").write(
-        render_html(d, tabela, jogos, N, L, evol, hist, brier))
+        _versao_comum(render_html(d, tabela, jogos, N, L, evol, hist, brier)))
     print(json.dumps(resumo, ensure_ascii=False))
 
 
@@ -464,6 +464,18 @@ def render_html(d, tabela, jogos, N, L, evol, hist, brier):
     data = json.dumps(D, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return TEMPLATE.replace("__NSIM__", f"{N:,}".replace(",", ".")).replace("__DATA__", data)
 
+
+def _versao_comum(html):
+    """Cache: acrescenta ?v=<hash> aos arquivos de comum/ (14/12/2026), para o navegador não usar a versão antiga."""
+    import hashlib
+    base = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "comum")
+    for nome in ("app.css", "app.js"):
+        try:
+            v = hashlib.md5(open(os.path.join(base, nome), "rb").read()).hexdigest()[:8]
+            html = html.replace(f'../comum/{nome}"', f'../comum/{nome}?v={v}"')
+        except OSError:
+            pass
+    return html
 
 TEMPLATE = r'''<meta charset="utf-8">
 <title>Simulador do Brasileirão 2027</title>

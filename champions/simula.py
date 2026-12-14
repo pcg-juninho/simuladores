@@ -460,9 +460,21 @@ def main():
              forca={c: [round(float(fa), 4), round(float(fd), 4)] for c, fa, fd in zip(clubes, *forcas(st))},
              mata=dict(confrontos=conf_out, chaves_validas=validas, chave=mm.get("chave"), proximos=proximos))
     html = TEMPLATE.replace("__NSIM__", f"{N:,}".replace(",", ".")).replace("__DATA__", json.dumps(D, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
-    open(os.path.join(out, "ucl_simulacao.html"), "w", encoding="utf-8").write(html)
+    open(os.path.join(out, "ucl_simulacao.html"), "w", encoding="utf-8").write(_versao_comum(html))
     print(json.dumps(resumo, ensure_ascii=False)[:600])
 
+
+def _versao_comum(html):
+    """Cache: acrescenta ?v=<hash> aos arquivos de comum/ (14/12/2026), para o navegador não usar a versão antiga."""
+    import hashlib
+    base = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "comum")
+    for nome in ("app.css", "app.js"):
+        try:
+            v = hashlib.md5(open(os.path.join(base, nome), "rb").read()).hexdigest()[:8]
+            html = html.replace(f'../comum/{nome}"', f'../comum/{nome}?v={v}"')
+        except OSError:
+            pass
+    return html
 
 TEMPLATE = r'''<meta charset="utf-8">
 <title>Simulador da Champions</title>

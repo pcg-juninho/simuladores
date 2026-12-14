@@ -555,10 +555,22 @@ def main():
              feitos=[[x["mandante"], x["visitante"], 2 if x["pm"] > x["pv"] else 1 if x["pm"] == x["pv"] else 0] for x in res_lidos
                      if (x["semana"], x["visitante"], x["mandante"]) not in falta and x["mandante"] in idx and x["visitante"] in idx])
     html = TEMPLATE.replace("__NSIM__", f"{N:,}".replace(",", ".")).replace("__DATA__", json.dumps(D, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
-    open(os.path.join(out, "nfl_simulacao.html"), "w", encoding="utf-8").write(html)
+    open(os.path.join(out, "nfl_simulacao.html"), "w", encoding="utf-8").write(_versao_comum(html))
     print(json.dumps(resumo, ensure_ascii=False))
     print(sorted([(r['po_campeao'], r['time']) for r in tabela])[-6:], sum(r['po_campeao'] for r in tabela), sum(r['po_sb'] for r in tabela), sum(r['po_div'] for r in tabela))
 
+
+def _versao_comum(html):
+    """Cache: acrescenta ?v=<hash> aos arquivos de comum/ (14/12/2026), para o navegador não usar a versão antiga."""
+    import hashlib
+    base = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "comum")
+    for nome in ("app.css", "app.js"):
+        try:
+            v = hashlib.md5(open(os.path.join(base, nome), "rb").read()).hexdigest()[:8]
+            html = html.replace(f'../comum/{nome}"', f'../comum/{nome}?v={v}"')
+        except OSError:
+            pass
+    return html
 
 TEMPLATE = r'''<meta charset="utf-8">
 <title>Simulador da NFL</title>
