@@ -36,6 +36,8 @@ BRT = timezone(timedelta(hours=-3))
 ESPN_TIMES = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams"
 ESPN_SCHED = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/{id}/schedule?season={ano}&seasontype=2"
 ESPN_SB = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={dia}"
+ESPN_PO = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20270412-20270630&limit=1000"
+INICIO_PO = "2027-04-12"                            # play-in de 13 a 16/04/2027; playoffs a partir de 17/04/2027 (NBA.com)
 TSDB_DIA = "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d={dia}&l=4387"
 TSDB_FINAL = {"FT", "AOT", "OT", "Match Finished", "Final", "FT/OT", "After Over Time"}
 TIMES = {
@@ -113,6 +115,26 @@ def calendario(am):
     return jogos
 
 
+def calendario_playoffs(am):
+    """{id: jogo} do play-in (fase "playin") e dos playoffs (fase "po") na ESPN."""
+    sb = baixa(ESPN_PO, os.path.join(am, "po.json") if am else None)
+    jogos = {}
+    for ev in sb.get("events", []):
+        c = ev["competitions"][0]
+        lado = {x["homeAway"]: x for x in c["competitors"]}
+        h, a = nome(lado["home"]["team"]["displayName"]), nome(lado["away"]["team"]["displayName"])
+        if h is None or a is None:
+            continue                                      # time a definir
+        q = datetime.fromisoformat(ev["date"].replace("Z", "+00:00")).astimezone(BRT)
+        tipo = (ev.get("season") or {}).get("type")
+        fase = "playin" if tipo == 5 or (tipo is None and f"{q:%Y-%m-%d}" <= "2027-04-16") else "po"
+        st = (c.get("status") or ev.get("status") or {}).get("type", {})
+        fim = bool(st.get("completed")) and str(st.get("name", "")).startswith("STATUS_FINAL")
+        jogos[ev["id"]] = dict(id=ev["id"], data=f"{q:%d/%m/%Y}", inicio=f"{q:%Y-%m-%dT%H:%M}", mandante=h, visitante=a, fase=fase,
+                               espn=(placar(lado["home"]), placar(lado["away"])) if fim else None, adiado=False)
+    return jogos
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pasta-amostras")
@@ -123,13 +145,18 @@ def main():
     d = json.load(open(DADOS, encoding="utf-8")) if os.path.exists(DADOS) else {}
     d.setdefault("times", {t: dict(conf=c, div=dv) for t, (c, dv) in TIMES.items()})
     d.setdefault("jogos", []); d.setdefault("historico_previsoes", [])
-    antes = json.dumps([d["jogos"], d.get("provisorios", [])], sort_keys=True, ensure_ascii=False)
+    antes = json.dumps([d["jogos"], d.get("provisorios", []), d.get("playoffs")], sort_keys=True, ensure_ascii=False)
     estado = json.dumps(d.get("conferencia", {}), sort_keys=True)
 
     cal = calendario(am)
     if not cal:
         print("Calendário indisponível na ESPN. Nada a fazer."); return
-    velhos = {j["id"]: j for j in d["jogos"]}
+    if f"{agora:%Y-%m-%d}" >= INICIO_PO:                 # modo playoffs: jogos do play-in e dos playoffs
+        try:
+            cal.update(calendario_playoffs(am))
+        except Exception as e:  # noqa: BLE001
+            print(f"AVISO: playoffs da ESPN indisponíveis ({e}).")
+    velhos = {j["id"]: j for j in d["jogos"] + (d.get("playoffs") or {}).get("jogos", [])}
     # segunda fonte: TheSportsDB, só nos dias com jogo encerrado ainda não gravado
     pend = [g for g in cal.values() if g["espn"] and ((velhos.get(g["id"]) or {}).get("pm") is None
                                                       or (velhos.get(g["id"]) or {}).get("provisorio"))]
@@ -154,6 +181,8 @@ def main():
     for gid, g in sorted(cal.items(), key=lambda kv: kv[1]["inicio"]):
         v_ = velhos.get(gid) or {}
         j = dict(id=gid, data=g["data"], inicio=g["inicio"], mandante=g["mandante"], visitante=g["visitante"], pm=None, pv=None)
+        if g.get("fase"):
+            j["fase"] = g["fase"]
         if v_.get("pm") is not None and not v_.get("provisorio"):
             j.update(pm=v_["pm"], pv=v_["pv"]); j.update({k: v_[k] for k in ("conferido",) if k in v_})
         elif g["espn"] and datetime.fromisoformat(g["inicio"]).replace(tzinfo=BRT) < agora - timedelta(days=3):
@@ -178,7 +207,9 @@ def main():
             elif sit == "conflito":
                 alerta(f"NBA: placares diferentes para {g['visitante']} @ {g['mandante']} ({obs}); o jogo ficou de fora até conferir.")
         jogos.append(j)
-    d["jogos"] = jogos
+    d["jogos"] = [j for j in jogos if not j.get("fase")]
+    if any(j.get("fase") for j in jogos):
+        d["playoffs"] = dict(jogos=[j for j in jogos if j.get("fase")])
     d["provisorios"] = [dict(id=j["id"], mandante=j["mandante"], visitante=j["visitante"], pm=j["pm"], pv=j["pv"]) for j in prov]
     for j in novos:
         print(f"+ {j['data']}: {j['visitante']} {j['pv']} x {j['pm']} {j['mandante']}" + (f" [{j['conferido']}]" if j.get("conferido") else ""))
@@ -206,7 +237,7 @@ def main():
     if mudou_linha:
         d["linhas_mercado"] = dict(fonte=f"DraftKings via ESPN, consultado em {agora:%d/%m/%Y %H:%M} (Brasília)" if linhas else "",
                                    jogos=linhas)
-    mudou = json.dumps([d["jogos"], d["provisorios"]], sort_keys=True, ensure_ascii=False) != antes
+    mudou = json.dumps([d["jogos"], d["provisorios"], d.get("playoffs")], sort_keys=True, ensure_ascii=False) != antes
     if not (mudou or mudou_linha) and os.path.exists(os.path.join(PASTA, "index.html")):
         print("Nada novo.")
         if json.dumps(d.get("conferencia", {}), sort_keys=True) != estado:

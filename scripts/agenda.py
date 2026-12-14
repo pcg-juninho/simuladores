@@ -50,8 +50,9 @@ def inicios_nfl(d):
 
 
 def inicios_nba(d):
+    js = d.get("jogos", []) + (d.get("playoffs") or {}).get("jogos", [])
     return [(datetime.fromisoformat(j["inicio"]).replace(tzinfo=BRT), j.get("pm") is not None and not j.get("provisorio"))
-            for j in d.get("jogos", []) if j.get("inicio")]
+            for j in js if j.get("inicio")]
 
 
 def inicios_brasileirao(d):
@@ -61,8 +62,13 @@ def inicios_brasileirao(d):
 
 def esperando_rodada(sim, d):
     """Mata-mata/playoffs: fase de liga/temporada encerrada e nenhum jogo futuro marcado ainda."""
-    if sim == "nba":
-        return not d.get("jogos")
+    if sim == "nba":                                      # sem jogos ou playoffs esperando a próxima rodada ser marcada
+        if not d.get("jogos"):
+            return True
+        if any(j.get("pm") is None for j in d["jogos"]):
+            return False
+        po = (d.get("playoffs") or {}).get("jogos", [])
+        return not any(j.get("pm") is None for j in po)
     if sim == "brasileirao":                              # tabela de 2027 ainda não publicada
         return not d.get("encerrado") and not d.get("jogos_restantes") and not d.get("resultados")
     if sim == "champions":

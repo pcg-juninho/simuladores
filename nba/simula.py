@@ -29,6 +29,10 @@ MODELO (v1)
   os campeões do Leste e do Oeste, mando para a melhor campanha. Séries de melhor de 7 (2-2-1-1-1), com a força do
   fim da temporada regular. 50.000 temporadas sorteadas.
 - Calibração: Brier das previsões gravadas antes de cada jogo (chutar 50% dá 0,25).
+- Modo playoffs (14/12/2026): quando a temporada regular acaba, os seeds reais ficam fixos e os jogos reais do play-in
+  e dos playoffs ("playoffs" -> "jogos" no dados.json, fase "playin" ou "po") entram por cima do sorteio: jogo de
+  play-in disputado tem o vencedor real; série em andamento parte do placar real (ex.: 2 a 1) e só os jogos que faltam
+  são sorteados; série encerrada tem o classificado real.
 """
 import json, os, sys, csv, hashlib
 from datetime import datetime, timezone, timedelta
@@ -119,7 +123,7 @@ def main():
             np.add.at(CWb.T, Hh[mesma], hv[:, mesma].T); np.add.at(CWb.T, Aa[mesma], (~hv[:, mesma]).T)
         CGf = CG + np.bincount(Hh[mesma], minlength=n) + np.bincount(Aa[mesma], minlength=n) if R else CG
         Wf[b0:b0 + nb] = Wb
-        sorteio = rng.random((nb, n))
+        sorteio = np.tile(np.random.default_rng(SEED).random(n), (nb, 1)) if R == 0 else rng.random((nb, n))
         for ci in (0, 1):
             m = np.where(conf == ci)[0]
             for s in range(nb):
@@ -149,10 +153,44 @@ def main():
     ar = np.arange(N)
     def p_casa(a, b, neutro=False):
         return Phi((r[a] - r[b] + (0 if neutro else HFA)) / SD)
+    # jogos reais do play-in e dos playoffs (modo playoffs)
+    PO = [x for x in (d.get("playoffs") or {}).get("jogos", []) if x["mandante"] in idx and x["visitante"] in idx]
+    PI_FEITOS = [(idx[x["mandante"]], idx[x["visitante"]], x["pm"], x["pv"]) for x in PO if x.get("fase") == "playin" and x.get("pm") is not None]
+    SERIES_REAIS = {}
+    for x in sorted([x for x in PO if x.get("fase") == "po"], key=lambda x: x.get("inicio", "")):
+        k = frozenset((idx[x["mandante"]], idx[x["visitante"]]))
+        SERIES_REAIS.setdefault(k, [])
+        if x.get("pm") is not None:
+            SERIES_REAIS[k].append((idx[x["mandante"]], idx[x["visitante"]], x["pm"], x["pv"]))
+    p_real = {}
     def jogo_unico(a, b):                     # a em casa
-        return np.where(rng.random(N) < p_casa(a, b), a, b)
-    def serie_v(a, b):                        # a com mando
-        return np.where(serie(rng, p_casa(a, b), 1 - p_casa(b, a), N), a, b)
+        w = np.where(rng.random(N) < p_casa(a, b), a, b)
+        for H, A_, pm, pv in PI_FEITOS:
+            m = ((a == H) & (b == A_)) | ((a == A_) & (b == H))
+            w = np.where(m, H if pm > pv else A_, w)
+        return w
+    def serie_v(a, b):                        # a com mando (jogos 1, 2, 5 e 7 em casa)
+        casa = np.array([1, 1, 0, 0, 1, 0, 1], bool)
+        pa, pb = p_casa(a, b), 1 - p_casa(b, a)
+        jog = rng.random((N, 7)) < np.where(casa[None, :], pa[:, None], pb[:, None])
+        venc_a = jog.sum(1) >= 4
+        for par, js in SERIES_REAIS.items():
+            x, y = tuple(par) if len(par) == 2 else (next(iter(par)),) * 2
+            m = ((a == x) & (b == y)) | ((a == y) & (b == x))
+            if not m.any():
+                continue
+            wa = np.zeros(N)
+            for H, A_, pm, pv in js:
+                wa += np.where(a == H, pm > pv, pv > pm)
+            k_ = len(js)
+            venc_a = np.where(m, wa + (jog[:, k_:].sum(1) if k_ < 7 else 0) >= 4, venc_a)
+        w = np.where(venc_a, a, b)
+        for par in SERIES_REAIS:
+            x, y = tuple(par)
+            m = ((a == x) & (b == y)) | ((a == y) & (b == x))
+            if m.any():
+                p_real[(x, y)] = float((w[m] == x).mean())
+        return w
     fase = {k: np.zeros(n) for k in ("top6", "playin", "playoffs", "r2", "cf", "final", "titulo")}
     campeoes = []
     for ci in (0, 1):
@@ -231,10 +269,26 @@ def main():
     aval = [h for h in hist if h.get("resultado") is not None]
     brier = round(float(np.mean([(h["p_mandante"] / 100 - h["resultado"]) ** 2 for h in aval])), 3) if aval else None
 
+    seeds_reais = {}
+    if R == 0:
+        for ci, cf in ((0, "East"), (1, "West")):
+            m = np.where(conf == ci)[0]
+            seeds_reais[cf] = [times[int(m[np.argmax(seeds[0, m] == s_)])] for s_ in range(1, 11)]
+    series_out = []
+    for par, js in SERIES_REAIS.items():
+        x, y = sorted(par, key=lambda t: (seeds[0, t], times[t]))     # x = melhor seed (mando)
+        wx = sum(1 for H, A_, pm, pv in js if (H == x and pm > pv) or (A_ == x and pv > pm)); wy = len(js) - wx
+        px = p_real.get((x, y), 1 - p_real.get((y, x), 0.5)) if ((x, y) in p_real or (y, x) in p_real) else None
+        series_out.append(dict(a=times[x], b=times[y], wa=wx, wb=wy, p_a=None if px is None else round(px * 100, 1)))
+    po_out = dict(ativo=R == 0, seeds=seeds_reais, series=series_out,
+                  playin=[dict(mandante=x["mandante"], visitante=x["visitante"], pm=x.get("pm"), pv=x.get("pv"), inicio=x.get("inicio", ""))
+                          for x in PO if x.get("fase") == "playin"],
+                  proximos=[dict(mandante=x["mandante"], visitante=x["visitante"], inicio=x.get("inicio", ""), fase=x.get("fase"))
+                            for x in PO if x.get("pm") is None][:8])
     D = dict(meta=dict(data_base=d.get("data_base", ""), nota=d.get("nota_base", ""), fonte=d.get("fonte", ""), N=N,
                        gerado=agora_txt, hfa=HFA, sd=SD, peso_mercado=PESO, mercado=info_peso, brier=brier, brier_n=len(aval),
                        jogos_feitos=len(feitos), jogos_faltam=R, versao=VERSAO, linhas_fonte=LM.get("fonte", "")),
-             tabela=tabela, proj=proj, series=series, prox=prox,
+             tabela=tabela, proj=proj, series=series, prox=prox, po=po_out,
              sim=dict(times=times, conf=[int(x) for x in conf], W=[int(x) for x in W], G=[int(x) for x in G], CW=[int(x) for x in CW],
                       CG=[int(x) for x in CG], pf=[round(float(PF[t] / max(G[t], 1)), 1) for t in range(n)],
                       pa=[round(float(PA[t] / max(G[t], 1)), 1) for t in range(n)],
@@ -294,6 +348,8 @@ td.forte { font-weight:700 } td.mut { color:var(--app-mut) }
 .ser { display:grid; grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr); align-items:center; gap:8px; padding:10px 0; border-top:1px solid var(--app-line) }
 .ser:first-of-type { border-top:0 }
 .ser .r { justify-content:flex-end }
+#series .ser { grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr) } #series .ser button { font-size:.84rem; font-weight:600 }
+#series .ser button .tm { min-width:0 } #series .ser button .tm img { width:22px; height:22px }
 .ser .p { text-align:center; font-weight:700; font-variant-numeric:tabular-nums; font-size:.85rem }
 .ser .sd { color:var(--app-mut); font-size:.72rem; margin-right:2px }
 .hm { min-width:34px } .hm b { font-weight:600 }
@@ -449,7 +505,70 @@ td.forte { font-weight:700 } td.mut { color:var(--app-mut) }
       }
     }
   }
+  // ---- chave real dos playoffs (modo playoffs, depois de 11/04/2027)
+  const PO = D.po || {}; const PKEY = 'nba-po:2027';
+  let picks = {}; try { picks = JSON.parse(localStorage.getItem(PKEY) || '{}') || {}; } catch (e) {}
+  const salvaP = () => { try { localStorage.setItem(PKEY, JSON.stringify(picks)); } catch (e) {} };
+  const Phi = (z) => { const t = 1 / (1 + 0.3275911 * Math.abs(z / Math.SQRT2)); const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-z * z / 2); return z >= 0 ? 0.5 * (1 + y) : 0.5 * (1 - y); };
+  const pCasa = (a, b) => Phi((T[a].forca - T[b].forca + M.hfa) / M.sd);
+  const real = (a, b) => (PO.series || []).find((x) => (x.a === a && x.b === b) || (x.a === b && x.b === a));
+  function pSerie(a, b, wa, wb) {             // a com mando; chance de a vencer a partir de wa x wb
+    const casa = [1, 1, 0, 0, 1, 0, 1]; let dist = [1];
+    for (let g = wa + wb; g < 7; g++) { const q = casa[g] ? pCasa(a, b) : 1 - pCasa(b, a); const nd = new Array(dist.length + 1).fill(0); dist.forEach((v, i) => { nd[i + 1] += v * q; nd[i] += v * (1 - q); }); dist = nd; }
+    return dist.reduce((s, v, i) => s + (wa + i >= 4 ? v : 0), 0);
+  }
+  function chave() {
+    const box = $('series'); box.replaceChildren();
+    const seedDe = {}; for (const cf of ['East', 'West']) (PO.seeds[cf] || []).forEach((t, i) => { seedDe[t] = i + 1; });
+    function confronto(pai, id, a, b, tipo) {  // tipo: 'jogo' (play-in) ou 'serie'
+      const card = el('div', 'ser', null, pai);
+      if (!a || !b) { el('div', 'tm', a ? apelido(a) : 'A definir', card); el('div', 'p', '', card); el('div', 'tm r', b ? apelido(b) : 'A definir', card); return null; }
+      const [h, v] = tipo === 'final' ? (T[a].V >= T[b].V ? [a, b] : [b, a]) : (seedDe[a] <= seedDe[b] ? [a, b] : [b, a]);
+      let fixo = null, txt, ph;
+      if (tipo === 'jogo') {
+        const g = (PO.playin || []).find((x) => (x.mandante === h && x.visitante === v) || (x.mandante === v && x.visitante === h));
+        if (g && g.pm != null) { fixo = g.pm > g.pv ? g.mandante : g.visitante; txt = `${g.pm > g.pv ? g.pm : g.pv} x ${g.pm > g.pv ? g.pv : g.pm}`; }
+        ph = pCasa(h, v);
+      } else {
+        const r = real(h, v); const wa = r ? (r.a === h ? r.wa : r.wb) : 0, wb = r ? (r.a === h ? r.wb : r.wa) : 0;
+        if (wa === 4) fixo = h; if (wb === 4) fixo = v;
+        ph = pSerie(h, v, wa, wb); txt = r ? `${wa}-${wb}` : '';
+      }
+      let pk = fixo || picks[id]; if (pk !== h && pk !== v) { pk = null; delete picks[id]; }
+      for (const [t, p, dir] of [[h, ph, false], [v, 1 - ph, true]]) {
+        const lado = el('button', 'tm' + (dir ? ' r' : ''), null, card); lado.type = 'button';
+        lado.style.cssText = `all:unset;cursor:${fixo ? 'default' : 'pointer'};display:inline-flex;align-items:center;gap:6px;min-width:0;${dir ? 'justify-content:flex-end;' : ''}padding:6px 8px;border-radius:10px;${pk === t ? 'background:var(--accent);color:#fff;' : ''}`;
+        const parts = [el('span', 'sd', (seedDe[t] || '') + 'º'), null]; const nm = document.createElement('span'); tm(t, nm, true);
+        if (dir) lado.append(nm, parts[0]); else lado.append(parts[0], nm);
+        if (!fixo) lado.addEventListener('click', () => { if (picks[id] === t) delete picks[id]; else picks[id] = t; salvaP(); chave(); });
+        if (!dir) el('div', 'p', fixo ? (txt || 'fim') : `${txt ? txt + ' · ' : ''}${Math.round(p * 100)}%`, card);
+      }
+      return pk;
+    }
+    const camp = {};
+    for (const cf of ['East', 'West']) {
+      const S = PO.seeds[cf] || []; const P = (k) => S[k - 1]; const c = cf[0];
+      const pn = el('section', 'panel', null, box); el('h2', null, cf === 'East' ? 'Leste' : 'Oeste', pn);
+      el('h3', null, 'Play-in', pn);
+      const w78 = confronto(pn, c + 'pi78', P(7), P(8), 'jogo');
+      const w910 = confronto(pn, c + 'pi910', P(9), P(10), 'jogo');
+      const l78 = w78 ? (w78 === P(7) ? P(8) : P(7)) : null;
+      const s8 = confronto(pn, c + 'pi8', l78, w910, 'jogo');
+      const sd = { 1: P(1), 2: P(2), 3: P(3), 4: P(4), 5: P(5), 6: P(6), 7: w78, 8: s8 };
+      if (w78) seedDe[w78] = 7; if (s8) seedDe[s8] = 8;
+      el('h3', null, '1ª rodada', pn);
+      const r1 = {}; for (const [a, b] of [[1, 8], [4, 5], [3, 6], [2, 7]]) r1[a] = confronto(pn, c + 'r1-' + a, sd[a], sd[b], 'serie');
+      el('h3', null, 'Semifinal de conferência', pn);
+      const s1 = confronto(pn, c + 'r2-1', r1[1], r1[4], 'serie'), s2 = confronto(pn, c + 'r2-2', r1[2], r1[3], 'serie');
+      el('h3', null, 'Final de conferência', pn);
+      camp[cf] = confronto(pn, c + 'cf', s1, s2, 'serie');
+    }
+    const fn = el('section', 'panel', null, box); el('h2', null, 'Finais da NBA', fn);
+    const ch = confronto(fn, 'final', camp.East, camp.West, 'final');
+    el('p', 'sub', ch ? `Campeão nesta chave: ${ch}` : 'Toque no time que avança em cada confronto; jogos e séries já decididos ficam fixos com o resultado real. A porcentagem é a chance de cada time seguir (nas séries, a partir do placar real da série).', fn);
+  }
   function series() {
+    if (PO.ativo) { chave(); return; }
     const box = $('series'); box.replaceChildren();
     for (const cf of ['East', 'West']) {
       const p = el('section', 'panel', null, box); el('h2', null, `1ª rodada projetada · ${cf === 'East' ? 'Leste' : 'Oeste'}`, p);
@@ -585,6 +704,9 @@ td.forte { font-weight:700 } td.mut { color:var(--app-mut) }
   };
 
   let aba = 'class'; try { aba = localStorage.getItem('nba-aba') || 'class'; } catch (e) {}
+  if (PO.ativo) {                            // temporada regular encerrada: abre nos playoffs, sem o simulador de jogos
+    document.querySelector('#abas [data-v="sim"]').style.display = 'none'; if (aba === 'sim' || aba === 'class') aba = 'po';
+  }
   function mostra(v) {
     aba = v; try { localStorage.setItem('nba-aba', v); } catch (e) {}
     for (const b of $('abas').children) b.setAttribute('aria-selected', String(b.dataset.v === v));
@@ -596,8 +718,12 @@ td.forte { font-weight:700 } td.mut { color:var(--app-mut) }
   render(); mostra(['class', 'jogos', 'chances', 'po', 'sim'].includes(aba) ? aba : 'class');
 })();
 </script>
-<script>window.PALPITES = {"simulador": "nba", "chaves": ["nba-sim:2027"], "ancora": "#s-link"};</script>
+<script>window.PALPITES = {"simulador": "nba", "chaves": ["nba-sim:2027", "nba-po:2027"], "ancora": "#s-link"};</script>
 <script src="../comum/palpites.js"></script>
+<script>(function () { /* modo playoffs: o login dos palpites vai para a aba Playoffs (a chave) */
+  var d = JSON.parse(document.getElementById('br-data').textContent); if (!(d.po && d.po.ativo)) return;
+  var p = document.querySelector('.palp'); if (!p) return; var s = document.createElement('section'); s.className = 'panel';
+  s.appendChild(p); document.getElementById('v-po').prepend(s); })();</script>
 </body>
 </html>
 '''
