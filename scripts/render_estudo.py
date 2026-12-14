@@ -9,7 +9,7 @@ sempre o mesmo e não gasta tokens com código de desenho.
 Recusa o JSON se faltar campo obrigatório, se ainda houver placeholder entre colchetes [ ]
 ou se algum texto não couber na página.
 
-Se o JSON tiver o campo "times" (jogo entre dois times), usa o layout de jogo de
+Se o JSON tiver o campo "times" (jogo entre dois times) ou "jogos" (grade de jogos), usa o layout de jogo de
 scripts/render_jogo.py: logos, barra de probabilidade nas cores dos times, forma em bolinhas,
 cartões de quarterbacks ou destaques, barras lado a lado, caixas de linhas e placar com logos.
 Sem "times", usa o layout simples abaixo.
@@ -254,7 +254,7 @@ def main():
         sys.exit(1)
     with tempfile.TemporaryDirectory() as tmp:
         pdf = os.path.join(tmp, "estudo.pdf")
-        if d.get("times"):
+        if d.get("times") or d.get("jogos"):
             sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
             import render_jogo
             render_jogo.BASES.append(os.path.dirname(os.path.abspath(sys.argv[1])))
