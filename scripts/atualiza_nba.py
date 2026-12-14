@@ -213,7 +213,7 @@ def main():
     d["data_base"] = f"{agora:%d/%m/%Y}"
     d["nota_base"] = ""
     if prov:
-        d["nota_base"] = f"{len(prov)} placar(es) provisório(s), aguardando a 2ª fonte: " + ", ".join(f"{j['visitante'].split()[-1]} {j['pv']} x {j['pm']} {j['mandante'].split()[-1]}" for j in prov[:8]) + ("…" if len(prov) > 8 else "")
+        d["nota_base"] = f"{len(prov)} placar(es) provisório(s), aguardando a 2ª fonte"
     d["fonte"] = f"ESPN e TheSportsDB (placares conferidos nas duas fontes); {feitos} jogos gravados"
     json.dump(d, open(DADOS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     with tempfile.TemporaryDirectory() as out:
