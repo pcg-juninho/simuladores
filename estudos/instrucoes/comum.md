@@ -55,6 +55,17 @@ Quando o time tiver cor própria no jogo, use as cores reais do clube ou da sele
 - `rodape`*: `data_apuracao`, `hora` e `fontes` (lista). Cada fonte deve trazer o nome do site e o endereço, por exemplo "ESPN (espn.com/nfl/...)".
 - `legenda`*: a legenda padrão, em uma linha.
 
+### Layout de jogo (dois times, com logos)
+Se o JSON tiver `times`, o script usa o layout de jogo: logos no cabeçalho, barra de probabilidade nas cores dos times, forma em bolinhas, cartões, barras lado a lado e placar com logos. Use esse layout sempre que o estudo for um jogo entre dois times. Campos (todos opcionais; o bloco some se faltar):
+- `times`: dois itens, visitante primeiro, cada um com `sigla`, `nome` (em maiúsculas), `cor` e `cor2` (cores reais do time), `logo` (caminho relativo à raiz do repositório, tirado dos índices de `logos.md`), `campanha`, `posicao` (curta, até uns 25 caracteres) e `forma` (lista "V", "E" ou "D", do mais antigo ao mais recente).
+- `logo_competicao`: ex.: "logos/nfl.png".
+- `panorama.fonte_prob`: fonte da probabilidade (aparece embaixo da barra).
+- `qbs`: dois cartões na ordem de `times`, com `nome`, `linha` (números da temporada) e `detalhe` (uma linha curta). O título vem de `conteudo.titulo`.
+- `comparacao`: lista com `rotulo`, `a`, `b` (números), `fmt` (ex.: "{:.1f}") e `maior_melhor` (false quando menor é melhor, como pontos sofridos).
+- `linhas`: até quatro caixas com `rotulo` e `valor` (ex.: spread, over/under, moneyline, clima).
+- `veredito.extra`: linha curta embaixo de "PALPITE" (ex.: "Under 37,5").
+Textos curtos: se o script disser que algo não cabe, encurte os textos (veredito em uma linha, médico em duas linhas por time).
+
 Use somente texto. Se um dado não foi confirmado, não o invente e não o publique: escreva o valor entre colchetes, como "[dado a confirmar]". O script recusa o JSON enquanto houver colchetes, então o estudo não sai até o dado ser confirmado.
 
 ## Entrega

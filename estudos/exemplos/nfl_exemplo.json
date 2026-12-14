@@ -1,36 +1,166 @@
 {
   "tipo": "nfl",
   "competicao": "NFL",
-  "subtitulo": "Semana 15 • Exemplo de layout",
+  "subtitulo": "Semana 15 • Monday Night • Exemplo de layout",
   "titulo": "PITTSBURGH STEELERS @ JACKSONVILLE JAGUARS",
-  "local": "EverBank Stadium • Jacksonville, FL",
-  "canais": "exemplo",
+  "local": "EverBank Stadium • Jacksonville, FL • NFL, temporada regular",
+  "canais": "no Brasil, exemplo • nos EUA, exemplo",
   "horario_brt": "22h15",
   "data": "14/12/2026",
   "cor": "#0B1B3F",
   "cor_destaque": "#D50A0A",
+  "logo_competicao": "logos/nfl.png",
+  "times": [
+    {
+      "sigla": "PIT",
+      "nome": "PITTSBURGH STEELERS",
+      "cor": "#101820",
+      "cor2": "#FFB612",
+      "logo": "nfl/escudos/pittsburgh-steelers.png",
+      "campanha": "0-0",
+      "posicao": "Posição de exemplo",
+      "forma": [
+        "V",
+        "D",
+        "V",
+        "D",
+        "V"
+      ]
+    },
+    {
+      "sigla": "JAX",
+      "nome": "JACKSONVILLE JAGUARS",
+      "cor": "#006778",
+      "cor2": "#D7A22A",
+      "logo": "nfl/escudos/jacksonville-jaguars.png",
+      "campanha": "0-0",
+      "posicao": "Posição de exemplo",
+      "forma": [
+        "D",
+        "V",
+        "D",
+        "V",
+        "D"
+      ]
+    }
+  ],
   "panorama": {
-    "prob": [50, 50],
-    "rotulos": ["PIT", "JAX"],
-    "situacao": "Campanha e forma nos últimos cinco jogos: valor de exemplo, não é dado verificado."
+    "prob": [
+      50,
+      50
+    ],
+    "rotulos": [
+      "PIT",
+      "JAX"
+    ],
+    "fonte_prob": "fonte de exemplo"
   },
   "conteudo": {
-    "titulo": "DUELO DE QUARTERBACKS",
-    "texto": "Texto de exemplo para revisar o espaçamento. Num estudo real, este bloco traz a comparação da temporada e o duelo principal.",
-    "itens": ["Pontos por jogo: valor de exemplo", "Jardas por jogo: valor de exemplo"]
+    "titulo": "DUELO DE QUARTERBACKS"
   },
-  "departamento_medico": ["Exemplo de lesão e situação (não verificado)."],
+  "qbs": [
+    {
+      "nome": "QB exemplo 1",
+      "linha": "0 jds • 0 TD • 0 INT",
+      "detalhe": "Linha curta de exemplo"
+    },
+    {
+      "nome": "QB exemplo 2",
+      "linha": "0 jds • 0 TD • 0 INT",
+      "detalhe": "Linha curta de exemplo"
+    }
+  ],
+  "comparacao": [
+    {
+      "rotulo": "Pontos feitos/jogo",
+      "a": 20.0,
+      "b": 25.0,
+      "fmt": "{:.1f}"
+    },
+    {
+      "rotulo": "Pontos sofridos/jogo",
+      "a": 18.0,
+      "b": 19.0,
+      "maior_melhor": false,
+      "fmt": "{:.1f}"
+    },
+    {
+      "rotulo": "Jardas/jogo",
+      "a": 300,
+      "b": 340,
+      "fmt": "{:.0f}"
+    },
+    {
+      "rotulo": "Jardas sofridas/jogo",
+      "a": 300,
+      "b": 320,
+      "maior_melhor": false,
+      "fmt": "{:.0f}"
+    },
+    {
+      "rotulo": "Saldo de turnovers",
+      "a": 5,
+      "b": 2,
+      "fmt": "{:+g}"
+    }
+  ],
+  "linhas": [
+    {
+      "rotulo": "Spread",
+      "valor": "exemplo"
+    },
+    {
+      "rotulo": "Over/under",
+      "valor": "exemplo"
+    },
+    {
+      "rotulo": "Moneyline",
+      "valor": "exemplo"
+    },
+    {
+      "rotulo": "Clima",
+      "valor": "exemplo"
+    }
+  ],
+  "departamento_medico": [
+    "Exemplo de lesão e situação (não verificado)."
+  ],
   "chave": "Parágrafo curto de exemplo sobre a chave tática do jogo, para revisar o alinhamento.",
   "de_olho": [
-    {"nome": "Jogador exemplo 1", "time": "PIT • posição", "texto": "Destaque de exemplo."},
-    {"nome": "Jogador exemplo 2", "time": "JAX • posição", "texto": "Destaque de exemplo."},
-    {"nome": "Jogador exemplo 3", "time": "JAX • posição", "texto": "Destaque de exemplo."}
+    {
+      "nome": "Jogador exemplo 1",
+      "time": "PIT • posição",
+      "texto": "Destaque de exemplo."
+    },
+    {
+      "nome": "Jogador exemplo 2",
+      "time": "JAX • posição",
+      "texto": "Destaque de exemplo."
+    },
+    {
+      "nome": "Jogador exemplo 3",
+      "time": "JAX • posição",
+      "texto": "Destaque de exemplo."
+    }
   ],
   "veredito": {
-    "texto": "Análise de exemplo, de três ou quatro linhas, só para testar a quebra de texto dentro da caixa escura.",
-    "placar": {"A": "24", "B": "21"},
-    "rotulos": ["PIT", "JAX"]
+    "texto": "Análise de exemplo em uma ou duas linhas, só para testar a caixa escura.",
+    "placar": {
+      "A": "24",
+      "B": "21"
+    },
+    "rotulos": [
+      "PIT",
+      "JAX"
+    ],
+    "extra": "Linha extra opcional"
   },
-  "rodape": {"data_apuracao": "14/12/2026", "hora": "14h", "fontes": ["exemplo"]},
+  "rodape": {
+    "data_apuracao": "14/12/2026",
+    "hora": "14h",
+    "fontes": [
+      "exemplo"
+    ]
+  },
   "legenda": "NFL • Pittsburgh @ Jacksonville • 22h15 (Brasília) • Palpite: exemplo"
 }
