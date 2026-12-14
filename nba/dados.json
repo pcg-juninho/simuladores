@@ -3688,8 +3688,7 @@
    "mandante": "Washington Wizards",
    "visitante": "Charlotte Hornets",
    "pm": 90,
-   "pv": 96,
-   "provisorio": "só ESPN desde 14/12 15:49"
+   "pv": 96
   },
   {
    "id": "401910092",
@@ -3698,8 +3697,7 @@
    "mandante": "Philadelphia 76ers",
    "visitante": "Orlando Magic",
    "pm": 100,
-   "pv": 118,
-   "provisorio": "só ESPN desde 14/12 15:49"
+   "pv": 118
   },
   {
    "id": "401910093",
@@ -3708,8 +3706,7 @@
    "mandante": "Cleveland Cavaliers",
    "visitante": "Golden State Warriors",
    "pm": 106,
-   "pv": 116,
-   "provisorio": "só ESPN desde 14/12 15:49"
+   "pv": 116
   },
   {
    "id": "401910094",
@@ -3798,8 +3795,7 @@
    "mandante": "San Antonio Spurs",
    "visitante": "LA Clippers",
    "pm": 111,
-   "pv": 106,
-   "provisorio": "só ESPN desde 14/12 15:49"
+   "pv": 106
   },
   {
    "id": "401910103",
@@ -3808,8 +3804,7 @@
    "mandante": "Sacramento Kings",
    "visitante": "New Orleans Pelicans",
    "pm": 110,
-   "pv": 122,
-   "provisorio": "só ESPN desde 14/12 15:49"
+   "pv": 122
   },
   {
    "id": "401910105",
@@ -11734,30 +11729,6 @@
  ],
  "conferencia": {
   "aguardando": {
-   "NBA|401910091": {
-    "placar": [
-     90,
-     96
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-14T15:49-03:00"
-   },
-   "NBA|401910092": {
-    "placar": [
-     100,
-     118
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-14T15:49-03:00"
-   },
-   "NBA|401910093": {
-    "placar": [
-     106,
-     116
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-14T15:49-03:00"
-   },
    "NBA|401910094": {
     "placar": [
      104,
@@ -11821,47 +11792,10 @@
     ],
     "fonte": "ESPN",
     "desde": "2026-12-14T15:49-03:00"
-   },
-   "NBA|401910102": {
-    "placar": [
-     111,
-     106
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-14T15:49-03:00"
-   },
-   "NBA|401910103": {
-    "placar": [
-     110,
-     122
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-14T15:49-03:00"
    }
   }
  },
  "provisorios": [
-  {
-   "id": "401910091",
-   "mandante": "Washington Wizards",
-   "visitante": "Charlotte Hornets",
-   "pm": 90,
-   "pv": 96
-  },
-  {
-   "id": "401910092",
-   "mandante": "Philadelphia 76ers",
-   "visitante": "Orlando Magic",
-   "pm": 100,
-   "pv": 118
-  },
-  {
-   "id": "401910093",
-   "mandante": "Cleveland Cavaliers",
-   "visitante": "Golden State Warriors",
-   "pm": 106,
-   "pv": 116
-  },
   {
    "id": "401910094",
    "mandante": "Miami Heat",
@@ -11917,20 +11851,6 @@
    "visitante": "Houston Rockets",
    "pm": 115,
    "pv": 107
-  },
-  {
-   "id": "401910102",
-   "mandante": "San Antonio Spurs",
-   "visitante": "LA Clippers",
-   "pm": 111,
-   "pv": 106
-  },
-  {
-   "id": "401910103",
-   "mandante": "Sacramento Kings",
-   "visitante": "New Orleans Pelicans",
-   "pm": 110,
-   "pv": 122
   }
  ],
  "linhas_mercado": {
@@ -12016,6 +11936,6 @@
   ]
  },
  "data_base": "14/12/2026",
- "nota_base": "13 placar(es) provisório(s), aguardando a 2ª fonte: Hornets 96 x 90 Wizards, Magic 118 x 100 76ers, Warriors 116 x 106 Cavaliers, Knicks 98 x 104 Heat, Timberwolves 131 x 119 Suns, Nuggets 137 x 123 Jazz, Hawks 121 x 114 Blazers, Celtics 115 x 105 Nets…",
- "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 356 jogos gravados"
+ "nota_base": "8 placar(es) provisório(s), aguardando a 2ª fonte",
+ "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 361 jogos gravados"
 }
