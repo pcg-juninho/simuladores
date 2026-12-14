@@ -198,6 +198,48 @@ def monta(dias):
     }
 
 
+def sincroniza_supabase(agenda):
+    """Grava os eventos também na tabela public.eventos do Supabase (só se as variáveis existirem).
+
+    Não substitui o JSON: o site continua lendo agenda/agenda.json. Falha aqui não derruba a geração.
+    """
+    url = os.environ.get("SUPABASE_URL", "").rstrip("/")
+    chave = os.environ.get("SUPABASE_SERVICE_KEY", "")
+    if not url or not chave:
+        print("Supabase: SUPABASE_URL/SUPABASE_SERVICE_KEY não definidas; pulando.")
+        return
+    linhas = []
+    for e in agenda["eventos"]:
+        linhas.append({
+            "ext_id": e["id"],
+            "tipo": e["tipo"],
+            "competicao": e["competicao"],
+            "descricao": e["titulo"],
+            "data_hora": e["inicio_brt"],
+            "estudo_envio_em": e["estudo_brt"],
+            "status": "agendado",
+        })
+    if not linhas:
+        return
+    corpo = json.dumps(linhas).encode("utf-8")
+    req = urllib.request.Request(
+        f"{url}/rest/v1/eventos?on_conflict=ext_id",
+        data=corpo,
+        method="POST",
+        headers={
+            "apikey": chave,
+            "Authorization": f"Bearer {chave}",
+            "Content-Type": "application/json",
+            "Prefer": "resolution=merge-duplicates,return=minimal",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            print(f"Supabase: {len(linhas)} eventos sincronizados (HTTP {r.status}).")
+    except Exception as erro:  # não quebra o pipeline do site
+        print(f"AVISO Supabase: falha ao sincronizar: {erro}")
+
+
 def main():
     dias = int(sys.argv[1]) if len(sys.argv) > 1 else 10
     agenda = monta(dias)
@@ -208,6 +250,7 @@ def main():
     print(f"{len(agenda['eventos'])} eventos; avisos: {len(ALERTAS)}")
     for a in ALERTAS:
         print("AVISO:", a)
+    sincroniza_supabase(agenda)
 
 
 if __name__ == "__main__":
