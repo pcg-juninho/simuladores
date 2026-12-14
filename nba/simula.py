@@ -234,7 +234,13 @@ def main():
     D = dict(meta=dict(data_base=d.get("data_base", ""), nota=d.get("nota_base", ""), fonte=d.get("fonte", ""), N=N,
                        gerado=agora_txt, hfa=HFA, sd=SD, peso_mercado=PESO, mercado=info_peso, brier=brier, brier_n=len(aval),
                        jogos_feitos=len(feitos), jogos_faltam=R, versao=VERSAO, linhas_fonte=LM.get("fonte", "")),
-             tabela=tabela, proj=proj, series=series, prox=prox)
+             tabela=tabela, proj=proj, series=series, prox=prox,
+             sim=dict(times=times, conf=[int(x) for x in conf], W=[int(x) for x in W], G=[int(x) for x in G], CW=[int(x) for x in CW],
+                      CG=[int(x) for x in CG], pf=[round(float(PF[t] / max(G[t], 1)), 1) for t in range(n)],
+                      pa=[round(float(PA[t] / max(G[t], 1)), 1) for t in range(n)],
+                      h2h=[[int(a_), int(b_), int(H2H[a_, b_])] for a_ in range(n) for b_ in range(n) if H2H[a_, b_]],
+                      jogos=[[j.get("id"), j.get("inicio", ""), int(Hh[gi]), int(Aa[gi]), round(float(p_jogo[gi]), 3), round(float(mu[gi]), 1)]
+                             for gi, j in enumerate(falta)]))
     with open(os.path.join(out, "tabela.csv"), "w", newline="", encoding="utf-8") as f:
         cols = ["time", "conf", "V", "D", "seed_atual", "V_final", "p_top6", "p_playin", "p_playoffs", "p_r2", "p_cf", "p_final", "p_titulo"]
         wr = csv.writer(f); wr.writerow(cols); [wr.writerow([x[k] for k in cols]) for x in tabela]
@@ -295,6 +301,22 @@ td.forte { font-weight:700 } td.mut { color:var(--app-mut) }
 .method { color:var(--app-mut); font-size:.82rem; display:grid; gap:6px }
 .method p { margin:0 }
 @media (max-width:520px) { .esc-cel { display:none } }
+.sim-tools { display:flex; flex-wrap:wrap; gap:8px }
+.sim-filtros { display:flex; gap:8px; flex-wrap:wrap } .sim-filtros select { font:inherit; font-size:.9rem; padding:9px 10px; border-radius:10px; border:1px solid var(--app-line); background:var(--app-card); color:var(--app-fg); flex:1 1 160px }
+.sim-grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:14px; align-items:start }
+@media (max-width:880px) { .sim-grid { grid-template-columns:minmax(0,1fr) } }
+.sim-lado { display:grid; gap:14px; position:sticky; top:52px } @media (max-width:880px) { .sim-lado { position:static } }
+.sj { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:6px; align-items:center; padding:8px 0; border-top:1px solid var(--app-line) }
+.sj-dia { font-size:.72rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--app-mut); padding:12px 0 4px }
+.sj button.lado { all:unset; cursor:pointer; display:flex; align-items:center; gap:8px; padding:7px 9px; border-radius:10px; background:var(--app-bg); min-width:0; font-weight:600; font-size:.86rem }
+.sj button.lado.r { flex-direction:row-reverse; text-align:right }
+.sj button.lado img { width:26px; height:26px; object-fit:contain; flex:none }
+.sj button.lado .nm { display:grid; min-width:0 } .sj button.lado .nm b { overflow:hidden; text-overflow:ellipsis; white-space:nowrap } .sj button.lado .nm small { color:var(--app-mut); font-weight:600; font-size:.72rem }
+.sj button.lado.ven { background:var(--accent); color:#fff } .sj button.lado.ven small { color:#ffe }
+.sj .pl { display:flex; align-items:center; gap:4px } .sj .pl input { width:44px; font:inherit; font-size:.9rem; text-align:center; padding:6px 2px; border-radius:8px; border:1px solid var(--app-line); background:var(--app-card); color:var(--app-fg) }
+.sj .pl span { color:var(--app-mut); font-size:.8rem }
+.sj .hr { grid-column:1 / -1; font-size:.72rem; color:var(--app-mut) }
+.st td.pos { width:2em } .st tr.pi td { color:var(--app-mut) }
 </style>
 <link rel="stylesheet" href="../comum/app.css">
 </head>
@@ -303,15 +325,37 @@ td.forte { font-weight:700 } td.mut { color:var(--app-mut) }
 <div class="wrap">
   <header><h1>NBA 2026-27</h1><p class="sub" id="base"></p></header>
   <nav class="app-tabs" role="tablist" id="abas">
-    <button type="button" data-v="class">Classificação</button>
+    <button type="button" data-v="class">Tabela</button>
     <button type="button" data-v="jogos">Jogos</button>
     <button type="button" data-v="chances">Chances</button>
     <button type="button" data-v="po">Playoffs</button>
+    <button type="button" data-v="sim">Simulador</button>
   </nav>
   <section class="view" id="v-class"><div class="duas" id="classif"></div></section>
   <section class="view" id="v-jogos" hidden><section class="panel"><h2>Próximos jogos</h2><div class="jg-lista" id="jogos"></div></section></section>
   <section class="view" id="v-chances" hidden><div class="cards" id="cards"></div><div class="duas" id="chances"></div></section>
   <section class="view" id="v-po" hidden><div class="duas" id="series"></div></section>
+  <section class="view" id="v-sim" hidden>
+    <section class="panel">
+      <h2>Simulador</h2>
+      <details class="app-info"><summary>Como usar</summary><p class="sub">Toque no vencedor de cada jogo (a porcentagem é a chance no modelo) ou digite o placar; a classificação muda na hora. Ao tocar num time, o placar é preenchido sozinho: o placar projetado quando o vencedor é o favorito; na zebra, vitória por 3 pontos. Toque de novo para limpar. "Sortear resultados" sorteia todos os jogos que estão sem palpite, pelas chances de cada um. O palpite fica salvo só neste navegador; "Copiar link do palpite" gera um link para abrir em outro aparelho. Desempate simplificado: confronto direto entre os empatados, campanha na conferência.</p></details>
+      <div class="sim-tools">
+        <button type="button" class="btn pri" id="s-proj">Completar com a projeção</button>
+        <button type="button" class="btn" id="s-sort">Sortear resultados</button>
+        <button type="button" class="btn" id="s-limpa">Limpar tudo</button>
+        <button type="button" class="btn" id="s-link">Copiar link do palpite</button>
+      </div>
+      <div class="sim-filtros">
+        <select id="s-time" aria-label="Time"><option value="">Todos os times</option></select>
+        <select id="s-per" aria-label="Período"></select>
+      </div>
+      <p class="sub" id="s-cont"></p>
+    </section>
+    <div class="sim-grid">
+      <section class="panel"><div id="s-jogos"></div><button type="button" class="btn" id="s-mais" hidden>Mostrar mais jogos</button></section>
+      <div class="sim-lado" id="s-tab"></div>
+    </div>
+  </section>
   <details class="method">
     <summary>Como a simulação funciona</summary>
     <p id="m1"></p>
@@ -419,16 +463,137 @@ td.forte { font-weight:700 } td.mut { color:var(--app-mut) }
       const pi = el('p', 'sub', null, p); pi.textContent = `Play-in projetado: ${D.proj[cf].slice(6, 10).map((t, i) => `${i + 7}º ${apelido(t)}`).join(' · ')}.`;
     }
   }
+  // ---- simulador com placares
+  const S = D.sim; const NT = S.times.length; const IDX = Object.fromEntries(S.times.map((t, i) => [t, i]));
+  const SKEY = 'nba-sim:2027';
+  let palp = {}; try { palp = JSON.parse(localStorage.getItem(SKEY) || '{}') || {}; } catch (e) {}
+  try { const h = decodeURIComponent(location.hash.slice(1)); if (h.startsWith('p=')) { palp = {}; for (const x of h.slice(2).split(',')) { const [id, v, m] = x.split('.'); if (id && +v !== +m) palp[parseInt(id, 36)] = [+v, +m]; } history.replaceState(null, '', location.pathname); localStorage.setItem(SKEY, JSON.stringify(palp)); localStorage.setItem('nba-aba', 'sim'); } } catch (e) {}
+  const salva = () => { try { localStorage.setItem(SKEY, JSON.stringify(palp)); } catch (e) {} };
+  const JG = S.jogos.map((g) => ({ id: g[0], ini: g[1], h: g[2], a: g[3], p: g[4], mu: g[5] }));
+  for (const k of Object.keys(palp)) if (!JG.some((g) => String(g.id) === String(k))) delete palp[k];
+  function proj(g) {                         // [visitante, mandante]
+    const tot = Math.round((S.pf[g.h] + S.pa[g.a] + S.pf[g.a] + S.pa[g.h]) / 2), dif = Math.max(1, Math.round(Math.abs(g.mu)));
+    const perd = Math.round((tot - dif) / 2), ven = perd + dif; return g.mu >= 0 ? [perd, ven] : [ven, perd];
+  }
+  function pelo(g, mandanteVence) {
+    const pr = proj(g); if ((pr[1] > pr[0]) === mandanteVence) return pr;
+    const tot = pr[0] + pr[1], perd = Math.round((tot - 3) / 2); return mandanteVence ? [perd, perd + 3] : [perd + 3, perd];
+  }
+  const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  function sorteia(g) {
+    let m = Math.round(g.mu + 12.5 * gauss()); if (m === 0) m = Math.random() < 0.5 ? 1 : -1;
+    const tot = Math.round((S.pf[g.h] + S.pa[g.a] + S.pf[g.a] + S.pa[g.h]) / 2 + 12 * gauss()), perd = Math.round((tot - Math.abs(m)) / 2);
+    return m > 0 ? [perd, perd + m] : [perd - m, perd];
+  }
+  function classSim() {
+    const W = S.W.slice(), G = S.G.slice(), CW = S.CW.slice(), CG = S.CG.slice(); const H = {};
+    for (const [a, b, n] of S.h2h) H[a + '-' + b] = n;
+    let n = 0;
+    for (const g of JG) {
+      const r = palp[g.id]; if (!r) continue; n++;
+      const mv = r[1] > r[0], w = mv ? g.h : g.a, l = mv ? g.a : g.h;
+      W[w]++; G[w]++; G[l]++; H[w + '-' + l] = (H[w + '-' + l] || 0) + 1;
+      if (S.conf[g.h] === S.conf[g.a]) { CW[w]++; CG[w]++; CG[l]++; }
+    }
+    const out = {};
+    for (const ci of [0, 1]) {
+      const m = [...Array(NT).keys()].filter((t) => S.conf[t] === ci);
+      const pct = (t) => W[t] / Math.max(G[t], 1);
+      m.sort((x, y) => pct(y) - pct(x) || W[y] - W[x]);
+      const res = []; let k = 0;
+      while (k < m.length) {
+        let g = [m[k]]; while (k + g.length < m.length && pct(m[k + g.length]) === pct(g[0])) g.push(m[k + g.length]);
+        if (g.length > 1) {
+          const ch = (x) => { let w = 0, j = 0; for (const y of g) if (y !== x) { w += H[x + '-' + y] || 0; j += (H[x + '-' + y] || 0) + (H[y + '-' + x] || 0); } return [j ? w / j : 0.5, CW[x] / Math.max(CG[x], 1)]; };
+          g = g.slice().sort((x, y) => { const a = ch(x), b = ch(y); return b[0] - a[0] || b[1] - a[1] || S.times[x].localeCompare(S.times[y]); });
+        }
+        res.push(...g); k += g.length;
+      }
+      out[ci] = res.map((t) => ({ t, V: W[t], D: G[t] - W[t] }));
+    }
+    return [out, n];
+  }
+  for (const t of S.times) { const o = el('option', null, t, $('s-time')); o.value = t; }
+  const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  const meses = [...new Set(JG.map((g) => g.ini.slice(0, 7)))];
+  [['7', 'Próximos 7 dias'], ['30', 'Próximos 30 dias'], ...meses.map((m) => [m, `${MES[+m.slice(5) - 1]}/${m.slice(0, 4)}`]), ['tudo', 'Temporada inteira']].forEach(([v, t]) => { const o = el('option', null, t, $('s-per')); o.value = v; });
+  let limite = 80;
+  $('s-time').onchange = () => { limite = 80; simJogos(); }; $('s-per').onchange = () => { limite = 80; simJogos(); };
+  $('s-mais').onclick = () => { limite += 120; simJogos(); };
+  function filtrados() {
+    const t = $('s-time').value, p = $('s-per').value, agora = new Date();
+    return JG.filter((g) => {
+      if (t && S.times[g.h] !== t && S.times[g.a] !== t) return false;
+      if (p === 'tudo') return true;
+      if (p.length === 7) return g.ini.startsWith(p);
+      return new Date(g.ini + ':00-03:00') - agora < (+p) * 864e5;
+    });
+  }
+  function simJogos() {
+    const box = $('s-jogos'); box.replaceChildren(); const lista = filtrados();
+    const DIAS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']; let dia = null;
+    for (const g of lista.slice(0, limite)) {
+      const dt = new Date(g.ini + ':00-03:00'); const fd = `${DIAS[dt.getDay()]} ${String(dt.getDate()).padStart(2, '0')}/${String(dt.getMonth() + 1).padStart(2, '0')}`;
+      if (fd !== dia) { dia = fd; el('div', 'sj-dia', fd, box); }
+      const r = palp[g.id]; const row = el('div', 'sj', null, box);
+      const bt = (t, p, mandante) => {
+        const b = el('button', 'lado' + (mandante ? ' r' : '') + (r && ((r[1] > r[0]) === mandante) ? ' ven' : ''), null, row); b.type = 'button';
+        if (ESC[S.times[t]]) { const im = el('img', null, null, b); im.src = ESC[S.times[t]]; im.alt = ''; }
+        const nm = el('span', 'nm', null, b); el('b', null, apelido(S.times[t]), nm); el('small', null, Math.round(p * 100) + '%', nm);
+        b.addEventListener('click', () => { const ja = r && ((r[1] > r[0]) === mandante); if (ja) delete palp[g.id]; else palp[g.id] = pelo(g, mandante); salva(); simJogos(); simTab(); });
+      };
+      bt(g.a, 1 - g.p, false);
+      const pl = el('div', 'pl', null, row);
+      const iv = el('input', null, null, pl); el('span', null, '@', pl); const im = el('input', null, null, pl);
+      for (const [inp, k] of [[iv, 0], [im, 1]]) { inp.type = 'number'; inp.inputMode = 'numeric'; inp.min = 0; inp.max = 200; inp.value = r ? r[k] : ''; inp.placeholder = String(proj(g)[k]);
+        inp.addEventListener('change', () => {
+          const v = parseInt(iv.value, 10), m = parseInt(im.value, 10);
+          if (Number.isFinite(v) && Number.isFinite(m) && v !== m) palp[g.id] = [v, m];
+          else if (iv.value === '' && im.value === '') delete palp[g.id];
+          else return;                       // placar incompleto (ou empate): espera o outro número
+          salva(); simJogos(); simTab();
+        }); }
+      bt(g.h, g.p, true);
+      el('div', 'hr', `${dt.getHours()}h${dt.getMinutes() ? String(dt.getMinutes()).padStart(2, '0') : ''} · projeção ${apelido(S.times[g.a])} ${proj(g)[0]} x ${proj(g)[1]} ${apelido(S.times[g.h])}`, row);
+    }
+    if (!lista.length) el('p', 'vazio', 'Nenhum jogo para este filtro.', box);
+    $('s-mais').hidden = lista.length <= limite;
+  }
+  function simTab() {
+    const [cl, n] = classSim(); $('s-cont').textContent = `${n} de ${JG.length} jogos preenchidos. Os vazios ficam de fora da sua classificação.`;
+    const box = $('s-tab'); box.replaceChildren();
+    for (const ci of [0, 1]) {
+      const p = el('section', 'panel', null, box); el('h2', null, `Sua classificação · ${ci ? 'Oeste' : 'Leste'}`, p);
+      const t = el('table', 'st', null, el('div', 'tbl-wrap', null, p)); const hr = el('tr', null, null, el('thead', null, null, t));
+      [['#', ''], ['Time', 'l'], ['V-D', ''], ['Situação', 'esc-cel']].forEach(([x, c]) => el('th', c, x, hr));
+      const tb = el('tbody', null, null, t);
+      cl[ci].forEach((x, i) => {
+        const tr = el('tr', i < 6 ? 'z1' : i < 10 ? 'z2 pi' : '', null, tb); if (i === 10) tr.classList.add('sep');
+        el('td', 'pos', String(i + 1), tr); tm(S.times[x.t], el('td', 'l', null, tr), true); el('td', 'forte', `${x.V}-${x.D}`, tr);
+        el('td', 'mut esc-cel', i < 6 ? 'playoffs' : i < 10 ? 'play-in' : '', tr);
+      });
+      const r = cl[ci].map((x) => apelido(S.times[x.t]));
+      el('p', 'sub', `Play-in: ${r[6]} x ${r[7]} (vencedor é o 7º) e ${r[8]} x ${r[9]}; perdedor do primeiro x vencedor do segundo pela 8ª vaga. 1ª rodada: ${r[0]} x 8º, ${r[3]} x ${r[4]}, ${r[2]} x ${r[5]}, ${r[1]} x 7º.`, p);
+    }
+  }
+  $('s-proj').onclick = () => { for (const g of filtrados()) if (!palp[g.id]) palp[g.id] = proj(g); salva(); simJogos(); simTab(); };
+  $('s-sort').onclick = () => { for (const g of filtrados()) if (!palp[g.id]) palp[g.id] = sorteia(g); salva(); simJogos(); simTab(); };
+  $('s-limpa').onclick = () => { palp = {}; salva(); simJogos(); simTab(); };
+  $('s-link').onclick = () => {
+    const txt = location.origin + location.pathname + '#p=' + Object.entries(palp).map(([id, r]) => `${(+id).toString(36)}.${r[0]}.${r[1]}`).join(',');
+    try { navigator.clipboard.writeText(txt).then(() => { $('s-link').textContent = 'Link copiado'; setTimeout(() => { $('s-link').textContent = 'Copiar link do palpite'; }, 1800); }); } catch (e) { prompt('Copie o link:', txt); }
+  };
+
   let aba = 'class'; try { aba = localStorage.getItem('nba-aba') || 'class'; } catch (e) {}
   function mostra(v) {
     aba = v; try { localStorage.setItem('nba-aba', v); } catch (e) {}
     for (const b of $('abas').children) b.setAttribute('aria-selected', String(b.dataset.v === v));
-    for (const k of ['class', 'jogos', 'chances', 'po']) $('v-' + k).hidden = k !== v;
+    for (const k of ['class', 'jogos', 'chances', 'po', 'sim']) $('v-' + k).hidden = k !== v;
   }
   for (const b of $('abas').children) b.addEventListener('click', () => mostra(b.dataset.v));
-  function render() { cards(); classif(); jogos(); chances(); series(); }
+  function render() { cards(); classif(); jogos(); chances(); series(); simJogos(); simTab(); }
   fetch('escudos/escudos.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).then((m) => { ESC = m || {}; render(); }).catch(() => {});
-  render(); mostra(['class', 'jogos', 'chances', 'po'].includes(aba) ? aba : 'class');
+  render(); mostra(['class', 'jogos', 'chances', 'po', 'sim'].includes(aba) ? aba : 'class');
 })();
 </script>
 </body>
