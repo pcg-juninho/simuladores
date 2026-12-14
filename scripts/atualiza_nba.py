@@ -140,7 +140,9 @@ def main():
         if am is None:
             import time; time.sleep(2)                    # o TheSportsDB limita pedidos seguidos (erro 429)
         try:
-            for ev in baixa(TSDB_DIA.format(dia=dia), os.path.join(am, f"tsdb_{dia}.json") if am else None).get("events") or []:
+            evs = baixa(TSDB_DIA.format(dia=dia), os.path.join(am, f"tsdb_{dia}.json") if am else None).get("events") or []
+            print(f"TheSportsDB {dia}: {len(evs)} jogo(s); exemplo: {[(e.get('strHomeTeam'), e.get('strStatus')) for e in evs[:2]]}")
+            for ev in evs:
                 h, v = nome(ev.get("strHomeTeam") or ""), nome(ev.get("strAwayTeam") or "")
                 if h and v and ev.get("strStatus") in TSDB_FINAL and ev.get("intHomeScore") not in (None, "") and ev.get("intAwayScore") not in (None, ""):
                     tsdb[(h, v, dia)] = (int(ev["intHomeScore"]), int(ev["intAwayScore"]))
