@@ -55,7 +55,7 @@ Quando o time tiver cor própria no jogo, use as cores reais do clube ou da sele
 - `rodape`*: `data_apuracao`, `hora` e `fontes` (lista).
 - `legenda`*: a legenda padrão, em uma linha.
 
-Use somente texto. Se um dado não foi confirmado, não o invente: deixe o campo fora do JSON ou escreva a frase "a confirmar" sem colchetes, e o estudo não deve ser enviado antes de confirmá-lo.
+Use somente texto. Se um dado não foi confirmado, não o invente e não o publique: escreva o valor entre colchetes, como "[dado a confirmar]". O script recusa o JSON enquanto houver colchetes, então o estudo não sai até o dado ser confirmado.
 
 ## Entrega
 1. O PNG já sai em alta resolução (200 dpi) pelo script.
