@@ -1,0 +1,21 @@
+name: Testar aviso por issue
+
+# Botão manual (aba Actions > Testar aviso por issue > Run workflow): abre uma issue de teste com o mesmo
+# robô das automações, para conferir se o aviso do GitHub chega por e-mail e no app (14/12/2026).
+on:
+  workflow_dispatch: {}
+
+permissions:
+  issues: write
+
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Abrir issue de teste
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh issue create --title "Teste de aviso das automações ($(TZ=America/Sao_Paulo date '+%d/%m/%Y %Hh%M'))" \
+            --body "Esta é uma issue de teste aberta pelo mesmo robô (github-actions) que abre os alertas dos simuladores. Se você recebeu um e-mail ou um aviso no app do GitHub sobre ela, os alertas de verdade também vão chegar. Pode fechar esta issue."

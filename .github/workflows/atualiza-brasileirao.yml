@@ -1,4 +1,4 @@
-name: Atualiza simulador da Brasileirão
+name: Atualiza simulador do Brasileirão
 
 on:
   schedule:
@@ -65,7 +65,7 @@ jobs:
         if: always() && steps.agenda.outputs.rodar == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash scripts/aviso_issue.sh "simulador da Brasileirão" "${{ job.status }}"
+        run: bash scripts/aviso_issue.sh "simulador do Brasileirão" "${{ job.status }}"
 
       - name: Avisar se houve problema na conferência
         if: steps.agenda.outputs.rodar == 'true'
