@@ -239,9 +239,29 @@ def sincroniza_supabase(agenda):
         print(f"AVISO Supabase: falha ao sincronizar: {erro}")
 
 
+def aplica_ajustes(agenda):
+    """Corrige datas que a ESPN errou, a partir de agenda/ajustes.json (sobrevive às gerações)."""
+    caminho = os.path.join(RAIZ, "agenda", "ajustes.json")
+    if not os.path.exists(caminho):
+        return agenda
+    with open(caminho, encoding="utf-8") as f:
+        ajustes = json.load(f)
+    novos = []
+    for e in agenda["eventos"]:
+        for a in ajustes:
+            if a["titulo_contem"] in e["titulo"]:
+                inicio = datetime.fromisoformat(a["inicio_brt"])
+                e = evento(e["tipo"], e["competicao"], inicio, e["titulo"])
+                print(f"Ajuste aplicado: {e['titulo']} -> {a['inicio_brt']} ({a['motivo']})")
+                break
+        novos.append(e)
+    agenda["eventos"] = novos
+    return agenda
+
+
 def main():
     dias = int(sys.argv[1]) if len(sys.argv) > 1 else 10
-    agenda = monta(dias)
+    agenda = aplica_ajustes(monta(dias))
     os.makedirs(os.path.dirname(SAIDA), exist_ok=True)
     with open(SAIDA, "w", encoding="utf-8") as f:
         json.dump(agenda, f, ensure_ascii=False, indent=2)
