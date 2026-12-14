@@ -1545,10 +1545,90 @@
 },
 {
 "semana": 14,
+"data": "13/12",
+"mandante": "Baltimore Ravens",
+"visitante": "Tampa Bay Buccaneers",
+"pm": 32,
+"pv": 33
+},
+{
+"semana": 14,
+"data": "13/12",
+"mandante": "Carolina Panthers",
+"visitante": "New Orleans Saints",
+"pm": 52,
+"pv": 35
+},
+{
+"semana": 14,
+"data": "13/12",
+"mandante": "Cincinnati Bengals",
+"visitante": "Kansas City Chiefs",
+"pm": 30,
+"pv": 20
+},
+{
+"semana": 14,
+"data": "13/12",
+"mandante": "Cleveland Browns",
+"visitante": "Atlanta Falcons",
+"pm": 27,
+"pv": 13
+},
+{
+"semana": 14,
+"data": "13/12",
+"mandante": "Detroit Lions",
+"visitante": "Tennessee Titans",
+"pm": 31,
+"pv": 24
+},
+{
+"semana": 14,
+"data": "13/12",
+"mandante": "Las Vegas Raiders",
+"visitante": "Los Angeles Chargers",
+"pm": 18,
+"pv": 41
+},
+{
+"semana": 14,
+"data": "13/12",
+"mandante": "Miami Dolphins",
+"visitante": "Chicago Bears",
+"pm": 23,
+"pv": 29
+},
+{
+"semana": 14,
 "data": "10/12",
 "mandante": "New England Patriots",
 "visitante": "Minnesota Vikings",
 "pm": 9,
 "pv": 10
+},
+{
+"semana": 14,
+"data": "13/12",
+"mandante": "New York Jets",
+"visitante": "Denver Broncos",
+"pm": 22,
+"pv": 24
+},
+{
+"semana": 14,
+"data": "13/12",
+"mandante": "Philadelphia Eagles",
+"visitante": "Indianapolis Colts",
+"pm": 0,
+"pv": 27
+},
+{
+"semana": 14,
+"data": "13/12",
+"mandante": "Washington Commanders",
+"visitante": "Houston Texans",
+"pm": 22,
+"pv": 19
 }
 ]
