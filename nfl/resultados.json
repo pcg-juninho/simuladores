@@ -1586,6 +1586,14 @@
 {
 "semana": 14,
 "data": "13/12",
+"mandante": "Green Bay Packers",
+"visitante": "Buffalo Bills",
+"pm": 37,
+"pv": 40
+},
+{
+"semana": 14,
+"data": "13/12",
 "mandante": "Las Vegas Raiders",
 "visitante": "Los Angeles Chargers",
 "pm": 18,
@@ -1622,6 +1630,22 @@
 "visitante": "Indianapolis Colts",
 "pm": 0,
 "pv": 27
+},
+{
+"semana": 14,
+"data": "13/12",
+"mandante": "San Francisco 49ers",
+"visitante": "Los Angeles Rams",
+"pm": 27,
+"pv": 12
+},
+{
+"semana": 14,
+"data": "13/12",
+"mandante": "Seattle Seahawks",
+"visitante": "New York Giants",
+"pm": 38,
+"pv": 10
 },
 {
 "semana": 14,
