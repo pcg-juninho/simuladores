@@ -338,7 +338,7 @@ td.forte { font-weight:700 } td.mut { color:var(--app-mut) }
   <section class="view" id="v-sim" hidden>
     <section class="panel">
       <h2>Simulador</h2>
-      <details class="app-info"><summary>Como usar</summary><p class="sub">Toque no vencedor de cada jogo (a porcentagem é a chance no modelo) ou digite o placar; a classificação muda na hora. Ao tocar num time, o placar é preenchido sozinho: o placar projetado quando o vencedor é o favorito; na zebra, vitória por 3 pontos. Toque de novo para limpar. "Sortear resultados" sorteia todos os jogos que estão sem palpite, pelas chances de cada um. O palpite fica salvo só neste navegador; "Copiar link do palpite" gera um link para abrir em outro aparelho. Desempate simplificado: confronto direto entre os empatados, campanha na conferência.</p></details>
+      <details class="app-info"><summary>Como usar</summary><p class="sub">Toque no vencedor de cada jogo (a porcentagem é a chance no modelo) ou digite o placar; a classificação muda na hora. Ao tocar num time, o placar é preenchido sozinho: o placar projetado quando o vencedor é o favorito; na zebra, vitória por 3 pontos. Toque de novo para limpar. "Sortear resultados" sorteia de novo todos os jogos do filtro escolhido (período e time), pelas chances de cada um: a cada toque sai uma temporada diferente. "Completar com a projeção" só preenche os jogos sem palpite. O palpite fica salvo só neste navegador; "Copiar link do palpite" gera um link para abrir em outro aparelho. Desempate simplificado: confronto direto entre os empatados, campanha na conferência.</p></details>
       <div class="sim-tools">
         <button type="button" class="btn pri" id="s-proj">Completar com a projeção</button>
         <button type="button" class="btn" id="s-sort">Sortear resultados</button>
@@ -577,7 +577,7 @@ td.forte { font-weight:700 } td.mut { color:var(--app-mut) }
     }
   }
   $('s-proj').onclick = () => { for (const g of filtrados()) if (!palp[g.id]) palp[g.id] = proj(g); salva(); simJogos(); simTab(); };
-  $('s-sort').onclick = () => { for (const g of filtrados()) if (!palp[g.id]) palp[g.id] = sorteia(g); salva(); simJogos(); simTab(); };
+  $('s-sort').onclick = () => { for (const g of filtrados()) palp[g.id] = sorteia(g); salva(); simJogos(); simTab(); };   // a cada clique, um sorteio novo
   $('s-limpa').onclick = () => { palp = {}; salva(); simJogos(); simTab(); };
   $('s-link').onclick = () => {
     const txt = location.origin + location.pathname + '#p=' + Object.entries(palp).map(([id, r]) => `${(+id).toString(36)}.${r[0]}.${r[1]}`).join(',');
