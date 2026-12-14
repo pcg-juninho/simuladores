@@ -55,6 +55,13 @@ jobs:
         if: steps.agenda.outputs.rodar == 'true'
         run: python3 scripts/atualiza_nfl.py
 
+      - name: Gravar resultados no Supabase
+        continue-on-error: true
+        env:
+          SUPABASE_URL: https://snrbohrcjmckehxhfpiw.supabase.co
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python3 scripts/sincroniza_resultados.py
+
       - name: Publicar se mudou
         if: steps.agenda.outputs.rodar == 'true'
         run: |
