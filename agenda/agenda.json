@@ -1,20 +1,107 @@
 {
-  "gerado_em": "2026-12-14T14:33-03:00",
-  "janela_ate": "2026-12-24T14:33-03:00",
+  "gerado_em": "2026-12-14T14:35-03:00",
+  "janela_ate": "2026-12-24T14:35-03:00",
   "avisos": [
-    "ESPN nfl: HTTP Error 400: Bad Request",
-    "ESPN nba: HTTP Error 400: Bad Request",
-    "ESPN bra.1: HTTP Error 400: Bad Request",
-    "ESPN conmebol.libertadores: HTTP Error 400: Bad Request",
-    "ESPN bra.copa_do_brazil: HTTP Error 400: Bad Request",
-    "ESPN conmebol.sudamericana: HTTP Error 400: Bad Request",
-    "ESPN esp.1: HTTP Error 400: Bad Request",
-    "ESPN esp.copa_del_rey: HTTP Error 400: Bad Request",
-    "ESPN uefa.champions: HTTP Error 400: Bad Request",
-    "ESPN fifa.friendly: HTTP Error 400: Bad Request",
-    "ESPN conmebol.worldq: HTTP Error 400: Bad Request",
-    "ESPN fifa.world: HTTP Error 400: Bad Request",
-    "ESPN conmebol.america: HTTP Error 400: Bad Request"
+    "ESPN conmebol.worldq 20261214: HTTP Error 400: Bad Request",
+    "ESPN conmebol.worldq 20261215: HTTP Error 400: Bad Request",
+    "ESPN conmebol.worldq 20261216: HTTP Error 400: Bad Request",
+    "ESPN conmebol.worldq 20261217: HTTP Error 400: Bad Request",
+    "ESPN conmebol.worldq 20261218: HTTP Error 400: Bad Request",
+    "ESPN conmebol.worldq 20261219: HTTP Error 400: Bad Request",
+    "ESPN conmebol.worldq 20261220: HTTP Error 400: Bad Request",
+    "ESPN conmebol.worldq 20261221: HTTP Error 400: Bad Request",
+    "ESPN conmebol.worldq 20261222: HTTP Error 400: Bad Request",
+    "ESPN conmebol.worldq 20261223: HTTP Error 400: Bad Request",
+    "ESPN conmebol.worldq 20261224: HTTP Error 400: Bad Request"
   ],
-  "eventos": []
+  "eventos": [
+    {
+      "id": "nfl-202612142215-pittsburgh-steelers-jacksonville-jaguars",
+      "tipo": "nfl",
+      "competicao": "NFL",
+      "titulo": "Pittsburgh Steelers @ Jacksonville Jaguars (prime)",
+      "inicio_brt": "2026-12-14T22:15-03:00",
+      "estudo_brt": "2026-12-14T20:15-03:00"
+    },
+    {
+      "id": "barcelona-202612151700-real-zaragoza-x-barcelona",
+      "tipo": "barcelona",
+      "competicao": "esp.copa_del_rey",
+      "titulo": "Real Zaragoza x Barcelona",
+      "inicio_brt": "2026-12-15T17:00-03:00",
+      "estudo_brt": "2026-12-15T15:00-03:00"
+    },
+    {
+      "id": "nfl-202612172215-san-francisco-49ers-los-angeles-chargers",
+      "tipo": "nfl",
+      "competicao": "NFL",
+      "titulo": "San Francisco 49ers @ Los Angeles Chargers (prime)",
+      "inicio_brt": "2026-12-17T22:15-03:00",
+      "estudo_brt": "2026-12-17T20:15-03:00"
+    },
+    {
+      "id": "barcelona-202612191700-barcelona-x-real-sociedad",
+      "tipo": "barcelona",
+      "competicao": "esp.1",
+      "titulo": "Barcelona x Real Sociedad",
+      "inicio_brt": "2026-12-19T17:00-03:00",
+      "estudo_brt": "2026-12-19T15:00-03:00"
+    },
+    {
+      "id": "nfl-202612191900-seattle-seahawks-philadelphia-eagles-pri",
+      "tipo": "nfl",
+      "competicao": "NFL",
+      "titulo": "Seattle Seahawks @ Philadelphia Eagles (prime)",
+      "inicio_brt": "2026-12-19T19:00-03:00",
+      "estudo_brt": "2026-12-19T17:00-03:00"
+    },
+    {
+      "id": "nfl-202612192220-chicago-bears-buffalo-bills-prime",
+      "tipo": "nfl",
+      "competicao": "NFL",
+      "titulo": "Chicago Bears @ Buffalo Bills (prime)",
+      "inicio_brt": "2026-12-19T22:20-03:00",
+      "estudo_brt": "2026-12-19T20:20-03:00"
+    },
+    {
+      "id": "nfl_faixa-202612201500-faixa-de-domingo-13h-et-2026-12-20",
+      "tipo": "nfl_faixa",
+      "competicao": "NFL",
+      "titulo": "Faixa de domingo 13h ET (2026-12-20)",
+      "inicio_brt": "2026-12-20T15:00-03:00",
+      "estudo_brt": "2026-12-20T13:00-03:00"
+    },
+    {
+      "id": "nfl_faixa-202612201805-faixa-de-domingo-16h-et-2026-12-20",
+      "tipo": "nfl_faixa",
+      "competicao": "NFL",
+      "titulo": "Faixa de domingo 16h ET (2026-12-20)",
+      "inicio_brt": "2026-12-20T18:05-03:00",
+      "estudo_brt": "2026-12-20T16:05-03:00"
+    },
+    {
+      "id": "nfl-202612202220-detroit-lions-minnesota-vikings-prime",
+      "tipo": "nfl",
+      "competicao": "NFL",
+      "titulo": "Detroit Lions @ Minnesota Vikings (prime)",
+      "inicio_brt": "2026-12-20T22:20-03:00",
+      "estudo_brt": "2026-12-20T20:20-03:00"
+    },
+    {
+      "id": "nfl-202612212215-new-england-patriots-kansas-city-chiefs-",
+      "tipo": "nfl",
+      "competicao": "NFL",
+      "titulo": "New England Patriots @ Kansas City Chiefs (prime)",
+      "inicio_brt": "2026-12-21T22:15-03:00",
+      "estudo_brt": "2026-12-21T20:15-03:00"
+    },
+    {
+      "id": "nfl-202612242215-houston-texans-philadelphia-eagles-prime",
+      "tipo": "nfl",
+      "competicao": "NFL",
+      "titulo": "Houston Texans @ Philadelphia Eagles (prime)",
+      "inicio_brt": "2026-12-24T22:15-03:00",
+      "estudo_brt": "2026-12-24T20:15-03:00"
+    }
+  ]
 }
