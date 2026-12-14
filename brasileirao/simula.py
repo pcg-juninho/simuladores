@@ -465,7 +465,8 @@ def render_html(d, tabela, jogos, N, L, evol, hist, brier):
     return TEMPLATE.replace("__NSIM__", f"{N:,}".replace(",", ".")).replace("__DATA__", data)
 
 
-TEMPLATE = r'''<title>Simulador do Brasileirão 2027</title>
+TEMPLATE = r'''<meta charset="utf-8">
+<title>Simulador do Brasileirão 2027</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
@@ -609,6 +610,8 @@ table.heat td.club { padding-right:10px }
 @media (max-width:520px) { .score input { width:2.3em } .game .row { gap:6px }
   .game .cl { flex-direction:column; align-items:flex-start; gap:3px } .game .cl .badge { order:-1 }
   .game .row > span:last-child .cl { align-items:flex-end } }
+.badge.esc { background:none !important; box-shadow:none !important; border-radius:0; padding-top:0 !important }
+.badge.esc img { width:100%; height:100%; object-fit:contain; display:block }
 .badge { display:inline-grid; place-items:center; flex:none; width:26px; height:26px; border-radius:50%; font:800 8.5px/1 var(--body);
   letter-spacing:.02em; border:1px solid rgba(0,0,0,.3); box-shadow:0 0 0 1px var(--line);
   text-shadow:0 0 2px var(--sh),0 0 2px var(--sh),0 0 3px var(--sh) }
@@ -641,6 +644,7 @@ details.method[open] summary { margin-bottom:6px }
 .chip.riv { color:var(--accent); border-color:var(--accent) }
 @media (prefers-reduced-motion: no-preference) { .chart rect, .chart path { transition:opacity .2s } }
 </style>
+<link rel="stylesheet" href="../comum/app.css">
 <script type="application/json" id="br-data">__DATA__</script>
 <div class="wrap">
   <header>
@@ -804,8 +808,16 @@ details.method[open] summary { margin-bottom:6px }
   };
   function selo(c) {
     const s = SELO[c] || [c.slice(0, 3).toUpperCase(), '#888', '#fff', '#333'];
-    return el('span', { class: 'badge', 'aria-hidden': 'true', title: c, style: `background:${s[1]};color:${s[2]};--sh:${s[3]}${s[4] ? ';padding-top:7px' : ''}` }, null, s[0]);
+    const sp = el('span', { class: 'badge', 'aria-hidden': 'true', title: c, style: `background:${s[1]};color:${s[2]};--sh:${s[3]}${s[4] ? ';padding-top:7px' : ''}` }, null, s[0]);
+    if (ESC[c]) {                          // escudo oficial (14/12/2026); se a imagem falhar, volta o selo
+      sp.classList.add('esc'); sp.textContent = '';
+      const im = el('img', { src: ESC[c], alt: '', loading: 'lazy', decoding: 'async' }, sp);
+      im.onerror = () => { sp.classList.remove('esc'); sp.textContent = s[0]; };
+    }
+    return sp;
   }
+  let ESC = {};
+  try { fetch('escudos/escudos.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).then((m) => { if (m && Object.keys(m).length) { ESC = m; try { render(); } catch (e) {} } }).catch(() => {}); } catch (e) {}
   function nome(parent, c, direita) {
     const w = el('span', { class: 'cl' }, parent);
     if (!direita) w.appendChild(selo(c));
@@ -1061,6 +1073,8 @@ details.method[open] summary { margin-bottom:6px }
   let rt, lastW = 0; new ResizeObserver((ents) => { const w = Math.round(ents[0].contentRect.width); if (w === lastW) return; lastW = w; clearTimeout(rt); rt = setTimeout(() => {}, 120); }).observe(document.querySelector('.wrap'));
 })();
 </script>
+<script>window.APP_TABS = {"chave": "bra-app-aba", "proximos": true, "tabs": [{"id": "tabela", "rotulo": "Tabela", "aba": "proj", "paineis": ["#p-tabela"]}, {"id": "jogos", "rotulo": "Jogos", "aba": "proj", "paineis": ["#p-proximos"]}, {"id": "chances", "rotulo": "Chances", "aba": "proj", "paineis": ["#cards", "#p-heat"]}, {"id": "simulador", "rotulo": "Simulador", "aba": "sim"}]};</script>
+<script src="../comum/app.js"></script>
 '''
 
 

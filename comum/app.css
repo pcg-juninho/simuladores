@@ -1,0 +1,92 @@
+/* Visual "app esportivo" comum aos simuladores (14/12/2026): menos bordas, menos cores, abas fixas no topo,
+   listas limpas e escudos maiores. Carregado depois do estilo de cada página, por cima dele. */
+:root { --app-bg:#f3f4f6; --app-card:#ffffff; --app-line:#e6e8eb; --app-mut:#6b7280; --app-fg:#111827 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --app-bg:#0d0f12; --app-card:#171a1f; --app-line:#262a31; --app-mut:#9aa1ab; --app-fg:#eef0f3 } }
+:root[data-theme="dark"] { --app-bg:#0d0f12; --app-card:#171a1f; --app-line:#262a31; --app-mut:#9aa1ab; --app-fg:#eef0f3 }
+
+html { background:var(--app-bg) !important }
+body { background:var(--app-bg) !important; color:var(--app-fg); font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  padding-block:0 40px !important; -webkit-font-smoothing:antialiased }
+body::before { background:var(--app-bg) !important }
+.wrap { gap:14px !important; max-width:1080px }
+
+/* topo */
+header { gap:4px !important; padding-top:18px }
+header .eyebrow, #eyebrow { display:none !important }
+h1, #titulo { font-family:Inter,system-ui,sans-serif !important; font-size:1.55rem !important; font-weight:800 !important; letter-spacing:-.01em; line-height:1.15 !important }
+header .sub, header details, header p { font-size:.8rem !important; color:var(--app-mut) !important }
+
+/* abas novas (fixas no topo) */
+.tabs { display:none !important }
+.app-tabs { position:sticky; top:env(safe-area-inset-top,0px); z-index:20; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none;
+  background:var(--app-bg); margin-inline:calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding:6px max(16px, env(safe-area-inset-left, 0px)) 0;
+  border-bottom:1px solid var(--app-line) }
+.app-tabs::-webkit-scrollbar { display:none }
+.app-tabs button { all:unset; cursor:pointer; white-space:nowrap; padding:10px 10px 11px; font-weight:600; font-size:.92rem; color:var(--app-mut);
+  border-bottom:3px solid transparent; margin-bottom:-1px }
+.app-tabs button[aria-selected="true"] { color:var(--app-fg); border-bottom-color:var(--accent, #0f7a4a) }
+.app-tabs button:focus-visible { outline:2px solid var(--accent, #0f7a4a); outline-offset:-2px; border-radius:6px }
+.app-off { display:none !important }
+
+/* filtros: uma linha discreta */
+.filters { position:static !important; border:0 !important; background:transparent !important; padding:0 !important; gap:8px !important }
+.filters label { font-size:0 !important; gap:0 !important; flex:1 1 160px }
+.filters label select { font-size:.9rem !important }
+.filters select, .filters button { border-radius:10px !important; border:1px solid var(--app-line) !important; background:var(--app-card) !important; padding:9px 10px !important }
+.filters .state, #f-state { display:none !important }
+
+/* cartões e painéis: sem borda, cantos suaves */
+.panel, .card, .tbl-wrap, .rod li, .tie, .sim-side > *, .campeao { border:0 !important; background:var(--app-card) !important;
+  box-shadow:0 1px 2px rgba(16,24,40,.05) }
+.panel { border-radius:16px !important; padding:16px !important; gap:12px !important }
+.card { border-radius:14px !important; padding:12px 14px !important }
+.cards { gap:10px !important }
+.card .lbl { color:var(--app-mut) !important; font-size:.68rem !important; letter-spacing:.06em !important }
+.card .big { font-family:Inter,system-ui,sans-serif !important; font-size:1.35rem !important; font-weight:800 !important; color:var(--app-fg) !important; overflow-wrap:anywhere }
+.card.gold .big { color:var(--app-fg) !important }
+.card .small { font-size:.8rem !important }
+.panel h2, .panel > header h2 { font-family:Inter,system-ui,sans-serif !important; font-size:1rem !important; font-weight:700 !important;
+  text-transform:none !important; letter-spacing:0 !important }
+.panel h3, .bcol h3 { font-family:Inter,system-ui,sans-serif !important; font-size:.78rem !important; font-weight:700 !important; letter-spacing:.04em !important;
+  color:var(--app-mut) !important }
+.sub { font-size:.82rem !important }
+
+/* explicações recolhidas */
+details.app-info { font-size:.82rem; color:var(--app-mut) }
+details.app-info > summary { cursor:pointer; list-style:none; display:inline-flex; align-items:center; gap:6px; font-weight:600; font-size:.78rem; color:var(--app-mut) }
+details.app-info > summary::-webkit-details-marker { display:none }
+details.app-info > summary::before { content:"i"; display:inline-grid; place-items:center; width:16px; height:16px; border-radius:50%;
+  border:1.5px solid currentColor; font:700 10px/1 Georgia,serif; font-style:italic }
+details.app-info[open] > summary { margin-bottom:6px }
+
+/* tabelas e listas */
+.tbl-wrap { border-radius:14px !important }
+th { font-size:.66rem !important; color:var(--app-mut) !important; border-bottom:1px solid var(--app-line) !important; padding:10px 8px !important }
+td { border-bottom:1px solid var(--app-line) !important; padding:9px 8px !important }
+td.pos { font-family:Inter,system-ui,sans-serif !important; font-size:.92rem !important; font-weight:700 !important }
+tbody tr:hover { background:transparent !important } tbody tr:active { background:var(--app-line) !important }
+.chip { border:0 !important; background:var(--app-line) !important; color:var(--app-mut) !important; font-weight:600 !important }
+.bar { border-radius:999px !important; height:16px !important }
+.btn, .sim-tools button { border-radius:999px !important; border:1px solid var(--app-line) !important; background:var(--app-card) !important; padding:7px 14px !important }
+.btn.pri { background:var(--accent, #0f7a4a) !important; color:#fff !important; border-color:transparent !important }
+.method { padding:0 4px }
+
+/* escudos um pouco maiores nas listas */
+td.club .badge, .jrow .badge { width:28px; height:28px }
+
+/* próximos jogos (lista gerada) */
+.jg-lista { display:grid }
+.jg-dia { font-size:.72rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--app-mut); padding:12px 0 4px }
+.jg { display:grid; grid-template-columns:minmax(0,1fr) 112px minmax(0,1fr); align-items:center; gap:10px; padding:10px 0; border-top:1px solid var(--app-line) }
+.jg:first-of-type { border-top:0 }
+.jg .t { display:flex; align-items:center; gap:8px; min-width:0; font-weight:600; font-size:.9rem }
+.jg .t.r { justify-content:flex-end; text-align:right }
+.jg .t span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.jg .t img, .jg .t i { width:28px; height:28px; flex:none; object-fit:contain }
+.jg .t i { display:inline-grid; place-items:center; border-radius:50%; background:var(--app-line); font:800 9px/1 Inter,sans-serif; font-style:normal; color:var(--app-mut) }
+.jg .m { display:grid; gap:4px; justify-items:center; font-size:.72rem; color:var(--app-mut) }
+.jg .pb { display:flex; width:100%; height:6px; border-radius:99px; overflow:hidden; background:var(--app-line) }
+.jg .pb b { display:block } .jg .pb .a { background:var(--accent, #0f7a4a) } .jg .pb .e { background:var(--app-mut); opacity:.5 } .jg .pb .c { background:var(--g6, #1f63c6) }
+.jg .pp { display:flex; justify-content:space-between; width:100%; font-variant-numeric:tabular-nums; font-weight:700; color:var(--app-fg) }
+.jg.fav-a .pp span:first-child, .jg.fav-c .pp span:last-child { color:var(--accent, #0f7a4a) }
+@media (max-width:520px) { .jg { grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr); gap:6px } .jg .t { font-size:.82rem; gap:6px } .jg .t img, .jg .t i { width:24px; height:24px } }

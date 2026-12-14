@@ -835,6 +835,7 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
 .evol .tog button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:var(--surface) }
 .imp th:not(:first-child), .imp td:not(:first-child) { width:18% !important }
 </style>
+<link rel="stylesheet" href="../comum/app.css">
 <script type="application/json" id="br-data">__DATA__</script>
 <div class="wrap">
   <header>
@@ -1640,6 +1641,8 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
   let rt, lastW = 0; new ResizeObserver((ents) => { const w = Math.round(ents[0].contentRect.width); if (w === lastW) return; lastW = w; clearTimeout(rt); rt = setTimeout(() => {}, 120); }).observe(document.querySelector('.wrap'));
 })();
 </script>
+<script>window.APP_TABS = {"chave": "ucl-app-aba", "proximos": true, "tabs": [{"id": "tabela", "rotulo": "Tabela", "aba": "proj", "paineis": ["#p-tabela"]}, {"id": "jogos", "rotulo": "Jogos", "aba": "proj", "paineis": ["#p-proximos", "#p-jogos", "#p-imp", "#p-prec"]}, {"id": "chances", "rotulo": "Chances", "aba": "proj", "paineis": ["#cards", "#p-evol"]}, {"id": "mata", "rotulo": "Mata-mata", "aba": "ko"}, {"id": "simulador", "rotulo": "Simulador", "aba": "sim"}]};</script>
+<script src="../comum/app.js"></script>
 '''
 
 if __name__ == "__main__":
