@@ -42,6 +42,21 @@ Quando o time tiver cor própria no jogo, use as cores reais do clube ou da sele
 1. Monte um JSON com os campos do estudo (modelo em `estudos/exemplos/nfl_exemplo.json`). Textos curtos, sem código de desenho.
 2. Gere o PNG com `python3 scripts/render_estudo.py entrada.json saida.png`. O script recusa o JSON se faltar campo obrigatório ou se ainda houver placeholder entre colchetes, e devolve o motivo.
 
+## Campos do JSON (obrigatórios marcados com *)
+- `tipo`*: nfl, nba, f1, ucl, cor, bar, sel ou resumao (só para registro).
+- `competicao`*, `subtitulo`, `titulo`*, `local`, `canais`.
+- `horario_brt`*: hora do envio, no formato "22h15". `data`*: "DD/MM/AAAA".
+- `cor`* e `cor_destaque`*: cores em hexadecimal, da tabela acima.
+- `panorama`: `prob` (lista de números, ex.: [55, 25, 20]), `rotulos` (mesma ordem), `situacao` (texto curto).
+- `conteudo`: `titulo`, `texto` e `itens` (lista de frases curtas).
+- `departamento_medico`: lista de linhas. `chave`: parágrafo curto.
+- `de_olho`: lista de até três itens com `nome`, `time` e `texto`.
+- `veredito`: `texto`, `placar` (`A` e `B`) e `rotulos` (ex.: ["PIT", "JAX"]).
+- `rodape`*: `data_apuracao`, `hora` e `fontes` (lista).
+- `legenda`*: a legenda padrão, em uma linha.
+
+Use somente texto. Se um dado não foi confirmado, não o invente: deixe o campo fora do JSON ou escreva a frase "a confirmar" sem colchetes, e o estudo não deve ser enviado antes de confirmá-lo.
+
 ## Entrega
 1. O PNG já sai em alta resolução (200 dpi) pelo script.
 2. Envie SOMENTE o PNG com `SendUserFile` (status "proactive"), com a legenda padrão. Nunca envie o PDF.
