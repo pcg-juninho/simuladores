@@ -1653,7 +1653,7 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
   let rt, lastW = 0; new ResizeObserver((ents) => { const w = Math.round(ents[0].contentRect.width); if (w === lastW) return; lastW = w; clearTimeout(rt); rt = setTimeout(() => {}, 120); }).observe(document.querySelector('.wrap'));
 })();
 </script>
-<script>window.APP_TABS = {"chave": "ucl-app-aba", "proximos": true, "tabs": [{"id": "tabela", "rotulo": "Tabela", "aba": "proj", "paineis": ["#p-tabela"]}, {"id": "jogos", "rotulo": "Jogos", "aba": "proj", "paineis": ["#p-proximos", "#p-jogos", "#p-imp", "#p-prec"]}, {"id": "chances", "rotulo": "Chances", "aba": "proj", "paineis": ["#cards", "#p-evol"]}, {"id": "mata", "rotulo": "Mata-mata", "aba": "ko"}, {"id": "simulador", "rotulo": "Simulador", "aba": "sim"}]};</script>
+<script>window.APP_TABS = {"chave": "ucl-app-aba", "proximos": true, "tabs": [{"id": "tabela", "rotulo": "Tabela", "aba": "proj", "paineis": ["#p-tabela"]}, {"id": "jogos", "rotulo": "Jogos", "aba": "proj", "paineis": ["#p-proximos", "#p-jogos", "#p-imp", "#p-prec"]}, {"id": "chances", "rotulo": "Chances", "aba": "proj", "paineis": ["#cards", "#p-evol"]}, {"id": "simulador", "rotulo": "Simulador", "aba": "sim"}, {"id": "mata", "rotulo": "Mata-mata", "aba": "ko"}]};</script>
 <script src="../comum/app.js"></script>
 <script>window.PALPITES = {"simulador": "champions", "chaves": ["ucl-sim:2026-27", "ucl-ko:2026-27", "ucl-sorteio:2026-27"], "ancora": "#sim-share"};</script>
 <script src="../comum/palpites.js"></script>

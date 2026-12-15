@@ -388,14 +388,13 @@ tr.sel td { background:color-mix(in srgb, var(--accent) 14%, transparent) } .ser
     <button type="button" data-v="class">Tabela</button>
     <button type="button" data-v="jogos">Jogos</button>
     <button type="button" data-v="chances">Chances</button>
-    <button type="button" data-v="po">Playoffs</button>
     <button type="button" data-v="sim">Simulador</button>
+    <button type="button" data-v="po">Playoffs</button>
   </nav>
   <div id="ftime" hidden><span class="sub">Filtrando:</span><button type="button" id="ftime-x" title="Tirar o filtro"></button></div>
   <section class="view" id="v-class"><div class="duas" id="classif"></div></section>
   <section class="view" id="v-jogos" hidden><section class="panel"><h2>Próximos jogos</h2><div class="jg-lista" id="jogos"></div></section></section>
   <section class="view" id="v-chances" hidden><div class="cards" id="cards"></div><div class="duas" id="chances"></div></section>
-  <section class="view" id="v-po" hidden><div class="duas" id="series"></div></section>
   <section class="view" id="v-sim" hidden>
     <section class="panel">
       <h2>Simulador</h2>
@@ -417,6 +416,7 @@ tr.sel td { background:color-mix(in srgb, var(--accent) 14%, transparent) } .ser
       <div class="sim-lado" id="s-tab"></div>
     </div>
   </section>
+  <section class="view" id="v-po" hidden><div class="duas" id="series"></div></section>
   <details class="method">
     <summary>Como a simulação funciona</summary>
     <p id="m1"></p>
@@ -522,7 +522,9 @@ tr.sel td { background:color-mix(in srgb, var(--accent) 14%, transparent) } .ser
     }
   }
   // ---- chave real dos playoffs (modo playoffs, depois de 11/04/2027)
-  const PO = D.po || {}; const PKEY = 'nba-po:2027';
+  // antes dos playoffs a chave usa os seeds projetados (média de vitórias), sem jogos reais: dá para simular a chave toda
+  const PO0 = D.po || {}; const PKEY = 'nba-po:2027';
+  const PO = PO0.ativo ? PO0 : { ...PO0, seeds: { East: D.proj.East, West: D.proj.West }, series: [], playin: [] };
   let picks = {}; try { picks = JSON.parse(localStorage.getItem(PKEY) || '{}') || {}; } catch (e) {}
   const salvaP = () => { try { localStorage.setItem(PKEY, JSON.stringify(picks)); } catch (e) {} };
   const Phi = (z) => { const t = 1 / (1 + 0.3275911 * Math.abs(z / Math.SQRT2)); const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-z * z / 2); return z >= 0 ? 0.5 * (1 + y) : 0.5 * (1 - y); };
@@ -535,6 +537,7 @@ tr.sel td { background:color-mix(in srgb, var(--accent) 14%, transparent) } .ser
   }
   function chave() {
     const box = $('series'); box.replaceChildren();
+    if (!PO.ativo) { const av = el('section', 'panel', null, box); el('h2', null, 'Simulador dos playoffs', av); el('p', 'sub', 'A temporada regular ainda não acabou: a chave parte dos seeds projetados e mostra a chance de cada série. Toque no time que vence cada confronto para simular a chave toda (inclusive o play-in); o palpite fica salvo com o @ e o PIN, e quando os playoffs começarem a chave real passa a valer.', av); }
     const seedDe = {}; for (const cf of ['East', 'West']) (PO.seeds[cf] || []).forEach((t, i) => { seedDe[t] = i + 1; });
     function confronto(pai, id, a, b, tipo) {  // tipo: 'jogo' (play-in) ou 'serie'
       const card = el('div', 'ser' + (FT && (a === FT || b === FT) ? ' sel' : ''), null, pai);
@@ -583,21 +586,7 @@ tr.sel td { background:color-mix(in srgb, var(--accent) 14%, transparent) } .ser
     const ch = confronto(fn, 'final', camp.East, camp.West, 'final');
     el('p', 'sub', ch ? `Campeão nesta chave: ${ch}` : 'Toque no time que avança em cada confronto; jogos e séries já decididos ficam fixos com o resultado real. A porcentagem é a chance de cada time seguir (nas séries, a partir do placar real da série).', fn);
   }
-  function series() {
-    if (PO.ativo) { chave(); return; }
-    const box = $('series'); box.replaceChildren();
-    for (const cf of ['East', 'West']) {
-      const p = el('section', 'panel', null, box); el('h2', null, `1ª rodada projetada · ${cf === 'East' ? 'Leste' : 'Oeste'}`, p);
-      el('p', 'sub', 'Seeds pela média de vitórias nas temporadas sorteadas; 7º e 8º saem do play-in (aqui, os favoritos). A porcentagem é a chance de cada time vencer a série.', p);
-      for (const s of D.series[cf]) {
-        const row = el('div', 'ser', null, p);
-        const a = el('div', 'tm', null, row); el('span', 'sd', s.sa + 'º', a); tm(s.a, a, true);
-        el('div', 'p', `${Math.round(s.p_a)}% · ${Math.round(100 - s.p_a)}%`, row);
-        const b = el('div', 'tm r', null, row); tm(s.b, b, true); el('span', 'sd', s.sb + 'º', b);
-      }
-      const pi = el('p', 'sub', null, p); pi.textContent = `Play-in projetado: ${D.proj[cf].slice(6, 10).map((t, i) => `${i + 7}º ${apelido(t)}`).join(' · ')}.`;
-    }
-  }
+  function series() { chave(); }
   // ---- simulador com placares
   const S = D.sim; const NT = S.times.length; const IDX = Object.fromEntries(S.times.map((t, i) => [t, i]));
   const SKEY = 'nba-sim:2027';
