@@ -3841,7 +3841,7 @@
    "visitante": "Washington Wizards",
    "pm": 134,
    "pv": 103,
-   "provisorio": "só ESPN desde 15/12 00:21"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910108",
@@ -3911,7 +3911,7 @@
    "visitante": "New Orleans Pelicans",
    "pm": 111,
    "pv": 103,
-   "provisorio": "só ESPN por enquanto"
+   "provisorio": "só ESPN desde 15/12 04:24"
   },
   {
    "id": "401910115",
@@ -11615,7 +11615,7 @@
    "spread": -7.5,
    "peso_mercado": 0.5,
    "gravado_em": "14/12/2026 15:49",
-   "resultado": null
+   "resultado": 1
   },
   {
    "id": "401910108",
@@ -11906,14 +11906,6 @@
  ],
  "conferencia": {
   "aguardando": {
-   "NBA|401910107": {
-    "placar": [
-     134,
-     103
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-15T00:21-03:00"
-   },
    "NBA|401910108": {
     "placar": [
      120,
@@ -11973,13 +11965,6 @@
   }
  },
  "provisorios": [
-  {
-   "id": "401910107",
-   "mandante": "Boston Celtics",
-   "visitante": "Washington Wizards",
-   "pm": 134,
-   "pv": 103
-  },
   {
    "id": "401910108",
    "mandante": "Chicago Bulls",
@@ -12050,6 +12035,6 @@
   ]
  },
  "data_base": "15/12/2026",
- "nota_base": "8 placar(es) provisório(s), aguardando a 2ª fonte",
- "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 372 jogos gravados"
+ "nota_base": "7 placar(es) provisório(s), aguardando a 2ª fonte",
+ "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 373 jogos gravados"
 }
