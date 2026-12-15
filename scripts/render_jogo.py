@@ -8,7 +8,8 @@ Campos novos opcionais no JSON (se ausentes, o bloco some):
   linhas: [{rotulo, valor}]
   duelo: igual a qbs (cartões de dois jogadores, qualquer esporte)
   serie: {titulo, a, b, para_vencer}  (placar de série em bolinhas, ex.: NBA)
-  titulares: {titulo, a: [5 nomes], b: [5 nomes]}
+  titulares: {titulo, a: [5 nomes], b: [5 nomes]}  (ignorado quando há campinho)
+  campinho: {titulo, principal, nota, escalacoes: [{formacao, tecnico, jogadores: [11 nomes]}]}  (futebol; mesma ordem de times)
   comparacao_titulo: título do bloco de barras
   separador: texto entre os nomes no cabeçalho ("@" por padrão; "x" no futebol)
   jogos: [{a: time, b: time, info, prob, palpite ou placar, nota, destaque}]  (grade, ex.: Champions)
@@ -190,6 +191,148 @@ def cartao_jogo(c, x, top, w, h, j, destaque_cor):
                    [a.get("sigla", ""), b.get("sigla", "")], s=6.5)
     if j.get("nota"):
         escreve(c, x + 8, yy - 1, j["nota"], s=7.5, w=w - 16, cor=CINZA_TEXTO, ent=9.5, lim=top - h + 2)
+
+
+VERDE_CAMPO, VERDE_CAMPO2 = HexColor("#2E7D32"), HexColor("#388E3C")
+
+
+def linhas_formacao(esc):
+    """Divide os 11 nomes pelas linhas da formação ("4-2-3-1" -> [1, 4, 2, 3, 1])."""
+    try:
+        partes = [int(p) for p in str(esc.get("formacao", "")).replace(" ", "").split("-") if p]
+    except ValueError:
+        FALHAS.append(f"formação inválida no campinho: {esc.get('formacao')}")
+        return []
+    nomes = list(esc.get("jogadores", []))
+    if not partes or sum(partes) + 1 != len(nomes):
+        FALHAS.append(f"campinho: a formação {esc.get('formacao')} pede {sum(partes) + 1} nomes e vieram {len(nomes)}")
+        return []
+    out, i = [], 1
+    out.append(nomes[:1])
+    for n in partes:
+        out.append(nomes[i:i + n])
+        i += n
+    return out
+
+
+def campinho(c, d, y, ta, tb, cdest):
+    """Campo de futebol com as prováveis escalações. O time principal fica à esquerda e ataca para a direita."""
+    cp = d["campinho"]
+    LW = W - 2 * M
+    escs = (cp.get("escalacoes", []) + [{}, {}])[:2]
+    principal = str(cp.get("principal") or d.get("tipo", "")).upper()
+    pares = [(ta, escs[0]), (tb, escs[1])]
+    if tb.get("sigla", "").upper() == principal:
+        pares.reverse()
+    y = titulo(c, M, y, cp.get("titulo", "PROVÁVEIS ESCALAÇÕES").upper(), cdest)
+    # técnicos e formações no topo
+    y -= 4
+    meia = (LW - 10) / 2
+    for i, (t, e) in enumerate(pares):
+        x0 = M + i * (meia + 10)
+        c.setFillColor(hx(t.get("cor", "#111827")))
+        c.roundRect(x0, y - 18, meia, 18, 4, fill=1, stroke=0)
+        c.setFillColor(ESCURO if clara(t.get("cor", "")) else white)
+        txt = f"{t.get('sigla', '')}  {e.get('formacao', '')}  •  Técnico: {e.get('tecnico', 'a confirmar')}"
+        s = 9
+        while stringWidth(txt, FB, s) > meia - 16 and s > 7:
+            s -= 0.5
+        c.setFont(FB, s)
+        if i == 0:
+            c.drawString(x0 + 8, y - 12.5, txt)
+        else:
+            c.drawRightString(x0 + meia - 8, y - 12.5, txt)
+    y -= 24
+    # campo
+    ch = float(cp.get("altura", 178))
+    cx0, cy0 = M, y - ch
+    faixas = 12
+    for k in range(faixas):
+        c.setFillColor(VERDE_CAMPO if k % 2 == 0 else VERDE_CAMPO2)
+        c.rect(cx0 + k * LW / faixas, cy0, LW / faixas, ch, fill=1, stroke=0)
+    c.setStrokeColor(white)
+    c.setLineWidth(1.1)
+    c.rect(cx0 + 6, cy0 + 6, LW - 12, ch - 12, fill=0, stroke=1)
+    xm, ym = W / 2, cy0 + ch / 2
+    c.line(xm, cy0 + 6, xm, cy0 + ch - 6)
+    c.circle(xm, ym, ch * 0.15, fill=0, stroke=1)
+    c.setFillColor(white)
+    c.circle(xm, ym, 1.6, fill=1, stroke=0)
+    comp = LW - 12
+    alt_util = ch - 12
+    ga_p, ga_w = comp * 16.5 / 105, alt_util * 40.3 / 68
+    pa_p, pa_w = comp * 5.5 / 105, alt_util * 18.3 / 68
+    gol_w = alt_util * 7.32 / 68
+    for lado in (0, 1):
+        xl = cx0 + 6 if lado == 0 else cx0 + LW - 6
+        sg = 1 if lado == 0 else -1
+        c.rect(min(xl, xl + sg * ga_p), ym - ga_w / 2, ga_p, ga_w, fill=0, stroke=1)
+        c.rect(min(xl, xl + sg * pa_p), ym - pa_w / 2, pa_p, pa_w, fill=0, stroke=1)
+        c.rect(min(xl, xl - sg * 5), ym - gol_w / 2, 5, gol_w, fill=0, stroke=1)
+        c.circle(xl + sg * comp * 11 / 105, ym, 1.4, fill=1, stroke=0)
+    # jogadores: primeiro as bolinhas, depois os nomes, sem sobrepor nada
+    ocupados, nomes = [], []
+    for lado, (t, e) in enumerate(pares):
+        linhas = linhas_formacao(e)
+        if not linhas:
+            continue
+        n = len(linhas)
+        x_gol = cx0 + 20
+        x_ini = cx0 + 6 + ga_p * 0.9
+        x_fim = xm - 26
+        passo = (x_fim - x_ini) / max(n - 2, 1)
+        xs = [x_gol] + [x_ini + k * passo for k in range(n - 1)]
+        if lado == 1:
+            xs = [W - x for x in xs]
+        for k, grupo in enumerate(linhas):
+            m = len(grupo)
+            for j, nome in enumerate(grupo):
+                frac = (j + 0.5) / m
+                # o lado direito do time que ataca para a direita fica embaixo
+                py = cy0 + 6 + alt_util * (frac if lado == 0 else 1 - frac)
+                px = xs[k]
+                c.setFillColor(hx(t.get("cor", "#111827")))
+                c.setStrokeColor(hx(t.get("cor2", "#FFFFFF")))
+                c.setLineWidth(1.5)
+                c.circle(px, py, 6.5, fill=1, stroke=1)
+                ocupados.append((px - 7, py - 7, px + 7, py + 7))
+                nomes.append((str(nome), px, py, lado))
+
+    def livre(r):
+        return all(r[2] <= o[0] or r[0] >= o[2] or r[3] <= o[1] or r[1] >= o[3] for o in ocupados)
+
+    for nome, px, py, lado in nomes:
+        feito = False
+        opcoes = [nome] + ([nome.split()[-1]] if len(nome.split()) > 1 else [])
+        for texto in opcoes:
+            for s in (8, 7.5, 7):
+                tw = stringWidth(texto, FB, s)
+                cx_t = min(max(px, cx0 + 4 + tw / 2 + 2.5), cx0 + LW - 4 - tw / 2 - 2.5)
+                # time da esquerda: nome embaixo da bolinha; time da direita: em cima (o outro lado se colidir)
+                for ty in ((py - 16, py + 9) if lado == 0 else (py + 9, py - 16)):
+                    r = (cx_t - tw / 2 - 2.5, ty - 2.2, cx_t + tw / 2 + 2.5, ty + s + 0.8)
+                    if r[1] < cy0 + 1 or r[3] > cy0 + ch - 1 or not livre(r):
+                        continue
+                    c.setFillColor(ESCURO)
+                    c.setFillAlpha(0.6)
+                    c.roundRect(r[0], r[1], r[2] - r[0], r[3] - r[1], 2, fill=1, stroke=0)
+                    c.setFillAlpha(1)
+                    c.setFillColor(white)
+                    c.setFont(FB, s)
+                    c.drawCentredString(cx_t, ty, texto)
+                    ocupados.append(r)
+                    feito = True
+                    break
+                if feito:
+                    break
+            if feito:
+                break
+        if not feito:
+            FALHAS.append(f"campinho: o nome '{nome}' não cabe sem sobrepor (use só o sobrenome)")
+    y = cy0 - 3
+    nota = cp.get("nota", "Projeção da imprensa, não é a escalação oficial.")
+    y = escreve(c, M, y, nota, s=7.5, cor=CINZA_TEXTO, ent=10)
+    return y - 2
 
 
 def desenha(d, pdf):
@@ -378,8 +521,12 @@ def desenha(d, pdf):
         y = titulo(c, M, y, cont.get("titulo", "CONTEÚDO PRINCIPAL").upper(), cdest)
         y = escreve(c, M, y, cont["texto"], s=8.5, cor=CINZA_TEXTO)
 
+    # ---------- Campinho (futebol) ----------
+    if d.get("campinho") and times:
+        y = campinho(c, d, y, ta, tb, cdest)
+
     # ---------- Titulares ----------
-    tit = d.get("titulares")
+    tit = None if d.get("campinho") else d.get("titulares")
     if tit:
         y = titulo(c, M, y, tit.get("titulo", "PROVÁVEIS TITULARES").upper(), cdest)
         colw = (LW - 10) / 2

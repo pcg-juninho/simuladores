@@ -1,0 +1,156 @@
+{
+ "tipo": "bar",
+ "competicao": "Copa do Rei",
+ "subtitulo": "Dezesseis avos de final • Jogo único",
+ "titulo": "REAL ZARAGOZA x BARCELONA",
+ "separador": "x",
+ "local": "La Romareda (Ibercaja Estadio) • Zaragoza, Espanha • Copa do Rei 2026/27",
+ "canais": "Disney+ (plano premium) no Brasil",
+ "horario_brt": "17h00",
+ "data": "15/12/2026",
+ "cor": "#A50044",
+ "cor_destaque": "#004D98",
+ "logo_competicao": "estudos/logos/competicoes/copa-do-rei.png",
+ "times": [
+  {
+   "sigla": "ZAR",
+   "nome": "REAL ZARAGOZA",
+   "cor": "#1E40AF",
+   "cor2": "#FFFFFF",
+   "logo": "estudos/logos/clubes/real-zaragoza.png",
+   "campanha": "1ª RFEF",
+   "posicao": "Líder do Grupo 2, 37 pts",
+   "forma": [
+    "V",
+    "E",
+    "V",
+    "V",
+    "V"
+   ]
+  },
+  {
+   "sigla": "BAR",
+   "nome": "BARCELONA",
+   "cor": "#A50044",
+   "cor2": "#EDBB00",
+   "logo": "estudos/logos/clubes/barcelona.png",
+   "campanha": "16V 0E 1D",
+   "posicao": "Líder da LaLiga, 48 pts",
+   "forma": [
+    "V",
+    "V",
+    "V",
+    "V",
+    "V"
+   ]
+  }
+ ],
+ "panorama": {
+  "prob": [
+   5,
+   12,
+   83
+  ],
+  "rotulos": [
+   "ZAR",
+   "EMP",
+   "BAR"
+  ],
+  "fonte_prob": "odds da Caliente (via Claro Sports), sem a margem da casa",
+  "situacao": "Zaragoza lidera a 3ª divisão e não perde desde 30/08. Barça vem de 10 vitórias seguidas e lidera a LaLiga com 8 pontos sobre o Real Madrid."
+ },
+ "departamento_medico": [
+  "BAR: fora Lamine Yamal, Pedri, Frenkie de Jong, Christensen, Bardghji, Xavi Espart e Hamza Abdelkarim.",
+  "ZAR: fora Hugo Barrachina (coxa) e Tachi (tornozelo)."
+ ],
+ "chave": "Flick poupa as estrelas e roda o elenco. O Zaragoza de Ibai Gómez vem confiante, joga em casa e aposta em Pau Sans. Gol cedo do Barça esfria La Romareda.",
+ "de_olho": [
+  {
+   "nome": "Pau Sans",
+   "time": "ZAR • atacante",
+   "texto": "Artilheiro do Zaragoza na Copa, com 4 gols em 2 jogos."
+  },
+  {
+   "nome": "Gabriel Jesus",
+   "time": "BAR • centroavante",
+   "texto": "Fez 2 gols no 6 a 0 sobre o Málaga, no sábado."
+  },
+  {
+   "nome": "Fermín López",
+   "time": "BAR • meia",
+   "texto": "Também marcou 2 vezes contra o Málaga e deve começar."
+  }
+ ],
+ "veredito": {
+  "texto": "Mesmo poupando as estrelas, o Barça tem muito mais elenco e deve avançar sem prorrogação em La Romareda.",
+  "placar": {
+   "A": "1",
+   "B": "3"
+  },
+  "rotulos": [
+   "ZAR",
+   "BAR"
+  ],
+  "extra": "Sem prorrogação"
+ },
+ "rodape": {
+  "data_apuracao": "15/12/2026",
+  "hora": "15h",
+  "fontes": [
+   "FC Barcelona (fcbarcelona.es)",
+   "ESPN Brasil (espn.com.br)",
+   "SI (si.com/es-us)",
+   "Claro Sports (clarosports.com)",
+   "Betfair (betfair.es)",
+   "Madrid-Barcelona (madrid-barcelona.com)",
+   "Futbol Total (futboltotal.futbol)",
+   "La Grada (lagrada.org)",
+   "Ara (es.ara.cat)",
+   "El Gol Digital (elgoldigital.com)",
+   "Sportaragon (sportaragon.com)"
+  ]
+ },
+ "legenda": "Copa do Rei • Real Zaragoza x Barcelona • 17h00 (Brasília) • Palpite: 1 a 3 #CopaDelRey #Barça #RealZaragoza | Texto alternativo: estudo pré-jogo de Real Zaragoza x Barcelona, palpite de vitória do Barça por 3 a 1.",
+ "campinho": {
+  "titulo": "Prováveis escalações",
+  "principal": "BAR",
+  "nota": "Projeções da imprensa (Ara, SI e El Gol Digital), não são as escalações oficiais, que saem cerca de 1h antes do jogo.",
+  "escalacoes": [
+   {
+    "formacao": "4-2-3-1",
+    "tecnico": "Ibai Gómez",
+    "jogadores": [
+     "Anartz Peña",
+     "Gabilondo",
+     "Iranzo",
+     "Diego González",
+     "Pereira",
+     "Ademo",
+     "Tobajas",
+     "Saidu",
+     "Pau Sans",
+     "Pinilla",
+     "Cuenca"
+    ]
+   },
+   {
+    "formacao": "4-2-3-1",
+    "tecnico": "Hansi Flick",
+    "jogadores": [
+     "Szczesny",
+     "Cancelo",
+     "Cubarsí",
+     "Eric García",
+     "Balde",
+     "Bernal",
+     "Gavi",
+     "Adeyemi",
+     "Fermín López",
+     "Gordon",
+     "Gabriel Jesus"
+    ]
+   }
+  ],
+  "altura": 160
+ }
+}

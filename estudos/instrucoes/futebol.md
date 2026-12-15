@@ -9,6 +9,8 @@ Leia também `comum.md` e `logos.md`. Sempre o time principal masculino. Seleç�
 
 ## Conteúdo principal (layout padrão de comum.md)
 - Campinho desenhado com as prováveis escalações por formação. O time principal ataca para a direita. Técnicos no topo. Nota de rodapé dizendo que são projeções.
+- Use o layout de jogo (campo `times`, com `separador` "x", mandante primeiro) e preencha `campinho` (ver comum.md), seguindo `estudos/exemplos/futebol_exemplo.json`. Confira as formações e os onze prováveis em pelo menos duas fontes; quando divergirem, siga a mais recente e cite as fontes na `nota`.
+- Com o campinho, a página fica cheia: deixe de fora `duelo`, `titulares` e `linhas`, mantenha o veredito em uma linha e a situação do panorama em até duas linhas. Se o script disser que algo não cabe, reduza `campinho.altura` para 150.
 - Seleção: nos amistosos, uma linha sobre o que o técnico quer testar.
 - Cores: Corinthians, Barcelona e Seleção conforme a tabela de comum.md.
 - Nome e legenda: COR, BAR ou SEL, conforme o padrão.
