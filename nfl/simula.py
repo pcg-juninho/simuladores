@@ -1809,6 +1809,9 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
 })();
 </script>
 <script>window.APP_TABS = {"chave": "nfl-app-aba", "proximos": true, "apelido": true, "tabs": [{"id": "tabela", "rotulo": "Tabela", "aba": "proj", "paineis": ["#confs", "#confs + p.sub"]}, {"id": "jogos", "rotulo": "Jogos", "aba": "proj", "paineis": ["#p-proximos", "#p-jogos", "#p-imp", "#p-prec"]}, {"id": "chances", "rotulo": "Chances", "aba": "proj", "paineis": ["#cards", "#seeds", "#p-evol"]}, {"id": "simulador", "rotulo": "Simulador", "aba": "sim"}, {"id": "playoffs", "rotulo": "Playoffs", "aba": "po"}]};</script>
+<script>(function () { /* playoffs/mata-mata em andamento: a aba Simulador some (a de playoffs já tem os placares) */
+  var m = JSON.parse(document.getElementById('br-data').textContent).meta; if (!m.fim_regular) return;
+  window.APP_TABS.tabs = window.APP_TABS.tabs.filter(function (t) { return t.id !== 'simulador'; }); })();</script>
 <script src="../comum/app.js"></script>
 <script>window.PALPITES = {"simulador": "nfl", "chaves": ["nfl-sim:2026", "nfl-po:2026"], "ancora": "#sim-share"};</script>
 <script src="../comum/palpites.js"></script>
