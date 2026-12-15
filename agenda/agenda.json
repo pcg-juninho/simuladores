@@ -1,18 +1,10 @@
 {
-  "gerado_em": "2026-12-14T15:05-03:00",
-  "janela_ate": "2026-12-24T15:05-03:00",
+  "gerado_em": "2026-12-15T01:00-03:00",
+  "janela_ate": "2026-12-25T01:00-03:00",
   "avisos": [
     "ESPN conmebol.worldq: campeonato não encontrado (400); ajustar o nome em LIGAS_FUTEBOL"
   ],
   "eventos": [
-    {
-      "id": "nfl-202612142215-pittsburgh-steelers-jacksonville-jaguars",
-      "tipo": "nfl",
-      "competicao": "NFL",
-      "titulo": "Pittsburgh Steelers @ Jacksonville Jaguars (prime)",
-      "inicio_brt": "2026-12-14T22:15-03:00",
-      "estudo_brt": "2026-12-14T20:15-03:00"
-    },
     {
       "id": "barcelona-202612151700-real-zaragoza-x-barcelona",
       "tipo": "barcelona",
@@ -30,12 +22,12 @@
       "estudo_brt": "2026-12-17T20:15-03:00"
     },
     {
-      "id": "barcelona-202612191700-barcelona-x-real-sociedad",
+      "id": "barcelona-202612201600-barcelona-x-real-sociedad",
       "tipo": "barcelona",
       "competicao": "esp.1",
       "titulo": "Barcelona x Real Sociedad",
-      "inicio_brt": "2026-12-19T17:00-03:00",
-      "estudo_brt": "2026-12-19T15:00-03:00"
+      "inicio_brt": "2026-12-20T16:00-03:00",
+      "estudo_brt": "2026-12-20T14:00-03:00"
     },
     {
       "id": "nfl-202612191900-seattle-seahawks-philadelphia-eagles-pri",
@@ -92,6 +84,30 @@
       "titulo": "Houston Texans @ Philadelphia Eagles (prime)",
       "inicio_brt": "2026-12-24T22:15-03:00",
       "estudo_brt": "2026-12-24T20:15-03:00"
+    },
+    {
+      "id": "nfl-202612251500-green-bay-packers-chicago-bears-prime",
+      "tipo": "nfl",
+      "competicao": "NFL",
+      "titulo": "Green Bay Packers @ Chicago Bears (prime)",
+      "inicio_brt": "2026-12-25T15:00-03:00",
+      "estudo_brt": "2026-12-25T13:00-03:00"
+    },
+    {
+      "id": "nfl-202612251830-buffalo-bills-denver-broncos-prime",
+      "tipo": "nfl",
+      "competicao": "NFL",
+      "titulo": "Buffalo Bills @ Denver Broncos (prime)",
+      "inicio_brt": "2026-12-25T18:30-03:00",
+      "estudo_brt": "2026-12-25T16:30-03:00"
+    },
+    {
+      "id": "nfl-202612252215-los-angeles-rams-seattle-seahawks-prime",
+      "tipo": "nfl",
+      "competicao": "NFL",
+      "titulo": "Los Angeles Rams @ Seattle Seahawks (prime)",
+      "inicio_brt": "2026-12-25T22:15-03:00",
+      "estudo_brt": "2026-12-25T20:15-03:00"
     }
   ]
 }
