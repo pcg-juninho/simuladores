@@ -18,4 +18,5 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           gh issue create --title "Teste de aviso das automações ($(TZ=America/Sao_Paulo date '+%d/%m/%Y %Hh%M'))" \
-            --body "Esta é uma issue de teste aberta pelo mesmo robô (github-actions) que abre os alertas dos simuladores. Se você recebeu um e-mail ou um aviso no app do GitHub sobre ela, os alertas de verdade também vão chegar. Pode fechar esta issue."
+            --body "Esta é uma issue de teste aberta pelo mesmo robô (github-actions) que abre os alertas dos simuladores. Se você recebeu um e-mail ou um aviso no app do GitHub sobre ela, os alertas de verdade também vão chegar. Pode fechar esta issue. @${{ github.repository_owner }}" \
+            --assignee "${{ github.repository_owner }}"
