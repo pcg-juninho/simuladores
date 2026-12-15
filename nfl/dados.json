@@ -1,8 +1,8 @@
 {
  "competicao": "NFL 2026 — temporada regular",
- "data_base": "14/12/2026",
- "semana_base": "13ª completa + 14 jogo(s) da 14ª",
- "nota_base": "placares atualizados automaticamente em 14/12/2026 pelo placar da ESPN; últimos incluídos: New York Giants 10 x 38 Seattle Seahawks (S14); Los Angeles Rams 12 x 27 San Francisco 49ers (S14); Buffalo Bills 40 x 37 Green Bay Packers (S14)",
+ "data_base": "15/12/2026",
+ "semana_base": "14ª completa",
+ "nota_base": "placares atualizados automaticamente em 15/12/2026 pelo placar da ESPN; últimos incluídos: Pittsburgh Steelers 9 x 27 Jacksonville Jaguars (S14)",
  "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes, atualização automática no GitHub); linhas de aposta: DraftKings via ESPN",
  "times": {
   "Buffalo Bills": {
@@ -122,10 +122,10 @@
   "Pittsburgh Steelers": {
    "div": "AFC North",
    "W": 8,
-   "L": 4,
+   "L": 5,
    "T": 0,
-   "PF": 254,
-   "PA": 216,
+   "PF": 263,
+   "PA": 243,
    "div_rec": [
     2,
     2,
@@ -133,10 +133,10 @@
    ],
    "conf_rec": [
     5,
-    3,
+    4,
     0
    ],
-   "strk": "W2"
+   "strk": "L1"
   },
   "Baltimore Ravens": {
    "div": "AFC North",
@@ -159,22 +159,22 @@
   },
   "Jacksonville Jaguars": {
    "div": "AFC South",
-   "W": 8,
+   "W": 9,
    "L": 4,
    "T": 0,
-   "PF": 333,
-   "PA": 214,
+   "PF": 360,
+   "PA": 223,
    "div_rec": [
     3,
     1,
     0
    ],
    "conf_rec": [
-    7,
+    8,
     2,
     0
    ],
-   "strk": "L1"
+   "strk": "W1"
   },
   "Houston Texans": {
    "div": "AFC South",
@@ -615,13 +615,6 @@
   }
  },
  "jogos_restantes": [
-  {
-   "semana": 14,
-   "data": "Mon Dec 14",
-   "visitante": "Pittsburgh Steelers",
-   "mandante": "Jacksonville Jaguars",
-   "inicio": "2026-12-14T22:15"
-  },
   {
    "semana": 15,
    "data": "Thu Dec 17",
@@ -1073,7 +1066,7 @@
  ],
  "linhas_mercado": {
   "descricao": "spread do mandante (negativo = mandante favorito); margem esperada = mistura modelo + (−spread), com peso ajustado pelo acerto de cada um",
-  "fonte": "DraftKings via ESPN, consultado em 15/12/2026 00:58 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 15/12/2026 03:05 (Brasília)",
   "data": "15/12/2026",
   "jogos": [
    {
@@ -1081,112 +1074,112 @@
     "visitante": "San Francisco 49ers",
     "mandante": "Los Angeles Chargers",
     "spread_mandante": 11.5,
-    "fonte": "DraftKings via ESPN, 15/12"
+    "fonte": "Draft Kings via ESPN, 15/12"
    },
    {
     "semana": 15,
     "visitante": "Seattle Seahawks",
     "mandante": "Philadelphia Eagles",
     "spread_mandante": 11.5,
-    "fonte": "DraftKings via ESPN, 15/12"
+    "fonte": "Draft Kings via ESPN, 15/12"
    },
    {
     "semana": 15,
     "visitante": "Chicago Bears",
     "mandante": "Buffalo Bills",
     "spread_mandante": -2.5,
-    "fonte": "DraftKings via ESPN, 15/12"
+    "fonte": "Draft Kings via ESPN, 15/12"
    },
    {
     "semana": 15,
     "visitante": "Miami Dolphins",
     "mandante": "Green Bay Packers",
     "spread_mandante": -13.5,
-    "fonte": "DraftKings via ESPN, 15/12"
+    "fonte": "Draft Kings via ESPN, 15/12"
    },
    {
     "semana": 15,
     "visitante": "Indianapolis Colts",
     "mandante": "Tennessee Titans",
     "spread_mandante": -1.5,
-    "fonte": "DraftKings via ESPN, 15/12"
+    "fonte": "Draft Kings via ESPN, 15/12"
    },
    {
     "semana": 15,
     "visitante": "Cleveland Browns",
     "mandante": "New York Giants",
     "spread_mandante": -2.5,
-    "fonte": "DraftKings via ESPN, 15/12"
+    "fonte": "Draft Kings via ESPN, 15/12"
    },
    {
     "semana": 15,
     "visitante": "Baltimore Ravens",
     "mandante": "Pittsburgh Steelers",
     "spread_mandante": -2.5,
-    "fonte": "DraftKings via ESPN, 15/12"
+    "fonte": "Draft Kings via ESPN, 15/12"
    },
    {
     "semana": 15,
     "visitante": "New Orleans Saints",
     "mandante": "Tampa Bay Buccaneers",
     "spread_mandante": -6.5,
-    "fonte": "DraftKings via ESPN, 15/12"
+    "fonte": "Draft Kings via ESPN, 15/12"
    },
    {
     "semana": 15,
     "visitante": "Atlanta Falcons",
     "mandante": "Washington Commanders",
     "spread_mandante": -5.5,
-    "fonte": "DraftKings via ESPN, 15/12"
+    "fonte": "Draft Kings via ESPN, 15/12"
    },
    {
     "semana": 15,
     "visitante": "Cincinnati Bengals",
     "mandante": "Carolina Panthers",
     "spread_mandante": 3.5,
-    "fonte": "DraftKings via ESPN, 15/12"
+    "fonte": "Draft Kings via ESPN, 15/12"
    },
    {
     "semana": 15,
     "visitante": "Jacksonville Jaguars",
     "mandante": "Houston Texans",
-    "spread_mandante": 2.5,
-    "fonte": "DraftKings via ESPN, 15/12"
+    "spread_mandante": -1.5,
+    "fonte": "Draft Kings via ESPN, 15/12"
    },
    {
     "semana": 15,
     "visitante": "New York Jets",
     "mandante": "Arizona Cardinals",
     "spread_mandante": 3.5,
-    "fonte": "DraftKings via ESPN, 15/12"
+    "fonte": "Draft Kings via ESPN, 15/12"
    },
    {
     "semana": 15,
     "visitante": "Denver Broncos",
     "mandante": "Las Vegas Raiders",
     "spread_mandante": 6.5,
-    "fonte": "DraftKings via ESPN, 15/12"
+    "fonte": "Draft Kings via ESPN, 15/12"
    },
    {
     "semana": 15,
     "visitante": "Dallas Cowboys",
     "mandante": "Los Angeles Rams",
     "spread_mandante": -3.5,
-    "fonte": "DraftKings via ESPN, 15/12"
+    "fonte": "Draft Kings via ESPN, 15/12"
    },
    {
     "semana": 15,
     "visitante": "Detroit Lions",
     "mandante": "Minnesota Vikings",
     "spread_mandante": -3.5,
-    "fonte": "DraftKings via ESPN, 15/12"
+    "fonte": "Draft Kings via ESPN, 15/12"
    },
    {
     "semana": 15,
     "visitante": "New England Patriots",
     "mandante": "Kansas City Chiefs",
     "spread_mandante": -10.5,
-    "fonte": "DraftKings via ESPN, 15/12"
+    "fonte": "Draft Kings via ESPN, 15/12"
    }
   ]
  },
@@ -1741,7 +1734,7 @@
    "spread": null,
    "gravado_em": "07/12/2026 08:07",
    "base": "07/12/2026",
-   "resultado": null
+   "resultado": 1
   },
   {
    "semana": 15,
@@ -2090,6 +2083,44 @@
     "Tampa Bay Buccaneers": 10.2,
     "Tennessee Titans": 0.0,
     "Washington Commanders": 30.1
+   }
+  },
+  {
+   "base": "15/12/2026 · 14ª completa",
+   "rotulo": "S14 15/12",
+   "chances": {
+    "Arizona Cardinals": 0.0,
+    "Atlanta Falcons": 0.0,
+    "Baltimore Ravens": 0.1,
+    "Buffalo Bills": 100.0,
+    "Carolina Panthers": 90.5,
+    "Chicago Bears": 99.5,
+    "Cincinnati Bengals": 97.6,
+    "Cleveland Browns": 63.8,
+    "Dallas Cowboys": 2.4,
+    "Denver Broncos": 99.4,
+    "Detroit Lions": 94.6,
+    "Green Bay Packers": 19.8,
+    "Houston Texans": 1.0,
+    "Indianapolis Colts": 0.0,
+    "Jacksonville Jaguars": 99.8,
+    "Kansas City Chiefs": 98.6,
+    "Las Vegas Raiders": 1.1,
+    "Los Angeles Chargers": 0.0,
+    "Los Angeles Rams": 19.0,
+    "Miami Dolphins": 0.0,
+    "Minnesota Vikings": 99.5,
+    "New England Patriots": 53.3,
+    "New Orleans Saints": 0.0,
+    "New York Giants": 69.1,
+    "New York Jets": 0.0,
+    "Philadelphia Eagles": 0.0,
+    "Pittsburgh Steelers": 85.2,
+    "San Francisco 49ers": 100.0,
+    "Seattle Seahawks": 65.8,
+    "Tampa Bay Buccaneers": 10.0,
+    "Tennessee Titans": 0.0,
+    "Washington Commanders": 29.8
    }
   }
  ],
