@@ -3841,7 +3841,7 @@
    "visitante": "Washington Wizards",
    "pm": 134,
    "pv": 103,
-   "provisorio": "só ESPN por enquanto"
+   "provisorio": "só ESPN desde 15/12 00:21"
   },
   {
    "id": "401910108",
@@ -3849,8 +3849,9 @@
    "inicio": "2026-12-14T22:00",
    "mandante": "Chicago Bulls",
    "visitante": "Miami Heat",
-   "pm": null,
-   "pv": null
+   "pm": 120,
+   "pv": 125,
+   "provisorio": "só ESPN por enquanto"
   },
   {
    "id": "401910109",
@@ -3858,8 +3859,9 @@
    "inicio": "2026-12-14T22:00",
    "mandante": "Dallas Mavericks",
    "visitante": "Milwaukee Bucks",
-   "pm": null,
-   "pv": null
+   "pm": 119,
+   "pv": 104,
+   "provisorio": "só ESPN por enquanto"
   },
   {
    "id": "401910110",
@@ -3867,8 +3869,9 @@
    "inicio": "2026-12-14T22:00",
    "mandante": "Memphis Grizzlies",
    "visitante": "Golden State Warriors",
-   "pm": null,
-   "pv": null
+   "pm": 135,
+   "pv": 129,
+   "provisorio": "só ESPN por enquanto"
   },
   {
    "id": "401910111",
@@ -3876,8 +3879,9 @@
    "inicio": "2026-12-14T22:30",
    "mandante": "Houston Rockets",
    "visitante": "New York Knicks",
-   "pm": null,
-   "pv": null
+   "pm": 107,
+   "pv": 113,
+   "provisorio": "só ESPN por enquanto"
   },
   {
    "id": "401910112",
@@ -3885,8 +3889,9 @@
    "inicio": "2026-12-14T23:00",
    "mandante": "Phoenix Suns",
    "visitante": "Atlanta Hawks",
-   "pm": null,
-   "pv": null
+   "pm": 124,
+   "pv": 106,
+   "provisorio": "só ESPN por enquanto"
   },
   {
    "id": "401910113",
@@ -3894,8 +3899,9 @@
    "inicio": "2026-12-14T23:00",
    "mandante": "Utah Jazz",
    "visitante": "Minnesota Timberwolves",
-   "pm": null,
-   "pv": null
+   "pm": 115,
+   "pv": 119,
+   "provisorio": "só ESPN por enquanto"
   },
   {
    "id": "401910114",
@@ -11906,6 +11912,54 @@
     ],
     "fonte": "ESPN",
     "desde": "2026-12-15T00:21-03:00"
+   },
+   "NBA|401910108": {
+    "placar": [
+     120,
+     125
+    ],
+    "fonte": "ESPN",
+    "desde": "2026-12-15T02:23-03:00"
+   },
+   "NBA|401910109": {
+    "placar": [
+     119,
+     104
+    ],
+    "fonte": "ESPN",
+    "desde": "2026-12-15T02:23-03:00"
+   },
+   "NBA|401910110": {
+    "placar": [
+     135,
+     129
+    ],
+    "fonte": "ESPN",
+    "desde": "2026-12-15T02:23-03:00"
+   },
+   "NBA|401910111": {
+    "placar": [
+     107,
+     113
+    ],
+    "fonte": "ESPN",
+    "desde": "2026-12-15T02:23-03:00"
+   },
+   "NBA|401910112": {
+    "placar": [
+     124,
+     106
+    ],
+    "fonte": "ESPN",
+    "desde": "2026-12-15T02:23-03:00"
+   },
+   "NBA|401910113": {
+    "placar": [
+     115,
+     119
+    ],
+    "fonte": "ESPN",
+    "desde": "2026-12-15T02:23-03:00"
    }
   }
  },
@@ -11916,21 +11970,70 @@
    "visitante": "Washington Wizards",
    "pm": 134,
    "pv": 103
+  },
+  {
+   "id": "401910108",
+   "mandante": "Chicago Bulls",
+   "visitante": "Miami Heat",
+   "pm": 120,
+   "pv": 125
+  },
+  {
+   "id": "401910109",
+   "mandante": "Dallas Mavericks",
+   "visitante": "Milwaukee Bucks",
+   "pm": 119,
+   "pv": 104
+  },
+  {
+   "id": "401910110",
+   "mandante": "Memphis Grizzlies",
+   "visitante": "Golden State Warriors",
+   "pm": 135,
+   "pv": 129
+  },
+  {
+   "id": "401910111",
+   "mandante": "Houston Rockets",
+   "visitante": "New York Knicks",
+   "pm": 107,
+   "pv": 113
+  },
+  {
+   "id": "401910112",
+   "mandante": "Phoenix Suns",
+   "visitante": "Atlanta Hawks",
+   "pm": 124,
+   "pv": 106
+  },
+  {
+   "id": "401910113",
+   "mandante": "Utah Jazz",
+   "visitante": "Minnesota Timberwolves",
+   "pm": 115,
+   "pv": 119
   }
  ],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 15/12/2026 00:21 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 15/12/2026 02:23 (Brasília)",
   "jogos": [
    {
     "mandante": "Cleveland Cavaliers",
     "visitante": "San Antonio Spurs",
     "inicio": "2026-12-15T22:00",
     "spread_mandante": 4.5,
-    "fonte": "DraftKings via ESPN, 15/12"
+    "fonte": "Draft Kings via ESPN, 15/12"
+   },
+   {
+    "mandante": "Portland Trail Blazers",
+    "visitante": "Denver Nuggets",
+    "inicio": "2026-12-16T01:00",
+    "spread_mandante": 1.5,
+    "fonte": "Draft Kings via ESPN, 15/12"
    }
   ]
  },
  "data_base": "15/12/2026",
- "nota_base": "1 placar(es) provisório(s), aguardando a 2ª fonte",
+ "nota_base": "7 placar(es) provisório(s), aguardando a 2ª fonte",
  "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 372 jogos gravados"
 }
