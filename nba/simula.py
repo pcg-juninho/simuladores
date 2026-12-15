@@ -351,6 +351,8 @@ td.forte { font-weight:700 } td.mut { color:var(--app-mut) }
 #series .ser { grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr) } #series .ser button { font-size:.84rem; font-weight:600 }
 #series .ser button .tm { min-width:0 } #series .ser button .tm img { width:22px; height:22px }
 .ser .p { text-align:center; font-weight:700; font-variant-numeric:tabular-nums; font-size:.85rem }
+.scores { display:flex; gap:6px; align-items:center; justify-content:center; padding:4px 8px 8px; font-size:.85rem; color:var(--muted) }
+.scores input { width:58px; padding:5px 6px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:inherit; font:inherit; text-align:center; font-variant-numeric:tabular-nums }
 .ser .sd { color:var(--app-mut); font-size:.72rem; margin-right:2px }
 .hm { min-width:34px } .hm b { font-weight:600 }
 .vazio { color:var(--app-mut); font-size:.9rem }
@@ -535,6 +537,12 @@ tr.sel td { background:color-mix(in srgb, var(--accent) 14%, transparent) } .ser
     for (let g = wa + wb; g < 7; g++) { const q = casa[g] ? pCasa(a, b) : 1 - pCasa(b, a); const nd = new Array(dist.length + 1).fill(0); dist.forEach((v, i) => { nd[i + 1] += v * q; nd[i] += v * (1 - q); }); dist = nd; }
     return dist.reduce((s, v, i) => s + (wa + i >= 4 ? v : 0), 0);
   }
+  // vencedor pelo placar: série = quem chega a 4 vitórias; play-in = quem faz mais pontos
+  function vencedorSc(tipo, h, v, sc) {
+    if (sc[h] == null || sc[v] == null) return null;
+    if (tipo === 'jogo') return sc[h] === sc[v] ? null : sc[h] > sc[v] ? h : v;
+    return sc[h] === 4 && sc[v] < 4 ? h : sc[v] === 4 && sc[h] < 4 ? v : null;
+  }
   function chave() {
     const box = $('series'); box.replaceChildren();
     if (!PO.ativo) { const av = el('section', 'panel', null, box); el('h2', null, 'Simulador dos playoffs', av); el('p', 'sub', 'A temporada regular ainda não acabou: a chave parte dos seeds projetados e mostra a chance de cada série. Toque no time que vence cada confronto para simular a chave toda (inclusive o play-in); o palpite fica salvo com o @ e o PIN, e quando os playoffs começarem a chave real passa a valer.', av); }
@@ -553,14 +561,30 @@ tr.sel td { background:color-mix(in srgb, var(--accent) 14%, transparent) } .ser
         if (wa === 4) fixo = h; if (wb === 4) fixo = v;
         ph = pSerie(h, v, wa, wb); txt = r ? `${wa}-${wb}` : '';
       }
+      const sc = PO.ativo && !fixo ? (picks[id + '#'] || {}) : {};
+      const vs = vencedorSc(tipo, h, v, sc); if (vs) picks[id] = vs;
       let pk = fixo || picks[id]; if (pk !== h && pk !== v) { pk = null; delete picks[id]; }
       for (const [t, p, dir] of [[h, ph, false], [v, 1 - ph, true]]) {
         const lado = el('button', 'tm' + (dir ? ' r' : ''), null, card); lado.type = 'button';
         lado.style.cssText = `all:unset;cursor:${fixo ? 'default' : 'pointer'};display:inline-flex;align-items:center;gap:6px;min-width:0;${dir ? 'justify-content:flex-end;' : ''}padding:6px 8px;border-radius:10px;${pk === t ? 'background:var(--accent);color:#fff;' : ''}`;
         const parts = [el('span', 'sd', (seedDe[t] || '') + 'º'), null]; const nm = document.createElement('span'); tm(t, nm, true);
         if (dir) lado.append(nm, parts[0]); else lado.append(parts[0], nm);
-        if (!fixo) lado.addEventListener('click', () => { if (picks[id] === t) delete picks[id]; else picks[id] = t; salvaP(); chave(); });
+        if (!fixo) lado.addEventListener('click', () => { if (picks[id] === t) delete picks[id]; else picks[id] = t; delete picks[id + '#']; salvaP(); chave(); });
         if (!dir) el('div', 'p', fixo ? (txt || 'fim') : `${txt ? txt + ' · ' : ''}${Math.round(p * 100)}%`, card);
+      }
+      if (PO.ativo && !fixo) {              // placar: série até 4 vitórias; play-in, pontos do jogo
+        const row = el('div', 'scores', null, card); const cur = picks[id + '#'] || {};
+        [h, v].forEach((t, k) => {
+          if (k) el('span', null, '×', row);
+          const i = el('input', null, null, row); i.type = 'number'; i.min = '0'; i.max = tipo === 'jogo' ? '300' : '4'; i.inputMode = 'numeric';
+          i.setAttribute('aria-label', (tipo === 'jogo' ? 'Pontos de ' : 'Vitórias de ') + apelido(t)); if (cur[t] != null) i.value = String(cur[t]);
+          i.addEventListener('change', () => {
+            const x = i.value === '' ? null : Math.max(0, Math.min(+i.max, Math.round(+i.value)));
+            const nv = { ...(picks[id + '#'] || {}) }; if (x == null) delete nv[t]; else nv[t] = x;
+            if (Object.keys(nv).length) picks[id + '#'] = nv; else delete picks[id + '#'];
+            chave(); salvaP();
+          });
+        });
       }
       return pk;
     }

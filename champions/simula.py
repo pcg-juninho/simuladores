@@ -486,14 +486,14 @@ TEMPLATE = r'''<meta charset="utf-8">
 /* Layout: painel de placar — barra de filtros fixa no topo, cartões de resumo, gráficos em grade, tabela e jogos abaixo */
 :root {
   --bg:#f3f5f2; --surface:#ffffff; --fg:#14211b; --muted:#5d6b64; --line:#dbe2dd; --faint:#c9d3cd;
-  --accent:#0f7a4a; --gold:#b8860b; --g6:#1f63c6; --z4:#c2362b; --heat:15,122,74; --sel:#e8f3ec;
+  --accent:#0d3b8e; --gold:#b8860b; --g6:#1f63c6; --z4:#c2362b; --heat:15,122,74; --sel:#e8f3ec;
   --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif; --body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg:#0e1612; --surface:#15201a; --fg:#e6eee9; --muted:#93a39a; --line:#26342c; --faint:#33443a;
-  --accent:#3fbf7f; --gold:#e0b53e; --g6:#6aa2f0; --z4:#f0756a; --heat:63,191,127; --sel:#1d3326; color-scheme:dark } }
+  --accent:#6ea8ff; --gold:#e0b53e; --g6:#6aa2f0; --z4:#f0756a; --heat:63,191,127; --sel:#1d3326; color-scheme:dark } }
 :root[data-theme="dark"] { --bg:#0e1612; --surface:#15201a; --fg:#e6eee9; --muted:#93a39a; --line:#26342c; --faint:#33443a;
-  --accent:#3fbf7f; --gold:#e0b53e; --g6:#6aa2f0; --z4:#f0756a; --heat:63,191,127; --sel:#1d3326; color-scheme:dark }
+  --accent:#6ea8ff; --gold:#e0b53e; --g6:#6aa2f0; --z4:#f0756a; --heat:63,191,127; --sel:#1d3326; color-scheme:dark }
 * { box-sizing:border-box }
 [hidden] { display:none !important }
 body { background:var(--bg); color:var(--fg); font-family:var(--body); line-height:1.5;
@@ -664,6 +664,9 @@ details.method[open] summary { margin-bottom:6px }
 .tie { border:1px solid var(--line); border-radius:8px; background:var(--surface); display:grid; overflow:hidden }
 .tie button { all:unset; cursor:pointer; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px; align-items:center; padding:6px 8px; font-size:.82rem }
 .tie button + button { border-top:1px solid var(--line) }
+.scores { display:flex; gap:6px; align-items:center; justify-content:center; padding:6px 8px; font-size:.8rem; color:var(--muted); flex-wrap:wrap }
+.scores .scl { min-width:2.8em; font-weight:600 }
+.scores input { width:56px; padding:4px 6px; border:1px solid var(--line); border-radius:6px; background:var(--surface); color:inherit; font:inherit; text-align:center; font-variant-numeric:tabular-nums }
 .tie button:hover { background:var(--sel) }
 .tie button[disabled] { cursor:default } .tie button[disabled]:hover { background:transparent }
 .tie button.win { font-weight:700; color:var(--accent) }
@@ -1524,6 +1527,12 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
       if (R_ && R_.p_a != null) ph = (R_.a === hi ? R_.p_a : 100 - R_.p_a) / 100;
       let pk = picks[id];
       if (R_ && R_.vencedor) pk = picks[id] = R_.vencedor;
+      const nLeg = final ? 1 : 2; const fixoK = !!(R_ && R_.vencedor);
+      const scK = M.liga_encerrada && !fixoK ? (picks[id + '#'] || []) : [];   // placar por jogo: a soma decide (ida + volta)
+      if (scK.length === nLeg && scK.every((g) => g && g[hi] != null && g[lo] != null)) {
+        const agg = (t) => scK.reduce((q, g) => q + g[t], 0);
+        if (agg(hi) !== agg(lo)) pk = picks[id] = agg(hi) > agg(lo) ? hi : lo;
+      }
       if (pk !== hi && pk !== lo) {
         pk = koModo === 'proj' ? (ph >= 0.5 ? hi : lo) : koModo === 'sorteio' ? (Math.random() < ph ? hi : lo) : null;
         if (pk) picks[id] = pk; else delete picks[id];
@@ -1534,8 +1543,26 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
         if (fixo) bt.setAttribute('disabled', 'true');
         const nmw = el('span', {}, bt); el('span', { class: 'sd' }, nmw, pos[tm] + 'º '); nome(nmw, tm);
         el('span', { class: 'pp' }, bt, fixo ? (tm === R_.vencedor ? 'classificado' : '') : Math.round(p * 100) + '%');
-        if (!fixo) bt.addEventListener('click', () => { if (picks[id] === tm) delete picks[id]; else picks[id] = tm; salvaK(); koRender(); });
+        if (!fixo) bt.addEventListener('click', () => { if (picks[id] === tm) delete picks[id]; else picks[id] = tm; delete picks[id + '#']; salvaK(); koRender(); });
         if (st.time === tm) bt.style.background = 'var(--sel)';
+      }
+      if (M.liga_encerrada && !fixoK) {        // placar de cada jogo (gols de cada time)
+        for (let k = 0; k < nLeg; k++) {
+          const nomeJ = nLeg > 1 ? (k ? 'volta' : 'ida') : 'jogo';
+          const row = el('div', { class: 'scores' }, card); el('span', { class: 'scl' }, row, nomeJ);
+          const g = scK[k] || {};
+          [hi, lo].forEach((t, j) => {
+            if (j) el('span', {}, row, '×');
+            const i = el('input', { type: 'number', min: '0', max: '30', inputmode: 'numeric', 'aria-label': `Gols de ${t}, ${nomeJ}` }, row);
+            if (g[t] != null) i.value = String(g[t]);
+            i.addEventListener('change', () => {
+              const arr = Array.from({ length: nLeg }, (_, q) => ({ ...((picks[id + '#'] || [])[q] || {}) }));
+              if (i.value === '') delete arr[k][t]; else arr[k][t] = Math.max(0, Math.round(+i.value));
+              if (arr.some((x) => Object.keys(x).length)) picks[id + '#'] = arr; else delete picks[id + '#'];
+              koRender(); salvaK();
+            });
+          });
+        }
       }
       if (R_ && R_.jogos && R_.jogos.length) el('div', { class: 'legs' }, card, (R_.vencedor ? '' : 'Real · ') + R_.jogos.map(fmtLeg).join(' · '));
       if (pk) slot[pk] = Math.min(slot[hi], slot[lo]);
@@ -1657,6 +1684,10 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
 <script src="../comum/app.js"></script>
 <script>window.PALPITES = {"simulador": "champions", "chaves": ["ucl-sim:2026-27", "ucl-ko:2026-27", "ucl-sorteio:2026-27"], "ancora": "#sim-share"};</script>
 <script src="../comum/palpites.js"></script>
+<script>(function () { /* playoffs/mata-mata: o login dos palpites vai para a aba (a chave), como na NBA */
+  var d = JSON.parse(document.getElementById('br-data').textContent); if (!(d.meta && (d.meta.liga_encerrada))) return;
+  var p = document.querySelector('.palp'); if (!p) return; var s = document.createElement('section'); s.className = 'panel';
+  s.appendChild(p); document.getElementById('v-ko').prepend(s); })();</script>
 '''
 
 if __name__ == "__main__":

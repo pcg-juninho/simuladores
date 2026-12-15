@@ -782,6 +782,8 @@ details.method[open] summary { margin-bottom:6px }
 .tie { border:1px solid var(--line); border-radius:8px; background:var(--surface); display:grid; overflow:hidden }
 .tie button { all:unset; cursor:pointer; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px; align-items:center; padding:6px 8px; font-size:.82rem }
 .tie button + button { border-top:1px solid var(--line) }
+.scores { display:flex; gap:6px; align-items:center; justify-content:center; padding:6px 8px; font-size:.8rem; color:var(--muted) }
+.scores input { width:56px; padding:4px 6px; border:1px solid var(--line); border-radius:6px; background:var(--surface); color:inherit; font:inherit; text-align:center; font-variant-numeric:tabular-nums }
 .tie button:hover { background:var(--sel) }
 .tie button[disabled] { cursor:default } .tie button[disabled]:hover { background:transparent }
 .tie button.win { font-weight:700; color:var(--accent) }
@@ -1616,6 +1618,8 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
       let pk = picksP[id];
       const fixo = R_ && R_.pm != null && R_.pm !== R_.pv;
       if (fixo) pk = picksP[id] = R_.pm > R_.pv ? R_.mandante : R_.visitante;
+      const scP = M.fim_regular && !fixo ? (picksP[id + '#'] || {}) : {};   // placar digitado (playoffs) define quem vence
+      if (scP[h] != null && scP[v] != null && scP[h] !== scP[v]) picksP[id] = pk = scP[h] > scP[v] ? h : v;
       if (pk !== h && pk !== v) {
         pk = poModo === 'proj' ? (ph >= 0.5 ? h : v) : poModo === 'sorteio' ? (Math.random() < ph ? h : v) : null;
         if (pk) picksP[id] = pk; else delete picksP[id];
@@ -1626,8 +1630,22 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
         if (fixo) bt.setAttribute('disabled', 'true');
         const nmw = el('span', {}, bt); if (sd) el('span', { class: 'sd' }, nmw, sd + 'º '); nome(nmw, tm);
         el('span', { class: 'pp' }, bt, fixo ? String(tm === R_.mandante ? R_.pm : R_.pv) : Math.round(p * 100) + '%');
-        if (!fixo) bt.addEventListener('click', () => { if (picksP[id] === tm) delete picksP[id]; else picksP[id] = tm; salvaP(); poRender(); });
+        if (!fixo) bt.addEventListener('click', () => { if (picksP[id] === tm) delete picksP[id]; else picksP[id] = tm; delete picksP[id + '#']; salvaP(); poRender(); });
         if (st.time === tm) bt.style.background = 'var(--sel)';
+      }
+      if (M.fim_regular && !fixo) {
+        const row = el('div', { class: 'scores' }, card); const cur = picksP[id + '#'] || {};
+        [h, v].forEach((t, k) => {
+          if (k) el('span', {}, row, '×');
+          const i = el('input', { type: 'number', min: '0', max: '200', inputmode: 'numeric', 'aria-label': 'Pontos de ' + t }, row);
+          if (cur[t] != null) i.value = String(cur[t]);
+          i.addEventListener('change', () => {
+            const x = i.value === '' ? null : Math.max(0, Math.round(+i.value));
+            const nv = { ...(picksP[id + '#'] || {}) }; if (x == null) delete nv[t]; else nv[t] = x;
+            if (Object.keys(nv).length) picksP[id + '#'] = nv; else delete picksP[id + '#'];
+            poRender(); salvaP();
+          });
+        });
       }
       return pk || null;
     }
@@ -1794,6 +1812,10 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
 <script src="../comum/app.js"></script>
 <script>window.PALPITES = {"simulador": "nfl", "chaves": ["nfl-sim:2026", "nfl-po:2026"], "ancora": "#sim-share"};</script>
 <script src="../comum/palpites.js"></script>
+<script>(function () { /* playoffs/mata-mata: o login dos palpites vai para a aba (a chave), como na NBA */
+  var d = JSON.parse(document.getElementById('br-data').textContent); if (!(d.meta && (d.meta.fim_regular))) return;
+  var p = document.querySelector('.palp'); if (!p) return; var s = document.createElement('section'); s.className = 'panel';
+  s.appendChild(p); document.getElementById('v-po').prepend(s); })();</script>
 '''
 
 if __name__ == "__main__":
