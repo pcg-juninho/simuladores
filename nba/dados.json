@@ -3911,7 +3911,7 @@
    "visitante": "New Orleans Pelicans",
    "pm": 111,
    "pv": 103,
-   "provisorio": "só ESPN desde 15/12 04:24"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910115",
@@ -11706,7 +11706,7 @@
    "spread": -6.5,
    "peso_mercado": 0.5,
    "gravado_em": "14/12/2026 15:49",
-   "resultado": null
+   "resultado": 1
   },
   {
    "id": "401910115",
@@ -11905,26 +11905,9 @@
   }
  ],
  "conferencia": {
-  "aguardando": {
-   "NBA|401910114": {
-    "placar": [
-     111,
-     103
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-15T04:24-03:00"
-   }
-  }
+  "aguardando": {}
  },
- "provisorios": [
-  {
-   "id": "401910114",
-   "mandante": "Los Angeles Lakers",
-   "visitante": "New Orleans Pelicans",
-   "pm": 111,
-   "pv": 103
-  }
- ],
+ "provisorios": [],
  "linhas_mercado": {
   "fonte": "DraftKings via ESPN, consultado em 15/12/2026 02:23 (Brasília)",
   "jogos": [
@@ -11945,6 +11928,6 @@
   ]
  },
  "data_base": "15/12/2026",
- "nota_base": "1 placar(es) provisório(s), aguardando a 2ª fonte",
- "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 379 jogos gravados"
+ "nota_base": "",
+ "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 380 jogos gravados"
 }
