@@ -4056,7 +4056,7 @@
    "visitante": "Los Angeles Lakers",
    "pm": 118,
    "pv": 121,
-   "provisorio": "só ESPN por enquanto"
+   "provisorio": "só ESPN desde 17/12 02:28"
   },
   {
    "id": "401910131",
@@ -12266,28 +12266,28 @@
   }
  ],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 17/12/2026 01:29 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 17/12/2026 03:28 (Brasília)",
   "jogos": [
    {
     "mandante": "Indiana Pacers",
     "visitante": "Portland Trail Blazers",
     "inicio": "2026-12-17T21:00",
     "spread_mandante": 1.5,
-    "fonte": "Draft Kings via ESPN, 17/12"
+    "fonte": "DraftKings via ESPN, 17/12"
    },
    {
     "mandante": "Philadelphia 76ers",
     "visitante": "Dallas Mavericks",
     "inicio": "2026-12-17T21:00",
-    "spread_mandante": -7.5,
-    "fonte": "Draft Kings via ESPN, 17/12"
+    "spread_mandante": -8.5,
+    "fonte": "DraftKings via ESPN, 17/12"
    },
    {
     "mandante": "Denver Nuggets",
     "visitante": "Atlanta Hawks",
     "inicio": "2026-12-17T23:00",
     "spread_mandante": -5.5,
-    "fonte": "Draft Kings via ESPN, 17/12"
+    "fonte": "DraftKings via ESPN, 17/12"
    }
   ]
  },
