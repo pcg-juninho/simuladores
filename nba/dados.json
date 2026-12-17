@@ -4056,7 +4056,7 @@
    "visitante": "Los Angeles Lakers",
    "pm": 118,
    "pv": 121,
-   "provisorio": "só ESPN desde 17/12 02:28"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910131",
@@ -11911,7 +11911,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "15/12/2026 00:22",
-   "resultado": null
+   "resultado": 0
   },
   {
    "id": "401910131",
@@ -12110,28 +12110,11 @@
   }
  ],
  "conferencia": {
-  "aguardando": {
-   "NBA|401910129": {
-    "placar": [
-     118,
-     121
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-17T02:28-03:00"
-   }
-  }
+  "aguardando": {}
  },
- "provisorios": [
-  {
-   "id": "401910129",
-   "mandante": "Minnesota Timberwolves",
-   "visitante": "Los Angeles Lakers",
-   "pm": 118,
-   "pv": 121
-  }
- ],
+ "provisorios": [],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 17/12/2026 08:22 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 17/12/2026 08:30 (Brasília)",
   "jogos": [
    {
     "mandante": "Indiana Pacers",
@@ -12144,7 +12127,7 @@
     "mandante": "Philadelphia 76ers",
     "visitante": "Dallas Mavericks",
     "inicio": "2026-12-17T21:00",
-    "spread_mandante": -7.5,
+    "spread_mandante": -8.5,
     "fonte": "Draft Kings via ESPN, 17/12"
    },
    {
@@ -12157,6 +12140,6 @@
   ]
  },
  "data_base": "17/12/2026",
- "nota_base": "1 placar(es) provisório(s), aguardando a 2ª fonte",
- "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 394 jogos gravados"
+ "nota_base": "",
+ "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 395 jogos gravados"
 }
