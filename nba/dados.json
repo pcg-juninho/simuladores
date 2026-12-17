@@ -3957,7 +3957,7 @@
    "visitante": "Cleveland Cavaliers",
    "pm": 112,
    "pv": 130,
-   "provisorio": "só ESPN desde 17/12 00:24"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910119",
@@ -3976,7 +3976,7 @@
    "visitante": "Golden State Warriors",
    "pm": 129,
    "pv": 106,
-   "provisorio": "só ESPN desde 17/12 00:24"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910122",
@@ -3986,7 +3986,7 @@
    "visitante": "Dallas Mavericks",
    "pm": 118,
    "pv": 124,
-   "provisorio": "só ESPN desde 17/12 00:24"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910123",
@@ -3996,7 +3996,7 @@
    "visitante": "San Antonio Spurs",
    "pm": 93,
    "pv": 106,
-   "provisorio": "só ESPN desde 17/12 00:24"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910124",
@@ -11781,7 +11781,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "14/12/2026 21:55",
-   "resultado": null
+   "resultado": 0
   },
   {
    "id": "401910119",
@@ -11807,7 +11807,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "14/12/2026 21:55",
-   "resultado": null
+   "resultado": 1
   },
   {
    "id": "401910122",
@@ -11820,7 +11820,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "14/12/2026 21:55",
-   "resultado": null
+   "resultado": 0
   },
   {
    "id": "401910123",
@@ -11833,7 +11833,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "14/12/2026 21:55",
-   "resultado": null
+   "resultado": 0
   },
   {
    "id": "401910124",
@@ -12111,38 +12111,6 @@
  ],
  "conferencia": {
   "aguardando": {
-   "NBA|401910121": {
-    "placar": [
-     112,
-     130
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-17T00:24-03:00"
-   },
-   "NBA|401910120": {
-    "placar": [
-     129,
-     106
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-17T00:24-03:00"
-   },
-   "NBA|401910122": {
-    "placar": [
-     118,
-     124
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-17T00:24-03:00"
-   },
-   "NBA|401910123": {
-    "placar": [
-     93,
-     106
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-17T00:24-03:00"
-   },
    "NBA|401910124": {
     "placar": [
      131,
@@ -12194,34 +12162,6 @@
   }
  },
  "provisorios": [
-  {
-   "id": "401910121",
-   "mandante": "Orlando Magic",
-   "visitante": "Cleveland Cavaliers",
-   "pm": 112,
-   "pv": 130
-  },
-  {
-   "id": "401910120",
-   "mandante": "Indiana Pacers",
-   "visitante": "Golden State Warriors",
-   "pm": 129,
-   "pv": 106
-  },
-  {
-   "id": "401910122",
-   "mandante": "Brooklyn Nets",
-   "visitante": "Dallas Mavericks",
-   "pm": 118,
-   "pv": 124
-  },
-  {
-   "id": "401910123",
-   "mandante": "Toronto Raptors",
-   "visitante": "San Antonio Spurs",
-   "pm": 93,
-   "pv": 106
-  },
   {
    "id": "401910124",
    "mandante": "Chicago Bulls",
@@ -12292,6 +12232,6 @@
   ]
  },
  "data_base": "17/12/2026",
- "nota_base": "10 placar(es) provisório(s), aguardando a 2ª fonte",
- "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 385 jogos gravados"
+ "nota_base": "6 placar(es) provisório(s), aguardando a 2ª fonte",
+ "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 389 jogos gravados"
 }
