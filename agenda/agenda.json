@@ -1,6 +1,6 @@
 {
-  "gerado_em": "2026-12-16T12:12-03:00",
-  "janela_ate": "2026-12-26T12:12-03:00",
+  "gerado_em": "2026-12-17T00:09-03:00",
+  "janela_ate": "2026-12-27T00:09-03:00",
   "avisos": [
     "ESPN conmebol.worldq: campeonato não encontrado (400); ajustar o nome em LIGAS_FUTEBOL"
   ],
@@ -116,6 +116,30 @@
       "titulo": "Washington Commanders @ Minnesota Vikings (prime)",
       "inicio_brt": "2026-12-26T22:00-03:00",
       "estudo_brt": "2026-12-26T20:00-03:00"
+    },
+    {
+      "id": "nfl_faixa-202612271500-faixa-de-domingo-13h-et-2026-12-27",
+      "tipo": "nfl_faixa",
+      "competicao": "NFL",
+      "titulo": "Faixa de domingo 13h ET (2026-12-27)",
+      "inicio_brt": "2026-12-27T15:00-03:00",
+      "estudo_brt": "2026-12-27T13:00-03:00"
+    },
+    {
+      "id": "nfl_faixa-202612271805-faixa-de-domingo-16h-et-2026-12-27",
+      "tipo": "nfl_faixa",
+      "competicao": "NFL",
+      "titulo": "Faixa de domingo 16h ET (2026-12-27)",
+      "inicio_brt": "2026-12-27T18:05-03:00",
+      "estudo_brt": "2026-12-27T16:05-03:00"
+    },
+    {
+      "id": "nfl-202612272220-jacksonville-jaguars-dallas-cowboys-prim",
+      "tipo": "nfl",
+      "competicao": "NFL",
+      "titulo": "Jacksonville Jaguars @ Dallas Cowboys (prime)",
+      "inicio_brt": "2026-12-27T22:20-03:00",
+      "estudo_brt": "2026-12-27T20:20-03:00"
     }
   ]
 }
