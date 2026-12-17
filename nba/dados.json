@@ -4006,7 +4006,7 @@
    "visitante": "Utah Jazz",
    "pm": 131,
    "pv": 96,
-   "provisorio": "só ESPN por enquanto"
+   "provisorio": "só ESPN desde 17/12 01:29"
   },
   {
    "id": "401910125",
@@ -4016,7 +4016,7 @@
    "visitante": "Miami Heat",
    "pm": 113,
    "pv": 106,
-   "provisorio": "só ESPN por enquanto"
+   "provisorio": "só ESPN desde 17/12 01:29"
   },
   {
    "id": "401910126",
@@ -4026,7 +4026,7 @@
    "visitante": "New York Knicks",
    "pm": 113,
    "pv": 114,
-   "provisorio": "só ESPN por enquanto"
+   "provisorio": "só ESPN desde 17/12 01:29"
   },
   {
    "id": "401910127",
@@ -4036,7 +4036,7 @@
    "visitante": "Sacramento Kings",
    "pm": 113,
    "pv": 102,
-   "provisorio": "só ESPN por enquanto"
+   "provisorio": "só ESPN desde 17/12 01:29"
   },
   {
    "id": "401910128",
@@ -4046,7 +4046,7 @@
    "visitante": "Milwaukee Bucks",
    "pm": 122,
    "pv": 111,
-   "provisorio": "só ESPN por enquanto"
+   "provisorio": "só ESPN desde 17/12 01:29"
   },
   {
    "id": "401910129",
@@ -4054,8 +4054,9 @@
    "inicio": "2026-12-16T23:47",
    "mandante": "Minnesota Timberwolves",
    "visitante": "Los Angeles Lakers",
-   "pm": null,
-   "pv": null
+   "pm": 118,
+   "pv": 121,
+   "provisorio": "só ESPN por enquanto"
   },
   {
    "id": "401910131",
@@ -12181,6 +12182,14 @@
     ],
     "fonte": "ESPN",
     "desde": "2026-12-17T01:29-03:00"
+   },
+   "NBA|401910129": {
+    "placar": [
+     118,
+     121
+    ],
+    "fonte": "ESPN",
+    "desde": "2026-12-17T02:28-03:00"
    }
   }
  },
@@ -12247,6 +12256,13 @@
    "visitante": "Milwaukee Bucks",
    "pm": 122,
    "pv": 111
+  },
+  {
+   "id": "401910129",
+   "mandante": "Minnesota Timberwolves",
+   "visitante": "Los Angeles Lakers",
+   "pm": 118,
+   "pv": 121
   }
  ],
  "linhas_mercado": {
@@ -12276,6 +12292,6 @@
   ]
  },
  "data_base": "17/12/2026",
- "nota_base": "9 placar(es) provisório(s), aguardando a 2ª fonte",
+ "nota_base": "10 placar(es) provisório(s), aguardando a 2ª fonte",
  "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 385 jogos gravados"
 }
