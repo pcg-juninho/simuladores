@@ -47,7 +47,8 @@ O script confere que J + jogos restantes = 38 para todos.
 
 MODELO v6 (PADRÃO DOS SIMULADORES, pedido do Juninho em 23/11/2026). Não mudar sem combinar com ele.
 - TABELA FINAL PROJETADA = MÉDIA das 10 000 temporadas sorteadas: pontos médios (1 casa decimal) e posição pela
-  ordem da média de pontos (desempate pela posição média). Campeão/G6/Z4 projetados seguem essa ordem.
+  ordem dos pontos em números cheios (17/12/2026: V/E/D e gols arredondados com a soma da liga fechada, pontos = 3V + E;
+  desempate: vitórias, saldo, média exata). Campeão/G6/Z4 projetados seguem essa ordem.
   O jogo a jogo (resultado mais frequente de cada jogo) fica só como "placar mais provável" de cada jogo e nos
   botões "projeção" do Simulador.
 - Força de ataque = 55% gols pró por jogo na temporada + 45% gols pró por jogo nos últimos 10;
@@ -92,6 +93,62 @@ SAÍDAS (pasta_saida)
 import json, sys, os, csv, math, html
 from datetime import datetime, timezone, timedelta
 import numpy as np
+
+
+def arredonda_soma(x, alvo, lo=None, hi=None):
+    """Números cheios (17/12/2026): arredonda cada média para inteiro mantendo a soma da liga igual a `alvo`
+    (maior resto; respeita os limites lo/hi de cada time). Assim cada vitória projetada de um time
+    corresponde a uma derrota projetada de outro."""
+    x = np.asarray(x, float); n_ = len(x)
+    lo = np.full(n_, -10**9) if lo is None else np.asarray(lo, int)
+    hi = np.full(n_, 10**9) if hi is None else np.asarray(hi, int)
+    b = np.clip(np.floor(x + 1e-9), lo, hi).astype(int)
+    falta = int(alvo) - int(b.sum())
+    while falta:
+        if falta > 0:
+            ok = b < hi
+            if not ok.any(): break
+            k = int(np.argmax(np.where(ok, x - b, -np.inf))); b[k] += 1; falta -= 1
+        else:
+            ok = b > lo
+            if not ok.any(): break
+            k = int(np.argmax(np.where(ok, b - x, -np.inf))); b[k] -= 1; falta += 1
+    if falta: print(f"AVISO arredonda_soma: sobrou {falta} sem time com espaço")
+    return b
+
+
+def campanha_cheia(Vm, Pm, GPm, GCm, V0, E0, D0, GP0, GC0, J):
+    """Campanha final em números cheios (17/12/2026), coerente na liga inteira: vitórias somadas = derrotas
+    somadas, empates em pares e gols marcados somados = gols sofridos somados. Pontos = 3V + E.
+    Cada time fica com a combinação V/E/D (possível nos jogos que faltam) mais perto da sua média de pontos,
+    vitórias e empates; depois o mínimo de ajustes para a conta da liga fechar."""
+    Vm, Pm = np.asarray(Vm, float), np.asarray(Pm, float); Em = Pm - 3 * Vm
+    n_ = len(Vm); V0, E0, D0 = (np.asarray(a, int) for a in (V0, E0, D0)); resta = J - V0 - E0 - D0
+    V_tot = int(round(float(Vm.sum()))); E_tot = n_ * J - 2 * V_tot
+    def custo(t, dv, de):
+        v, e = V0[t] + dv, E0[t] + de
+        return (3 * v + e - Pm[t]) ** 2 + 0.5 * (v - Vm[t]) ** 2 + 0.5 * (e - Em[t]) ** 2
+    ops = [[(dv, de) for dv in range(resta[t] + 1) for de in range(resta[t] - dv + 1)] for t in range(n_)]
+    esc = [min(ops[t], key=lambda o: custo(t, *o)) for t in range(n_)]
+    def dist():
+        sv = sum(V0[t] + esc[t][0] for t in range(n_)); se = sum(E0[t] + esc[t][1] for t in range(n_))
+        return abs(sv - V_tot) + abs(se - E_tot), sv, se
+    d, sv, se = dist()
+    while d:
+        melhor = None
+        for t in range(n_):
+            c0 = custo(t, *esc[t])
+            for o in ops[t]:
+                nd = abs(sv + o[0] - esc[t][0] - V_tot) + abs(se + o[1] - esc[t][1] - E_tot)
+                if nd < d:
+                    r = (custo(t, *o) - c0) / (d - nd)
+                    if melhor is None or r < melhor[0]: melhor = (r, t, o)
+        if melhor is None: print("AVISO campanha_cheia: conta da liga não fechou"); break
+        esc[melhor[1]] = melhor[2]; d, sv, se = dist()
+    V = V0 + np.array([o[0] for o in esc]); E = E0 + np.array([o[1] for o in esc])
+    G_tot = int(round((float(np.sum(GPm)) + float(np.sum(GCm))) / 2))
+    GP = arredonda_soma(GPm, G_tot, np.asarray(GP0, int)); GC = arredonda_soma(GCm, G_tot, np.asarray(GC0, int))
+    return V, E, J - V - E, GP, GC
 
 W_TEMP_G, W_U10_G = 0.55, 0.45      # gols: temporada x últimos 10
 W_TEMP_P, W_U10_P = 0.50, 0.50      # pontos por jogo: temporada x últimos 10
@@ -397,13 +454,17 @@ def main():
     m = {k: S[k].mean(0) for k in ("P", "V", "GP", "GC")}
 
     # ---------------- tabela final = média das N temporadas ----------------
-    ordem = sorted(range(n), key=lambda t: (-round(float(m["P"][t]), 1), pos_med[t], clubes[t]))
+    # números cheios (17/12/2026): V/E/D, gols e pontos inteiros, coerentes na liga (vitórias = derrotas, gols pró = contra)
+    E0 = L.P - 3 * L.V; D0 = L.J - L.V - E0
+    Vi, Ei, Di, GPi, GCi = campanha_cheia(m["V"], m["P"], m["GP"], m["GC"], L.V, E0, D0, L.GP, L.GC, 38)
+    Pi = 3 * Vi + Ei
+    ordem = sorted(range(n), key=lambda t: (-int(Pi[t]), -int(Vi[t]), -int(GPi[t] - GCi[t]), -float(m["P"][t]), pos_med[t], clubes[t]))
     tabela = []
     for i, t in enumerate(ordem):
-        c = clubes[t]; Pm = round(float(m["P"][t]), 1)
-        tabela.append(dict(pos=i + 1, clube=c, P_atual=int(L.P[t]), P_final=Pm, ganhos=round(Pm - float(L.P[t]), 1),
-                           J=38, V=round(float(m["V"][t]), 1), GP=round(float(m["GP"][t]), 1),
-                           GC=round(float(m["GC"][t]), 1), SG=round(float(m["GP"][t] - m["GC"][t]), 1),
+        c = clubes[t]; Pm = int(Pi[t])
+        tabela.append(dict(pos=i + 1, clube=c, P_atual=int(L.P[t]), P_final=Pm, ganhos=Pm - int(L.P[t]),
+                           J=38, V=int(Vi[t]), E=int(Ei[t]), D=int(Di[t]), GP=int(GPi[t]),
+                           GC=int(GCi[t]), SG=int(GPi[t] - GCi[t]),
                            P_jogo_a_jogo=int(st["P"][t]),
                            u10_P=int(round(L.fP[t])), briga=briga[c],
                            pts_medio=round(float(pts_med[t]), 1), pos_media=round(float(pos_med[t]), 1),
@@ -688,7 +749,7 @@ details.method[open] summary { margin-bottom:6px }
         <thead><tr><th>#</th><th class="l">Clube</th><th>Pts</th><th>J</th><th>V-E-D</th><th>SG</th><th>Últ. 10</th><th class="l">Briga por</th><th>Final proj.</th><th>Título</th><th>G6</th><th>Z4</th></tr></thead>
         <tbody id="tb"></tbody>
       </table></div>
-      <p class="sub">"Final proj." é a média de pontos ao fim da 38ª em __NSIM__ temporadas sorteadas e a posição pela ordem dessa média. Título, G6 e Z4 são as chances nessas mesmas temporadas. Clique num time para filtrar.</p>
+      <p class="sub">"Final proj." são os pontos ao fim da 38ª em número cheio, a partir da média de __NSIM__ temporadas sorteadas, arredondados de forma que a liga feche (vitórias somadas = derrotas somadas); a posição segue esses pontos. Título, G6 e Z4 são as chances nessas mesmas temporadas. Clique num time para filtrar.</p>
     </section>
 
     <section class="panel" id="p-heat">
@@ -734,7 +795,7 @@ details.method[open] summary { margin-bottom:6px }
   <details class="method" id="metodo">
     <summary>Como a simulação funciona</summary>
     <p id="m1"></p>
-    <p>Tabela final projetada: é a média das __NSIM__ temporadas. "Final proj." mostra os pontos médios de cada time (uma casa decimal) e a posição vem da ordem dessa média (empate na média é decidido pela posição média). Campeão, G6 e Z4 projetados seguem essa ordem. O placar de cada jogo é só o mais provável daquele jogo e serve de sugestão no Simulador.</p>
+    <p>Tabela final projetada: é a média das __NSIM__ temporadas. "Final proj." mostra os pontos de cada time em número cheio: vitórias, empates, derrotas e gols médios são arredondados de forma que a conta da liga feche (cada vitória projetada é a derrota de um adversário, empates aos pares, gols marcados = gols sofridos) e os pontos saem de 3 × vitórias + empates. A posição segue esses pontos (empate: vitórias, saldo e depois a média exata). Campeão, G6 e Z4 projetados seguem essa ordem. O placar de cada jogo é só o mais provável daquele jogo e serve de sugestão no Simulador.</p>
     <p>Força de cada time: ataque e defesa pesam 45% os últimos 10 jogos e 55% a temporada, puxados 30% para a média da liga. Por cima, um fator de campanha usa os pontos por jogo (50% dos últimos 10, 50% da temporada): quem pontua mais marca mais e sofre menos. Acima de 2,5 gols esperados, só metade do excesso conta.</p>
     <p>Motivação: antes de cada rodada, o modelo vê pela tabela o que cada time ainda pode ganhar ou perder. Quem briga por título, G4, G6 ou contra o Z4 joga com ataque 6% maior e defesa 6% mais firme. Quem não disputa mais nada (já garantido, já rebaixado ou sem chance de mudar de faixa) joga com ataque 5% menor e defesa 5% mais vulnerável. Isso é recalculado rodada a rodada dentro de cada uma das __NSIM__ temporadas.</p>
     <p>Confronto direto e rivalidade: cada jogo tem um peso próprio tirado do histórico entre os dois times, visto pelo mandante: retrospecto geral (30%), na casa do mandante (20%), últimos jogos entre eles, com mais peso para os recentes (30%), e mata-matas e finais (20%). Amostras pequenas são puxadas para o equilíbrio, e em rivalidades reconhecidas as forças ficam mais próximas. O efeito total no gol esperado de cada time fica limitado a 5% para mais ou para menos.</p>
@@ -882,16 +943,16 @@ details.method[open] summary { margin-bottom:6px }
     const card = (cls, lbl, big, small) => { const c = el('div', { class: 'card ' + cls }, box); el('div', { class: 'lbl' }, c, lbl); if (big !== null) el('div', { class: 'big' }, c, big); if (small) el('div', { class: 'small' }, c, small); return c; };
     if (!st.time) {
       const lid = D.tabela[0];
-      const c0 = card('gold', 'Campeão projetado', null, `${f1(lid.P_final)} pontos (média) · ${pct(lid.prob_titulo)} de chance de título`);
+      const c0 = card('gold', 'Campeão projetado', null, `${lid.P_final} pontos na projeção · ${pct(lid.prob_titulo)} de chance de título`);
       const bg = el('div', { class: 'big' }); nome(bg, lid.clube); c0.insertBefore(bg, c0.lastChild);
       lista(card('blue', 'G6 projetado', null, null), D.tabela.slice(0, 6).map((r) => r.clube));
       lista(card('red', 'Z4 projetado', null, null), D.tabela.slice(16).map((r) => r.clube));
     } else {
       const f = final[st.time], b = baseTab.find((x) => x.clube === st.time);
-      const c1 = card(f.pos === 1 ? 'gold' : '', 'Hoje → fim (média)', `${b.pos}º → ${f.pos}º`, `${b.P} → ${f1(f.P_final)} pontos`);
+      const c1 = card(f.pos === 1 ? 'gold' : '', 'Hoje → fim (projeção)', `${b.pos}º → ${f.pos}º`, `${b.P} → ${f.P_final} pontos`);
       const c2 = card('', 'Briga por', null, null); const d2 = el('div', { class: 'clist' }, c2); nome(d2, st.time); chip(d2, f.briga);
       card('', 'Chance de título', pct(f.prob_titulo), `G4: ${pct(f.prob_g4)}`);
-      card('blue', 'Chance de G6', pct(f.prob_g6), `Posição média: ${f.pos_media.toLocaleString('pt-BR')}º`);
+      card('blue', 'Chance de G6', pct(f.prob_g6), `Posição mais provável: ${f.probs_pos.indexOf(Math.max(...f.probs_pos)) + 1}º`);
       card('red', 'Chance de Z4', pct(f.prob_z4), `Últimos 10 jogos: ${f.u10_P} pontos`);
     }
   }
@@ -908,7 +969,7 @@ details.method[open] summary { margin-bottom:6px }
       el('td', {}, tr, r.SG > 0 ? '+' + r.SG : r.SG); el('td', { class: 'muted' }, tr, f.u10_P);
       chip(el('td', { class: 'l' }, tr), f.briga);
       const mov = r.pos - f.pos;
-      const tdp = el('td', {}, tr); el('span', { class: 'strong' }, tdp, f1(f.P_final) + ' · ' + f.pos + 'º ');
+      const tdp = el('td', {}, tr); el('span', { class: 'strong' }, tdp, f.P_final + ' · ' + f.pos + 'º ');
       el('span', { class: mov > 0 ? 'up' : mov < 0 ? 'down' : 'muted' }, tdp, mov > 0 ? '▲' + mov : mov < 0 ? '▼' + (-mov) : '');
       el('td', {}, tr, pct(f.prob_titulo)); el('td', {}, tr, pct(f.prob_g6)); el('td', {}, tr, pct(f.prob_z4));
       tr.addEventListener('click', () => setTime(r.clube));

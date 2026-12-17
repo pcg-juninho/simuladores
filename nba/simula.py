@@ -39,6 +39,28 @@ from datetime import datetime, timezone, timedelta
 from math import erf
 import numpy as np
 
+
+def arredonda_soma(x, alvo, lo=None, hi=None):
+    """Números cheios (17/12/2026): arredonda cada média para inteiro mantendo a soma da liga igual a `alvo`
+    (maior resto; respeita os limites lo/hi de cada time). Assim cada vitória projetada de um time
+    corresponde a uma derrota projetada de outro."""
+    x = np.asarray(x, float); n_ = len(x)
+    lo = np.full(n_, -10**9) if lo is None else np.asarray(lo, int)
+    hi = np.full(n_, 10**9) if hi is None else np.asarray(hi, int)
+    b = np.clip(np.floor(x + 1e-9), lo, hi).astype(int)
+    falta = int(alvo) - int(b.sum())
+    while falta:
+        if falta > 0:
+            ok = b < hi
+            if not ok.any(): break
+            k = int(np.argmax(np.where(ok, x - b, -np.inf))); b[k] += 1; falta -= 1
+        else:
+            ok = b > lo
+            if not ok.any(): break
+            k = int(np.argmax(np.where(ok, b - x, -np.inf))); b[k] -= 1; falta += 1
+    if falta: print(f"AVISO arredonda_soma: sobrou {falta} sem time com espaço")
+    return b
+
 HFA = 2.3; SD = 12.5; K_REG = 8; SEED = 2027; PESO_PADRAO = 0.5; VERSAO = "v1 (14/12/2026)"
 BRT = timezone(timedelta(hours=-3))
 Phi = np.vectorize(lambda z: 0.5 * (1 + erf(z / 2 ** 0.5)))
@@ -227,19 +249,21 @@ def main():
         for k, t in enumerate(o): seed_atual[t] = k + 1
     w_med = Wf.mean(0)
     p_seed = np.stack([(seeds == s_).mean(0) for s_ in range(1, 16)], 1)
+    # números cheios (17/12/2026): vitórias finais inteiras; a soma da liga fecha com o total de jogos (82 × 30 / 2)
+    G_tot = np.full(n, 82); w_int = arredonda_soma(w_med, int(G_tot.sum() // 2), W.astype(int), (G_tot - (G - W)).astype(int))
     tabela = []
     for t in range(n):
         nm = times[t]; l10 = L10[nm][-10:]
         tabela.append(dict(time=nm, conf=T[nm]["conf"], div=T[nm].get("div", ""), V=int(W[t]), D=int(G[t] - W[t]), J=int(G[t]),
                            pct=round(W[t] / G[t], 3) if G[t] else 0, saldo=round(float((PF[t] - PA[t]) / max(G[t], 1)), 1),
                            ult10=f'{l10.count("V")}-{l10.count("D")}', seq=(lambda s: (s[-1] + str(len(s) - len(s.rstrip(s[-1])))) if s else "")("".join(L10[nm])),
-                           seed_atual=seed_atual[t], V_final=round(float(w_med[t]), 1), forca=round(float(r[t]), 2),
+                           seed_atual=seed_atual[t], V_final=int(w_int[t]), D_final=int(82 - w_int[t]), V_medio=round(float(w_med[t]), 1), forca=round(float(r[t]), 2),
                            p_seed=[round(float(x) * 100, 1) for x in p_seed[t, :10]],
                            **{"p_" + k: round(float(v[t]) * 100, 1) for k, v in fase.items()}))
     # seeds projetados (pela média de vitórias) e séries projetadas do 1º round
     proj = {}
     for cf in ("East", "West"):
-        o = sorted([x for x in tabela if x["conf"] == cf], key=lambda x: (-x["V_final"], x["seed_atual"]))
+        o = sorted([x for x in tabela if x["conf"] == cf], key=lambda x: (-x["V_final"], -x["V_medio"], x["seed_atual"]))
         proj[cf] = [x["time"] for x in o[:10]]
     series = {}
     for cf, o in proj.items():
@@ -477,7 +501,7 @@ tr.sel td { background:color-mix(in srgb, var(--accent) 14%, transparent) } .ser
         el('td', 'pos', String(r.seed_atual), tr); tm(r.time, el('td', 'l', null, tr), true);
         el('td', 'forte', `${r.V}-${r.D}`, tr); el('td', 'mut esc-cel', r.ult10, tr);
         el('td', 'esc-cel', (r.saldo > 0 ? '+' : '') + r.saldo.toLocaleString('pt-BR'), tr);
-        el('td', 'mut esc-cel', `${r.V_final.toLocaleString('pt-BR')}-${(82 - r.V_final).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}`, tr);
+        el('td', 'mut esc-cel', `${r.V_final}-${r.D_final}`, tr);
         el('td', 'forte', pct(r.p_playoffs), tr);
       }
     }
