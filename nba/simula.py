@@ -21,6 +21,8 @@ MODELO (v1)
   (no basquete não há empate).
 - Mercado: jogos com linha (spread da DraftKings, via ESPN) usam margem = (1 − peso) × modelo + peso × (−spread);
   peso automático pelo Brier (começa em 50%, puxado por n/(n+40), limite 25%-85%), como nos outros simuladores.
+- Campanha projetada ("Fim proj.", 17/12/2026): em números inteiros, montada jogo a jogo (cada jogo restante tem um
+  vencedor) com os resultados que deixam cada time mais perto da sua média de vitórias (comum/projecao.py).
 - Classificação por conferência pela campanha (vitórias); desempate (simplificado do regulamento da NBA):
   confronto direto entre os empatados, campanha dentro da conferência e sorteio.
 - 1º a 6º: playoffs direto. 7º a 10º: play-in (7x8 na casa do 7º, vencedor = 7º; 9x10 na casa do 9º;
@@ -38,6 +40,8 @@ import json, os, sys, csv, hashlib
 from datetime import datetime, timezone, timedelta
 from math import erf
 import numpy as np
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "comum"))
+from projecao import vitorias_inteiras   # projeção em números inteiros (17/12/2026)
 
 HFA = 2.3; SD = 12.5; K_REG = 8; SEED = 2027; PESO_PADRAO = 0.5; VERSAO = "v1 (14/12/2026)"
 BRT = timezone(timedelta(hours=-3))
@@ -226,6 +230,11 @@ def main():
         o = sorted(m, key=lambda t: (-(W[t] / max(G[t], 1)), -W[t], -(CW[t] / max(CG[t], 1)), -(PF[t] - PA[t]), times[t]))
         for k, t in enumerate(o): seed_atual[t] = k + 1
     w_med = Wf.mean(0)
+    # campanha projetada em números inteiros (17/12/2026): cada jogo restante tem um vencedor (a vitória de um é a derrota
+    # do outro) e o conjunto de resultados é o que deixa cada time mais perto da sua média de vitórias
+    ext, _ = vitorias_inteiras(n, [(int(Hh[gi]), int(Aa[gi]), float(p_jogo[gi])) for gi in range(len(falta))],
+                               [float(w_med[t] - W[t]) for t in range(n)])
+    V_int = [int(W[t]) + ext[t] for t in range(n)]
     p_seed = np.stack([(seeds == s_).mean(0) for s_ in range(1, 16)], 1)
     tabela = []
     for t in range(n):
@@ -233,13 +242,13 @@ def main():
         tabela.append(dict(time=nm, conf=T[nm]["conf"], div=T[nm].get("div", ""), V=int(W[t]), D=int(G[t] - W[t]), J=int(G[t]),
                            pct=round(W[t] / G[t], 3) if G[t] else 0, saldo=round(float((PF[t] - PA[t]) / max(G[t], 1)), 1),
                            ult10=f'{l10.count("V")}-{l10.count("D")}', seq=(lambda s: (s[-1] + str(len(s) - len(s.rstrip(s[-1])))) if s else "")("".join(L10[nm])),
-                           seed_atual=seed_atual[t], V_final=round(float(w_med[t]), 1), forca=round(float(r[t]), 2),
+                           seed_atual=seed_atual[t], V_final=V_int[t], V_medio=round(float(w_med[t]), 1), forca=round(float(r[t]), 2),
                            p_seed=[round(float(x) * 100, 1) for x in p_seed[t, :10]],
                            **{"p_" + k: round(float(v[t]) * 100, 1) for k, v in fase.items()}))
-    # seeds projetados (pela média de vitórias) e séries projetadas do 1º round
+    # seeds projetados (pelas vitórias projetadas; empate pela média) e séries projetadas do 1º round
     proj = {}
     for cf in ("East", "West"):
-        o = sorted([x for x in tabela if x["conf"] == cf], key=lambda x: (-x["V_final"], x["seed_atual"]))
+        o = sorted([x for x in tabela if x["conf"] == cf], key=lambda x: (-x["V_final"], -x["V_medio"], x["seed_atual"]))
         proj[cf] = [x["time"] for x in o[:10]]
     series = {}
     for cf, o in proj.items():
@@ -424,7 +433,7 @@ tr.sel td { background:color-mix(in srgb, var(--accent) 14%, transparent) } .ser
     <p id="m1"></p>
     <p>Força de cada time: saldo de pontos por jogo, puxado para zero no começo da temporada (com 20 jogos, vale 71% do saldo; com 60, 88%). Margem do jogo = diferença de força + 2,3 pontos de mando; o resultado segue uma curva normal com desvio de 12,5 pontos.</p>
     <p id="m-mercado"></p>
-    <p>Classificação por conferência pela campanha. Desempate simplificado do regulamento da NBA: confronto direto entre os empatados, campanha dentro da conferência e sorteio. 1º a 6º vão direto aos playoffs; 7º a 10º jogam o play-in (7 x 8: vencedor é o 7º; 9 x 10; perdedor de 7 x 8 contra vencedor de 9 x 10 pela 8ª vaga). Séries de melhor de 7, com mando de quadra para a melhor campanha (2-2-1-1-1).</p>
+    <p>Classificação por conferência pela campanha. Desempate simplificado do regulamento da NBA: confronto direto entre os empatados, campanha dentro da conferência e sorteio. "Fim proj." é a campanha projetada em números inteiros: a média das __NSIM__ temporadas dá um número quebrado, então cada jogo restante ganha um vencedor (a vitória de um time é a derrota do adversário) e, entre todas as combinações, fica a que deixa cada time o mais perto possível da sua média; a soma das vitórias projetadas é igual à soma das derrotas. 1º a 6º vão direto aos playoffs; 7º a 10º jogam o play-in (7 x 8: vencedor é o 7º; 9 x 10; perdedor de 7 x 8 contra vencedor de 9 x 10 pela 8ª vaga). Séries de melhor de 7, com mando de quadra para a melhor campanha (2-2-1-1-1).</p>
     <p>Calendário 2026-27 (NBA.com): temporada regular até 11/04/2027; play-in de 13 a 16/04/2027; playoffs a partir de 17/04/2027.</p>
     <p id="m-brier"></p>
     <p>É uma estimativa estatística, não uma previsão: lesões, descanso de titulares e trocas não entram no modelo.</p>
@@ -477,7 +486,7 @@ tr.sel td { background:color-mix(in srgb, var(--accent) 14%, transparent) } .ser
         el('td', 'pos', String(r.seed_atual), tr); tm(r.time, el('td', 'l', null, tr), true);
         el('td', 'forte', `${r.V}-${r.D}`, tr); el('td', 'mut esc-cel', r.ult10, tr);
         el('td', 'esc-cel', (r.saldo > 0 ? '+' : '') + r.saldo.toLocaleString('pt-BR'), tr);
-        el('td', 'mut esc-cel', `${r.V_final.toLocaleString('pt-BR')}-${(82 - r.V_final).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}`, tr);
+        el('td', 'mut esc-cel', `${r.V_final}-${82 - r.V_final}`, tr);
         el('td', 'forte', pct(r.p_playoffs), tr);
       }
     }
@@ -524,7 +533,7 @@ tr.sel td { background:color-mix(in srgb, var(--accent) 14%, transparent) } .ser
     }
   }
   // ---- chave real dos playoffs (modo playoffs, depois de 11/04/2027)
-  // antes dos playoffs a chave usa os seeds projetados (média de vitórias), sem jogos reais: dá para simular a chave toda
+  // antes dos playoffs a chave usa os seeds projetados (vitórias projetadas), sem jogos reais: dá para simular a chave toda
   const PO0 = D.po || {}; const PKEY = 'nba-po:2027';
   const PO = PO0.ativo ? PO0 : { ...PO0, seeds: { East: D.proj.East, West: D.proj.West }, series: [], playin: [] };
   let picks = {}; try { picks = JSON.parse(localStorage.getItem(PKEY) || '{}') || {}; } catch (e) {}

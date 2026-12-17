@@ -32,9 +32,11 @@ MODELO
   ataque ×1,06 e defesa ×0,94 (+6%); quem já está eliminado (não alcança mais o 24º) tem ataque ×0,95 e defesa
   ×1,05 (−5%; antes −12%); quem já tem o top 8 garantido NÃO sofre redução (1º a 8º ainda define o lado da chave e
   o mando no jogo de volta), nem quem já tem o playoff garantido sem chance de top 8.
-- TABELA FINAL PROJETADA (v6) = MÉDIA de N (50 000) fases de liga sorteadas rodada a rodada: "Final proj." mostra os
-  pontos médios (1 casa decimal) e a posição pela ordem da média de pontos (desempate pela posição média). Cartões e
-  o mata-mata com base "Projeção" seguem essa ordem.
+- TABELA FINAL PROJETADA (17/12/2026): "Final proj." mostra pontos em números inteiros, montados jogo a jogo: cada jogo
+  restante ganha um resultado (vitória de um e derrota do outro, ou empate) e, entre todas as combinações, fica a que
+  deixa cada time mais perto da sua média de pontos em N (50 000) fases de liga sorteadas (comum/projecao.py). Posição
+  pela ordem desses pontos (empate: média de pontos e depois posição média). Cartões e o mata-mata com base "Projeção"
+  seguem essa ordem.
 - Jogo a jogo (só informação de cada jogo e botões "projeção" do Simulador): cada jogo sorteado N (50 000) vezes; o
   resultado mais frequente com o placar mais frequente desse resultado alimenta a fase dos times nas rodadas seguintes.
 - Confronto direto (pedido do Juninho): mesmo cálculo do painel do Brasileirão — histórico oficial entre os dois
@@ -68,6 +70,8 @@ MODELO
 import json, sys, os, csv, math
 from datetime import datetime, timezone, timedelta
 import numpy as np
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "comum"))
+from projecao import pontos_inteiros   # projeção em números inteiros (17/12/2026)
 from mata_mata import FASES, NOME_FASE, le_reais, simula as simula_mata
 
 POTE = {1: 0.30, 2: 0.10, 3: -0.05, 4: -0.22}
@@ -381,14 +385,18 @@ def main():
                                  mercado=({k2: mk_[1][k2] for k2 in ("p_mandante", "p_empate", "p_visitante", "fonte")} if mk_ else None)))
             break                                # só a próxima perna de cada confronto
 
-    # v6: tabela final projetada = média das N fases de liga (pontos médios; desempate pela posição média)
+    # tabela final projetada (17/12/2026): pontos inteiros, montados jogo a jogo (cada jogo restante com um resultado)
+    # para cada time ficar o mais perto possível da sua média de pontos; desempate pela média e pela posição média
     med = {k: S[k].mean(0) for k in ("V", "GP", "GC", "GPF", "VF")}
-    ordem = sorted(range(n), key=lambda t: (-round(float(pts_med[t]), 6), float(pos_med[t]), clubes[t]))
+    pj, vj, _, _ = pontos_inteiros(n, [(idx[j["mandante"]], idx[j["visitante"]], (j["p_mandante"], j["p_empate"], j["p_visitante"]))
+                                       for j in jogos], [float(pts_med[t] - base["P"][t]) for t in range(n)])
+    P_int = [int(base["P"][t]) + pj[t] for t in range(n)]; V_int = [int(base["V"][t]) + vj[t] for t in range(n)]
+    ordem = sorted(range(n), key=lambda t: (-P_int[t], -round(float(pts_med[t]), 6), float(pos_med[t]), clubes[t]))
     tabela = []
     for i, t in enumerate(ordem):
-        c = clubes[t]; pm = round(float(pts_med[t]), 1)
-        tabela.append(dict(pos=i + 1, clube=c, P_atual=int(base["P"][t]), P_final=pm, ganhos=round(pm - base["P"][t], 1),
-                           J=8, V=round(float(med["V"][t]), 1), GP=round(float(med["GP"][t]), 1), GC=round(float(med["GC"][t]), 1),
+        c = clubes[t]; pm = P_int[t]
+        tabela.append(dict(pos=i + 1, clube=c, P_atual=int(base["P"][t]), P_final=pm, ganhos=pm - int(base["P"][t]),
+                           J=8, V=V_int[t], V_medio=round(float(med["V"][t]), 1), GP=round(float(med["GP"][t]), 1), GC=round(float(med["GC"][t]), 1),
                            SG=round(float(med["GP"][t] - med["GC"][t]), 1), GPF=round(float(med["GPF"][t]), 1),
                            VF=round(float(med["VF"][t]), 1), briga=briga[c],
                            pote=d["pote"][c], pais=d["pais"][c],
@@ -905,7 +913,7 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
         <thead><tr><th>#</th><th class="l">Clube</th><th>Pts</th><th>J</th><th>V-E-D</th><th>SG</th><th class="l">Briga por</th><th>Final proj.</th><th>Top 8</th><th>Playoff</th><th>Fora</th></tr></thead>
         <tbody id="tb"></tbody>
       </table></div>
-      <p class="sub">"Final proj." são os pontos médios ao fim da 8ª rodada em __NSIM__ fases de liga sorteadas e a posição pela ordem dessa média (empate na média: decide a posição média). Top 8, Playoff (9º–24º) e Fora (25º–36º) são as chances em __NSIM__ fases de liga sorteadas. Clique num time para filtrar.</p>
+      <p class="sub">"Final proj." são os pontos projetados ao fim da 8ª rodada, em número inteiro: cada jogo que falta ganha um resultado (a vitória de um é a derrota do outro) e, entre todas as combinações, fica a que deixa cada time o mais perto possível da sua média em __NSIM__ fases de liga sorteadas. A posição segue esses pontos (empate: média de pontos e depois posição média). Top 8, Playoff (9º–24º) e Fora (25º–36º) são as chances em __NSIM__ fases de liga sorteadas. Clique num time para filtrar.</p>
     </section>
   </div>
 
@@ -973,7 +981,7 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
     <p id="m1"></p>
     <p>Simulador: Clique no resultado de cada jogo (a porcentagem é a chance na simulação) ou digite o placar, e veja a tabela final mudar na hora. "Sortear resultados" sorteia todos os jogos restantes pelas chances de cada um; a cada clique sai uma fase de liga diferente. Clique de novo na mesma opção para limpar o palpite. Jogos sem palpite ficam de fora. Sem entrar com um @, o que você preenche fica salvo só neste navegador; com o @ e o PIN (campo logo abaixo dos botões), fica salvo e aparece em qualquer aparelho. Para guardar os palpites e ver em qualquer aparelho, entre com um @ e um PIN de 4 números (criado na primeira vez, sem e-mail) no campo do Simulador; cada mudança é salva sozinha.</p>
     <p>"O que cada time precisa" e "Jogos que mais mexem": nas __NSIM__ fases de liga sorteadas, separadas pelo resultado de cada jogo da próxima rodada (vitória do mandante, empate, vitória do visitante), compara a chance de top 8 e de top 24 de cada clube. "Garante" quer dizer que aconteceu em todas as fases sorteadas com aquele resultado (quase certo, não matemático).</p>
-    <p>Tabela projetada: é a média das __NSIM__ fases de liga sorteadas. "Final proj." mostra os pontos médios de cada time (com uma casa decimal) e a posição pela ordem dessa média; se dois times empatam na média, fica à frente quem tem a melhor posição média. Os cartões e a chave do mata-mata com base "Projeção" seguem essa ordem. O placar que aparece em cada jogo é só o resultado mais frequente daquele jogo (também usado nos botões de projeção do Simulador), não entra na tabela projetada.</p>
+    <p>Tabela projetada: "Final proj." mostra os pontos de cada time em número inteiro. A média das __NSIM__ fases de liga sorteadas dá um número quebrado (ex.: 14,3 pontos); para chegar num número cheio que feche, cada jogo que falta ganha um resultado (vitória de um e derrota do outro, ou empate) e, entre todas as combinações, fica a que deixa cada time o mais perto possível da sua média. A posição segue esses pontos; no empate, fica à frente quem tem a maior média de pontos e depois a melhor posição média. Os cartões e a chave do mata-mata com base "Projeção" seguem essa ordem. O placar que aparece em cada jogo é só o resultado mais frequente daquele jogo (também usado nos botões de projeção do Simulador), não entra na tabela projetada.</p>
     <p>Força de cada time: uma base que vem do pote do sorteio (que reflete o coeficiente UEFA dos últimos 5 anos) e da força da liga do país, mesclada com o desempenho nesta Champions (gols feitos e sofridos por jogo). Com 4 jogos disputados, a fase na competição vale 29% e a base 71%; esse peso cresce a cada rodada. Calibração de 14/12/2026: refazendo a previsão dos 108 jogos das rodadas 1 a 6, cada uma só com o que se sabia antes da rodada, o modelo teve Brier 0,528 (chutar 1/3 para tudo dá 0,667); as rodadas 5 e 6 foram as mais imprevisíveis da fase.</p>
     <p>Motivação: antes de cada rodada, o modelo vê pela tabela o que cada time ainda disputa. Quem briga por vaga (top 8 ou top 24) joga com ataque 6% maior e defesa 6% mais firme; quem já está eliminado joga com ataque 5% menor e defesa 5% mais vulnerável. Quem já garantiu o top 8 não sofre redução, porque a posição de 1º a 8º ainda define o lado da chave e o mando no jogo de volta.</p>
     <p>Confronto direto: cada jogo leva em conta o histórico oficial entre os dois clubes (retrospecto geral, em casa, últimos jogos e mata-matas e finais europeias, com decisões recentes valendo mais). O efeito total no gol esperado de cada time fica limitado a 5% para mais ou para menos. Clubes que nunca se enfrentaram ficam neutros. Mata-mata: a partir de cada uma das __NSIM__ fases de liga sorteadas, o modelo joga o playoff, oitavas, quartas, semifinal e final, com a força de cada time ao fim da fase de liga.</p>
@@ -1145,16 +1153,16 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
     const card = (cls, lbl, big, small) => { const c = el('div', { class: 'card ' + cls }, box); el('div', { class: 'lbl' }, c, lbl); if (big !== null) el('div', { class: 'big' }, c, big); if (small) el('div', { class: 'small' }, c, small); return c; };
     if (!st.time) {
       const lid = D.tabela[0];
-      const c0 = card('gold', 'Líder projetado', null, `${dec(lid.P_final)} pontos em média · ${pct(lid.prob_1)} de chance de terminar em 1º`);
+      const c0 = card('gold', 'Líder projetado', null, `${lid.P_final} pontos na projeção · ${pct(lid.prob_1)} de chance de terminar em 1º`);
       const bg = el('div', { class: 'big' }); nome(bg, lid.clube); c0.insertBefore(bg, c0.lastChild);
       lista(card('blue', 'Top 8 projetado', null, null), D.tabela.slice(0, 8).map((r) => r.clube));
       lista(card('red', 'Eliminados projetados', null, null), D.tabela.slice(24).map((r) => r.clube));
     } else {
       const f = final[st.time], b = baseTab.find((x) => x.clube === st.time);
-      const c1 = card(f.pos === 1 ? 'gold' : '', 'Hoje → fim (média)', `${b.pos}º → ${f.pos}º`, `${b.P} → ${dec(f.P_final)} pontos em média`);
+      const c1 = card(f.pos === 1 ? 'gold' : '', 'Hoje → fim (projeção)', `${b.pos}º → ${f.pos}º`, `${b.P} → ${f.P_final} pontos`);
       const c2 = card('', 'Briga por', null, null); const d2 = el('div', { class: 'clist' }, c2); nome(d2, st.time); chip(d2, f.briga);
       card('', 'Chance de terminar em 1º', pct(f.prob_1), `Pote ${f.pote} · ${f.pais}`);
-      card('blue', 'Chance de top 8', pct(f.prob_top8), `Posição média: ${f.pos_media.toLocaleString('pt-BR')}º`);
+      card('blue', 'Chance de top 8', pct(f.prob_top8), (() => { const k = f.probs_pos.indexOf(Math.max(...f.probs_pos)); return `Posição mais provável: ${k + 1}º (${pct(f.probs_pos[k])})`; })());
       card('red', 'Chance de eliminação', pct(f.prob_elim), `Playoff (9º–24º): ${pct(f.prob_playoff)}`);
       const x = (D.precisa || {})[st.time];
       if (x) card('blue', `${x.rodada}ª rodada: ${x.casa ? 'vs' : '@'} ${x.adv}`, `${pct(x.t8[0])} / ${pct(x.t8[2])}`, `Top 8 vencendo / perdendo (top 24: ${pct(x.t24[0])} / ${pct(x.t24[2])})`);
@@ -1173,7 +1181,7 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
       el('td', {}, tr, r.SG > 0 ? '+' + r.SG : r.SG);
       chip(el('td', { class: 'l' }, tr), f.briga);
       const mov = r.pos - f.pos;
-      const tdp = el('td', {}, tr); el('span', { class: 'strong' }, tdp, dec(f.P_final) + ' · ' + f.pos + 'º ');
+      const tdp = el('td', {}, tr); el('span', { class: 'strong' }, tdp, f.P_final + ' · ' + f.pos + 'º ');
       el('span', { class: mov > 0 ? 'up' : mov < 0 ? 'down' : 'muted' }, tdp, mov > 0 ? '▲' + mov : mov < 0 ? '▼' + (-mov) : '');
       el('td', {}, tr, pct(f.prob_top8)); el('td', {}, tr, pct(f.prob_playoff)); el('td', {}, tr, pct(f.prob_elim));
       tr.addEventListener('click', () => setTime(r.clube));

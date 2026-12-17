@@ -13,6 +13,7 @@ on:
       - nba/simula.py
       - scripts/atualiza_nba.py
       - scripts/conferencia.py
+      - comum/projecao.py
 
 permissions:
   contents: write

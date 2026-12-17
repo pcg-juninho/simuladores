@@ -14,6 +14,7 @@ on:
       - champions/mata_mata.py
       - scripts/atualiza_champions.py
       - scripts/conferencia.py
+      - comum/projecao.py
 
 permissions:
   contents: write

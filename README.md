@@ -75,3 +75,5 @@ NBA, modo playoffs (14/12/2026): a partir de 12/04/2027 o `scripts/atualiza_nba.
 
 
 Gerenciar @ (14/12/2026): página `admin/` (não linkada, noindex) protegida por senha de administrador guardada com bcrypt na tabela `admin_config` do Supabase (5 erros bloqueiam 30 min). Funções `admin_listar`, `admin_acao` (excluir, resetar_pin, desbloquear) e `admin_trocar_senha`. A senha nunca vai para o repositório.
+
+Projeção em números inteiros (17/12/2026, `comum/projecao.py`): o "Fim proj." / "Final proj." da NFL, NBA, Champions e Brasileirão deixou de mostrar a média quebrada (ex.: 12,1 vitórias). Cada jogo restante ganha um resultado (a vitória de um time é a derrota do adversário; no futebol também pode ser empate) e, entre todas as combinações, fica a que deixa cada time o mais perto possível da sua média nas 50.000 temporadas. A campanha projetada fica inteira e fecha: a soma das vitórias projetadas é igual à soma das derrotas. Seeds, posições e chave com base "Projeção" seguem essa campanha (empate decidido pela média). As chances (%) continuam vindo das 50.000 temporadas.

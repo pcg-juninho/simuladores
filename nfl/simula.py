@@ -30,8 +30,10 @@ MODELO (v6)
   "ate_fim" vale para todos os jogos restantes, senão só para o jogo daquela semana. O efeito cai aos poucos com as
   semanas (mín. 30%), porque o saldo de pontos passa a refletir o reserva.
 - Resultado ~ Normal(margem, desvio 13,5). 50.000 temporadas completas.
-- Classificação final projetada = MÉDIA das 10.000 temporadas: vitórias médias; seeds montados pela ordem das
-  vitórias médias (campeão de divisão = maior média na divisão; desempate pela chance de playoff).
+- Classificação final projetada (17/12/2026): campanha em números inteiros, montada jogo a jogo (cada jogo restante
+  tem um vencedor, então a vitória de um é a derrota do outro) com os resultados que deixam cada time mais perto da
+  sua média de vitórias nas 50.000 temporadas (comum/projecao.py). Seeds pela ordem dessas vitórias (campeão de
+  divisão = mais vitórias projetadas na divisão; empate decidido pela média e depois pela chance de playoff).
   Probabilidade de cada jogo = fração das temporadas em que cada time venceu; o mais provável é só informação do jogo.
 - Seeds dentro de cada temporada sorteada: desempate OFICIAL da NFL desde 11/12/2026 (confronto direto, divisão, jogos
   comuns, conferência, força das vitórias, força da tabela, saldo, sorteio). Prorrogação: placar igual vira empate 1 vez em 10.
@@ -45,6 +47,8 @@ MODELO (v6)
 import json, sys, os, csv
 from datetime import datetime, timezone, timedelta
 import numpy as np
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "comum"))
+from projecao import vitorias_inteiras   # projeção em números inteiros (17/12/2026)
 
 HFA = 1.5; SD = 13.5; RIV = 0.85; RIV_HIST = 0.75; SEED = 2026
 PESO_PADRAO = 0.5; QB_FORA = 4.0; VERSAO = "v7 (14/12/2026)"
@@ -412,9 +416,18 @@ def main():
                           qb=qb_txt[gi],
                           placar_projetado="%dx%d" % placar_proj(x, mu_med[gi], win_h)))
 
-    # ---- classificação projetada pela MÉDIA: campeões de divisão e seeds pela ordem das vitórias médias
+    # ---- campanha projetada em números inteiros (17/12/2026): cada jogo restante tem um vencedor (a vitória de um é a
+    # derrota do outro) e o conjunto de resultados é o que deixa cada time mais perto da sua média de vitórias
+    w_atual = np.array([T[times[t]]["W"] + 0.5 * T[times[t]]["T"] for t in range(n)], float)
+    ext, _ = vitorias_inteiras(n, [(idx[x["mandante"]], idx[x["visitante"]], hw_cnt[gi] / max(hw_cnt[gi] + N - hw_cnt[gi] - emp_cnt[gi], 1))
+                                   for gi, x in enumerate(jr)], [float(w_med[t] - w_atual[t]) for t in range(n)])
+    W_int = np.array([T[times[t]]["W"] + ext[t] for t in range(n)], int)
+    L_int = np.array([17 - T[times[t]]["T"] - W_int[t] for t in range(n)], int)
+
+    # ---- classificação projetada: campeões de divisão e seeds pela ordem das vitórias projetadas (inteiras);
+    # empate decidido pela média de vitórias e depois pela chance de playoff
     seed_proj = np.zeros(n, int); camp_proj = np.zeros(n, bool)
-    chave = lambda t: (w_med[t], p_po[t])
+    chave = lambda t: (W_int[t], w_med[t], p_po[t])
     for di in range(len(divs)):
         m = [t for t in range(n) if div_i[t] == di]
         camp_proj[max(m, key=chave)] = True
@@ -532,7 +545,7 @@ def main():
                            div_rec="-".join(str(x) for x in T[nm]["div_rec"][:2]) + (f"-{T[nm]['div_rec'][2]}" if T[nm]["div_rec"][2] else ""),
                            conf_rec="-".join(str(x) for x in T[nm]["conf_rec"][:2]) + (f"-{T[nm]['conf_rec'][2]}" if T[nm]["conf_rec"][2] else ""),
                            strk=T[nm]["strk"], seed_atual=agora_[nm]["seed"],
-                           W_final=round(float(w_med[t]), 1), L_final=round(float(g_fim[t] - w_med[t]), 1), seed_final=int(seed_proj[t]), campeao_final=bool(camp_proj[t]),
+                           W_final=int(W_int[t]), L_final=int(L_int[t]), T_final=int(T[nm]["T"]), seed_final=int(seed_proj[t]), campeao_final=bool(camp_proj[t]),
                            W_medio=round(float(w_med[t]), 1), prob_playoff=round(float(p_po[t]) * 100, 1),
                            prob_div=round(float(p_div[t]) * 100, 1), prob_seed1=round(float(p_1[t]) * 100, 1),
                            probs_seed=[round(float(x) * 100, 1) for x in p_seed[t]], briga=briga_lbl(t),
@@ -1008,7 +1021,7 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
 
     <p class="sub so-cel">Na tabela do celular aparecem só a campanha e as chances de playoff e de divisão. Toque num time para ver a projeção completa.</p>
     <div class="divgrid" id="confs" style="grid-template-columns:minmax(0,1fr)"></div>
-    <p class="sub">Contorno dourado: campeão de divisão projetado; azul: wild card projetado. "Briga por" segue as chances: quase certo acima de 99,5%, praticamente fora abaixo de 0,5%. "Fim proj." é a média de vitórias e derrotas nas __NSIM__ temporadas sorteadas; os seeds projetados seguem a ordem dessas médias (campeão de divisão = maior média na divisão; empate decidido pela chance de playoff). Playoff, Divisão e Seed 1 são as chances em __NSIM__ temporadas sorteadas. Clique num time para filtrar.</p>
+    <p class="sub">Contorno dourado: campeão de divisão projetado; azul: wild card projetado. "Briga por" segue as chances: quase certo acima de 99,5%, praticamente fora abaixo de 0,5%. "Fim proj." é a campanha projetada em números inteiros, montada jogo a jogo: cada jogo tem um vencedor (a vitória de um é a derrota do outro), escolhido para cada time ficar o mais perto possível da sua média nas __NSIM__ temporadas sorteadas. Os seeds projetados seguem essa campanha (campeão de divisão = mais vitórias na divisão; empate decidido pela média e pela chance de playoff). Playoff, Divisão e Seed 1 são as chances em __NSIM__ temporadas sorteadas. Clique num time para filtrar.</p>
   </div>
 
   <div class="view" id="v-sim" role="tabpanel" aria-labelledby="tab-sim" hidden>
@@ -1075,7 +1088,7 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
     <p id="m-mercado"></p>
     <p>Simulador: toque no vencedor de cada jogo (a porcentagem é a chance na simulação) ou em Empate, ou digite o placar. Ao tocar num resultado, o placar é preenchido sozinho: o placar projetado quando o resultado bate com a projeção, vitória por 3 pontos na zebra e o meio-termo no empate; dá para ajustar depois. Com placar, o saldo de pontos usa a diferença digitada; placar igual conta como empate (meia vitória). "Sortear resultados" sorteia todos os jogos restantes pelas chances de cada um, com placar; a cada toque sai uma temporada diferente. Toque de novo no mesmo resultado para limpar. Jogos sem palpite ficam de fora. Para guardar os palpites e ver em qualquer aparelho, entre com um @ e um PIN de 4 números (criado na primeira vez, sem e-mail) no campo do Simulador; cada mudança é salva sozinha.</p>
     <p>"O que cada time precisa" e "Jogos que mais mexem": nas __NSIM__ temporadas sorteadas, separadas pelo resultado de cada jogo da semana, compara a chance de playoff de cada time quando o mandante vence e quando o visitante vence. "Garante vaga se vencer" quer dizer que o time foi aos playoffs em todas as temporadas sorteadas em que venceu (o modelo não testa todas as combinações possíveis, então é quase certo, não matemático).</p>
-    <p>Classificação projetada: é a média das __NSIM__ temporadas. "Fim proj." mostra as vitórias médias; o campeão de cada divisão é quem tem a maior média de vitórias na divisão, e os seeds seguem a ordem das médias (empate decidido pela chance de playoff). O vencedor mais provável de cada jogo aparece só como informação do jogo e nos botões de projeção do Simulador.</p>
+    <p>Classificação projetada: "Fim proj." é uma campanha em números inteiros. A média das __NSIM__ temporadas dá um número quebrado (ex.: 12,1 vitórias); para chegar num número cheio que feche, cada jogo restante ganha um vencedor (a vitória de um time é a derrota do adversário) e, entre todas as combinações, fica a que deixa cada time o mais perto possível da sua média. Assim a soma das vitórias projetadas é igual à soma das derrotas. O campeão de cada divisão é quem tem mais vitórias projetadas na divisão, e os seeds seguem essa ordem (empate decidido pela média e pela chance de playoff). O vencedor mais provável de cada jogo aparece só como informação do jogo e nos botões de projeção do Simulador.</p>
     <p>Seeds dentro de cada temporada sorteada: os 4 campeões de divisão de cada conferência ficam com os seeds 1 a 4 e os 3 melhores restantes com 5 a 7; só o seed 1 folga na primeira rodada. O desempate segue a regra oficial da NFL (desde 11/12/2026): confronto direto, campanha na divisão, jogos comuns, campanha na conferência, força das vitórias (aproveitamento dos times derrotados), força da tabela (aproveitamento de todos os adversários) e saldo de pontos; só os critérios de ranking de pontos e touchdowns ficam de fora. Placar igual depois do tempo normal vira empate em 1 de cada 10 jogos (nos outros, a prorrogação decide).</p>
     <p>Playoffs: em cada uma das __NSIM__ temporadas, a chave é jogada com a força de cada time no fim da fase regular. Wild card: 2 x 7, 3 x 6 e 4 x 5, com o seed 1 de folga. Divisional: o seed 1 recebe o pior seed vivo e os outros dois se enfrentam. Final de conferência na casa do melhor seed. Super Bowl em campo neutro.</p>
     <p id="m-brier"></p>
@@ -1209,9 +1222,9 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
       }
     } else {
       const r = T[st.time];
-      card(r.seed_final === 1 ? 'gold' : '', 'Hoje → fim (média)', `${wl(r.W, r.L, r.T)} → ${fmtW(r.W_final)}-${fmtW(r.L_final)}`, r.seed_final ? `Seed ${r.seed_final} projetado` : 'Fora dos playoffs na projeção');
+      card(r.seed_final === 1 ? 'gold' : '', 'Hoje → fim (projeção)', `${wl(r.W, r.L, r.T)} → ${wl(r.W_final, r.L_final, r.T_final)}`, r.seed_final ? `Seed ${r.seed_final} projetado` : 'Fora dos playoffs na projeção');
       const c2 = card('', 'Briga por', null, null); const d2 = el('div', { class: 'clist' }, c2); nome(d2, st.time); chip(d2, r.briga);
-      card('blue', 'Chance de playoff', pct(r.prob_playoff), `Média de ${r.W_medio.toLocaleString('pt-BR')} vitórias`);
+      card('blue', 'Chance de playoff', pct(r.prob_playoff), `Projeção: ${r.W_final} vitórias`);
       card('', 'Chance de vencer a divisão', pct(r.prob_div), r.div);
       card('gold', 'Chance de seed 1', pct(r.prob_seed1), 'Folga na 1ª rodada dos playoffs');
       const x = (D.precisa || {})[st.time];
@@ -1235,7 +1248,7 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
     const box = $('seeds'); box.replaceChildren();
     for (const cf of ['AFC', 'NFC']) {
       const rows = D.tabela.filter((r) => r.conf === cf && r.seed_final).sort((a, b) => a.seed_final - b.seed_final)
-        .map((r) => ({ seed: r.seed_final, time: r.time, extra: (r.seed_final === 1 ? 'folga · ' : '') + `fim proj. ${fmtW(r.W_final)}-${fmtW(r.L_final)}`, dest: pct(r.prob_playoff), destLbl: 'playoff' }));
+        .map((r) => ({ seed: r.seed_final, time: r.time, extra: (r.seed_final === 1 ? 'folga · ' : '') + `fim proj. ${wl(r.W_final, r.L_final, r.T_final)}`, dest: pct(r.prob_playoff), destLbl: 'playoff' }));
       seedBox(box, cf, rows, `Playoffs projetados: ${cf}`);
     }
   }
@@ -1256,7 +1269,7 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
           cel(tr, r.time); el('td', { class: 'strong' }, tr, wl(r.W, r.L, r.T)); const dif = r.PF - r.PA; el('td', {}, tr, dif > 0 ? '+' + dif : dif);
           el('td', { class: 'muted' }, tr, r.div_rec); el('td', { class: 'muted' }, tr, r.conf_rec); el('td', { class: 'muted' }, tr, r.strk);
           chip(el('td', { class: 'l' }, tr), r.briga);
-          el('td', {}, tr, `${fmtW(r.W_final)}-${fmtW(r.L_final)}` + (r.seed_final ? ` · ${r.seed_final}º` : ''));
+          el('td', {}, tr, wl(r.W_final, r.L_final, r.T_final) + (r.seed_final ? ` · ${r.seed_final}º` : ''));
           el('td', {}, tr, pct(r.prob_playoff)); el('td', {}, tr, pct(r.prob_div)); el('td', {}, tr, pct(r.prob_seed1));
           tr.addEventListener('click', () => setTime(r.time));
         }
