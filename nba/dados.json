@@ -4082,8 +4082,8 @@
    "inicio": "2026-12-17T23:00",
    "mandante": "Denver Nuggets",
    "visitante": "Atlanta Hawks",
-   "pm": null,
-   "pv": null
+   "pm": 115,
+   "pv": 122
   },
   {
    "id": "401910133",
@@ -11950,7 +11950,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "16/12/2026 01:29",
-   "resultado": null
+   "resultado": 0
   },
   {
    "id": "401910133",
@@ -12166,13 +12166,13 @@
  },
  "provisorios": [],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 18/12/2026 00:28 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 18/12/2026 01:30 (Brasília)",
   "jogos": [
    {
     "mandante": "Charlotte Hornets",
     "visitante": "Oklahoma City Thunder",
     "inicio": "2026-12-18T21:00",
-    "spread_mandante": 3.5,
+    "spread_mandante": 4.5,
     "fonte": "DraftKings via ESPN, 18/12"
    },
    {
@@ -12221,14 +12221,14 @@
     "mandante": "Memphis Grizzlies",
     "visitante": "Houston Rockets",
     "inicio": "2026-12-18T22:00",
-    "spread_mandante": 3.5,
+    "spread_mandante": 4.5,
     "fonte": "DraftKings via ESPN, 18/12"
    },
    {
     "mandante": "Milwaukee Bucks",
     "visitante": "Phoenix Suns",
     "inicio": "2026-12-18T22:00",
-    "spread_mandante": 6.5,
+    "spread_mandante": 7.5,
     "fonte": "DraftKings via ESPN, 18/12"
    },
    {
@@ -12249,12 +12249,12 @@
     "mandante": "San Antonio Spurs",
     "visitante": "Chicago Bulls",
     "inicio": "2026-12-18T22:00",
-    "spread_mandante": -13.5,
+    "spread_mandante": -12.5,
     "fonte": "DraftKings via ESPN, 18/12"
    }
   ]
  },
  "data_base": "18/12/2026",
  "nota_base": "",
- "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 397 jogos gravados"
+ "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 398 jogos gravados"
 }
