@@ -12166,7 +12166,7 @@
  },
  "provisorios": [],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 18/12/2026 01:30 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 18/12/2026 09:22 (Brasília)",
   "jogos": [
    {
     "mandante": "Charlotte Hornets",
@@ -12193,14 +12193,14 @@
     "mandante": "Boston Celtics",
     "visitante": "Utah Jazz",
     "inicio": "2026-12-18T21:30",
-    "spread_mandante": -13.5,
+    "spread_mandante": -12.5,
     "fonte": "DraftKings via ESPN, 18/12"
    },
    {
     "mandante": "Brooklyn Nets",
     "visitante": "Orlando Magic",
     "inicio": "2026-12-18T21:30",
-    "spread_mandante": 2.5,
+    "spread_mandante": 3.5,
     "fonte": "DraftKings via ESPN, 18/12"
    },
    {
@@ -12228,7 +12228,7 @@
     "mandante": "Milwaukee Bucks",
     "visitante": "Phoenix Suns",
     "inicio": "2026-12-18T22:00",
-    "spread_mandante": 7.5,
+    "spread_mandante": 6.5,
     "fonte": "DraftKings via ESPN, 18/12"
    },
    {
@@ -12249,7 +12249,7 @@
     "mandante": "San Antonio Spurs",
     "visitante": "Chicago Bulls",
     "inicio": "2026-12-18T22:00",
-    "spread_mandante": -12.5,
+    "spread_mandante": -13.5,
     "fonte": "DraftKings via ESPN, 18/12"
    }
   ]
