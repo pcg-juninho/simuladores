@@ -1,18 +1,10 @@
 {
-  "gerado_em": "2026-12-17T12:11-03:00",
-  "janela_ate": "2026-12-27T12:11-03:00",
+  "gerado_em": "2026-12-18T00:12-03:00",
+  "janela_ate": "2026-12-28T00:12-03:00",
   "avisos": [
     "ESPN conmebol.worldq: campeonato não encontrado (400); ajustar o nome em LIGAS_FUTEBOL"
   ],
   "eventos": [
-    {
-      "id": "nfl-202612172215-san-francisco-49ers-los-angeles-chargers",
-      "tipo": "nfl",
-      "competicao": "NFL",
-      "titulo": "San Francisco 49ers @ Los Angeles Chargers (prime)",
-      "inicio_brt": "2026-12-17T22:15-03:00",
-      "estudo_brt": "2026-12-17T20:15-03:00"
-    },
     {
       "id": "barcelona-202612201600-barcelona-x-real-sociedad",
       "tipo": "barcelona",
@@ -140,6 +132,14 @@
       "titulo": "Jacksonville Jaguars @ Dallas Cowboys (prime)",
       "inicio_brt": "2026-12-27T22:20-03:00",
       "estudo_brt": "2026-12-27T20:20-03:00"
+    },
+    {
+      "id": "nfl-202612282215-new-york-giants-detroit-lions-prime",
+      "tipo": "nfl",
+      "competicao": "NFL",
+      "titulo": "New York Giants @ Detroit Lions (prime)",
+      "inicio_brt": "2026-12-28T22:15-03:00",
+      "estudo_brt": "2026-12-28T20:15-03:00"
     }
   ]
 }
