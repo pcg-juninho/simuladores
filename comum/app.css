@@ -16,6 +16,12 @@ header .eyebrow, #eyebrow { display:none !important }
 h1, #titulo { font-family:Inter,system-ui,sans-serif !important; font-size:1.55rem !important; font-weight:800 !important; letter-spacing:-.01em; line-height:1.15 !important }
 header .sub, header details, header p { font-size:.8rem !important; color:var(--app-mut) !important }
 
+/* botão de volta para a página inicial (19/12/2026) */
+.app-home { justify-self:start; align-self:flex-start; display:inline-flex; align-items:center; gap:6px; width:fit-content; min-height:40px; padding:0 14px 0 10px; margin-bottom:8px;
+  border-radius:999px; background:var(--app-card); box-shadow:0 1px 2px rgba(16,24,40,.08); color:var(--app-fg) !important; font-size:.86rem; font-weight:600; text-decoration:none }
+.app-home svg { width:18px; height:18px; flex:none }
+.app-home:hover, .app-home:focus-visible { outline:2px solid var(--accent, #0f7a4a); outline-offset:0 }
+
 /* abas novas (fixas no topo) */
 .tabs { display:none !important }
 .app-tabs { position:sticky; top:env(safe-area-inset-top,0px); z-index:20; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none;

@@ -915,6 +915,7 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
 <script type="application/json" id="br-data">__DATA__</script>
 <div class="wrap">
   <header>
+    <a class="app-home" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Todos os simuladores</a>
     <div class="eyebrow" id="eyebrow">UEFA Champions League 2026-27 · fase de liga · média de __NSIM__ simulações</div>
     <h1 id="titulo">Champions League: fase de liga</h1>
     <details class="base"><summary id="base-sum">Atualizado</summary><p class="sub" id="base-txt"></p></details>

@@ -409,7 +409,7 @@ tr.sel td { background:color-mix(in srgb, var(--accent) 14%, transparent) } .ser
 <body>
 <script type="application/json" id="br-data">__DATA__</script>
 <div class="wrap">
-  <header><h1>NBA 2026-27</h1><p class="sub" id="base"></p></header>
+  <header><a class="app-home" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Todos os simuladores</a><h1>NBA 2026-27</h1><p class="sub" id="base"></p></header>
   <nav class="app-tabs" role="tablist" id="abas">
     <button type="button" data-v="class">Tabela</button>
     <button type="button" data-v="jogos">Jogos</button>
