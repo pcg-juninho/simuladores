@@ -12442,35 +12442,35 @@
   }
  ],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 19/12/2026 05:23 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 19/12/2026 06:19 (Brasília)",
   "jogos": [
    {
     "mandante": "Charlotte Hornets",
     "visitante": "Portland Trail Blazers",
     "inicio": "2026-12-19T20:00",
     "spread_mandante": 4.5,
-    "fonte": "DraftKings via ESPN, 19/12"
+    "fonte": "Draft Kings via ESPN, 19/12"
    },
    {
     "mandante": "Atlanta Hawks",
     "visitante": "Orlando Magic",
     "inicio": "2026-12-19T21:00",
     "spread_mandante": -4.5,
-    "fonte": "DraftKings via ESPN, 19/12"
+    "fonte": "Draft Kings via ESPN, 19/12"
    },
    {
     "mandante": "Dallas Mavericks",
     "visitante": "Chicago Bulls",
     "inicio": "2026-12-19T22:00",
     "spread_mandante": -6.5,
-    "fonte": "DraftKings via ESPN, 19/12"
+    "fonte": "Draft Kings via ESPN, 19/12"
    },
    {
     "mandante": "Denver Nuggets",
     "visitante": "Los Angeles Lakers",
     "inicio": "2026-12-19T23:00",
-    "spread_mandante": -5.5,
-    "fonte": "DraftKings via ESPN, 19/12"
+    "spread_mandante": -4.5,
+    "fonte": "Draft Kings via ESPN, 19/12"
    }
   ]
  },
