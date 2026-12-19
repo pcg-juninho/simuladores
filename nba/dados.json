@@ -12305,13 +12305,13 @@
  },
  "provisorios": [],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 19/12/2026 07:16 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 19/12/2026 16:59 (Brasília)",
   "jogos": [
    {
     "mandante": "Charlotte Hornets",
     "visitante": "Portland Trail Blazers",
     "inicio": "2026-12-19T20:00",
-    "spread_mandante": 4.5,
+    "spread_mandante": 3.5,
     "fonte": "DraftKings via ESPN, 19/12"
    },
    {
