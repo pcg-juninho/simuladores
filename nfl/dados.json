@@ -989,7 +989,7 @@
  ],
  "linhas_mercado": {
   "descricao": "spread do mandante (negativo = mandante favorito); margem esperada = mistura modelo + (−spread), com peso ajustado pelo acerto de cada um",
-  "fonte": "DraftKings via ESPN, consultado em 20/12/2026 19:03 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 20/12/2026 20:58 (Brasília)",
   "data": "20/12/2026",
   "jogos": [
    {
@@ -1038,56 +1038,56 @@
     "semana": 16,
     "visitante": "Cincinnati Bengals",
     "mandante": "Indianapolis Colts",
-    "spread_mandante": 7.5,
+    "spread_mandante": 7.0,
     "fonte": "DraftKings via ESPN, 20/12"
    },
    {
     "semana": 16,
     "visitante": "Washington Commanders",
     "mandante": "Minnesota Vikings",
-    "spread_mandante": -6.5,
+    "spread_mandante": -7.0,
     "fonte": "DraftKings via ESPN, 20/12"
    },
    {
     "semana": 16,
     "visitante": "Tampa Bay Buccaneers",
     "mandante": "Atlanta Falcons",
-    "spread_mandante": 3.5,
+    "spread_mandante": 3.0,
     "fonte": "DraftKings via ESPN, 20/12"
    },
    {
     "semana": 16,
     "visitante": "Los Angeles Chargers",
     "mandante": "Miami Dolphins",
-    "spread_mandante": 3.5,
+    "spread_mandante": 4.5,
     "fonte": "DraftKings via ESPN, 20/12"
    },
    {
     "semana": 16,
     "visitante": "Arizona Cardinals",
     "mandante": "New Orleans Saints",
-    "spread_mandante": -3.5,
+    "spread_mandante": -4.5,
     "fonte": "DraftKings via ESPN, 20/12"
    },
    {
     "semana": 16,
     "visitante": "New England Patriots",
     "mandante": "New York Jets",
-    "spread_mandante": -2.5,
+    "spread_mandante": -3.0,
     "fonte": "DraftKings via ESPN, 20/12"
    },
    {
     "semana": 16,
     "visitante": "Carolina Panthers",
     "mandante": "Pittsburgh Steelers",
-    "spread_mandante": -1.5,
+    "spread_mandante": 1.5,
     "fonte": "DraftKings via ESPN, 20/12"
    },
    {
     "semana": 16,
     "visitante": "Cleveland Browns",
     "mandante": "Baltimore Ravens",
-    "spread_mandante": -2.5,
+    "spread_mandante": -1.5,
     "fonte": "DraftKings via ESPN, 20/12"
    },
    {
@@ -2221,36 +2221,51 @@
     "Baltimore Ravens": 0.0,
     "Buffalo Bills": 100.0,
     "Carolina Panthers": 100.0,
-    "Chicago Bears": 99.0,
-    "Cincinnati Bengals": 95.4,
-    "Cleveland Browns": 62.5,
-    "Dallas Cowboys": 1.0,
+    "Chicago Bears": 99.1,
+    "Cincinnati Bengals": 95.3,
+    "Cleveland Browns": 63.6,
+    "Dallas Cowboys": 0.9,
     "Denver Broncos": 99.5,
     "Detroit Lions": 93.5,
     "Green Bay Packers": 20.4,
     "Houston Texans": 0.0,
     "Indianapolis Colts": 0.0,
     "Jacksonville Jaguars": 100.0,
-    "Kansas City Chiefs": 98.6,
-    "Las Vegas Raiders": 1.1,
+    "Kansas City Chiefs": 98.7,
+    "Las Vegas Raiders": 1.0,
     "Los Angeles Chargers": 0.0,
     "Los Angeles Rams": 17.6,
     "Miami Dolphins": 0.0,
     "Minnesota Vikings": 99.5,
-    "New England Patriots": 51.7,
+    "New England Patriots": 51.2,
     "New Orleans Saints": 0.0,
-    "New York Giants": 93.8,
+    "New York Giants": 93.9,
     "New York Jets": 0.0,
     "Philadelphia Eagles": 0.0,
-    "Pittsburgh Steelers": 91.2,
+    "Pittsburgh Steelers": 90.7,
     "San Francisco 49ers": 100.0,
     "Seattle Seahawks": 69.9,
     "Tampa Bay Buccaneers": 0.0,
     "Tennessee Titans": 0.0,
-    "Washington Commanders": 5.3
+    "Washington Commanders": 5.2
    }
   }
  ],
  "provisorios": [],
- "qb": {}
+ "qb": {
+  "Arizona Cardinals": {
+   "jogador": "Kedon Slovis",
+   "status": "Out",
+   "desde": "2026-12-20",
+   "ate_fim": false,
+   "semana": 16
+  },
+  "Philadelphia Eagles": {
+   "jogador": "Joe Milton III",
+   "status": "Doubtful",
+   "desde": "2026-12-20",
+   "ate_fim": false,
+   "semana": 16
+  }
+ }
 }
