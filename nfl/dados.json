@@ -1,17 +1,17 @@
 {
  "competicao": "NFL 2026 — temporada regular",
- "data_base": "19/12/2026",
- "semana_base": "14ª completa + 2 jogo(s) da 15ª",
- "nota_base": "placares atualizados automaticamente em 19/12/2026 pelo placar da ESPN; últimos incluídos: Seattle Seahawks 25 x 17 Philadelphia Eagles (S15)",
+ "data_base": "20/12/2026",
+ "semana_base": "14ª completa + 3 jogo(s) da 15ª",
+ "nota_base": "placares atualizados automaticamente em 20/12/2026 pelo placar da ESPN; últimos incluídos: Chicago Bears 28 x 34 Buffalo Bills (S15)",
  "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes, atualização automática no GitHub); linhas de aposta: DraftKings via ESPN",
  "times": {
   "Buffalo Bills": {
    "div": "AFC East",
-   "W": 11,
+   "W": 12,
    "L": 2,
    "T": 0,
-   "PF": 390,
-   "PA": 281,
+   "PF": 424,
+   "PA": 309,
    "div_rec": [
     2,
     2,
@@ -22,7 +22,7 @@
     2,
     0
    ],
-   "strk": "W1"
+   "strk": "W2"
   },
   "New England Patriots": {
    "div": "AFC East",
@@ -407,10 +407,10 @@
   "Chicago Bears": {
    "div": "NFC North",
    "W": 11,
-   "L": 2,
+   "L": 3,
    "T": 0,
-   "PF": 357,
-   "PA": 264,
+   "PF": 385,
+   "PA": 298,
    "div_rec": [
     1,
     2,
@@ -421,7 +421,7 @@
     2,
     0
    ],
-   "strk": "W8"
+   "strk": "L1"
   },
   "Minnesota Vikings": {
    "div": "NFC North",
@@ -615,13 +615,6 @@
   }
  },
  "jogos_restantes": [
-  {
-   "semana": 15,
-   "data": "Sat Dec 19",
-   "visitante": "Chicago Bears",
-   "mandante": "Buffalo Bills",
-   "inicio": "2026-12-19T22:20"
-  },
   {
    "semana": 15,
    "data": "Sun Dec 20",
@@ -1052,7 +1045,7 @@
  ],
  "linhas_mercado": {
   "descricao": "spread do mandante (negativo = mandante favorito); margem esperada = mistura modelo + (−spread), com peso ajustado pelo acerto de cada um",
-  "fonte": "DraftKings via ESPN, consultado em 20/12/2026 01:58 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 20/12/2026 02:54 (Brasília)",
   "data": "20/12/2026",
   "jogos": [
    {
@@ -1164,7 +1157,7 @@
     "semana": 16,
     "visitante": "Buffalo Bills",
     "mandante": "Denver Broncos",
-    "spread_mandante": 2.5,
+    "spread_mandante": 3.0,
     "fonte": "DraftKings via ESPN, 20/12"
    },
    {
@@ -1847,7 +1840,7 @@
    "spread": -2.5,
    "gravado_em": "14/12/2026 04:22",
    "base": "14/12/2026",
-   "resultado": null
+   "resultado": 1
   },
   {
    "semana": 15,
@@ -2007,16 +2000,7 @@
   }
  ],
  "conferencia": {
-  "aguardando": {
-   "S15|Chicago Bears|Buffalo Bills": {
-    "placar": [
-     34,
-     28
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-20T01:58-03:00"
-   }
-  }
+  "aguardando": {}
  },
  "historico_chances": [
   {
@@ -2284,18 +2268,47 @@
     "Tennessee Titans": 0.0,
     "Washington Commanders": 29.3
    }
-  }
- ],
- "provisorios": [
+  },
   {
-   "semana": 15,
-   "visitante": "Chicago Bears",
-   "mandante": "Buffalo Bills",
-   "pm": 34,
-   "pv": 28,
-   "provisorio": "só ESPN por enquanto"
+   "base": "20/12/2026 · 14ª completa + 3 jogo(s) da 15ª",
+   "rotulo": "S14 20/12",
+   "chances": {
+    "Arizona Cardinals": 0.0,
+    "Atlanta Falcons": 0.0,
+    "Baltimore Ravens": 0.1,
+    "Buffalo Bills": 100.0,
+    "Carolina Panthers": 91.7,
+    "Chicago Bears": 99.2,
+    "Cincinnati Bengals": 97.8,
+    "Cleveland Browns": 64.2,
+    "Dallas Cowboys": 2.7,
+    "Denver Broncos": 99.5,
+    "Detroit Lions": 94.3,
+    "Green Bay Packers": 16.2,
+    "Houston Texans": 1.1,
+    "Indianapolis Colts": 0.0,
+    "Jacksonville Jaguars": 99.7,
+    "Kansas City Chiefs": 98.4,
+    "Las Vegas Raiders": 1.1,
+    "Los Angeles Chargers": 0.0,
+    "Los Angeles Rams": 17.2,
+    "Miami Dolphins": 0.0,
+    "Minnesota Vikings": 99.4,
+    "New England Patriots": 52.5,
+    "New Orleans Saints": 0.0,
+    "New York Giants": 68.9,
+    "New York Jets": 0.0,
+    "Philadelphia Eagles": 0.0,
+    "Pittsburgh Steelers": 85.5,
+    "San Francisco 49ers": 100.0,
+    "Seattle Seahawks": 72.7,
+    "Tampa Bay Buccaneers": 8.5,
+    "Tennessee Titans": 0.0,
+    "Washington Commanders": 29.3
+   }
   }
  ],
+ "provisorios": [],
  "qb": {
   "Cleveland Browns": {
    "jogador": "Deshaun Watson",
