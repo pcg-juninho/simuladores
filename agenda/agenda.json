@@ -1,34 +1,10 @@
 {
-  "gerado_em": "2026-12-19T11:56-03:00",
-  "janela_ate": "2026-12-29T11:56-03:00",
+  "gerado_em": "2026-12-20T00:03-03:00",
+  "janela_ate": "2026-12-30T00:03-03:00",
   "avisos": [
     "ESPN conmebol.worldq: campeonato não encontrado (400); ajustar o nome em LIGAS_FUTEBOL"
   ],
   "eventos": [
-    {
-      "id": "barcelona-202612201600-barcelona-x-real-sociedad",
-      "tipo": "barcelona",
-      "competicao": "esp.1",
-      "titulo": "Barcelona x Real Sociedad",
-      "inicio_brt": "2026-12-20T16:00-03:00",
-      "estudo_brt": "2026-12-20T14:00-03:00"
-    },
-    {
-      "id": "nfl-202612191900-seattle-seahawks-philadelphia-eagles-pri",
-      "tipo": "nfl",
-      "competicao": "NFL",
-      "titulo": "Seattle Seahawks @ Philadelphia Eagles (prime)",
-      "inicio_brt": "2026-12-19T19:00-03:00",
-      "estudo_brt": "2026-12-19T17:00-03:00"
-    },
-    {
-      "id": "nfl-202612192220-chicago-bears-buffalo-bills-prime",
-      "tipo": "nfl",
-      "competicao": "NFL",
-      "titulo": "Chicago Bears @ Buffalo Bills (prime)",
-      "inicio_brt": "2026-12-19T22:20-03:00",
-      "estudo_brt": "2026-12-19T20:20-03:00"
-    },
     {
       "id": "nfl_faixa-202612201500-faixa-de-domingo-13h-et-2026-12-20",
       "tipo": "nfl_faixa",
