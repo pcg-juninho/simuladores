@@ -1052,7 +1052,7 @@
  ],
  "linhas_mercado": {
   "descricao": "spread do mandante (negativo = mandante favorito); margem esperada = mistura modelo + (−spread), com peso ajustado pelo acerto de cada um",
-  "fonte": "DraftKings via ESPN, consultado em 20/12/2026 01:00 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 20/12/2026 01:58 (Brasília)",
   "data": "20/12/2026",
   "jogos": [
    {
@@ -1066,7 +1066,7 @@
     "semana": 15,
     "visitante": "Indianapolis Colts",
     "mandante": "Tennessee Titans",
-    "spread_mandante": -1.5,
+    "spread_mandante": 1.5,
     "fonte": "DraftKings via ESPN, 20/12"
    },
    {
@@ -2007,7 +2007,16 @@
   }
  ],
  "conferencia": {
-  "aguardando": {}
+  "aguardando": {
+   "S15|Chicago Bears|Buffalo Bills": {
+    "placar": [
+     34,
+     28
+    ],
+    "fonte": "ESPN",
+    "desde": "2026-12-20T01:58-03:00"
+   }
+  }
  },
  "historico_chances": [
   {
@@ -2247,37 +2256,46 @@
     "Baltimore Ravens": 0.1,
     "Buffalo Bills": 100.0,
     "Carolina Panthers": 91.7,
-    "Chicago Bears": 99.6,
-    "Cincinnati Bengals": 97.8,
-    "Cleveland Browns": 64.8,
-    "Dallas Cowboys": 2.9,
-    "Denver Broncos": 99.5,
-    "Detroit Lions": 94.3,
-    "Green Bay Packers": 15.9,
+    "Chicago Bears": 99.2,
+    "Cincinnati Bengals": 97.9,
+    "Cleveland Browns": 64.0,
+    "Dallas Cowboys": 3.0,
+    "Denver Broncos": 99.6,
+    "Detroit Lions": 94.5,
+    "Green Bay Packers": 15.8,
     "Houston Texans": 1.2,
     "Indianapolis Colts": 0.0,
     "Jacksonville Jaguars": 99.7,
-    "Kansas City Chiefs": 98.3,
-    "Las Vegas Raiders": 1.2,
+    "Kansas City Chiefs": 98.4,
+    "Las Vegas Raiders": 1.1,
     "Los Angeles Chargers": 0.0,
-    "Los Angeles Rams": 17.2,
+    "Los Angeles Rams": 17.1,
     "Miami Dolphins": 0.0,
     "Minnesota Vikings": 99.5,
-    "New England Patriots": 51.9,
+    "New England Patriots": 52.4,
     "New Orleans Saints": 0.0,
-    "New York Giants": 68.7,
+    "New York Giants": 68.6,
     "New York Jets": 0.0,
     "Philadelphia Eagles": 0.0,
-    "Pittsburgh Steelers": 85.5,
+    "Pittsburgh Steelers": 85.6,
     "San Francisco 49ers": 100.0,
-    "Seattle Seahawks": 72.7,
+    "Seattle Seahawks": 72.8,
     "Tampa Bay Buccaneers": 8.5,
     "Tennessee Titans": 0.0,
-    "Washington Commanders": 29.1
+    "Washington Commanders": 29.3
    }
   }
  ],
- "provisorios": [],
+ "provisorios": [
+  {
+   "semana": 15,
+   "visitante": "Chicago Bears",
+   "mandante": "Buffalo Bills",
+   "pm": 34,
+   "pv": 28,
+   "provisorio": "só ESPN por enquanto"
+  }
+ ],
  "qb": {
   "Cleveland Browns": {
    "jogador": "Deshaun Watson",
