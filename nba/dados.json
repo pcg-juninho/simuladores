@@ -4210,7 +4210,7 @@
    "visitante": "Portland Trail Blazers",
    "pm": 108,
    "pv": 119,
-   "provisorio": "só ESPN desde 19/12 23:21"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910146",
@@ -12129,7 +12129,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "18/12/2026 00:28",
-   "resultado": null
+   "resultado": 0
   },
   {
    "id": "401910146",
@@ -12432,26 +12432,9 @@
   }
  ],
  "conferencia": {
-  "aguardando": {
-   "NBA|401910145": {
-    "placar": [
-     108,
-     119
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-19T23:21-03:00"
-   }
-  }
+  "aguardando": {}
  },
- "provisorios": [
-  {
-   "id": "401910145",
-   "mandante": "Charlotte Hornets",
-   "visitante": "Portland Trail Blazers",
-   "pm": 108,
-   "pv": 119
-  }
- ],
+ "provisorios": [],
  "linhas_mercado": {
   "fonte": "DraftKings via ESPN, consultado em 20/12/2026 04:37 (Brasília)",
   "jogos": [
@@ -12528,6 +12511,6 @@
   ]
  },
  "data_base": "20/12/2026",
- "nota_base": "1 placar(es) provisório(s), aguardando a 2ª fonte",
- "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 413 jogos gravados"
+ "nota_base": "",
+ "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 414 jogos gravados"
 }
