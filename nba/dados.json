@@ -12453,77 +12453,77 @@
   }
  ],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 20/12/2026 01:25 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 20/12/2026 04:37 (Brasília)",
   "jogos": [
    {
     "mandante": "Brooklyn Nets",
     "visitante": "Washington Wizards",
     "inicio": "2026-12-20T17:00",
     "spread_mandante": -3.5,
-    "fonte": "Draft Kings via ESPN, 20/12"
+    "fonte": "DraftKings via ESPN, 20/12"
    },
    {
     "mandante": "Toronto Raptors",
     "visitante": "Houston Rockets",
     "inicio": "2026-12-20T17:30",
     "spread_mandante": 7.5,
-    "fonte": "Draft Kings via ESPN, 20/12"
+    "fonte": "DraftKings via ESPN, 20/12"
    },
    {
     "mandante": "Memphis Grizzlies",
     "visitante": "Phoenix Suns",
     "inicio": "2026-12-20T18:00",
     "spread_mandante": -4.5,
-    "fonte": "Draft Kings via ESPN, 20/12"
+    "fonte": "DraftKings via ESPN, 20/12"
    },
    {
     "mandante": "Cleveland Cavaliers",
     "visitante": "Utah Jazz",
     "inicio": "2026-12-20T20:00",
     "spread_mandante": -7.5,
-    "fonte": "Draft Kings via ESPN, 20/12"
+    "fonte": "DraftKings via ESPN, 20/12"
    },
    {
     "mandante": "Miami Heat",
     "visitante": "Sacramento Kings",
     "inicio": "2026-12-20T20:00",
     "spread_mandante": -13.5,
-    "fonte": "Draft Kings via ESPN, 20/12"
+    "fonte": "DraftKings via ESPN, 20/12"
    },
    {
     "mandante": "Atlanta Hawks",
     "visitante": "Oklahoma City Thunder",
     "inicio": "2026-12-20T21:00",
     "spread_mandante": 1.5,
-    "fonte": "Draft Kings via ESPN, 20/12"
+    "fonte": "DraftKings via ESPN, 20/12"
    },
    {
     "mandante": "New Orleans Pelicans",
     "visitante": "San Antonio Spurs",
     "inicio": "2026-12-20T21:00",
     "spread_mandante": 10.5,
-    "fonte": "Draft Kings via ESPN, 20/12"
+    "fonte": "DraftKings via ESPN, 20/12"
    },
    {
     "mandante": "Boston Celtics",
     "visitante": "Detroit Pistons",
     "inicio": "2026-12-20T22:00",
     "spread_mandante": -6.5,
-    "fonte": "Draft Kings via ESPN, 20/12"
+    "fonte": "DraftKings via ESPN, 20/12"
    },
    {
     "mandante": "Milwaukee Bucks",
     "visitante": "Golden State Warriors",
     "inicio": "2026-12-20T22:00",
     "spread_mandante": 5.5,
-    "fonte": "Draft Kings via ESPN, 20/12"
+    "fonte": "DraftKings via ESPN, 20/12"
    },
    {
     "mandante": "LA Clippers",
     "visitante": "Indiana Pacers",
     "inicio": "2026-12-21T00:00",
-    "spread_mandante": 4.5,
-    "fonte": "Draft Kings via ESPN, 20/12"
+    "spread_mandante": 3.5,
+    "fonte": "DraftKings via ESPN, 20/12"
    }
   ]
  },
