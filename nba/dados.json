@@ -12436,7 +12436,7 @@
  },
  "provisorios": [],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 20/12/2026 04:37 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 20/12/2026 09:16 (Brasília)",
   "jogos": [
    {
     "mandante": "Brooklyn Nets",
@@ -12491,7 +12491,7 @@
     "mandante": "Boston Celtics",
     "visitante": "Detroit Pistons",
     "inicio": "2026-12-20T22:00",
-    "spread_mandante": -6.5,
+    "spread_mandante": -7.5,
     "fonte": "DraftKings via ESPN, 20/12"
    },
    {
@@ -12505,7 +12505,7 @@
     "mandante": "LA Clippers",
     "visitante": "Indiana Pacers",
     "inicio": "2026-12-21T00:00",
-    "spread_mandante": 3.5,
+    "spread_mandante": 4.5,
     "fonte": "DraftKings via ESPN, 20/12"
    }
   ]
