@@ -4236,8 +4236,8 @@
    "inicio": "2026-12-19T23:00",
    "mandante": "Denver Nuggets",
    "visitante": "Los Angeles Lakers",
-   "pm": null,
-   "pv": null
+   "pm": 106,
+   "pv": 114
   },
   {
    "id": "401910149",
@@ -12168,7 +12168,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "18/12/2026 00:28",
-   "resultado": null
+   "resultado": 0
   },
   {
    "id": "401910149",
@@ -12529,5 +12529,5 @@
  },
  "data_base": "20/12/2026",
  "nota_base": "1 placar(es) provisório(s), aguardando a 2ª fonte",
- "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 412 jogos gravados"
+ "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 413 jogos gravados"
 }
