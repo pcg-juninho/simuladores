@@ -1689,6 +1689,14 @@
 },
 {
 "semana": 15,
+"data": "20/12",
+"mandante": "Houston Texans",
+"visitante": "Jacksonville Jaguars",
+"pm": 10,
+"pv": 16
+},
+{
+"semana": 15,
 "data": "17/12",
 "mandante": "Los Angeles Chargers",
 "visitante": "San Francisco 49ers",
@@ -1710,6 +1718,22 @@
 "visitante": "Seattle Seahawks",
 "pm": 17,
 "pv": 25
+},
+{
+"semana": 15,
+"data": "20/12",
+"mandante": "Pittsburgh Steelers",
+"visitante": "Baltimore Ravens",
+"pm": 13,
+"pv": 13
+},
+{
+"semana": 15,
+"data": "20/12",
+"mandante": "Tampa Bay Buccaneers",
+"visitante": "New Orleans Saints",
+"pm": 20,
+"pv": 32
 },
 {
 "semana": 15,
