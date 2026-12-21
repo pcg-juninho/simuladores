@@ -1,34 +1,10 @@
 {
-  "gerado_em": "2026-12-20T12:08-03:00",
-  "janela_ate": "2026-12-30T12:08-03:00",
+  "gerado_em": "2026-12-21T00:15-03:00",
+  "janela_ate": "2026-12-31T00:15-03:00",
   "avisos": [
     "ESPN conmebol.worldq: campeonato não encontrado (400); ajustar o nome em LIGAS_FUTEBOL"
   ],
   "eventos": [
-    {
-      "id": "nfl_faixa-202612201500-faixa-de-domingo-13h-et-2026-12-20",
-      "tipo": "nfl_faixa",
-      "competicao": "NFL",
-      "titulo": "Faixa de domingo 13h ET (2026-12-20)",
-      "inicio_brt": "2026-12-20T15:00-03:00",
-      "estudo_brt": "2026-12-20T13:00-03:00"
-    },
-    {
-      "id": "nfl_faixa-202612201805-faixa-de-domingo-16h-et-2026-12-20",
-      "tipo": "nfl_faixa",
-      "competicao": "NFL",
-      "titulo": "Faixa de domingo 16h ET (2026-12-20)",
-      "inicio_brt": "2026-12-20T18:05-03:00",
-      "estudo_brt": "2026-12-20T16:05-03:00"
-    },
-    {
-      "id": "nfl-202612202220-detroit-lions-minnesota-vikings-prime",
-      "tipo": "nfl",
-      "competicao": "NFL",
-      "titulo": "Detroit Lions @ Minnesota Vikings (prime)",
-      "inicio_brt": "2026-12-20T22:20-03:00",
-      "estudo_brt": "2026-12-20T20:20-03:00"
-    },
     {
       "id": "nfl-202612212215-new-england-patriots-kansas-city-chiefs-",
       "tipo": "nfl",
@@ -116,6 +92,14 @@
       "titulo": "New York Giants @ Detroit Lions (prime)",
       "inicio_brt": "2026-12-28T22:15-03:00",
       "estudo_brt": "2026-12-28T20:15-03:00"
+    },
+    {
+      "id": "nfl-202612312215-baltimore-ravens-cincinnati-bengals-prim",
+      "tipo": "nfl",
+      "competicao": "NFL",
+      "titulo": "Baltimore Ravens @ Cincinnati Bengals (prime)",
+      "inicio_brt": "2026-12-31T22:15-03:00",
+      "estudo_brt": "2026-12-31T20:15-03:00"
     }
   ]
 }
