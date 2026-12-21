@@ -1730,6 +1730,14 @@
 {
 "semana": 15,
 "data": "20/12",
+"mandante": "Minnesota Vikings",
+"visitante": "Detroit Lions",
+"pm": 24,
+"pv": 27
+},
+{
+"semana": 15,
+"data": "20/12",
 "mandante": "New York Giants",
 "visitante": "Cleveland Browns",
 "pm": 21,

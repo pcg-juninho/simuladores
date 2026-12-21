@@ -968,7 +968,7 @@
  ],
  "linhas_mercado": {
   "descricao": "spread do mandante (negativo = mandante favorito); margem esperada = mistura modelo + (−spread), com peso ajustado pelo acerto de cada um",
-  "fonte": "DraftKings via ESPN, consultado em 21/12/2026 00:40 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 21/12/2026 01:18 (Brasília)",
   "data": "21/12/2026",
   "jogos": [
    {
@@ -982,7 +982,7 @@
     "semana": 16,
     "visitante": "Houston Texans",
     "mandante": "Philadelphia Eagles",
-    "spread_mandante": 8.5,
+    "spread_mandante": 7.5,
     "fonte": "Draft Kings via ESPN, 21/12"
    },
    {
@@ -2063,7 +2063,16 @@
   }
  ],
  "conferencia": {
-  "aguardando": {}
+  "aguardando": {
+   "S15|Detroit Lions|Minnesota Vikings": {
+    "placar": [
+     24,
+     27
+    ],
+    "fonte": "ESPN",
+    "desde": "2026-12-21T01:18-03:00"
+   }
+  }
  },
  "historico_chances": [
   {
@@ -2455,37 +2464,46 @@
     "Baltimore Ravens": 0.0,
     "Buffalo Bills": 100.0,
     "Carolina Panthers": 100.0,
-    "Chicago Bears": 99.0,
-    "Cincinnati Bengals": 95.6,
-    "Cleveland Browns": 63.5,
+    "Chicago Bears": 99.1,
+    "Cincinnati Bengals": 95.5,
+    "Cleveland Browns": 63.7,
     "Dallas Cowboys": 0.0,
     "Denver Broncos": 100.0,
-    "Detroit Lions": 93.6,
-    "Green Bay Packers": 19.0,
+    "Detroit Lions": 99.1,
+    "Green Bay Packers": 16.3,
     "Houston Texans": 0.0,
     "Indianapolis Colts": 0.0,
     "Jacksonville Jaguars": 100.0,
     "Kansas City Chiefs": 98.8,
-    "Las Vegas Raiders": 0.1,
+    "Las Vegas Raiders": 0.0,
     "Los Angeles Chargers": 0.0,
-    "Los Angeles Rams": 20.1,
+    "Los Angeles Rams": 19.7,
     "Miami Dolphins": 0.0,
-    "Minnesota Vikings": 99.3,
+    "Minnesota Vikings": 98.5,
     "New England Patriots": 50.9,
     "New Orleans Saints": 0.0,
-    "New York Giants": 94.9,
+    "New York Giants": 94.6,
     "New York Jets": 0.1,
     "Philadelphia Eagles": 0.0,
-    "Pittsburgh Steelers": 90.9,
+    "Pittsburgh Steelers": 91.0,
     "San Francisco 49ers": 100.0,
-    "Seattle Seahawks": 69.0,
+    "Seattle Seahawks": 67.3,
     "Tampa Bay Buccaneers": 0.0,
     "Tennessee Titans": 0.0,
-    "Washington Commanders": 5.1
+    "Washington Commanders": 5.4
    }
   }
  ],
- "provisorios": [],
+ "provisorios": [
+  {
+   "semana": 15,
+   "visitante": "Detroit Lions",
+   "mandante": "Minnesota Vikings",
+   "pm": 24,
+   "pv": 27,
+   "provisorio": "só ESPN por enquanto"
+  }
+ ],
  "qb": {
   "Philadelphia Eagles": {
    "jogador": "Joe Milton III",
