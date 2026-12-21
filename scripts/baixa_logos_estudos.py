@@ -12,8 +12,22 @@ logos para estudos/logos/ e grava estudos/logos/indice.json:
   "nba":         {"Boston Celtics": "nba/boston-celtics.png", ...},
   "f1":          {"McLaren": "f1/mclaren.png", ...},
   "competicoes": {"Brasileirão": "competicoes/bra-1.png", ...},
-  "apelidos":    {"COR": "Corinthians", "Barça": "Barcelona", ...}
+  "apelidos":    {"COR": "Corinthians", "Barça": "Barcelona", ...},
+  "por_competicao":          {"Premier League": {"Liverpool": "clubes/liverpool-inglaterra.png", ...}, ...},
+  "apelidos_por_competicao": {"Premier League": {"LIV": "Liverpool", ...}, ...},
+  "homonimos": {"Liverpool": [{"nome": "Liverpool", "pais": "inglaterra", "logo": "clubes/liverpool-inglaterra.png",
+                               "competicoes": ["Premier League", ...]},
+                              {"nome": "Liverpool", "pais": "uruguai", "logo": "clubes/liverpool-uruguai.png", ...}]},
+  "ids_por_competicao": {"Premier League": {"Liverpool": "364", ...}, ...},
+  "donos": {"clubes/liverpool-inglaterra.png": "364", ...},
+  "times_espn": {"364": {"nome": "Liverpool", "pais": "inglaterra", "logo": "clubes/liverpool-inglaterra.png",
+                         "competicoes": [...]}, ...}
 }
+
+Clubes de mesmo nome (21/12/2026): cada time da ESPN é identificado pelo id, não pelo nome. Quando
+dois times diferentes têm o mesmo nome (Liverpool da Inglaterra e do Uruguai, Guarani de Campinas e
+Guaraní do Paraguai...), cada um ganha o próprio arquivo com o país no nome e o nome sai de "clubes"
+e vai para "homonimos". Para escolher o escudo, use scripts/acha_logo.py com a competição do jogo.
 
 Fontes: API pública da ESPN (times, bandeiras e logos das ligas) e Wikipedia/Wikimedia
 Commons (equipes de F1 e escudos das federações, pelo quadro de cada página).
@@ -67,6 +81,31 @@ LIGAS = [
     ("football/nfl", "NFL", None),          # times da NFL já ficam em nfl/escudos
     ("racing/f1", "Fórmula 1", None),
 ]
+
+# País de cada liga nacional (para separar clubes de mesmo nome)
+PAIS_DA_LIGA = {"bra": "brasil", "esp": "espanha", "eng": "inglaterra", "ita": "italia", "ger": "alemanha",
+                "fra": "franca", "arg": "argentina", "uru": "uruguai", "par": "paraguai", "chi": "chile",
+                "col": "colombia", "ecu": "equador", "per": "peru", "bol": "bolivia", "ven": "venezuela",
+                "mex": "mexico", "por": "portugal", "ned": "holanda", "usa": "estados-unidos"}
+
+# Ligas nacionais lidas só para saber o país dos times (e ter o escudo de quem joga Libertadores,
+# Sul-Americana, Copa do Brasil...). O nome é o da competição no estudo.
+LIGAS_PAIS = [
+    ("soccer/bra.2", "Série B"), ("soccer/bra.3", "Série C"),
+    ("soccer/arg.1", "Campeonato Argentino"), ("soccer/uru.1", "Campeonato Uruguaio"),
+    ("soccer/par.1", "Campeonato Paraguaio"), ("soccer/chi.1", "Campeonato Chileno"),
+    ("soccer/col.1", "Campeonato Colombiano"), ("soccer/ecu.1", "Campeonato Equatoriano"),
+    ("soccer/per.1", "Campeonato Peruano"), ("soccer/bol.1", "Campeonato Boliviano"),
+    ("soccer/ven.1", "Campeonato Venezuelano"), ("soccer/mex.1", "Liga MX"),
+    ("soccer/eng.2", "Championship"), ("soccer/esp.2", "LaLiga 2"), ("soccer/por.1", "Liga Portugal"),
+    ("soccer/ned.1", "Eredivisie"), ("soccer/usa.1", "MLS"),
+]
+
+
+def pais_da_liga(caminho):
+    """"soccer/bra.copa_do_brazil" -> "brasil"; ligas internacionais -> None."""
+    return PAIS_DA_LIGA.get(caminho.split("/")[-1].split(".")[0])
+
 
 # Equipes de F1: títulos de páginas da Wikipedia (em ordem de tentativa)
 F1 = {
@@ -157,10 +196,102 @@ def logo_wiki(titulos, campos=("logo",)):
     return urls
 
 
+def registra(ind, times, comp, pais):
+    """Guarda cada time da ESPN pelo id (nome, país, logos, competições) em ind["times_espn"]."""
+    reg = ind["times_espn"]
+    tabela = ind["ids_por_competicao"].setdefault(comp, {})
+    apel = ind["apelidos_por_competicao"].setdefault(comp, {})
+    for item in times:
+        t = item.get("team", {})
+        tid, nome = str(t.get("id") or ""), t.get("displayName") or t.get("name")
+        if not tid or not nome:
+            continue
+        r = reg.setdefault(tid, {"nome": nome, "competicoes": []})
+        r["nome"] = nome
+        if pais and not r.get("pais"):
+            r["pais"] = pais
+        if comp not in r["competicoes"]:
+            r["competicoes"] = sorted(set(r["competicoes"]) | {comp})
+        logos = [l["href"] for l in t.get("logos", []) if l.get("href")]
+        if logos:
+            r["urls"] = logos
+        r["sigla"] = t.get("abbreviation") or r.get("sigla")
+        tabela[nome] = tid
+        for ap in {t.get("shortDisplayName"), t.get("abbreviation"), t.get("name"), t.get("location")}:
+            if ap and ap != nome:
+                apel[ap] = nome
+
+
+def monta_clubes(ind):
+    """Dá um arquivo a cada time (com o país no nome quando há outro time de mesmo nome), baixa o que
+    falta ou mudou de dono e refaz "clubes", "por_competicao" e "homonimos"."""
+    reg = ind["times_espn"]
+    grupos = {}
+    for tid, r in reg.items():
+        grupos.setdefault(slug(r["nome"]), []).append(tid)
+    usados = set()
+    for base, ids in sorted(grupos.items()):
+        for tid in sorted(ids, key=int):
+            r = reg[tid]
+            if len(ids) == 1:
+                rel = f"clubes/{base}.png"
+            else:
+                sufixo = r.get("pais") or slug(r.get("sigla") or "") or tid
+                rel = f"clubes/{base}-{sufixo}.png"
+                if rel in usados:
+                    rel = f"clubes/{base}-{sufixo}-{tid}.png"
+            usados.add(rel)
+            dono = ind.setdefault("donos", {}).get(rel)
+            if not existe(rel) or dono != tid:
+                if r.get("urls") and tenta(r["urls"], rel):
+                    ind["donos"][rel] = tid
+                    print(f"+ clubes: {r['nome']} ({r.get('pais') or tid}) -> {rel}")
+                elif existe(rel) and dono is None and len(ids) == 1:
+                    ind["donos"][rel] = tid   # arquivo antigo do mesmo nome, sem outro time igual
+                else:
+                    print(f"- {r['nome']} ({tid}): sem escudo")
+                    r.pop("logo", None)
+                    continue
+            r["logo"] = rel
+
+    homonimos = {}
+    for base, ids in grupos.items():
+        com_logo = [reg[i] for i in ids if reg[i].get("logo")]
+        nomes = {reg[i]["nome"] for i in ids}
+        if len(ids) > 1:
+            lista = [{"nome": r["nome"], "pais": r.get("pais"), "logo": r["logo"],
+                      "competicoes": r["competicoes"]} for r in com_logo]
+            for n in nomes:
+                homonimos[n] = lista
+                ind["clubes"].pop(n, None)
+        elif com_logo:
+            ind["clubes"][com_logo[0]["nome"]] = com_logo[0]["logo"]
+    ind["homonimos"] = homonimos
+
+    ind["por_competicao"] = {comp: {nome: reg[tid]["logo"] for nome, tid in tabela.items()
+                                    if reg.get(tid, {}).get("logo")}
+                             for comp, tabela in ind["ids_por_competicao"].items()}
+    # apelido global que é o nome de outro clube (ex.: "Nacional") só confunde
+    nomes_reais = {r["nome"] for r in reg.values()}
+    for ap in [a for a, n in ind["apelidos"].items() if a in nomes_reais and a != n]:
+        ind["apelidos"].pop(ap)
+
+    # escudos que nenhum índice usa mais (ex.: o antigo clubes/liverpool.png do Liverpool do Uruguai)
+    em_uso = set(ind["clubes"].values()) | {r["logo"] for r in reg.values() if r.get("logo")}
+    pasta = os.path.join(DEST, "clubes")
+    for arq in sorted(os.listdir(pasta)) if os.path.isdir(pasta) else []:
+        rel = "clubes/" + arq
+        if arq.endswith(".png") and rel not in em_uso:
+            os.remove(os.path.join(pasta, arq))
+            ind.get("donos", {}).pop(rel, None)
+            print(f"x clubes: {rel} (sem uso)")
+
+
 def main():
     os.makedirs(DEST, exist_ok=True)
     ind = json.load(open(INDICE, encoding="utf-8")) if os.path.exists(INDICE) else {}
-    for k in ("clubes", "selecoes", "bandeiras", "nba", "f1", "competicoes", "apelidos"):
+    for k in ("clubes", "selecoes", "bandeiras", "nba", "f1", "competicoes", "apelidos",
+              "por_competicao", "apelidos_por_competicao", "homonimos", "times_espn", "donos", "ids_por_competicao"):
         ind.setdefault(k, {})
     # versão antiga guardava as bandeiras em "selecoes": elas passam para "bandeiras"
     if ind["selecoes"] and all(f.startswith("selecoes/") for f in ind["selecoes"].values()) and not ind["bandeiras"]:
@@ -195,6 +326,9 @@ def main():
         except Exception as e:  # noqa: BLE001
             print(f"{comp}: lista de times indisponível ({e})")
             continue
+        if cat == "clubes":
+            registra(ind, times, comp, pais_da_liga(caminho))
+            continue
         for item in times:
             t = item.get("team", {})
             nome = t.get("displayName") or t.get("name")
@@ -210,6 +344,15 @@ def main():
             if rel:
                 ind[cat][nome] = rel
                 print(f"+ {cat}: {nome}")
+
+    for caminho, comp in LIGAS_PAIS:
+        try:
+            times = json_de(f"{ESPN}/{caminho}/teams?limit=500")["sports"][0]["leagues"][0]["teams"]
+        except Exception as e:  # noqa: BLE001
+            print(f"{comp}: lista de times indisponível ({e})")
+            continue
+        registra(ind, times, comp, pais_da_liga(caminho))
+    monta_clubes(ind)
 
     for equipe, titulos in F1.items():
         if equipe in ind["f1"]:
@@ -239,6 +382,8 @@ def main():
 
     for k in ind:
         ind[k] = dict(sorted(ind[k].items()))
+        if k in ("por_competicao", "apelidos_por_competicao", "ids_por_competicao"):
+            ind[k] = {c: dict(sorted(v.items())) for c, v in ind[k].items()}
     json.dump(ind, open(INDICE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print({k: len(v) for k, v in ind.items()})
 
