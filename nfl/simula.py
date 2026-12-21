@@ -820,6 +820,35 @@ details.method[open] summary { margin-bottom:6px }
 .tie button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px }
 .tie .cl .nm { white-space:normal }
 .tie .sd { font-size:.68rem; color:var(--muted); margin-right:2px }
+/* chave no estilo da NBA (21/12/2026): cada fase em lista, time | chance ou placar | time; quem avança fica em destaque */
+.bracket.ko { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr)); gap:4px 28px; align-items:start }
+.bracket.ko.um { grid-template-columns:minmax(0,1fr) }
+.bracket.ko .bcol { display:block; min-width:0 }
+.bracket.ko .bcol h3 { margin:12px 0 2px }
+.bracket.ko .bcol .campeao { margin-top:10px }
+.po-duas { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr)); gap:14px; align-items:start }
+.ser { display:grid; grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr); align-items:center; gap:8px; padding:10px 0; border-top:1px solid var(--app-line) }
+.bcol h3 + .ser, .bcol > .ser:first-child { border-top:0 }
+.ser > .tag, .ser > .scores, .ser > .legs { grid-column:1 / -1 }
+.ser > .tag { display:block; font-size:.62rem; letter-spacing:.06em; text-transform:uppercase; color:var(--app-mut); font-weight:700; padding:0; margin:0; background:none; border-radius:0 }
+.ser .lado { all:unset; box-sizing:border-box; cursor:pointer; display:flex; align-items:center; gap:6px; min-width:0; padding:6px 8px; border-radius:10px; font-weight:600; font-size:.84rem }
+.ser .lado.r { justify-content:flex-end; text-align:right }
+.ser .lado:not([disabled]):not(.ven):hover { background:var(--app-bg) }
+.ser .lado[disabled] { cursor:default }
+.ser .lado.ven { background:var(--accent); color:var(--app-bg) } .ser .lado.ven .sd { color:inherit; opacity:.85 }
+.ser .lado:focus-visible { outline:2px solid var(--accent); outline-offset:1px }
+.ser .lado > span { min-width:0 } .ser .lado .cl { min-width:0 }
+.ser .lado .cl .nm { white-space:normal; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; line-height:1.15; overflow-wrap:break-word }
+.ser .lado .cl .nm .cid { display:none }
+.ser .sd { color:var(--app-mut); font-size:.72rem; flex:none; margin:0 }
+.ser .vaz { color:var(--app-mut); font-weight:600 }
+.ser .p { text-align:center; font-weight:700; font-variant-numeric:tabular-nums; font-size:.85rem }
+.ser.sel { outline:2px solid var(--accent); outline-offset:2px; border-radius:12px }
+.ser .scores { padding:2px 8px 0 }
+.ser .legs { font-size:.7rem; color:var(--app-mut); text-align:center; font-variant-numeric:tabular-nums; padding:0; border:0 }
+@media (max-width:520px) { .ser { grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr); gap:4px } .ser .p { font-size:.78rem }
+  .ser .lado { padding:6px 5px; gap:4px; font-size:.78rem } .ser .lado .cl { gap:4px } .ser .sd { font-size:.66rem }
+  .ser .lado .badge, .ser .lado .cl img { width:20px !important; height:20px !important; flex:none } }
 .campeao { border:2px solid var(--gold); border-radius:8px; padding:8px 10px; display:grid; gap:4px }
 .campeao .lbl { font-size:.78rem; color:var(--muted) }
 .chip.hist { color:var(--gold); border-color:var(--gold) }
@@ -1079,13 +1108,12 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
         <button type="button" class="btn" id="po-clear">Limpar tudo</button>
         <span class="sub" id="po-aviso"></span>
       </div>
-      <h3>AFC</h3>
-      <div class="bracket" id="br-AFC"></div>
-      <h3>NFC</h3>
-      <div class="bracket" id="br-NFC"></div>
-      <h3>Super Bowl</h3>
-      <div class="sbwrap" id="br-sb"></div>
     </section>
+    <div class="po-duas">
+      <section class="panel"><h2>AFC</h2><div class="bracket ko um" id="br-AFC"></div></section>
+      <section class="panel"><h2>NFC</h2><div class="bracket ko um" id="br-NFC"></div></section>
+    </div>
+    <section class="panel"><h2>Super Bowl</h2><div class="bracket ko um" id="br-sb"></div></section>
     <section class="panel">
       <h2>Chance de chegar a cada fase</h2>
       <p class="sub">Nas mesmas __NSIM__ temporadas sorteadas: fase regular e, a partir dela, os playoffs inteiros.</p>
@@ -1629,13 +1657,20 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
       aviso = n < D.jogos.length ? `Base: sua tabela do simulador, com ${n} de ${D.jogos.length} jogos preenchidos (os vazios ficam de fora). Preencha ou sorteie na aba Simulador.` : 'Base: sua tabela do simulador, com todos os jogos preenchidos.';
     }
     $('po-aviso').textContent = aviso;
+    // confronto no estilo da chave da NBA (21/12/2026): time | chance ou placar | time; quem avança fica em destaque
+    function lado(card, tm, sd, dir, ven, travado, clique) {
+      const bt = el('button', { type: 'button', class: 'lado' + (dir ? ' r' : '') + (ven ? ' ven' : '') }, card);
+      if (!tm || travado) bt.setAttribute('disabled', 'true');
+      if (!tm) { el('span', { class: 'vaz' }, bt, 'A definir'); return bt; }
+      const s = sd ? el('span', { class: 'sd' }, null, sd + 'º') : null;
+      const nw = el('span', {}, null); nome(nw, tm, dir);
+      if (dir) { bt.append(nw); if (s) bt.append(s); } else { if (s) bt.append(s); bt.append(nw); }
+      if (!travado) { bt.title = 'Toque para escolher quem avança (toque de novo para desfazer)'; if (clique) bt.addEventListener('click', clique); }
+      return bt;
+    }
     function vazio(colEl, a, sa) {
-      const card = el('div', { class: 'tie' }, colEl);
-      for (const [tm, sd] of (a ? [[a, sa], [null]] : [[null], [null]])) {
-        const bt = el('button', { type: 'button', disabled: 'true' }, card); const nmw = el('span', {}, bt);
-        if (tm) { if (sd) el('span', { class: 'sd' }, nmw, sd + 'º '); nome(nmw, tm); } else el('span', { class: 'sd' }, nmw, 'A definir');
-        el('span', { class: 'pp' }, bt, '');
-      }
+      const card = el('div', { class: 'ser' + (a && st.time === a ? ' sel' : '') }, colEl);
+      lado(card, a, sa, false, false, true); el('div', { class: 'p' }, card, ''); lado(card, null, 0, true, false, true);
       return null;
     }
     function jogo(colEl, id, a, b, sa, sb, neutro) {
@@ -1653,15 +1688,11 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
         pk = poModo === 'proj' ? (ph >= 0.5 ? h : v) : poModo === 'sorteio' ? (Math.random() < ph ? h : v) : null;
         if (pk) picksP[id] = pk; else delete picksP[id];
       }
-      const card = el('div', { class: 'tie' }, colEl);
-      for (const [tm, p, sd] of [[h, ph, sh], [v, 1 - ph, sv]]) {
-        const bt = el('button', { type: 'button', class: pk === tm ? 'win pick' : '', title: fixo ? 'Jogo encerrado' : 'Clique para escolher quem vence' }, card);
-        if (fixo) bt.setAttribute('disabled', 'true');
-        const nmw = el('span', {}, bt); if (sd) el('span', { class: 'sd' }, nmw, sd + 'º '); nome(nmw, tm);
-        el('span', { class: 'pp' }, bt, fixo ? String(tm === R_.mandante ? R_.pm : R_.pv) : Math.round(p * 100) + '%');
-        if (!fixo) bt.addEventListener('click', () => { if (picksP[id] === tm) delete picksP[id]; else picksP[id] = tm; delete picksP[id + '#']; salvaP(); poRender(); });
-        if (st.time === tm) bt.style.background = 'var(--sel)';
-      }
+      const card = el('div', { class: 'ser' + (st.time && (st.time === h || st.time === v) ? ' sel' : '') }, colEl);
+      const clique = (tm) => () => { if (picksP[id] === tm) delete picksP[id]; else picksP[id] = tm; delete picksP[id + '#']; salvaP(); poRender(); };
+      lado(card, h, sh, false, pk === h, fixo, clique(h));
+      el('div', { class: 'p' }, card, fixo ? `${R_.pm} x ${R_.pv}` : Math.round(ph * 100) + '%');
+      lado(card, v, sv, true, pk === v, fixo, clique(v));
       if (M.fim_regular && !fixo) {
         const row = el('div', { class: 'scores' }, card); const cur = picksP[id + '#'] || {};
         [h, v].forEach((t, k) => {
@@ -1684,8 +1715,8 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
       const box = $('br-' + cf); box.replaceChildren();
       const col = (titulo) => { const c = el('div', { class: 'bcol' }, box); el('h3', {}, c, titulo); return c; };
       const c1 = col('Wild card');
-      const fol = el('div', { class: 'tie' }, c1); const fb = el('button', { type: 'button', disabled: 'true' }, fol);
-      const fw = el('span', {}, fb); el('span', { class: 'sd' }, fw, '1º '); nome(fw, S[0]); el('span', { class: 'pp' }, fb, 'folga');
+      const fol = el('div', { class: 'ser' + (S[0] && st.time === S[0] ? ' sel' : '') }, c1);
+      lado(fol, S[0], 1, false, true, true); el('div', { class: 'p' }, fol, 'folga'); el('div', {}, fol);
       const vivos = [S[0]];
       for (const [x, y] of [[2, 7], [3, 6], [4, 5]]) vivos.push(jogo(c1, cf + 'wc' + x, S[x - 1], S[y - 1], x, y));
       const c2 = col('Divisional'); let d1 = null, d2 = null;

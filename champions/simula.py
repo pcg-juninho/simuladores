@@ -736,6 +736,35 @@ details.method[open] summary { margin-bottom:6px }
 .tie button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px }
 .tie .cl .nm { white-space:normal }
 .tie .sd { font-size:.68rem; color:var(--muted); margin-right:2px }
+/* chave no estilo da NBA (21/12/2026): cada fase em lista, time | chance ou placar | time; quem avança fica em destaque */
+.bracket.ko { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr)); gap:4px 28px; align-items:start }
+.bracket.ko.um { grid-template-columns:minmax(0,1fr) }
+.bracket.ko .bcol { display:block; min-width:0 }
+.bracket.ko .bcol h3 { margin:12px 0 2px }
+.bracket.ko .bcol .campeao { margin-top:10px }
+.po-duas { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr)); gap:14px; align-items:start }
+.ser { display:grid; grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr); align-items:center; gap:8px; padding:10px 0; border-top:1px solid var(--app-line) }
+.bcol h3 + .ser, .bcol > .ser:first-child { border-top:0 }
+.ser > .tag, .ser > .scores, .ser > .legs { grid-column:1 / -1 }
+.ser > .tag { display:block; font-size:.62rem; letter-spacing:.06em; text-transform:uppercase; color:var(--app-mut); font-weight:700; padding:0; margin:0; background:none; border-radius:0 }
+.ser .lado { all:unset; box-sizing:border-box; cursor:pointer; display:flex; align-items:center; gap:6px; min-width:0; padding:6px 8px; border-radius:10px; font-weight:600; font-size:.84rem }
+.ser .lado.r { justify-content:flex-end; text-align:right }
+.ser .lado:not([disabled]):not(.ven):hover { background:var(--app-bg) }
+.ser .lado[disabled] { cursor:default }
+.ser .lado.ven { background:var(--accent); color:var(--app-bg) } .ser .lado.ven .sd { color:inherit; opacity:.85 }
+.ser .lado:focus-visible { outline:2px solid var(--accent); outline-offset:1px }
+.ser .lado > span { min-width:0 } .ser .lado .cl { min-width:0 }
+.ser .lado .cl .nm { white-space:normal; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; line-height:1.15; overflow-wrap:break-word }
+.ser .lado .cl .nm .cid { display:none }
+.ser .sd { color:var(--app-mut); font-size:.72rem; flex:none; margin:0 }
+.ser .vaz { color:var(--app-mut); font-weight:600 }
+.ser .p { text-align:center; font-weight:700; font-variant-numeric:tabular-nums; font-size:.85rem }
+.ser.sel { outline:2px solid var(--accent); outline-offset:2px; border-radius:12px }
+.ser .scores { padding:2px 8px 0 }
+.ser .legs { font-size:.7rem; color:var(--app-mut); text-align:center; font-variant-numeric:tabular-nums; padding:0; border:0 }
+@media (max-width:520px) { .ser { grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr); gap:4px } .ser .p { font-size:.78rem }
+  .ser .lado { padding:6px 5px; gap:4px; font-size:.78rem } .ser .lado .cl { gap:4px } .ser .sd { font-size:.66rem }
+  .ser .lado .badge, .ser .lado .cl img { width:20px !important; height:20px !important; flex:none } }
 #p-ko-prox .rod, #ko-prox, #ko-prox li { min-width:0 } #ko-prox li { overflow:hidden } #ko-prox .teams { grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) }
 .tie .legs { font-size:.7rem; color:var(--muted); padding:4px 8px; border-top:1px dashed var(--line); font-variant-numeric:tabular-nums }
 .tie .tag { font-size:.62rem; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); font-weight:700; padding:4px 8px 0 }
@@ -1018,7 +1047,7 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
         <button type="button" class="btn" id="ko-draw" title="Sorteia de novo o que a UEFA ainda vai sortear">Sortear chave</button>
         <span class="sub" id="ko-aviso"></span>
       </div>
-      <div class="bracket" id="bracket"></div>
+      <div class="bracket ko" id="bracket"></div>
     </section>
     <section class="panel">
       <h2>Chance de chegar a cada fase</h2>
@@ -1570,16 +1599,23 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
     const slot = { ...pos };                 // posição de chave: quem elimina um cabeça herda a posição dele
     const box = $('bracket'); box.replaceChildren();
     const col = (titulo) => { const c = el('div', { class: 'bcol' }, box); el('h3', {}, c, titulo); return c; };
+    // confronto no estilo da chave da NBA (21/12/2026): time | chance ou placar | time; quem avança fica em destaque
+    function lado(card, tm, sd, dir, ven, travado, clique) {
+      const bt = el('button', { type: 'button', class: 'lado' + (dir ? ' r' : '') + (ven ? ' ven' : '') }, card);
+      if (!tm || travado) bt.setAttribute('disabled', 'true');
+      if (!tm) { el('span', { class: 'vaz' }, bt, 'A definir'); return bt; }
+      const s = sd ? el('span', { class: 'sd' }, null, sd + 'º') : null;
+      const nw = el('span', {}, null); nome(nw, tm, dir);
+      if (dir) { bt.append(nw); if (s) bt.append(s); } else { if (s) bt.append(s); bt.append(nw); }
+      if (!travado) { bt.title = 'Toque para escolher quem avança (toque de novo para desfazer)'; if (clique) bt.addEventListener('click', clique); }
+      return bt;
+    }
     function tie(colEl, id, a, b, fase, rotulo) {
-      const card = el('div', { class: 'tie' }, colEl);
+      const card = el('div', { class: 'ser' + (st.time && (st.time === a || st.time === b) ? ' sel' : '') }, colEl);
       if (rotulo) el('div', { class: 'tag' }, card, rotulo);
       if (!a || !b) {
-        for (const tm of (a ? [a, null] : b ? [b, null] : [null, null])) {
-          const bt = el('button', { type: 'button', disabled: 'true', style: 'cursor:default' }, card);
-          const nmw = el('span', {}, bt);
-          if (tm) { el('span', { class: 'sd' }, nmw, pos[tm] + 'º '); nome(nmw, tm); } else el('span', { class: 'sd' }, nmw, 'A definir');
-          el('span', { class: 'pp' }, bt, '');
-        }
+        const x = a || b;
+        lado(card, x, x ? pos[x] : 0, false, false, true); el('div', { class: 'p' }, card, ''); lado(card, null, 0, true, false, true);
         return null;
       }
       const final = fase === 'final';
@@ -1599,15 +1635,12 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
         pk = koModo === 'proj' ? (ph >= 0.5 ? hi : lo) : koModo === 'sorteio' ? (Math.random() < ph ? hi : lo) : null;
         if (pk) picks[id] = pk; else delete picks[id];
       }
-      for (const [tm, p] of [[hi, ph], [lo, 1 - ph]]) {
-        const fixo = !!(R_ && R_.vencedor);
-        const bt = el('button', { type: 'button', class: pk === tm ? 'win pick' : '', title: fixo ? 'Confronto encerrado' : 'Clique para escolher quem avança' }, card);
-        if (fixo) bt.setAttribute('disabled', 'true');
-        const nmw = el('span', {}, bt); el('span', { class: 'sd' }, nmw, pos[tm] + 'º '); nome(nmw, tm);
-        el('span', { class: 'pp' }, bt, fixo ? (tm === R_.vencedor ? 'classificado' : '') : Math.round(p * 100) + '%');
-        if (!fixo) bt.addEventListener('click', () => { if (picks[id] === tm) delete picks[id]; else picks[id] = tm; delete picks[id + '#']; salvaK(); koRender(); });
-        if (st.time === tm) bt.style.background = 'var(--sel)';
-      }
+      const clique = (tm) => () => { if (picks[id] === tm) delete picks[id]; else picks[id] = tm; delete picks[id + '#']; salvaK(); koRender(); };
+      const gols = (t) => (R_ && R_.jogos ? R_.jogos.filter((j) => j.gm != null).reduce((q, j) => q + (j.mandante === t ? j.gm : j.gv), 0) : null);
+      const jogou = !!(R_ && R_.jogos && R_.jogos.some((j) => j.gm != null));
+      lado(card, hi, pos[hi], false, pk === hi, fixoK, clique(hi));
+      el('div', { class: 'p' }, card, fixoK ? (jogou ? `${gols(hi)} x ${gols(lo)}` : 'fim') : Math.round(ph * 100) + '%');
+      lado(card, lo, pos[lo], true, pk === lo, fixoK, clique(lo));
       if (M.liga_encerrada && !fixoK) {        // placar de cada jogo (gols de cada time)
         for (let k = 0; k < nLeg; k++) {
           const nomeJ = nLeg > 1 ? (k ? 'volta' : 'ida') : 'jogo';
