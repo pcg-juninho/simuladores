@@ -4277,7 +4277,7 @@
    "visitante": "Utah Jazz",
    "pm": 119,
    "pv": 115,
-   "provisorio": "só ESPN desde 20/12 23:04"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910153",
@@ -4287,7 +4287,7 @@
    "visitante": "Sacramento Kings",
    "pm": 119,
    "pv": 107,
-   "provisorio": "só ESPN desde 20/12 23:04"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910154",
@@ -12227,7 +12227,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "19/12/2026 00:23",
-   "resultado": null
+   "resultado": 1
   },
   {
    "id": "401910153",
@@ -12240,7 +12240,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "19/12/2026 00:23",
-   "resultado": null
+   "resultado": 1
   },
   {
    "id": "401910154",
@@ -12479,22 +12479,6 @@
  ],
  "conferencia": {
   "aguardando": {
-   "NBA|401910152": {
-    "placar": [
-     119,
-     115
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-20T23:04-03:00"
-   },
-   "NBA|401910153": {
-    "placar": [
-     119,
-     107
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-20T23:04-03:00"
-   },
    "NBA|401910157": {
     "placar": [
      101,
@@ -12515,20 +12499,6 @@
  },
  "provisorios": [
   {
-   "id": "401910152",
-   "mandante": "Cleveland Cavaliers",
-   "visitante": "Utah Jazz",
-   "pm": 119,
-   "pv": 115
-  },
-  {
-   "id": "401910153",
-   "mandante": "Miami Heat",
-   "visitante": "Sacramento Kings",
-   "pm": 119,
-   "pv": 107
-  },
-  {
    "id": "401910157",
    "mandante": "Milwaukee Bucks",
    "visitante": "Golden State Warriors",
@@ -12544,13 +12514,13 @@
   }
  ],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 21/12/2026 03:44 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 21/12/2026 05:07 (Brasília)",
   "jogos": [
    {
     "mandante": "Charlotte Hornets",
     "visitante": "Philadelphia 76ers",
     "inicio": "2026-12-21T21:00",
-    "spread_mandante": 1.5,
+    "spread_mandante": 2.5,
     "fonte": "Draft Kings via ESPN, 21/12"
    },
    {
@@ -12564,7 +12534,7 @@
     "mandante": "Orlando Magic",
     "visitante": "Sacramento Kings",
     "inicio": "2026-12-21T21:00",
-    "spread_mandante": -11.5,
+    "spread_mandante": -10.5,
     "fonte": "Draft Kings via ESPN, 21/12"
    },
    {
@@ -12619,6 +12589,6 @@
   ]
  },
  "data_base": "21/12/2026",
- "nota_base": "4 placar(es) provisório(s), aguardando a 2ª fonte",
- "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 420 jogos gravados"
+ "nota_base": "2 placar(es) provisório(s), aguardando a 2ª fonte",
+ "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 422 jogos gravados"
 }
