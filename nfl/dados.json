@@ -1,8 +1,8 @@
 {
  "competicao": "NFL 2026 — temporada regular",
- "data_base": "20/12/2026",
- "semana_base": "14ª completa + 14 jogo(s) da 15ª",
- "nota_base": "placares atualizados automaticamente em 20/12/2026 pelo placar da ESPN; últimos incluídos: New York Jets 35 x 14 Arizona Cardinals (S15); Denver Broncos 31 x 30 Las Vegas Raiders (S15); Dallas Cowboys 23 x 30 Los Angeles Rams (S15)",
+ "data_base": "21/12/2026",
+ "semana_base": "14ª completa + 15 jogo(s) da 15ª",
+ "nota_base": "placares atualizados automaticamente em 21/12/2026 pelo placar da ESPN; últimos incluídos: Detroit Lions 27 x 24 Minnesota Vikings (S15)",
  "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes, atualização automática no GitHub); linhas de aposta: DraftKings via ESPN",
  "times": {
   "Buffalo Bills": {
@@ -387,22 +387,22 @@
   },
   "Detroit Lions": {
    "div": "NFC North",
-   "W": 10,
+   "W": 11,
    "L": 3,
    "T": 0,
-   "PF": 374,
-   "PA": 295,
+   "PF": 401,
+   "PA": 319,
    "div_rec": [
-    2,
+    3,
     1,
     0
    ],
    "conf_rec": [
-    6,
+    7,
     2,
     0
    ],
-   "strk": "W2"
+   "strk": "W3"
   },
   "Chicago Bears": {
    "div": "NFC North",
@@ -426,21 +426,21 @@
   "Minnesota Vikings": {
    "div": "NFC North",
    "W": 10,
-   "L": 3,
+   "L": 4,
    "T": 0,
-   "PF": 254,
-   "PA": 201,
+   "PF": 278,
+   "PA": 228,
    "div_rec": [
     3,
-    1,
+    2,
     0
    ],
    "conf_rec": [
     7,
-    2,
+    3,
     0
    ],
-   "strk": "W3"
+   "strk": "L1"
   },
   "Green Bay Packers": {
    "div": "NFC North",
@@ -615,13 +615,6 @@
   }
  },
  "jogos_restantes": [
-  {
-   "semana": 15,
-   "data": "Sun Dec 20",
-   "visitante": "Detroit Lions",
-   "mandante": "Minnesota Vikings",
-   "inicio": "2026-12-20T22:20"
-  },
   {
    "semana": 15,
    "data": "Mon Dec 21",
@@ -968,7 +961,7 @@
  ],
  "linhas_mercado": {
   "descricao": "spread do mandante (negativo = mandante favorito); margem esperada = mistura modelo + (−spread), com peso ajustado pelo acerto de cada um",
-  "fonte": "DraftKings via ESPN, consultado em 21/12/2026 01:18 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 21/12/2026 02:24 (Brasília)",
   "data": "21/12/2026",
   "jogos": [
    {
@@ -982,14 +975,14 @@
     "semana": 16,
     "visitante": "Houston Texans",
     "mandante": "Philadelphia Eagles",
-    "spread_mandante": 7.5,
+    "spread_mandante": 6.5,
     "fonte": "Draft Kings via ESPN, 21/12"
    },
    {
     "semana": 16,
     "visitante": "Green Bay Packers",
     "mandante": "Chicago Bears",
-    "spread_mandante": -4.5,
+    "spread_mandante": -3.5,
     "fonte": "Draft Kings via ESPN, 21/12"
    },
    {
@@ -1017,7 +1010,7 @@
     "semana": 16,
     "visitante": "Washington Commanders",
     "mandante": "Minnesota Vikings",
-    "spread_mandante": -7.0,
+    "spread_mandante": -6.5,
     "fonte": "Draft Kings via ESPN, 21/12"
    },
    {
@@ -1823,7 +1816,7 @@
    "spread": -3.5,
    "gravado_em": "14/12/2026 04:22",
    "base": "14/12/2026",
-   "resultado": null
+   "resultado": 0
   },
   {
    "semana": 15,
@@ -2063,16 +2056,7 @@
   }
  ],
  "conferencia": {
-  "aguardando": {
-   "S15|Detroit Lions|Minnesota Vikings": {
-    "placar": [
-     24,
-     27
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-21T01:18-03:00"
-   }
-  }
+  "aguardando": {}
  },
  "historico_chances": [
   {
@@ -2492,18 +2476,47 @@
     "Tennessee Titans": 0.0,
     "Washington Commanders": 5.4
    }
-  }
- ],
- "provisorios": [
+  },
   {
-   "semana": 15,
-   "visitante": "Detroit Lions",
-   "mandante": "Minnesota Vikings",
-   "pm": 24,
-   "pv": 27,
-   "provisorio": "só ESPN por enquanto"
+   "base": "21/12/2026 · 14ª completa + 15 jogo(s) da 15ª",
+   "rotulo": "S14 21/12",
+   "chances": {
+    "Arizona Cardinals": 0.0,
+    "Atlanta Falcons": 0.0,
+    "Baltimore Ravens": 0.0,
+    "Buffalo Bills": 100.0,
+    "Carolina Panthers": 100.0,
+    "Chicago Bears": 99.1,
+    "Cincinnati Bengals": 95.2,
+    "Cleveland Browns": 63.5,
+    "Dallas Cowboys": 0.0,
+    "Denver Broncos": 100.0,
+    "Detroit Lions": 98.9,
+    "Green Bay Packers": 16.2,
+    "Houston Texans": 0.0,
+    "Indianapolis Colts": 0.0,
+    "Jacksonville Jaguars": 100.0,
+    "Kansas City Chiefs": 98.6,
+    "Las Vegas Raiders": 0.1,
+    "Los Angeles Chargers": 0.0,
+    "Los Angeles Rams": 20.3,
+    "Miami Dolphins": 0.0,
+    "Minnesota Vikings": 98.4,
+    "New England Patriots": 51.7,
+    "New Orleans Saints": 0.0,
+    "New York Giants": 94.4,
+    "New York Jets": 0.1,
+    "Philadelphia Eagles": 0.0,
+    "Pittsburgh Steelers": 90.8,
+    "San Francisco 49ers": 100.0,
+    "Seattle Seahawks": 67.0,
+    "Tampa Bay Buccaneers": 0.0,
+    "Tennessee Titans": 0.0,
+    "Washington Commanders": 5.6
+   }
   }
  ],
+ "provisorios": [],
  "qb": {
   "Philadelphia Eagles": {
    "jogador": "Joe Milton III",
