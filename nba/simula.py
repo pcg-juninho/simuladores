@@ -553,6 +553,7 @@ tr.sel td { background:color-mix(in srgb, var(--accent) 14%, transparent) } .ser
   const PO = PO0.ativo ? PO0 : { ...PO0, seeds: { East: D.proj.East, West: D.proj.West }, series: [], playin: [] };
   let picks = {}; try { picks = JSON.parse(localStorage.getItem(PKEY) || '{}') || {}; } catch (e) {}
   const salvaP = () => { try { localStorage.setItem(PKEY, JSON.stringify(picks)); } catch (e) {} };
+  let poModo = null;                       // 'proj' = completa vazios com o favorito; 'sorteio' = sorteia tudo
   const Phi = (z) => { const t = 1 / (1 + 0.3275911 * Math.abs(z / Math.SQRT2)); const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-z * z / 2); return z >= 0 ? 0.5 * (1 + y) : 0.5 * (1 - y); };
   const pCasa = (a, b) => Phi((T[a].forca - T[b].forca + M.hfa) / M.sd);
   const real = (a, b) => (PO.series || []).find((x) => (x.a === a && x.b === b) || (x.a === b && x.b === a));
@@ -569,7 +570,15 @@ tr.sel td { background:color-mix(in srgb, var(--accent) 14%, transparent) } .ser
   }
   function chave() {
     const box = $('series'); box.replaceChildren();
-    if (!PO.ativo) { const av = el('section', 'panel', null, box); el('h2', null, 'Simulador dos playoffs', av); el('p', 'sub', 'A temporada regular ainda não acabou: a chave parte dos seeds projetados e mostra a chance de cada série. Toque no time que vence cada confronto para simular a chave toda (inclusive o play-in); o palpite fica salvo com o @ e o PIN, e quando os playoffs começarem a chave real passa a valer.', av); }
+    // botões da chave, como na NFL e na Champions (21/12/2026)
+    const ferr = el('section', 'panel', null, box); el('h2', null, 'Simulador dos playoffs', ferr);
+    const tools = el('div', 'sim-tools', null, ferr);
+    for (const [txt, cls, modo] of [['Completar vazios com a projeção', 'btn pri', 'proj'], ['Sortear resultados', 'btn', 'sorteio'], ['Limpar tudo', 'btn', 'limpa']]) {
+      const b = el('button', cls, txt, tools); b.type = 'button';
+      if (modo === 'sorteio') b.title = 'Cada toque sorteia de novo todos os confrontos, pelas chances de cada um';
+      b.addEventListener('click', () => { if (modo !== 'proj') picks = {}; poModo = modo === 'limpa' ? null : modo; salvaP(); chave(); });
+    }
+    if (!PO.ativo) { ferr.insertBefore(el('p', 'sub', 'A temporada regular ainda não acabou: a chave parte dos seeds projetados e mostra a chance de cada série. Toque no time que vence cada confronto para simular a chave toda (inclusive o play-in); o palpite fica salvo com o @ e o PIN, e quando os playoffs começarem a chave real passa a valer.'), tools); }
     const seedDe = {}; for (const cf of ['East', 'West']) (PO.seeds[cf] || []).forEach((t, i) => { seedDe[t] = i + 1; });
     function confronto(pai, id, a, b, tipo) {  // tipo: 'jogo' (play-in) ou 'serie'
       const card = el('div', 'ser' + (FT && (a === FT || b === FT) ? ' sel' : ''), null, pai);
@@ -588,6 +597,7 @@ tr.sel td { background:color-mix(in srgb, var(--accent) 14%, transparent) } .ser
       const sc = PO.ativo && !fixo ? (picks[id + '#'] || {}) : {};
       const vs = vencedorSc(tipo, h, v, sc); if (vs) picks[id] = vs;
       let pk = fixo || picks[id]; if (pk !== h && pk !== v) { pk = null; delete picks[id]; }
+      if (!pk && poModo) { pk = poModo === 'proj' ? (ph >= 0.5 ? h : v) : (Math.random() < ph ? h : v); picks[id] = pk; }
       for (const [t, p, dir] of [[h, ph, false], [v, 1 - ph, true]]) {
         const lado = el('button', 'tm' + (dir ? ' r' : ''), null, card); lado.type = 'button';
         lado.style.cssText = `all:unset;cursor:${fixo ? 'default' : 'pointer'};display:inline-flex;align-items:center;gap:6px;min-width:0;${dir ? 'justify-content:flex-end;' : ''}padding:6px 8px;border-radius:10px;${pk === t ? 'background:var(--accent);color:#fff;' : ''}`;
@@ -632,6 +642,7 @@ tr.sel td { background:color-mix(in srgb, var(--accent) 14%, transparent) } .ser
     }
     const fn = el('section', 'panel', null, box); el('h2', null, 'Finais da NBA', fn);
     const ch = confronto(fn, 'final', camp.East, camp.West, 'final');
+    if (poModo) { poModo = null; salvaP(); }
     el('p', 'sub', ch ? `Campeão nesta chave: ${ch}` : 'Toque no time que avança em cada confronto; jogos e séries já decididos ficam fixos com o resultado real. A porcentagem é a chance de cada time seguir (nas séries, a partir do placar real da série).', fn);
   }
   function series() { chave(); }
