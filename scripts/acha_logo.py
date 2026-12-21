@@ -70,6 +70,16 @@ PAIS_DA_COMPETICAO = {
     "Campeonato Boliviano": "bolivia", "Campeonato Venezuelano": "venezuela",
 }
 
+# Competições nacionais que não têm lista própria no índice: só o país
+PAIS_SEM_LISTA = {"fa cup": "inglaterra", "copa da inglaterra": "inglaterra", "carabao cup": "inglaterra",
+                  "copa da liga inglesa": "inglaterra", "efl cup": "inglaterra", "community shield": "inglaterra",
+                  "coppa italia": "italia", "copa da italia": "italia", "supercopa da italia": "italia",
+                  "dfb pokal": "alemanha", "copa da alemanha": "alemanha", "coupe de france": "franca",
+                  "copa da franca": "franca", "supercopa do brasil": "brasil", "supercopa rei": "brasil",
+                  "carioca": "brasil", "campeonato carioca": "brasil", "mineiro": "brasil",
+                  "campeonato mineiro": "brasil", "gauchao": "brasil", "campeonato gaucho": "brasil",
+                  "copa do nordeste": "brasil", "taca de portugal": "portugal", "copa argentina": "argentina"}
+
 # País escrito de outras formas -> como está no índice
 PAISES = {"inglaterra": "inglaterra", "england": "inglaterra", "uruguai": "uruguai", "uruguay": "uruguai",
           "brasil": "brasil", "brazil": "brasil", "paraguai": "paraguai", "paraguay": "paraguai",
@@ -113,7 +123,10 @@ def acha(nome, competicao=None, pais=None, ind=None):
     if ind is None:
         ind = json.load(open(INDICE, encoding="utf-8"))
     comp = _competicao(competicao, ind)
-    pais = PAISES.get(norm(pais), norm(pais).replace(" ", "-")) if pais else PAIS_DA_COMPETICAO.get(comp)
+    if pais:
+        pais = PAISES.get(norm(pais), norm(pais).replace(" ", "-"))
+    else:
+        pais = PAIS_DA_COMPETICAO.get(comp) or PAIS_SEM_LISTA.get(norm(competicao))
     n = norm(nome)
 
     def caminho(rel):
@@ -126,9 +139,12 @@ def acha(nome, competicao=None, pais=None, ind=None):
         if len(achados) == 1:
             return "champions/" + achados[0], []
     if comp in ind.get("por_competicao", {}):
-        achados = _busca(nome, ind["por_competicao"][comp], ind.get("apelidos_por_competicao", {}).get(comp, {}))
+        tabela = ind["por_competicao"][comp]
+        achados = _busca(nome, tabela, ind.get("apelidos_por_competicao", {}).get(comp, {}))
         if len(achados) == 1:
             return caminho(achados[0]), []
+        if len(achados) > 1:   # parte do nome bate com vários times desta competição (ex.: "Atlético")
+            return None, [f"{k} ({comp}): {caminho(v)}" for k, v in sorted(tabela.items()) if v in achados]
 
     # 2) clubes de mesmo nome: decide pelo país
     homs = ind.get("homonimos", {})
@@ -149,7 +165,28 @@ def acha(nome, competicao=None, pais=None, ind=None):
         return None, [f'{o["nome"]} ({o.get("pais") or "país?"}; {", ".join(o.get("competicoes", []))}): '
                       f'{caminho(o["logo"])}' for o in opcoes]
 
-    # 3) nome único
+    # 3) todos os times da ESPN com esse nome ou apelido (em qualquer competição), filtrados pelo país
+    reg = ind.get("times_espn", {})
+    nomes = {r["nome"] for r in reg.values() if norm(r["nome"]) == n}
+    if not nomes:
+        for apel in ind.get("apelidos_por_competicao", {}).values():
+            nomes |= {real for ap, real in apel.items() if norm(ap) == n}
+    cands = [r for r in reg.values() if r["nome"] in nomes and r.get("logo")]
+    if pais and cands:
+        cands = [r for r in cands if r.get("pais") == pais] or (
+            [] if comp in PAIS_DA_COMPETICAO or norm(competicao) in PAIS_SEM_LISTA else cands)
+    if comp and len(cands) > 1:
+        cands = [r for r in cands if comp in r.get("competicoes", [])] or cands
+    logos = sorted({r["logo"] for r in cands})
+    if len(logos) == 1:
+        return caminho(logos[0]), []
+    if len(logos) > 1:
+        return None, [f'{r["nome"]} ({r.get("pais") or "país?"}; {", ".join(r.get("competicoes", []))}): '
+                      f'{caminho(r["logo"])}' for r in cands]
+    if nomes:
+        return None, []
+
+    # 4) nome único entre os escudos antigos (de antes de 21/12/2026)
     achados = _busca(nome, ind.get("clubes", {}), ind.get("apelidos", {}))
     if len(achados) == 1:
         return caminho(achados[0]), []
