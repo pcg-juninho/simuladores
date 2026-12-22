@@ -4342,8 +4342,9 @@
    "inicio": "2026-12-21T21:00",
    "mandante": "Charlotte Hornets",
    "visitante": "Philadelphia 76ers",
-   "pm": null,
-   "pv": null
+   "pm": 107,
+   "pv": 96,
+   "provisorio": "só ESPN por enquanto"
   },
   {
    "id": "401910160",
@@ -4351,8 +4352,9 @@
    "inicio": "2026-12-21T21:00",
    "mandante": "Cleveland Cavaliers",
    "visitante": "New York Knicks",
-   "pm": null,
-   "pv": null
+   "pm": 107,
+   "pv": 100,
+   "provisorio": "só ESPN por enquanto"
   },
   {
    "id": "401910161",
@@ -4360,8 +4362,9 @@
    "inicio": "2026-12-21T21:00",
    "mandante": "Orlando Magic",
    "visitante": "Sacramento Kings",
-   "pm": null,
-   "pv": null
+   "pm": 136,
+   "pv": 103,
+   "provisorio": "só ESPN por enquanto"
   },
   {
    "id": "401910162",
@@ -12475,71 +12478,218 @@
    "peso_mercado": 0,
    "gravado_em": "21/12/2026 00:40",
    "resultado": null
+  },
+  {
+   "id": "401910172",
+   "inicio": "2026-12-23T21:00",
+   "mandante": "Atlanta Hawks",
+   "visitante": "Detroit Pistons",
+   "p_mandante": 52.8,
+   "margem": 0.9,
+   "margem_modelo": 0.9,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "21/12/2026 23:36",
+   "resultado": null
+  },
+  {
+   "id": "401910173",
+   "inicio": "2026-12-23T21:00",
+   "mandante": "Orlando Magic",
+   "visitante": "Charlotte Hornets",
+   "p_mandante": 69.9,
+   "margem": 6.5,
+   "margem_modelo": 6.5,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "21/12/2026 23:36",
+   "resultado": null
+  },
+  {
+   "id": "401910174",
+   "inicio": "2026-12-23T21:00",
+   "mandante": "Washington Wizards",
+   "visitante": "Cleveland Cavaliers",
+   "p_mandante": 46.4,
+   "margem": -1.1,
+   "margem_modelo": -1.1,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "21/12/2026 23:36",
+   "resultado": null
+  },
+  {
+   "id": "401910175",
+   "inicio": "2026-12-23T21:30",
+   "mandante": "Boston Celtics",
+   "visitante": "Portland Trail Blazers",
+   "p_mandante": 71.1,
+   "margem": 7.0,
+   "margem_modelo": 7.0,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "21/12/2026 23:36",
+   "resultado": null
+  },
+  {
+   "id": "401910176",
+   "inicio": "2026-12-23T21:30",
+   "mandante": "Brooklyn Nets",
+   "visitante": "San Antonio Spurs",
+   "p_mandante": 22.3,
+   "margem": -9.5,
+   "margem_modelo": -9.5,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "21/12/2026 23:36",
+   "resultado": null
+  },
+  {
+   "id": "401910177",
+   "inicio": "2026-12-23T21:30",
+   "mandante": "Miami Heat",
+   "visitante": "Chicago Bulls",
+   "p_mandante": 73.2,
+   "margem": 7.7,
+   "margem_modelo": 7.7,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "21/12/2026 23:36",
+   "resultado": null
+  },
+  {
+   "id": "401910179",
+   "inicio": "2026-12-23T21:30",
+   "mandante": "Philadelphia 76ers",
+   "visitante": "Houston Rockets",
+   "p_mandante": 33.3,
+   "margem": -5.4,
+   "margem_modelo": -5.4,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "21/12/2026 23:36",
+   "resultado": null
+  },
+  {
+   "id": "401910178",
+   "inicio": "2026-12-23T21:30",
+   "mandante": "New York Knicks",
+   "visitante": "Utah Jazz",
+   "p_mandante": 77.5,
+   "margem": 9.4,
+   "margem_modelo": 9.4,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "21/12/2026 23:36",
+   "resultado": null
+  },
+  {
+   "id": "401910180",
+   "inicio": "2026-12-23T22:00",
+   "mandante": "Memphis Grizzlies",
+   "visitante": "Toronto Raptors",
+   "p_mandante": 69.5,
+   "margem": 6.4,
+   "margem_modelo": 6.4,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "21/12/2026 23:36",
+   "resultado": null
+  },
+  {
+   "id": "401910181",
+   "inicio": "2026-12-23T22:00",
+   "mandante": "Milwaukee Bucks",
+   "visitante": "Minnesota Timberwolves",
+   "p_mandante": 16.9,
+   "margem": -12.0,
+   "margem_modelo": -12.0,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "21/12/2026 23:36",
+   "resultado": null
+  },
+  {
+   "id": "401910182",
+   "inicio": "2026-12-23T22:00",
+   "mandante": "New Orleans Pelicans",
+   "visitante": "Oklahoma City Thunder",
+   "p_mandante": 36.2,
+   "margem": -4.4,
+   "margem_modelo": -4.4,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "21/12/2026 23:36",
+   "resultado": null
+  },
+  {
+   "id": "401910183",
+   "inicio": "2026-12-23T23:00",
+   "mandante": "Phoenix Suns",
+   "visitante": "Indiana Pacers",
+   "p_mandante": 54.8,
+   "margem": 1.5,
+   "margem_modelo": 1.5,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "21/12/2026 23:36",
+   "resultado": null
   }
  ],
  "conferencia": {
-  "aguardando": {}
+  "aguardando": {
+   "NBA|401910159": {
+    "placar": [
+     107,
+     96
+    ],
+    "fonte": "ESPN",
+    "desde": "2026-12-21T23:35-03:00"
+   },
+   "NBA|401910160": {
+    "placar": [
+     107,
+     100
+    ],
+    "fonte": "ESPN",
+    "desde": "2026-12-21T23:35-03:00"
+   },
+   "NBA|401910161": {
+    "placar": [
+     136,
+     103
+    ],
+    "fonte": "ESPN",
+    "desde": "2026-12-21T23:35-03:00"
+   }
+  }
  },
- "provisorios": [],
+ "provisorios": [
+  {
+   "id": "401910159",
+   "mandante": "Charlotte Hornets",
+   "visitante": "Philadelphia 76ers",
+   "pm": 107,
+   "pv": 96
+  },
+  {
+   "id": "401910160",
+   "mandante": "Cleveland Cavaliers",
+   "visitante": "New York Knicks",
+   "pm": 107,
+   "pv": 100
+  },
+  {
+   "id": "401910161",
+   "mandante": "Orlando Magic",
+   "visitante": "Sacramento Kings",
+   "pm": 136,
+   "pv": 103
+  }
+ ],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 21/12/2026 09:32 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 21/12/2026 23:35 (Brasília)",
   "jogos": [
-   {
-    "mandante": "Charlotte Hornets",
-    "visitante": "Philadelphia 76ers",
-    "inicio": "2026-12-21T21:00",
-    "spread_mandante": 2.5,
-    "fonte": "DraftKings via ESPN, 21/12"
-   },
-   {
-    "mandante": "Cleveland Cavaliers",
-    "visitante": "New York Knicks",
-    "inicio": "2026-12-21T21:00",
-    "spread_mandante": -2.5,
-    "fonte": "DraftKings via ESPN, 21/12"
-   },
-   {
-    "mandante": "Orlando Magic",
-    "visitante": "Sacramento Kings",
-    "inicio": "2026-12-21T21:00",
-    "spread_mandante": -11.5,
-    "fonte": "DraftKings via ESPN, 21/12"
-   },
-   {
-    "mandante": "Brooklyn Nets",
-    "visitante": "Portland Trail Blazers",
-    "inicio": "2026-12-21T21:30",
-    "spread_mandante": 6.5,
-    "fonte": "DraftKings via ESPN, 21/12"
-   },
-   {
-    "mandante": "Miami Heat",
-    "visitante": "Chicago Bulls",
-    "inicio": "2026-12-21T21:30",
-    "spread_mandante": -7.5,
-    "fonte": "DraftKings via ESPN, 21/12"
-   },
-   {
-    "mandante": "Minnesota Timberwolves",
-    "visitante": "Phoenix Suns",
-    "inicio": "2026-12-21T22:00",
-    "spread_mandante": -9.5,
-    "fonte": "DraftKings via ESPN, 21/12"
-   },
-   {
-    "mandante": "New Orleans Pelicans",
-    "visitante": "Memphis Grizzlies",
-    "inicio": "2026-12-21T22:00",
-    "spread_mandante": 4.5,
-    "fonte": "DraftKings via ESPN, 21/12"
-   },
-   {
-    "mandante": "San Antonio Spurs",
-    "visitante": "Milwaukee Bucks",
-    "inicio": "2026-12-21T22:00",
-    "spread_mandante": -14.5,
-    "fonte": "DraftKings via ESPN, 21/12"
-   },
    {
     "mandante": "Los Angeles Lakers",
     "visitante": "Indiana Pacers",
@@ -12551,12 +12701,12 @@
     "mandante": "LA Clippers",
     "visitante": "Denver Nuggets",
     "inicio": "2026-12-22T00:30",
-    "spread_mandante": 8.5,
+    "spread_mandante": 10.5,
     "fonte": "DraftKings via ESPN, 21/12"
    }
   ]
  },
  "data_base": "21/12/2026",
- "nota_base": "",
+ "nota_base": "3 placar(es) provisório(s), aguardando a 2ª fonte",
  "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 424 jogos gravados"
 }
