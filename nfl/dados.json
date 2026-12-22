@@ -1,8 +1,8 @@
 {
  "competicao": "NFL 2026 — temporada regular",
- "data_base": "21/12/2026",
- "semana_base": "14ª completa + 15 jogo(s) da 15ª",
- "nota_base": "placares atualizados automaticamente em 21/12/2026 pelo placar da ESPN; últimos incluídos: Detroit Lions 27 x 24 Minnesota Vikings (S15)",
+ "data_base": "22/12/2026",
+ "semana_base": "15ª completa",
+ "nota_base": "placares atualizados automaticamente em 22/12/2026 pelo placar da ESPN; últimos incluídos: New England Patriots 23 x 20 Kansas City Chiefs (S15)",
  "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes, atualização automática no GitHub); linhas de aposta: DraftKings via ESPN",
  "times": {
   "Buffalo Bills": {
@@ -26,22 +26,22 @@
   },
   "New England Patriots": {
    "div": "AFC East",
-   "W": 7,
+   "W": 8,
    "L": 6,
    "T": 0,
-   "PF": 291,
-   "PA": 286,
+   "PF": 314,
+   "PA": 306,
    "div_rec": [
     4,
     0,
     0
    ],
    "conf_rec": [
-    7,
+    8,
     1,
     0
    ],
-   "strk": "L1"
+   "strk": "W1"
   },
   "New York Jets": {
    "div": "AFC East",
@@ -236,10 +236,10 @@
   "Kansas City Chiefs": {
    "div": "AFC West",
    "W": 9,
-   "L": 4,
+   "L": 5,
    "T": 0,
-   "PF": 318,
-   "PA": 216,
+   "PF": 338,
+   "PA": 239,
    "div_rec": [
     3,
     1,
@@ -247,10 +247,10 @@
    ],
    "conf_rec": [
     6,
-    3,
+    4,
     0
    ],
-   "strk": "L1"
+   "strk": "L2"
   },
   "Denver Broncos": {
    "div": "AFC West",
@@ -616,13 +616,6 @@
  },
  "jogos_restantes": [
   {
-   "semana": 15,
-   "data": "Mon Dec 21",
-   "visitante": "New England Patriots",
-   "mandante": "Kansas City Chiefs",
-   "inicio": "2026-12-21T22:15"
-  },
-  {
    "semana": 16,
    "data": "Thu Dec 24",
    "visitante": "Houston Texans",
@@ -961,7 +954,7 @@
  ],
  "linhas_mercado": {
   "descricao": "spread do mandante (negativo = mandante favorito); margem esperada = mistura modelo + (−spread), com peso ajustado pelo acerto de cada um",
-  "fonte": "DraftKings via ESPN, consultado em 22/12/2026 01:12 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 22/12/2026 02:13 (Brasília)",
   "data": "22/12/2026",
   "jogos": [
    {
@@ -1024,14 +1017,14 @@
     "semana": 16,
     "visitante": "Arizona Cardinals",
     "mandante": "New Orleans Saints",
-    "spread_mandante": -6.0,
+    "spread_mandante": -6.5,
     "fonte": "Draft Kings via ESPN, 22/12"
    },
    {
     "semana": 16,
     "visitante": "New England Patriots",
     "mandante": "New York Jets",
-    "spread_mandante": -3.0,
+    "spread_mandante": -2.5,
     "fonte": "Draft Kings via ESPN, 22/12"
    },
    {
@@ -1059,7 +1052,7 @@
     "semana": 16,
     "visitante": "San Francisco 49ers",
     "mandante": "Kansas City Chiefs",
-    "spread_mandante": 2.5,
+    "spread_mandante": 3.0,
     "fonte": "Draft Kings via ESPN, 22/12"
    },
    {
@@ -1821,7 +1814,7 @@
    "spread": -10.5,
    "gravado_em": "14/12/2026 04:22",
    "base": "14/12/2026",
-   "resultado": null
+   "resultado": 0
   },
   {
    "semana": 16,
@@ -2506,6 +2499,44 @@
     "Tampa Bay Buccaneers": 0.0,
     "Tennessee Titans": 0.0,
     "Washington Commanders": 5.5
+   }
+  },
+  {
+   "base": "22/12/2026 · 15ª completa",
+   "rotulo": "S15 22/12",
+   "chances": {
+    "Arizona Cardinals": 0.0,
+    "Atlanta Falcons": 0.0,
+    "Baltimore Ravens": 0.0,
+    "Buffalo Bills": 100.0,
+    "Carolina Panthers": 100.0,
+    "Chicago Bears": 99.1,
+    "Cincinnati Bengals": 92.3,
+    "Cleveland Browns": 50.9,
+    "Dallas Cowboys": 0.0,
+    "Denver Broncos": 100.0,
+    "Detroit Lions": 99.0,
+    "Green Bay Packers": 16.3,
+    "Houston Texans": 0.0,
+    "Indianapolis Colts": 0.0,
+    "Jacksonville Jaguars": 100.0,
+    "Kansas City Chiefs": 95.6,
+    "Las Vegas Raiders": 0.0,
+    "Los Angeles Chargers": 0.0,
+    "Los Angeles Rams": 20.9,
+    "Miami Dolphins": 0.0,
+    "Minnesota Vikings": 98.4,
+    "New England Patriots": 76.1,
+    "New Orleans Saints": 0.0,
+    "New York Giants": 94.6,
+    "New York Jets": 0.0,
+    "Philadelphia Eagles": 0.0,
+    "Pittsburgh Steelers": 85.1,
+    "San Francisco 49ers": 100.0,
+    "Seattle Seahawks": 66.4,
+    "Tampa Bay Buccaneers": 0.0,
+    "Tennessee Titans": 0.0,
+    "Washington Commanders": 5.4
    }
   }
  ],
