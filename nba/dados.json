@@ -4431,7 +4431,7 @@
    "visitante": "Denver Nuggets",
    "pm": 88,
    "pv": 126,
-   "provisorio": "só ESPN desde 22/12 03:33"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910169",
@@ -12442,7 +12442,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "20/12/2026 01:25",
-   "resultado": null
+   "resultado": 0
   },
   {
    "id": "401910169",
@@ -12680,26 +12680,9 @@
   }
  ],
  "conferencia": {
-  "aguardando": {
-   "NBA|401910168": {
-    "placar": [
-     88,
-     126
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-22T03:33-03:00"
-   }
-  }
+  "aguardando": {}
  },
- "provisorios": [
-  {
-   "id": "401910168",
-   "mandante": "LA Clippers",
-   "visitante": "Denver Nuggets",
-   "pm": 88,
-   "pv": 126
-  }
- ],
+ "provisorios": [],
  "linhas_mercado": {
   "fonte": "DraftKings via ESPN, consultado em 22/12/2026 09:28 (Brasília)",
   "jogos": [
@@ -12727,6 +12710,6 @@
   ]
  },
  "data_base": "22/12/2026",
- "nota_base": "1 placar(es) provisório(s), aguardando a 2ª fonte",
- "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 433 jogos gravados"
+ "nota_base": "",
+ "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 434 jogos gravados"
 }
