@@ -1,18 +1,10 @@
 {
-  "gerado_em": "2026-12-21T12:14-03:00",
-  "janela_ate": "2026-12-31T12:14-03:00",
+  "gerado_em": "2026-12-22T00:15-03:00",
+  "janela_ate": "2027-01-01T00:15-03:00",
   "avisos": [
     "ESPN conmebol.worldq: campeonato não encontrado (400); ajustar o nome em LIGAS_FUTEBOL"
   ],
   "eventos": [
-    {
-      "id": "nfl-202612212215-new-england-patriots-kansas-city-chiefs-",
-      "tipo": "nfl",
-      "competicao": "NFL",
-      "titulo": "New England Patriots @ Kansas City Chiefs (prime)",
-      "inicio_brt": "2026-12-21T22:15-03:00",
-      "estudo_brt": "2026-12-21T20:15-03:00"
-    },
     {
       "id": "nfl-202612242215-houston-texans-philadelphia-eagles-prime",
       "tipo": "nfl",
