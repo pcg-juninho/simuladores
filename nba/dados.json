@@ -4371,7 +4371,7 @@
    "visitante": "Portland Trail Blazers",
    "pm": 112,
    "pv": 95,
-   "provisorio": "só ESPN desde 22/12 00:33"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910163",
@@ -4381,7 +4381,7 @@
    "visitante": "Chicago Bulls",
    "pm": 128,
    "pv": 122,
-   "provisorio": "só ESPN desde 22/12 00:33"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910165",
@@ -4391,7 +4391,7 @@
    "visitante": "Memphis Grizzlies",
    "pm": 90,
    "pv": 102,
-   "provisorio": "só ESPN desde 22/12 00:33"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910166",
@@ -4401,7 +4401,7 @@
    "visitante": "Milwaukee Bucks",
    "pm": 118,
    "pv": 103,
-   "provisorio": "só ESPN desde 22/12 00:33"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910164",
@@ -12364,7 +12364,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "19/12/2026 22:33",
-   "resultado": null
+   "resultado": 1
   },
   {
    "id": "401910163",
@@ -12377,7 +12377,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "19/12/2026 22:33",
-   "resultado": null
+   "resultado": 1
   },
   {
    "id": "401910165",
@@ -12390,7 +12390,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "19/12/2026 22:33",
-   "resultado": null
+   "resultado": 0
   },
   {
    "id": "401910166",
@@ -12403,7 +12403,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "19/12/2026 22:33",
-   "resultado": null
+   "resultado": 1
   },
   {
    "id": "401910164",
@@ -12681,38 +12681,6 @@
  ],
  "conferencia": {
   "aguardando": {
-   "NBA|401910162": {
-    "placar": [
-     112,
-     95
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-22T00:33-03:00"
-   },
-   "NBA|401910163": {
-    "placar": [
-     128,
-     122
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-22T00:33-03:00"
-   },
-   "NBA|401910165": {
-    "placar": [
-     90,
-     102
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-22T00:33-03:00"
-   },
-   "NBA|401910166": {
-    "placar": [
-     118,
-     103
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-22T00:33-03:00"
-   },
    "NBA|401910164": {
     "placar": [
      113,
@@ -12740,34 +12708,6 @@
   }
  },
  "provisorios": [
-  {
-   "id": "401910162",
-   "mandante": "Brooklyn Nets",
-   "visitante": "Portland Trail Blazers",
-   "pm": 112,
-   "pv": 95
-  },
-  {
-   "id": "401910163",
-   "mandante": "Miami Heat",
-   "visitante": "Chicago Bulls",
-   "pm": 128,
-   "pv": 122
-  },
-  {
-   "id": "401910165",
-   "mandante": "New Orleans Pelicans",
-   "visitante": "Memphis Grizzlies",
-   "pm": 90,
-   "pv": 102
-  },
-  {
-   "id": "401910166",
-   "mandante": "San Antonio Spurs",
-   "visitante": "Milwaukee Bucks",
-   "pm": 118,
-   "pv": 103
-  },
   {
    "id": "401910164",
    "mandante": "Minnesota Timberwolves",
@@ -12817,6 +12757,6 @@
   ]
  },
  "data_base": "22/12/2026",
- "nota_base": "7 placar(es) provisório(s), aguardando a 2ª fonte",
- "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 427 jogos gravados"
+ "nota_base": "3 placar(es) provisório(s), aguardando a 2ª fonte",
+ "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 431 jogos gravados"
 }
