@@ -4411,7 +4411,7 @@
    "visitante": "Phoenix Suns",
    "pm": 113,
    "pv": 119,
-   "provisorio": "só ESPN desde 22/12 01:34"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910167",
@@ -12416,7 +12416,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "19/12/2026 22:33",
-   "resultado": null
+   "resultado": 0
   },
   {
    "id": "401910167",
@@ -12681,14 +12681,6 @@
  ],
  "conferencia": {
   "aguardando": {
-   "NBA|401910164": {
-    "placar": [
-     113,
-     119
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-22T01:34-03:00"
-   },
    "NBA|401910167": {
     "placar": [
      109,
@@ -12708,13 +12700,6 @@
   }
  },
  "provisorios": [
-  {
-   "id": "401910164",
-   "mandante": "Minnesota Timberwolves",
-   "visitante": "Phoenix Suns",
-   "pm": 113,
-   "pv": 119
-  },
   {
    "id": "401910167",
    "mandante": "Los Angeles Lakers",
@@ -12757,6 +12742,6 @@
   ]
  },
  "data_base": "22/12/2026",
- "nota_base": "3 placar(es) provisório(s), aguardando a 2ª fonte",
- "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 431 jogos gravados"
+ "nota_base": "2 placar(es) provisório(s), aguardando a 2ª fonte",
+ "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 432 jogos gravados"
 }
