@@ -4421,7 +4421,7 @@
    "visitante": "Indiana Pacers",
    "pm": 109,
    "pv": 108,
-   "provisorio": "só ESPN por enquanto"
+   "provisorio": "só ESPN desde 22/12 02:34"
   },
   {
    "id": "401910168",
@@ -4429,8 +4429,9 @@
    "inicio": "2026-12-22T00:30",
    "mandante": "LA Clippers",
    "visitante": "Denver Nuggets",
-   "pm": null,
-   "pv": null
+   "pm": 88,
+   "pv": 126,
+   "provisorio": "só ESPN por enquanto"
   },
   {
    "id": "401910169",
@@ -12727,6 +12728,14 @@
     ],
     "fonte": "ESPN",
     "desde": "2026-12-22T02:34-03:00"
+   },
+   "NBA|401910168": {
+    "placar": [
+     88,
+     126
+    ],
+    "fonte": "ESPN",
+    "desde": "2026-12-22T03:33-03:00"
    }
   }
  },
@@ -12772,35 +12781,42 @@
    "visitante": "Indiana Pacers",
    "pm": 109,
    "pv": 108
+  },
+  {
+   "id": "401910168",
+   "mandante": "LA Clippers",
+   "visitante": "Denver Nuggets",
+   "pm": 88,
+   "pv": 126
   }
  ],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 22/12/2026 02:34 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 22/12/2026 03:33 (Brasília)",
   "jogos": [
    {
     "mandante": "Washington Wizards",
     "visitante": "Toronto Raptors",
     "inicio": "2026-12-22T21:00",
-    "spread_mandante": 1.5,
-    "fonte": "Draft Kings via ESPN, 22/12"
+    "spread_mandante": -1.5,
+    "fonte": "DraftKings via ESPN, 22/12"
    },
    {
     "mandante": "Oklahoma City Thunder",
     "visitante": "Detroit Pistons",
     "inicio": "2026-12-22T22:00",
     "spread_mandante": -2.5,
-    "fonte": "Draft Kings via ESPN, 22/12"
+    "fonte": "DraftKings via ESPN, 22/12"
    },
    {
     "mandante": "Golden State Warriors",
     "visitante": "Dallas Mavericks",
     "inicio": "2026-12-23T00:30",
     "spread_mandante": -3.5,
-    "fonte": "Draft Kings via ESPN, 22/12"
+    "fonte": "DraftKings via ESPN, 22/12"
    }
   ]
  },
  "data_base": "22/12/2026",
- "nota_base": "6 placar(es) provisório(s), aguardando a 2ª fonte",
+ "nota_base": "7 placar(es) provisório(s), aguardando a 2ª fonte",
  "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 427 jogos gravados"
 }
