@@ -259,9 +259,38 @@ def aplica_ajustes(agenda):
     return agenda
 
 
+def aplica_extras(agenda):
+    """Acrescenta eventos fixos de agenda/extras.json (pedidos avulsos, ex.: Boxing Day da Premier League).
+
+    Cada item precisa de tipo, competicao, titulo e inicio_brt; estudo_brt é opcional (padrão: início − 2h)
+    e campos a mais (ex.: "instrucoes", "jogos") passam direto para a agenda. Itens já passados são ignorados,
+    então o arquivo pode ficar com eventos antigos sem atrapalhar.
+    """
+    caminho = os.path.join(RAIZ, "agenda", "extras.json")
+    if not os.path.exists(caminho):
+        return agenda
+    with open(caminho, encoding="utf-8") as f:
+        extras = json.load(f)
+    agora = datetime.now(BRT)
+    ids = {e["id"] for e in agenda["eventos"]}
+    for x in extras:
+        inicio = datetime.fromisoformat(x["inicio_brt"])
+        if inicio <= agora:
+            continue
+        estudo = datetime.fromisoformat(x["estudo_brt"]) if x.get("estudo_brt") else None
+        e = evento(x["tipo"], x["competicao"], inicio, x["titulo"], estudo=estudo)
+        e.update({k: v for k, v in x.items() if k not in e})
+        if e["id"] not in ids:
+            agenda["eventos"].append(e)
+            ids.add(e["id"])
+            print(f"Extra incluído: {e['titulo']} ({e['inicio_brt']})")
+    agenda["eventos"].sort(key=lambda e: e["estudo_brt"])
+    return agenda
+
+
 def main():
     dias = int(sys.argv[1]) if len(sys.argv) > 1 else 10
-    agenda = aplica_ajustes(monta(dias))
+    agenda = aplica_extras(aplica_ajustes(monta(dias)))
     os.makedirs(os.path.dirname(SAIDA), exist_ok=True)
     with open(SAIDA, "w", encoding="utf-8") as f:
         json.dump(agenda, f, ensure_ascii=False, indent=2)

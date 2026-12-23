@@ -1,0 +1,11 @@
+[
+  {
+    "tipo": "premier_dia",
+    "competicao": "Premier League",
+    "titulo": "Boxing Day 2026 (7 jogos)",
+    "inicio_brt": "2026-12-26T09:30:00-03:00",
+    "estudo_brt": "2026-12-26T07:30:00-03:00",
+    "instrucoes": "estudos/instrucoes/premier.md",
+    "motivo": "Pedido do Juninho em 22/12/2026: estudo do Boxing Day da Premier League no dia. Primeiro jogo 9h30 de Brasília (Aston Villa x Leeds)."
+  }
+]

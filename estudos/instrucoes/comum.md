@@ -30,12 +30,13 @@ Usuário: Juninho, fala português. Todos os estudos são imagens PNG para posta
 | NFL | #0B1B3F | #D50A0A |
 | NBA | #0F172A | #C2410C |
 | Fórmula 1 | #15151E | #E10600 |
+| Premier League | #3D195B | #00FF85 |
 | Resumão | #111827 | #16A34A |
 
 Quando o time tiver cor própria no jogo, use as cores reais do clube ou da seleção.
 
 ## Nome do arquivo e legenda (padrão)
-- Arquivo: `<COMPETICAO>_<AAAA-MM-DD>_<HHhMM>_<titulo-resumido>.png`, em que COMPETICAO é uma sigla: `COR`, `BAR`, `SEL`, `UCL`, `NFL`, `NBA`, `F1` ou `RESUMAO`. Use sem acentos e sem espaços.
+- Arquivo: `<COMPETICAO>_<AAAA-MM-DD>_<HHhMM>_<titulo-resumido>.png`, em que COMPETICAO é uma sigla: `COR`, `BAR`, `SEL`, `UCL`, `PL`, `NFL`, `NBA`, `F1` ou `RESUMAO`. Use sem acentos e sem espaços.
 - Legenda: `<Competição> • <Partida> • <HHhMM> (Brasília) • Palpite: <X a Y>` (nos resumões, troque o palpite pelo destaque), seguida de três hashtags da competição (ex.: #NFL #Steelers #Jaguars). Inclua também, no campo `legenda` do JSON, um texto alternativo curto da imagem (uma frase com o título e o palpite).
 
 ## Como gerar o PNG (padrão atual)
@@ -75,7 +76,7 @@ Textos curtos: se o script disser que algo não cabe, encurte os textos (veredit
 
 ### Layout de grade (vários jogos, com escudos)
 Se o JSON tiver `jogos`, o script desenha uma grade de cartões, um por jogo, com escudos, siglas, placar ou palpite, linha de informação, barra de probabilidade e nota. O jogo com `destaque: true` sai em cartão largo com o selo "JOGO DO DIA", e o veredito usa os escudos dele.
-- `jogos`: lista com `a` e `b` (mandante primeiro, no futebol; cada um com `sigla`, `nome`, `cor`, `cor2` e `logo`), `info` (ex.: "17h • Emirates"), `prob` (2 ou 3 valores), `palpite` ou `placar` (ex.: "2 x 1"), `nota` (uma linha curta, ex.: autores dos gols) e `destaque`.
+- `jogos`: lista com `a` e `b` (mandante primeiro, no futebol; cada um com `sigla`, `nome`, `cor`, `cor2`, `logo` e, opcional, `forma` com os últimos 5 em V/E/D, que sai em bolinhas embaixo da sigla), `info` (ex.: "17h • Emirates"), `prob` (2 ou 3 valores), `palpite` ou `placar` (ex.: "2 x 1"), `nota` (uma linha curta, ex.: autores dos gols) e `destaque`.
 - `veredito.titulo` troca o título da caixa escura (ex.: "Análise do comentarista"); sem `placar`, a caixa traz só o texto. `veredito.rotulo_placar` troca a palavra "PALPITE".
 - `rodape.texto` substitui a frase padrão do rodapé (ex.: no resumão da rodada).
 - Sem `departamento_medico`, "A chave" ocupa a largura toda (e vice-versa).

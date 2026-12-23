@@ -1,0 +1,326 @@
+{
+ "tipo": "pl",
+ "competicao": "Premier League",
+ "subtitulo": "Boxing Day • Rodada 17",
+ "titulo": "BOXING DAY • 7 JOGOS",
+ "local": "Sábado, 26/12/2026 • horários de Brasília em cada jogo",
+ "canais": "no Brasil, Disney+ (todos); ESPN e CazéTV a confirmar",
+ "horario_brt": "9h30",
+ "data": "26/12/2026",
+ "cor": "#3D195B",
+ "cor_destaque": "#00FF85",
+ "logo_competicao": "estudos/logos/competicoes/premier-league.png",
+ "panorama": {
+  "situacao": "Arsenal (37 pts) lidera e só joga no domingo: City (31), Brighton (30) e Liverpool (29) podem encurtar a distância. Embaixo, Fulham (13) e Ipswich (12) precisam pontuar."
+ },
+ "conteudo": {
+  "titulo": "JOGOS DO DIA",
+  "texto": "Bolinhas: últimos 5 jogos na liga (V vitória, E empate, D derrota), do mais antigo ao mais recente. Probabilidades: cotações 1X2 da Sportingbet de 21/12, convertidas."
+ },
+ "jogos": [
+  {
+   "a": {
+    "sigla": "NEW",
+    "nome": "Newcastle",
+    "cor": "#241F20",
+    "cor2": "#41B6E6",
+    "logo": "estudos/logos/clubes/newcastle-united.png",
+    "forma": [
+     "V",
+     "V",
+     "D",
+     "V",
+     "V"
+    ]
+   },
+   "b": {
+    "sigla": "MCI",
+    "nome": "Man City",
+    "cor": "#6CABDD",
+    "cor2": "#1C2C5B",
+    "logo": "estudos/logos/clubes/manchester-city.png",
+    "forma": [
+     "E",
+     "V",
+     "E",
+     "E",
+     "V"
+    ]
+   },
+   "info": "17h • St James' Park • 8º x 2º",
+   "prob": [
+    26,
+    22,
+    52
+   ],
+   "palpite": "1 x 1",
+   "destaque": true,
+   "nota": "Newcastle venceu 4 dos últimos 5; o City está há 4 jogos fora de casa sem vencer (Opta). Wissa suspenso."
+  },
+  {
+   "a": {
+    "sigla": "AVL",
+    "nome": "Aston Villa",
+    "cor": "#670E36",
+    "cor2": "#95BFE5",
+    "logo": "estudos/logos/clubes/aston-villa.png",
+    "forma": [
+     "E",
+     "V",
+     "E",
+     "V",
+     "V"
+    ]
+   },
+   "b": {
+    "sigla": "LEE",
+    "nome": "Leeds",
+    "cor": "#1D428A",
+    "cor2": "#FFCD00",
+    "logo": "estudos/logos/clubes/leeds-united.png",
+    "forma": [
+     "V",
+     "D",
+     "V",
+     "E",
+     "V"
+    ]
+   },
+   "info": "9h30 • 7º x 5º",
+   "prob": [
+    42,
+    26,
+    32
+   ],
+   "palpite": "1 x 1"
+  },
+  {
+   "a": {
+    "sigla": "EVE",
+    "nome": "Everton",
+    "cor": "#003399",
+    "cor2": "#FFFFFF",
+    "logo": "estudos/logos/clubes/everton.png",
+    "forma": [
+     "E",
+     "D",
+     "E",
+     "D",
+     "D"
+    ]
+   },
+   "b": {
+    "sigla": "SUN",
+    "nome": "Sunderland",
+    "cor": "#EB172B",
+    "cor2": "#211E1F",
+    "logo": "estudos/logos/clubes/sunderland.png",
+    "forma": [
+     "D",
+     "D",
+     "V",
+     "E",
+     "E"
+    ]
+   },
+   "info": "12h • 14º x 16º",
+   "prob": [
+    50,
+    26,
+    24
+   ],
+   "palpite": "1 x 1"
+  },
+  {
+   "a": {
+    "sigla": "FUL",
+    "nome": "Fulham",
+    "cor": "#000000",
+    "cor2": "#FFFFFF",
+    "logo": "estudos/logos/clubes/fulham.png",
+    "forma": [
+     "D",
+     "E",
+     "E",
+     "D",
+     "D"
+    ]
+   },
+   "b": {
+    "sigla": "BHA",
+    "nome": "Brighton",
+    "cor": "#0057B8",
+    "cor2": "#FFFFFF",
+    "logo": "estudos/logos/clubes/brighton-hove-albion.png",
+    "forma": [
+     "D",
+     "E",
+     "E",
+     "V",
+     "V"
+    ]
+   },
+   "info": "12h • 17º x 3º",
+   "prob": [
+    28,
+    25,
+    47
+   ],
+   "palpite": "1 x 2"
+  },
+  {
+   "a": {
+    "sigla": "IPS",
+    "nome": "Ipswich",
+    "cor": "#0044A9",
+    "cor2": "#DE2C37",
+    "logo": "estudos/logos/clubes/ipswich-town.png",
+    "forma": [
+     "E",
+     "D",
+     "D",
+     "D",
+     "D"
+    ]
+   },
+   "b": {
+    "sigla": "BRE",
+    "nome": "Brentford",
+    "cor": "#E30613",
+    "cor2": "#FBB800",
+    "logo": "estudos/logos/clubes/brentford.png",
+    "forma": [
+     "V",
+     "E",
+     "E",
+     "V",
+     "D"
+    ]
+   },
+   "info": "12h • 19º x 6º",
+   "prob": [
+    25,
+    23,
+    52
+   ],
+   "palpite": "0 x 2"
+  },
+  {
+   "a": {
+    "sigla": "TOT",
+    "nome": "Tottenham",
+    "cor": "#132257",
+    "cor2": "#FFFFFF",
+    "logo": "estudos/logos/clubes/tottenham-hotspur.png",
+    "forma": [
+     "V",
+     "E",
+     "E",
+     "D",
+     "D"
+    ]
+   },
+   "b": {
+    "sigla": "BOU",
+    "nome": "Bournemouth",
+    "cor": "#DA291C",
+    "cor2": "#000000",
+    "logo": "estudos/logos/clubes/afc-bournemouth.png",
+    "forma": [
+     "V",
+     "E",
+     "D",
+     "D",
+     "E"
+    ]
+   },
+   "info": "12h • 12º x 11º",
+   "prob": [
+    44,
+    26,
+    30
+   ],
+   "palpite": "2 x 1"
+  },
+  {
+   "a": {
+    "sigla": "HUL",
+    "nome": "Hull City",
+    "cor": "#F5A12D",
+    "cor2": "#000000",
+    "logo": "estudos/logos/clubes/hull-city.png",
+    "forma": [
+     "V",
+     "E",
+     "V",
+     "V",
+     "D"
+    ]
+   },
+   "b": {
+    "sigla": "LIV",
+    "nome": "Liverpool",
+    "cor": "#C8102E",
+    "cor2": "#00B2A9",
+    "logo": "estudos/logos/clubes/liverpool-inglaterra.png",
+    "forma": [
+     "E",
+     "V",
+     "D",
+     "E",
+     "V"
+    ]
+   },
+   "info": "14h30 • 9º x 4º",
+   "prob": [
+    20,
+    21,
+    59
+   ],
+   "palpite": "1 x 2"
+  }
+ ],
+ "departamento_medico": [
+  "Suspensos (dados oficiais do FPL de 22/12): Gomes (AVL), Ampadu (LEE), Garner (EVE), Robinson e Charles (FUL).",
+  "Kelleher (BRE), Araujo (LIV) e Wissa (NEW)."
+ ],
+ "chave": "Com o líder parado, é o dia de quem persegue: City, Brighton e Liverpool jogam fora como favoritos. Hull está invicto em casa e o Leeds é o 3º time que mais pontuou desde abril (Opta).",
+ "de_olho": [
+  {
+   "nome": "Erling Haaland",
+   "time": "MCI • centroavante",
+   "texto": "Artilheiro da liga, com 15 gols."
+  },
+  {
+   "nome": "Dominic Calvert-Lewin",
+   "time": "LEE • centroavante",
+   "texto": "Vice-artilheiro, com 10 gols."
+  },
+  {
+   "nome": "Harvey Barnes",
+   "time": "NEW • atacante",
+   "texto": "8 gols; o perigo do Newcastle."
+  }
+ ],
+ "veredito": {
+  "texto": "Newcastle embalado contra um City que não vence fora há 4 jogos: aposto no empate em St James' Park.",
+  "placar": {
+   "A": "1",
+   "B": "1"
+  }
+ },
+ "rodape": {
+  "data_apuracao": "22/12/2026",
+  "hora": "21h",
+  "fontes": [
+   "Premier League News Now (premierleaguenewsnow.com)",
+   "The False 9 (thefalse9.com)",
+   "Sportschau (sportschau.de)",
+   "VAVEL (vavel.com)",
+   "Betfair/Opta (betting.betfair.com)",
+   "Cotações Sportingbet via Bets.co.za (bets.co.za)",
+   "Diario de Pernambuco (diariodepernambuco.com.br)"
+  ]
+ },
+ "legenda": "Premier League • Boxing Day (7 jogos) • 9h30 (Brasília) • Jogo do dia: Newcastle 1 x 1 Man City #PremierLeague #BoxingDay #NEWMCI"
+}

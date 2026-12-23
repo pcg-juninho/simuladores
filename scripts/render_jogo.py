@@ -179,6 +179,25 @@ def cartao_jogo(c, x, top, w, h, j, destaque_cor):
     c.setFont(FB, 6.5)
     c.setFillColor(CINZA_TEXTO)
     c.drawCentredString(x + w / 2, yl - 11, "PLACAR" if j.get("placar") else ("PALPITE" if centro else ""))
+    # forma (últimos 5) em bolinhas pequenas, embaixo da sigla de cada time
+    r_b, passo = (4.2, 10) if dest else (3.6, 8.5)
+    for t, lado in ((a, 1), (b, -1)):
+        forma = [r for r in (t.get("forma") or []) if r in ("V", "E", "D")][-5:]
+        if not forma:
+            continue
+        if lado == 1:
+            x0 = x + 14 + tam + r_b
+            xs = [x0 + k * passo for k in range(len(forma))]
+        else:
+            x0 = x + w - 14 - tam - r_b
+            xs = [x0 - (len(forma) - 1 - k) * passo for k in range(len(forma))]
+        for cx, r in zip(xs, forma):
+            c.setFillColor({"V": VERDE, "D": VERMELHO}.get(r, AMARELO))
+            c.circle(cx, yl - 13, r_b, fill=1, stroke=0)
+            c.setFillColor(white)
+            c.setFont(FB, 5 if dest else 4.5)
+            c.drawCentredString(cx, yl - 14.6, r)
+    c.setFillColor(CINZA_TEXTO)
     yy = top - tam - 16 - (4 if dest else 0)
     if j.get("info"):
         c.setFont(F, 7.5)
