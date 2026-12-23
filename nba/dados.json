@@ -4457,8 +4457,9 @@
    "inicio": "2026-12-23T00:30",
    "mandante": "Golden State Warriors",
    "visitante": "Dallas Mavericks",
-   "pm": null,
-   "pv": null
+   "pm": 118,
+   "pv": 128,
+   "provisorio": "só ESPN por enquanto"
   },
   {
    "id": "401910172",
@@ -12680,11 +12681,28 @@
   }
  ],
  "conferencia": {
-  "aguardando": {}
+  "aguardando": {
+   "NBA|401910171": {
+    "placar": [
+     118,
+     128
+    ],
+    "fonte": "ESPN",
+    "desde": "2026-12-23T03:34-03:00"
+   }
+  }
  },
- "provisorios": [],
+ "provisorios": [
+  {
+   "id": "401910171",
+   "mandante": "Golden State Warriors",
+   "visitante": "Dallas Mavericks",
+   "pm": 118,
+   "pv": 128
+  }
+ ],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 23/12/2026 01:36 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 23/12/2026 03:34 (Brasília)",
   "jogos": [
    {
     "mandante": "Atlanta Hawks",
@@ -12697,7 +12715,7 @@
     "mandante": "Orlando Magic",
     "visitante": "Charlotte Hornets",
     "inicio": "2026-12-23T21:00",
-    "spread_mandante": -3.5,
+    "spread_mandante": -2.5,
     "fonte": "DraftKings via ESPN, 23/12"
    },
    {
@@ -12746,7 +12764,7 @@
     "mandante": "Memphis Grizzlies",
     "visitante": "Toronto Raptors",
     "inicio": "2026-12-23T22:00",
-    "spread_mandante": -6.5,
+    "spread_mandante": -7.5,
     "fonte": "DraftKings via ESPN, 23/12"
    },
    {
@@ -12829,6 +12847,6 @@
   ]
  },
  "data_base": "23/12/2026",
- "nota_base": "",
+ "nota_base": "1 placar(es) provisório(s), aguardando a 2ª fonte",
  "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 436 jogos gravados"
 }
