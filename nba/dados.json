@@ -4439,8 +4439,8 @@
    "inicio": "2026-12-22T21:00",
    "mandante": "Washington Wizards",
    "visitante": "Toronto Raptors",
-   "pm": null,
-   "pv": null
+   "pm": 109,
+   "pv": 102
   },
   {
    "id": "401910170",
@@ -12455,7 +12455,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "20/12/2026 21:29",
-   "resultado": null
+   "resultado": 1
   },
   {
    "id": "401910170",
@@ -12684,81 +12684,109 @@
  },
  "provisorios": [],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 22/12/2026 23:33 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 23/12/2026 00:32 (Brasília)",
   "jogos": [
-   {
-    "mandante": "Golden State Warriors",
-    "visitante": "Dallas Mavericks",
-    "inicio": "2026-12-23T00:30",
-    "spread_mandante": 3.5,
-    "fonte": "DraftKings via ESPN, 22/12"
-   },
    {
     "mandante": "Orlando Magic",
     "visitante": "Charlotte Hornets",
     "inicio": "2026-12-23T21:00",
     "spread_mandante": -3.5,
-    "fonte": "DraftKings via ESPN, 22/12"
+    "fonte": "DraftKings via ESPN, 23/12"
    },
    {
     "mandante": "Boston Celtics",
     "visitante": "Portland Trail Blazers",
     "inicio": "2026-12-23T21:30",
-    "spread_mandante": -9.5,
-    "fonte": "DraftKings via ESPN, 22/12"
+    "spread_mandante": -10.5,
+    "fonte": "DraftKings via ESPN, 23/12"
    },
    {
     "mandante": "Brooklyn Nets",
     "visitante": "San Antonio Spurs",
     "inicio": "2026-12-23T21:30",
     "spread_mandante": 11.5,
-    "fonte": "DraftKings via ESPN, 22/12"
+    "fonte": "DraftKings via ESPN, 23/12"
    },
    {
     "mandante": "Miami Heat",
     "visitante": "Chicago Bulls",
     "inicio": "2026-12-23T21:30",
     "spread_mandante": -8.5,
-    "fonte": "DraftKings via ESPN, 22/12"
+    "fonte": "DraftKings via ESPN, 23/12"
    },
    {
     "mandante": "New York Knicks",
     "visitante": "Utah Jazz",
     "inicio": "2026-12-23T21:30",
-    "spread_mandante": -7.5,
-    "fonte": "DraftKings via ESPN, 22/12"
+    "spread_mandante": -8.5,
+    "fonte": "DraftKings via ESPN, 23/12"
    },
    {
     "mandante": "Philadelphia 76ers",
     "visitante": "Houston Rockets",
     "inicio": "2026-12-23T21:30",
     "spread_mandante": 5.5,
-    "fonte": "DraftKings via ESPN, 22/12"
+    "fonte": "DraftKings via ESPN, 23/12"
    },
    {
     "mandante": "Milwaukee Bucks",
     "visitante": "Minnesota Timberwolves",
     "inicio": "2026-12-23T22:00",
     "spread_mandante": 10.5,
-    "fonte": "DraftKings via ESPN, 22/12"
+    "fonte": "DraftKings via ESPN, 23/12"
    },
    {
     "mandante": "Phoenix Suns",
     "visitante": "Indiana Pacers",
     "inicio": "2026-12-23T23:00",
     "spread_mandante": -3.5,
-    "fonte": "DraftKings via ESPN, 22/12"
+    "fonte": "DraftKings via ESPN, 23/12"
    },
    {
     "mandante": "Los Angeles Lakers",
     "visitante": "Denver Nuggets",
     "inicio": "2026-12-24T00:00",
     "spread_mandante": -4.5,
-    "fonte": "DraftKings via ESPN, 22/12"
+    "fonte": "DraftKings via ESPN, 23/12"
+   },
+   {
+    "mandante": "New York Knicks",
+    "visitante": "San Antonio Spurs",
+    "inicio": "2026-12-25T14:00",
+    "spread_mandante": 3.5,
+    "fonte": "DraftKings via ESPN, 23/12"
+   },
+   {
+    "mandante": "Boston Celtics",
+    "visitante": "Miami Heat",
+    "inicio": "2026-12-25T16:30",
+    "spread_mandante": -6.5,
+    "fonte": "DraftKings via ESPN, 23/12"
+   },
+   {
+    "mandante": "Los Angeles Lakers",
+    "visitante": "Philadelphia 76ers",
+    "inicio": "2026-12-25T19:00",
+    "spread_mandante": -7.5,
+    "fonte": "DraftKings via ESPN, 23/12"
+   },
+   {
+    "mandante": "Minnesota Timberwolves",
+    "visitante": "Oklahoma City Thunder",
+    "inicio": "2026-12-25T22:00",
+    "spread_mandante": -3.5,
+    "fonte": "DraftKings via ESPN, 23/12"
+   },
+   {
+    "mandante": "Golden State Warriors",
+    "visitante": "Denver Nuggets",
+    "inicio": "2026-12-26T00:30",
+    "spread_mandante": 1.5,
+    "fonte": "DraftKings via ESPN, 23/12"
    }
   ]
  },
- "data_base": "22/12/2026",
+ "data_base": "23/12/2026",
  "nota_base": "",
- "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 434 jogos gravados"
+ "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 435 jogos gravados"
 }
