@@ -1,6 +1,6 @@
 {
-  "gerado_em": "2026-12-23T00:12-03:00",
-  "janela_ate": "2027-01-02T00:12-03:00",
+  "gerado_em": "2026-12-23T12:15-03:00",
+  "janela_ate": "2027-01-02T12:15-03:00",
   "avisos": [
     "ESPN conmebol.worldq: campeonato não encontrado (400); ajustar o nome em LIGAS_FUTEBOL"
   ],
@@ -110,6 +110,22 @@
       "titulo": "Espanyol x Barcelona",
       "inicio_brt": "2027-01-02T17:00-03:00",
       "estudo_brt": "2027-01-02T15:00-03:00"
+    },
+    {
+      "id": "nfl-202701021830-washington-commanders-jacksonville-jagua",
+      "tipo": "nfl",
+      "competicao": "NFL",
+      "titulo": "Washington Commanders @ Jacksonville Jaguars (prime)",
+      "inicio_brt": "2027-01-02T18:30-03:00",
+      "estudo_brt": "2027-01-02T16:30-03:00"
+    },
+    {
+      "id": "nfl-202701022200-kansas-city-chiefs-los-angeles-chargers-",
+      "tipo": "nfl",
+      "competicao": "NFL",
+      "titulo": "Kansas City Chiefs @ Los Angeles Chargers (prime)",
+      "inicio_brt": "2027-01-02T22:00-03:00",
+      "estudo_brt": "2027-01-02T20:00-03:00"
     }
   ]
 }
