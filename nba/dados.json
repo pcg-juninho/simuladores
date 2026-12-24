@@ -4585,7 +4585,7 @@
    "visitante": "Dallas Mavericks",
    "pm": 111,
    "pv": 117,
-   "provisorio": "só ESPN desde 24/12 03:36"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910184",
@@ -4605,7 +4605,7 @@
    "visitante": "Golden State Warriors",
    "pm": 114,
    "pv": 109,
-   "provisorio": "só ESPN desde 24/12 03:36"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401909097",
@@ -12662,7 +12662,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "22/12/2026 00:33",
-   "resultado": null
+   "resultado": 0
   },
   {
    "id": "401910184",
@@ -12688,7 +12688,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "22/12/2026 00:33",
-   "resultado": null
+   "resultado": 1
   },
   {
    "id": "401909097",
@@ -12757,41 +12757,9 @@
   }
  ],
  "conferencia": {
-  "aguardando": {
-   "NBA|401910185": {
-    "placar": [
-     111,
-     117
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-24T03:36-03:00"
-   },
-   "NBA|401910186": {
-    "placar": [
-     114,
-     109
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-24T03:36-03:00"
-   }
-  }
+  "aguardando": {}
  },
- "provisorios": [
-  {
-   "id": "401910185",
-   "mandante": "Sacramento Kings",
-   "visitante": "Dallas Mavericks",
-   "pm": 111,
-   "pv": 117
-  },
-  {
-   "id": "401910186",
-   "mandante": "LA Clippers",
-   "visitante": "Golden State Warriors",
-   "pm": 114,
-   "pv": 109
-  }
- ],
+ "provisorios": [],
  "linhas_mercado": {
   "fonte": "DraftKings via ESPN, consultado em 24/12/2026 06:34 (Brasília)",
   "jogos": [
@@ -12833,6 +12801,6 @@
   ]
  },
  "data_base": "24/12/2026",
- "nota_base": "2 placar(es) provisório(s), aguardando a 2ª fonte",
- "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 450 jogos gravados"
+ "nota_base": "",
+ "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 452 jogos gravados"
 }
