@@ -12943,42 +12943,42 @@
   }
  ],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 24/12/2026 03:36 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 24/12/2026 06:34 (Brasília)",
   "jogos": [
    {
     "mandante": "New York Knicks",
     "visitante": "San Antonio Spurs",
     "inicio": "2026-12-25T14:00",
     "spread_mandante": 4.5,
-    "fonte": "Draft Kings via ESPN, 24/12"
+    "fonte": "DraftKings via ESPN, 24/12"
    },
    {
     "mandante": "Boston Celtics",
     "visitante": "Miami Heat",
     "inicio": "2026-12-25T16:30",
     "spread_mandante": -6.5,
-    "fonte": "Draft Kings via ESPN, 24/12"
+    "fonte": "DraftKings via ESPN, 24/12"
    },
    {
     "mandante": "Los Angeles Lakers",
     "visitante": "Philadelphia 76ers",
     "inicio": "2026-12-25T19:00",
     "spread_mandante": -3.5,
-    "fonte": "Draft Kings via ESPN, 24/12"
+    "fonte": "DraftKings via ESPN, 24/12"
    },
    {
     "mandante": "Minnesota Timberwolves",
     "visitante": "Oklahoma City Thunder",
     "inicio": "2026-12-25T22:00",
-    "spread_mandante": -4.5,
-    "fonte": "Draft Kings via ESPN, 24/12"
+    "spread_mandante": -5.5,
+    "fonte": "DraftKings via ESPN, 24/12"
    },
    {
     "mandante": "Golden State Warriors",
     "visitante": "Denver Nuggets",
     "inicio": "2026-12-26T00:30",
     "spread_mandante": 2.5,
-    "fonte": "Draft Kings via ESPN, 24/12"
+    "fonte": "DraftKings via ESPN, 24/12"
    }
   ]
  },
