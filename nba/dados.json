@@ -4495,7 +4495,7 @@
    "visitante": "Portland Trail Blazers",
    "pm": 107,
    "pv": 104,
-   "provisorio": "só ESPN por enquanto"
+   "provisorio": "só ESPN desde 24/12 00:35"
   },
   {
    "id": "401910176",
@@ -4505,7 +4505,7 @@
    "visitante": "San Antonio Spurs",
    "pm": 90,
    "pv": 94,
-   "provisorio": "só ESPN por enquanto"
+   "provisorio": "só ESPN desde 24/12 00:35"
   },
   {
    "id": "401910177",
@@ -4515,7 +4515,7 @@
    "visitante": "Chicago Bulls",
    "pm": 110,
    "pv": 143,
-   "provisorio": "só ESPN por enquanto"
+   "provisorio": "só ESPN desde 24/12 00:35"
   },
   {
    "id": "401910179",
@@ -4525,7 +4525,7 @@
    "visitante": "Houston Rockets",
    "pm": 97,
    "pv": 124,
-   "provisorio": "só ESPN por enquanto"
+   "provisorio": "só ESPN desde 24/12 00:35"
   },
   {
    "id": "401910178",
@@ -4535,7 +4535,7 @@
    "visitante": "Utah Jazz",
    "pm": 114,
    "pv": 127,
-   "provisorio": "só ESPN por enquanto"
+   "provisorio": "só ESPN desde 24/12 00:35"
   },
   {
    "id": "401910180",
@@ -4545,7 +4545,7 @@
    "visitante": "Toronto Raptors",
    "pm": 141,
    "pv": 104,
-   "provisorio": "só ESPN por enquanto"
+   "provisorio": "só ESPN desde 24/12 00:35"
   },
   {
    "id": "401910181",
@@ -4555,7 +4555,7 @@
    "visitante": "Minnesota Timberwolves",
    "pm": 96,
    "pv": 104,
-   "provisorio": "só ESPN por enquanto"
+   "provisorio": "só ESPN desde 24/12 00:35"
   },
   {
    "id": "401910182",
@@ -4565,7 +4565,7 @@
    "visitante": "Oklahoma City Thunder",
    "pm": 98,
    "pv": 108,
-   "provisorio": "só ESPN por enquanto"
+   "provisorio": "só ESPN desde 24/12 00:35"
   },
   {
    "id": "401910183",
@@ -4573,8 +4573,9 @@
    "inicio": "2026-12-23T23:00",
    "mandante": "Phoenix Suns",
    "visitante": "Indiana Pacers",
-   "pm": null,
-   "pv": null
+   "pm": 82,
+   "pv": 111,
+   "provisorio": "só ESPN por enquanto"
   },
   {
    "id": "401910185",
@@ -12817,6 +12818,14 @@
     ],
     "fonte": "ESPN",
     "desde": "2026-12-24T00:35-03:00"
+   },
+   "NBA|401910183": {
+    "placar": [
+     82,
+     111
+    ],
+    "fonte": "ESPN",
+    "desde": "2026-12-24T01:37-03:00"
    }
   }
  },
@@ -12876,10 +12885,17 @@
    "visitante": "Oklahoma City Thunder",
    "pm": 98,
    "pv": 108
+  },
+  {
+   "id": "401910183",
+   "mandante": "Phoenix Suns",
+   "visitante": "Indiana Pacers",
+   "pm": 82,
+   "pv": 111
   }
  ],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 24/12/2026 00:35 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 24/12/2026 01:37 (Brasília)",
   "jogos": [
    {
     "mandante": "New York Knicks",
@@ -12906,7 +12922,7 @@
     "mandante": "Minnesota Timberwolves",
     "visitante": "Oklahoma City Thunder",
     "inicio": "2026-12-25T22:00",
-    "spread_mandante": -3.5,
+    "spread_mandante": -4.5,
     "fonte": "DraftKings via ESPN, 24/12"
    },
    {
@@ -12919,6 +12935,6 @@
   ]
  },
  "data_base": "24/12/2026",
- "nota_base": "8 placar(es) provisório(s), aguardando a 2ª fonte",
+ "nota_base": "9 placar(es) provisório(s), aguardando a 2ª fonte",
  "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 440 jogos gravados"
 }
