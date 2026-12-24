@@ -4495,7 +4495,7 @@
    "visitante": "Portland Trail Blazers",
    "pm": 107,
    "pv": 104,
-   "provisorio": "só ESPN desde 24/12 00:35"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910176",
@@ -4505,7 +4505,7 @@
    "visitante": "San Antonio Spurs",
    "pm": 90,
    "pv": 94,
-   "provisorio": "só ESPN desde 24/12 00:35"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910177",
@@ -4515,7 +4515,7 @@
    "visitante": "Chicago Bulls",
    "pm": 110,
    "pv": 143,
-   "provisorio": "só ESPN desde 24/12 00:35"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910179",
@@ -4525,7 +4525,7 @@
    "visitante": "Houston Rockets",
    "pm": 97,
    "pv": 124,
-   "provisorio": "só ESPN desde 24/12 00:35"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910178",
@@ -4535,7 +4535,7 @@
    "visitante": "Utah Jazz",
    "pm": 114,
    "pv": 127,
-   "provisorio": "só ESPN desde 24/12 00:35"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910180",
@@ -4545,7 +4545,7 @@
    "visitante": "Toronto Raptors",
    "pm": 141,
    "pv": 104,
-   "provisorio": "só ESPN desde 24/12 00:35"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910181",
@@ -4555,7 +4555,7 @@
    "visitante": "Minnesota Timberwolves",
    "pm": 96,
    "pv": 104,
-   "provisorio": "só ESPN desde 24/12 00:35"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910182",
@@ -4565,7 +4565,7 @@
    "visitante": "Oklahoma City Thunder",
    "pm": 98,
    "pv": 108,
-   "provisorio": "só ESPN desde 24/12 00:35"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910183",
@@ -4575,7 +4575,7 @@
    "visitante": "Indiana Pacers",
    "pm": 82,
    "pv": 111,
-   "provisorio": "só ESPN desde 24/12 01:37"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910185",
@@ -12545,7 +12545,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "21/12/2026 23:36",
-   "resultado": null
+   "resultado": 1
   },
   {
    "id": "401910176",
@@ -12558,7 +12558,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "21/12/2026 23:36",
-   "resultado": null
+   "resultado": 0
   },
   {
    "id": "401910177",
@@ -12571,7 +12571,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "21/12/2026 23:36",
-   "resultado": null
+   "resultado": 0
   },
   {
    "id": "401910179",
@@ -12584,7 +12584,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "21/12/2026 23:36",
-   "resultado": null
+   "resultado": 0
   },
   {
    "id": "401910178",
@@ -12597,7 +12597,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "21/12/2026 23:36",
-   "resultado": null
+   "resultado": 0
   },
   {
    "id": "401910180",
@@ -12610,7 +12610,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "21/12/2026 23:36",
-   "resultado": null
+   "resultado": 1
   },
   {
    "id": "401910181",
@@ -12623,7 +12623,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "21/12/2026 23:36",
-   "resultado": null
+   "resultado": 0
   },
   {
    "id": "401910182",
@@ -12636,7 +12636,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "21/12/2026 23:36",
-   "resultado": null
+   "resultado": 0
   },
   {
    "id": "401910183",
@@ -12649,7 +12649,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "21/12/2026 23:36",
-   "resultado": null
+   "resultado": 0
   },
   {
    "id": "401910185",
@@ -12758,78 +12758,6 @@
  ],
  "conferencia": {
   "aguardando": {
-   "NBA|401910175": {
-    "placar": [
-     107,
-     104
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-24T00:35-03:00"
-   },
-   "NBA|401910176": {
-    "placar": [
-     90,
-     94
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-24T00:35-03:00"
-   },
-   "NBA|401910177": {
-    "placar": [
-     110,
-     143
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-24T00:35-03:00"
-   },
-   "NBA|401910179": {
-    "placar": [
-     97,
-     124
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-24T00:35-03:00"
-   },
-   "NBA|401910178": {
-    "placar": [
-     114,
-     127
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-24T00:35-03:00"
-   },
-   "NBA|401910180": {
-    "placar": [
-     141,
-     104
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-24T00:35-03:00"
-   },
-   "NBA|401910181": {
-    "placar": [
-     96,
-     104
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-24T00:35-03:00"
-   },
-   "NBA|401910182": {
-    "placar": [
-     98,
-     108
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-24T00:35-03:00"
-   },
-   "NBA|401910183": {
-    "placar": [
-     82,
-     111
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-24T01:37-03:00"
-   },
    "NBA|401910184": {
     "placar": [
      110,
@@ -12857,69 +12785,6 @@
   }
  },
  "provisorios": [
-  {
-   "id": "401910175",
-   "mandante": "Boston Celtics",
-   "visitante": "Portland Trail Blazers",
-   "pm": 107,
-   "pv": 104
-  },
-  {
-   "id": "401910176",
-   "mandante": "Brooklyn Nets",
-   "visitante": "San Antonio Spurs",
-   "pm": 90,
-   "pv": 94
-  },
-  {
-   "id": "401910177",
-   "mandante": "Miami Heat",
-   "visitante": "Chicago Bulls",
-   "pm": 110,
-   "pv": 143
-  },
-  {
-   "id": "401910179",
-   "mandante": "Philadelphia 76ers",
-   "visitante": "Houston Rockets",
-   "pm": 97,
-   "pv": 124
-  },
-  {
-   "id": "401910178",
-   "mandante": "New York Knicks",
-   "visitante": "Utah Jazz",
-   "pm": 114,
-   "pv": 127
-  },
-  {
-   "id": "401910180",
-   "mandante": "Memphis Grizzlies",
-   "visitante": "Toronto Raptors",
-   "pm": 141,
-   "pv": 104
-  },
-  {
-   "id": "401910181",
-   "mandante": "Milwaukee Bucks",
-   "visitante": "Minnesota Timberwolves",
-   "pm": 96,
-   "pv": 104
-  },
-  {
-   "id": "401910182",
-   "mandante": "New Orleans Pelicans",
-   "visitante": "Oklahoma City Thunder",
-   "pm": 98,
-   "pv": 108
-  },
-  {
-   "id": "401910183",
-   "mandante": "Phoenix Suns",
-   "visitante": "Indiana Pacers",
-   "pm": 82,
-   "pv": 111
-  },
   {
    "id": "401910185",
    "mandante": "Sacramento Kings",
@@ -12983,6 +12848,6 @@
   ]
  },
  "data_base": "24/12/2026",
- "nota_base": "12 placar(es) provisório(s), aguardando a 2ª fonte",
- "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 440 jogos gravados"
+ "nota_base": "3 placar(es) provisório(s), aguardando a 2ª fonte",
+ "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 449 jogos gravados"
 }
