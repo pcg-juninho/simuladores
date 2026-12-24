@@ -1,6 +1,6 @@
 {
-  "gerado_em": "2026-12-23T12:15-03:00",
-  "janela_ate": "2027-01-02T12:15-03:00",
+  "gerado_em": "2026-12-24T00:14-03:00",
+  "janela_ate": "2027-01-03T00:14-03:00",
   "avisos": [
     "ESPN conmebol.worldq: campeonato não encontrado (400); ajustar o nome em LIGAS_FUTEBOL"
   ],
@@ -126,6 +126,30 @@
       "titulo": "Kansas City Chiefs @ Los Angeles Chargers (prime)",
       "inicio_brt": "2027-01-02T22:00-03:00",
       "estudo_brt": "2027-01-02T20:00-03:00"
+    },
+    {
+      "id": "nfl_faixa-202701031500-faixa-de-domingo-13h-et-2027-01-03",
+      "tipo": "nfl_faixa",
+      "competicao": "NFL",
+      "titulo": "Faixa de domingo 13h ET (2027-01-03)",
+      "inicio_brt": "2027-01-03T15:00-03:00",
+      "estudo_brt": "2027-01-03T13:00-03:00"
+    },
+    {
+      "id": "nfl_faixa-202701031805-faixa-de-domingo-16h-et-2027-01-03",
+      "tipo": "nfl_faixa",
+      "competicao": "NFL",
+      "titulo": "Faixa de domingo 16h ET (2027-01-03)",
+      "inicio_brt": "2027-01-03T18:05-03:00",
+      "estudo_brt": "2027-01-03T16:05-03:00"
+    },
+    {
+      "id": "nfl-202701032220-denver-broncos-new-england-patriots-prim",
+      "tipo": "nfl",
+      "competicao": "NFL",
+      "titulo": "Denver Broncos @ New England Patriots (prime)",
+      "inicio_brt": "2027-01-03T22:20-03:00",
+      "estudo_brt": "2027-01-03T20:20-03:00"
     }
   ]
 }
