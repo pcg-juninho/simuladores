@@ -377,20 +377,19 @@ td.forte { font-weight:700 } td.mut { color:var(--app-mut) }
 .ser .p { text-align:center; font-weight:700; font-variant-numeric:tabular-nums; font-size:.85rem }
 .scores { display:flex; gap:6px; align-items:center; justify-content:center; padding:4px 8px 8px; font-size:.85rem; color:var(--muted) }
 .scores input { width:58px; padding:5px 6px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:inherit; font:inherit; text-align:center; font-variant-numeric:tabular-nums }
-.ser .sd { color:var(--app-mut); font-size:.72rem; margin-right:2px }
+.ser .sd { flex:none; color:var(--app-mut); font-size:.72rem; margin-right:2px }
 .hm { min-width:34px } .hm b { font-weight:600 }
 .vazio { color:var(--app-mut); font-size:.9rem }
 [data-t] { cursor:pointer } button [data-t] { cursor:inherit }
 tr.sel td { background:color-mix(in srgb, var(--accent) 14%, transparent) } .ser.sel { outline:2px solid var(--accent); outline-offset:2px; border-radius:12px }
-#ftime { display:flex; align-items:center; gap:8px; margin:0 0 12px; font-size:.9rem } #ftime[hidden] { display:none }
-#ftime button { all:unset; cursor:pointer; display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:999px; background:var(--accent); color:#fff; font-weight:600 }
+.filters { display:flex; gap:8px; align-items:center } .filters label { min-width:0 } .filters select { width:100%; font:inherit; color:var(--app-fg) } .filters button { font:inherit; font-size:.9rem; color:var(--app-fg); cursor:pointer; flex:none } .filters [hidden] { display:none }
 .method { color:var(--app-mut); font-size:.82rem; display:grid; gap:6px }
 .method p { margin:0 }
 @media (max-width:520px) { .esc-cel { display:none } }
 .sim-tools { display:flex; flex-wrap:wrap; gap:8px }
-.sim-filtros { display:flex; gap:8px; flex-wrap:wrap } .sim-filtros select { font:inherit; font-size:.9rem; padding:9px 10px; border-radius:10px; border:1px solid var(--app-line); background:var(--app-card); color:var(--app-fg); flex:1 1 160px }
 .sim-grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:14px; align-items:start }
 @media (max-width:880px) { .sim-grid { grid-template-columns:minmax(0,1fr) } }
+tr.sel td.pos { box-shadow:none }
 .sim-lado { display:grid; gap:14px; position:sticky; top:52px } @media (max-width:880px) { .sim-lado { position:static } }
 .sj { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:6px; align-items:center; padding:8px 0; border-top:1px solid var(--app-line) }
 .sj-dia { font-size:.72rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--app-mut); padding:12px 0 4px }
@@ -403,6 +402,35 @@ tr.sel td { background:color-mix(in srgb, var(--accent) 14%, transparent) } .ser
 .sj .pl span { color:var(--app-mut); font-size:.8rem }
 .sj .hr { grid-column:1 / -1; font-size:.72rem; color:var(--app-mut) }
 .st td.pos { width:2em } .st tr.pi td { color:var(--app-mut) }
+@media (max-width:620px) {
+  .panel { padding:14px 12px !important }
+  .sj { gap:5px } .sj .pl { gap:3px } .sj .pl input { width:40px }
+  .sj button.lado { display:grid; grid-template-columns:auto minmax(0,1fr); gap:3px 6px; padding:7px 8px } .sj button.lado.r { grid-template-columns:minmax(0,1fr) auto }
+  .sj button.lado .nm { display:contents } .sj button.lado .nm b { grid-column:1 / -1; grid-row:2; font-size:.8rem } .sj button.lado .nm small { grid-row:1; align-self:center }
+  .sj button.lado img { width:24px; height:24px; grid-row:1 } .sj button.lado.r img { grid-column:2 } .sj button.lado.r .nm small { grid-column:1 }
+  #series .ser { grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr); gap:2px; font-size:.82rem } #series .ser .tm { font-size:.82rem } #series .ser button { padding:6px 3px !important; gap:4px !important } #series .ser .p { font-size:.78rem }
+  #series .ser button .tm { gap:5px } #series .ser button .tm img { width:20px; height:20px }
+  .jg { grid-template-columns:minmax(0,1fr) 80px minmax(0,1fr) !important; gap:5px !important } .jg .t { font-size:.78rem !important; gap:5px !important }
+  html[data-liga=nba] .lg-barra .app-tabs button { font-size:.8rem !important; padding-inline:6px !important }
+  html[data-liga=nba] .lg-barra .app-tabs { gap:0 !important }
+  html[data-liga=nba] .filters { gap:6px } html[data-liga=nba] .filters select { padding-inline:8px 2px !important; font-size:.84rem !important } html[data-liga=nba] .filters button { padding-inline:10px !important; font-size:.84rem !important }
+  html[data-liga=nba] #v-chances th { white-space:normal; letter-spacing:.02em; vertical-align:bottom } html[data-liga=nba] #v-chances :is(td,th) { padding-inline:3px !important } #v-chances td { font-size:.8rem } #v-chances .tm { gap:5px } #v-chances td .tm img { width:22px; height:22px }
+}
+.sj .pl input { appearance:textfield; -moz-appearance:textfield } .sj .pl input::-webkit-inner-spin-button, .sj .pl input::-webkit-outer-spin-button { appearance:none; margin:0 }
+@media (max-width:620px) { .filters { flex-wrap:wrap } .filters label { flex:1 1 0 } .filters:has(#l-per:not([hidden])) #l-time { flex:1 0 100% } }
+@media (max-width:380px) {
+  html[data-liga=nba] .lg-barra .app-tabs button { font-size:.74rem !important; padding-inline:4px !important }
+  .jg .t { flex-direction:column; align-items:flex-start !important; gap:2px !important } .jg .t.r { align-items:flex-end !important } .jg .t .tm { flex-direction:column !important; align-items:flex-start !important; gap:2px } .jg .t.r .tm { align-items:flex-end !important }
+  #series .ser .tm { font-size:.72rem } #series .ser button .tm img { width:17px; height:17px } #series .ser button .tm { gap:3px }
+  .sj button.lado .nm b { font-size:.72rem } .sj .pl input { width:36px } .sj button.lado { padding:6px }
+  #v-chances td { font-size:.74rem } #v-chances td .tm img { width:18px; height:18px } table :is(td,th) { padding-inline:4px !important }
+}
+@media (max-width:345px) {
+  html[data-liga=nba] .lg-barra .app-tabs button { font-size:.7rem !important; padding-inline:3px !important } .lg-topo { font-size:.74rem }
+  #v-chances :is(td,th):nth-child(6) { display:none } .tbl-wrap .tm img { width:20px; height:20px } .tbl-wrap .tm { gap:5px }
+  #series .ser { grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr) } #series .ser .tm { font-size:.66rem } #series .ser .sd { font-size:.62rem; margin:0 } #series .ser button { padding-inline:1px !important; gap:2px !important }
+  .sj button.lado .nm b { font-size:.64rem }
+}
 </style>
 <script>document.documentElement.dataset.liga = "nba"; document.documentElement.dataset.theme = "light";</script>
 <link rel="stylesheet" href="../comum/app.css">
@@ -420,9 +448,13 @@ tr.sel td { background:color-mix(in srgb, var(--accent) 14%, transparent) } .ser
     <button type="button" data-v="sim">Simulador</button>
     <button type="button" data-v="po">Playoffs</button>
   </nav>
-  <div id="ftime" hidden><span class="sub">Filtrando:</span><button type="button" id="ftime-x" title="Tirar o filtro"></button></div>
+  <div class="filters" role="search">
+    <label id="l-time">Time<select id="s-time" aria-label="Time"><option value="">Todos os times</option></select></label>
+    <label id="l-per">Período<select id="s-per" aria-label="Período"></select></label>
+    <button type="button" id="f-limpa">Limpar</button>
+  </div>
   <section class="view" id="v-class"><div class="duas" id="classif"></div></section>
-  <section class="view" id="v-jogos" hidden><section class="panel"><h2>Próximos jogos</h2><div class="jg-lista" id="jogos"></div></section></section>
+  <section class="view" id="v-jogos" hidden><section class="panel"><h2>Próximos jogos</h2><div class="jg-lista" id="jogos"></div><button type="button" class="btn" id="j-mais" hidden>Mostrar mais jogos</button></section></section>
   <section class="view" id="v-chances" hidden><div class="cards" id="cards"></div><div class="duas" id="chances"></div></section>
   <section class="view" id="v-sim" hidden>
     <section class="panel">
@@ -433,10 +465,6 @@ tr.sel td { background:color-mix(in srgb, var(--accent) 14%, transparent) } .ser
         <button type="button" class="btn" id="s-sort">Sortear resultados</button>
         <button type="button" class="btn" id="s-limpa">Limpar tudo</button>
         <button type="button" class="btn" id="s-link">Copiar link do palpite</button>
-      </div>
-      <div class="sim-filtros">
-        <select id="s-time" aria-label="Time"><option value="">Todos os times</option></select>
-        <select id="s-per" aria-label="Período"></select>
       </div>
       <p class="sub" id="s-cont"></p>
     </section>
@@ -479,6 +507,7 @@ tr.sel td { background:color-mix(in srgb, var(--accent) 14%, transparent) } .ser
   $('m-mercado').textContent = `Mercado: nos jogos com linha de aposta, a margem é ${Math.round(100 - 100 * M.peso_mercado)}% do modelo e ${Math.round(100 * M.peso_mercado)}% da linha (spread) com o sinal trocado; o peso se ajusta sozinho conforme quem acerta mais (entre 25% e 85%, começa em 50%).` + (M.linhas_fonte ? ` Fonte: ${M.linhas_fonte}.` : '');
   $('m-brier').textContent = M.brier_n ? `Acerto do modelo: ${ptn(M.brier_n)} jogos, Brier ${M.brier.toLocaleString('pt-BR', { minimumFractionDigits: 3 })} (chutar 50% dá 0,25).` : 'Acerto do modelo: as chances dos próximos jogos são gravadas antes de cada jogo; o Brier aparece quando houver resultados.';
 
+  const confs = () => (FT && T[FT] && T[FT].conf === 'West' ? ['West', 'East'] : ['East', 'West']);   // a do time filtrado primeiro
   function cards() {
     const box = $('cards'); box.replaceChildren();
     const fav = D.tabela.slice().sort((a, b) => b.p_titulo - a.p_titulo);
@@ -490,7 +519,7 @@ tr.sel td { background:color-mix(in srgb, var(--accent) 14%, transparent) } .ser
   }
   function classif() {
     const box = $('classif'); box.replaceChildren();
-    for (const cf of ['East', 'West']) {
+    for (const cf of confs()) {
       const p = el('section', 'panel', null, box); el('h2', null, cf === 'East' ? 'Conferência Leste' : 'Conferência Oeste', p);
       const lg = el('div', 'leg', null, p); const a = el('span', null, null, lg); el('i', null, null, a).style.background = 'var(--accent)'; a.append('Playoffs (1º-6º)');
       const b = el('span', null, null, lg); el('i', null, null, b).style.background = '#d9a400'; b.append('Play-in (7º-10º)');
@@ -512,14 +541,14 @@ tr.sel td { background:color-mix(in srgb, var(--accent) 14%, transparent) } .ser
   function jogos() {
     const box = $('jogos'); box.replaceChildren();
     $('v-jogos').querySelector('h2').textContent = FT ? `Próximos jogos · ${FT}` : 'Próximos jogos';
-    let lista = D.prox;
-    if (FT) {                                  // time filtrado: os próximos 8 jogos dele (com linha de aposta nos próximos 3 dias)
+    let lista;
+    if (JG.length) {                           // time e período da barra de filtros (com linha de aposta nos próximos 3 dias)
       const ja = new Map(D.prox.map((j) => [j.inicio + j.mandante, j]));
-      lista = JG.filter((g) => S.times[g.h] === FT || S.times[g.a] === FT).slice(0, 8).map((g) => ja.get(g.ini + S.times[g.h]) ||
+      const todos = filtrados(); $('j-mais').hidden = todos.length <= limJ;
+      lista = todos.slice(0, limJ).map((g) => ja.get(g.ini + S.times[g.h]) ||
         { inicio: g.ini, mandante: S.times[g.h], visitante: S.times[g.a], p_mandante: Math.round(g.p * 1000) / 10, p_visitante: Math.round((1 - g.p) * 1000) / 10 });
-      if (!lista.length) { el('p', 'vazio', 'Nenhum jogo restante deste time.', box); return; }
-    }
-    if (!lista.length) { el('p', 'vazio', 'Nenhum jogo nos próximos 3 dias.', box); return; }
+    } else lista = D.prox.filter((j) => !FT || j.mandante === FT || j.visitante === FT);
+    if (!lista.length) { el('p', 'vazio', JG.length ? 'Nenhum jogo para este filtro. Escolha um período maior.' : 'Nenhum jogo marcado.', box); return; }
     const DIAS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']; let dia = null;
     for (const j of lista) {
       const dt = new Date(j.inicio + ':00-03:00');
@@ -529,23 +558,23 @@ tr.sel td { background:color-mix(in srgb, var(--accent) 14%, transparent) } .ser
       const a = el('div', 't', null, row); tm(j.visitante, a, true);
       const m = el('div', 'm', null, row); el('span', null, `${dt.getHours()}h${dt.getMinutes() ? String(dt.getMinutes()).padStart(2, '0') : ''} · @`, m);
       const pb = el('div', 'pb', null, m); el('b', 'a', null, pb).style.width = j.p_visitante + '%'; el('b', 'c', null, pb).style.width = j.p_mandante + '%';
-      const pp = el('div', 'pp', null, m); el('span', null, Math.round(j.p_visitante) + '%', pp); el('span', null, '', pp); el('span', null, Math.round(j.p_mandante) + '%', pp);
+      const pp = el('div', 'pp', null, m); el('span', null, Math.round(j.p_visitante) + '%', pp); el('span', null, '', pp); el('span', null, (100 - Math.round(j.p_visitante)) + '%', pp);
       const h = el('div', 't r', null, row); const s = tm(j.mandante, h, true); s.style.flexDirection = 'row-reverse';
       row.title = j.spread != null ? `Linha: ${j.spread < 0 ? j.mandante : j.visitante} −${Math.abs(j.spread)}` : '';
     }
   }
   function chances() {
     const box = $('chances'); box.replaceChildren();
-    for (const cf of ['East', 'West']) {
+    for (const cf of confs()) {
       const p = el('section', 'panel', null, box); el('h2', null, cf === 'East' ? 'Leste' : 'Oeste', p);
       el('p', 'sub', `Em ${ptn(M.N)} temporadas sorteadas: chance de cada fase.`, p);
       const tw = el('div', 'tbl-wrap', null, p); const t = el('table', null, null, tw);
       const hr = el('tr', null, null, el('thead', null, null, t));
-      [['Time', 'l'], ['Top 6', ''], ['Play-in', 'esc-cel'], ['Playoffs', ''], ['2ª rod.', 'esc-cel'], ['Final conf.', ''], ['Finais', ''], ['Título', '']].forEach(([x, c]) => el('th', c, x, hr));
+      [['Time', 'l'], ['Top 6', 'esc-cel'], ['Play-in', 'esc-cel'], ['Playoffs', ''], ['2ª rod.', 'esc-cel'], ['Final conf.', ''], ['Finais', ''], ['Título', '']].forEach(([x, c]) => el('th', c, x, hr));
       const tb = el('tbody', null, null, t);
       for (const r of D.tabela.filter((x) => x.conf === cf).sort((x, y) => y.p_titulo - x.p_titulo || y.p_playoffs - x.p_playoffs)) {
         const tr = el('tr', null, null, tb); tm(r.time, el('td', 'l', null, tr), true);
-        el('td', null, pct(r.p_top6), tr); el('td', 'mut esc-cel', pct(r.p_playin), tr); el('td', null, pct(r.p_playoffs), tr);
+        el('td', 'esc-cel', pct(r.p_top6), tr); el('td', 'mut esc-cel', pct(r.p_playin), tr); el('td', null, pct(r.p_playoffs), tr);
         el('td', 'esc-cel', pct(r.p_r2), tr); el('td', null, pct(r.p_cf), tr); el('td', null, pct(r.p_final), tr); el('td', 'forte', pct(r.p_titulo), tr);
       }
     }
@@ -626,7 +655,7 @@ tr.sel td { background:color-mix(in srgb, var(--accent) 14%, transparent) } .ser
       return pk;
     }
     const camp = {};
-    for (const cf of ['East', 'West']) {
+    for (const cf of confs()) {
       const S = PO.seeds[cf] || []; const P = (k) => S[k - 1]; const c = cf[0];
       const pn = el('section', 'panel', null, box); el('h2', null, cf === 'East' ? 'Leste' : 'Oeste', pn);
       el('h3', null, 'Play-in', pn);
@@ -703,8 +732,9 @@ tr.sel td { background:color-mix(in srgb, var(--accent) 14%, transparent) } .ser
   const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
   const meses = [...new Set(JG.map((g) => g.ini.slice(0, 7)))];
   [['7', 'Próximos 7 dias'], ['30', 'Próximos 30 dias'], ...meses.map((m) => [m, `${MES[+m.slice(5) - 1]}/${m.slice(0, 4)}`]), ['tudo', 'Temporada inteira']].forEach(([v, t]) => { const o = el('option', null, t, $('s-per')); o.value = v; });
-  let limite = 80;
-  $('s-time').onchange = () => { limite = 80; simJogos(); }; $('s-per').onchange = () => { limite = 80; simJogos(); };
+  let limite = 80, limJ = 60;
+  try { const v = sessionStorage.getItem('nba-periodo'); if (v && [...$('s-per').options].some((o) => o.value === v)) $('s-per').value = v; } catch (e) {}
+  $('j-mais').onclick = () => { limJ += 100; jogos(); };
   $('s-mais').onclick = () => { limite += 120; simJogos(); };
   function filtrados() {
     const t = $('s-time').value, p = $('s-per').value, agora = new Date();
@@ -725,7 +755,7 @@ tr.sel td { background:color-mix(in srgb, var(--accent) 14%, transparent) } .ser
       const bt = (t, p, mandante) => {
         const b = el('button', 'lado' + (mandante ? ' r' : '') + (r && ((r[1] > r[0]) === mandante) ? ' ven' : ''), null, row); b.type = 'button';
         if (ESC[S.times[t]]) { const im = el('img', null, null, b); im.src = ESC[S.times[t]]; im.alt = ''; }
-        const nm = el('span', 'nm', null, b); el('b', null, apelido(S.times[t]), nm); el('small', null, Math.round(p * 100) + '%', nm);
+        const nm = el('span', 'nm', null, b); el('b', null, apelido(S.times[t]), nm); el('small', null, (mandante ? 100 - Math.round((1 - p) * 100) : Math.round(p * 100)) + '%', nm);
         b.addEventListener('click', () => { const ja = r && ((r[1] > r[0]) === mandante); if (ja) delete palp[g.id]; else palp[g.id] = pelo(g, mandante); salva(); simJogos(); simTab(); });
       };
       bt(g.a, 1 - g.p, false);
@@ -748,7 +778,7 @@ tr.sel td { background:color-mix(in srgb, var(--accent) 14%, transparent) } .ser
   function simTab() {
     const [cl, n] = classSim(); $('s-cont').textContent = `${n} de ${JG.length} jogos preenchidos. Os vazios ficam de fora da sua classificação.`;
     const box = $('s-tab'); box.replaceChildren();
-    for (const ci of [0, 1]) {
+    for (const ci of confs().map((c) => (c === 'West' ? 1 : 0))) {
       const p = el('section', 'panel', null, box); el('h2', null, `Sua classificação · ${ci ? 'Oeste' : 'Leste'}`, p);
       const t = el('table', 'st', null, el('div', 'tbl-wrap', null, p)); const hr = el('tr', null, null, el('thead', null, null, t));
       [['#', ''], ['Time', 'l'], ['V-D', ''], ['Situação', 'esc-cel']].forEach(([x, c]) => el('th', c, x, hr));
@@ -778,21 +808,23 @@ tr.sel td { background:color-mix(in srgb, var(--accent) 14%, transparent) } .ser
     aba = v; try { localStorage.setItem('nba-aba', v); } catch (e) {}
     for (const b of $('abas').children) b.setAttribute('aria-selected', String(b.dataset.v === v));
     for (const k of ['class', 'jogos', 'chances', 'po', 'sim']) $('v-' + k).hidden = k !== v;
+    $('l-per').hidden = !JG.length || (v !== 'jogos' && v !== 'sim');       // o período só existe onde há lista de jogos
   }
   for (const b of $('abas').children) b.addEventListener('click', () => mostra(b.dataset.v));
   function render() { cards(); classif(); jogos(); chances(); series(); simJogos(); simTab(); }
   // clicar no escudo ou no nome de um time filtra o time em todas as abas (clicar de novo tira o filtro)
   function filtra(t) {
     FT = t || ''; try { sessionStorage.setItem('nba-filtro', FT); } catch (e) {}
-    $('ftime').hidden = !FT; $('ftime-x').textContent = FT ? FT + ' ✕' : '';
-    if (S.times.includes(FT) || !FT) { $('s-time').value = FT; limite = 80; }
+    if (FT && !S.times.includes(FT)) FT = '';
+    $('s-time').value = FT; limite = 80; limJ = 60;
     render();
   }
   document.addEventListener('click', (e) => {
     const s = e.target.closest && e.target.closest('[data-t]'); if (!s || s.closest('button')) return;
     filtra(FT === s.dataset.t ? '' : s.dataset.t);
   });
-  $('ftime-x').onclick = () => filtra('');
+  $('s-per').onchange = () => { limite = 80; limJ = 60; try { sessionStorage.setItem('nba-periodo', $('s-per').value); } catch (e) {} jogos(); simJogos(); };
+  $('f-limpa').onclick = () => { $('s-per').value = '7'; try { sessionStorage.removeItem('nba-periodo'); } catch (e) {} filtra(''); };
   $('s-time').onchange = () => filtra($('s-time').value);
   fetch('escudos/escudos.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).then((m) => { ESC = m || {}; render(); }).catch(() => {});
   filtra(FT); mostra(['class', 'jogos', 'chances', 'po', 'sim'].includes(aba) ? aba : 'class');

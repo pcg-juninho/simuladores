@@ -117,7 +117,7 @@ html[data-liga=nba] .panel h2{font-size:1.4rem !important}
 html[data-liga=nba] :is(.panel,.card){border-radius:4px !important}
 html[data-liga=nba] #v-chances :is(td,th){padding-inline:5px !important}
 html[data-liga=nba] #v-chances .panel{padding-inline:12px !important}
-html[data-liga=nba] .btn.pri{background:#ffc72c !important;color:#0a0a0b !important;font-weight:700}
+html[data-liga=nba] .btn.pri{color-scheme:only light;background:#ffc72c !important;color:#0a0a0b !important;font-weight:700}
 
 /* ---------- 5. Brasileirão: azul e amarelo, etiqueta verde inclinada, linhas alternadas */
 :root[data-liga=brasileirao][data-theme]{--app-bg:#fff;--app-card:#fff;--app-line:#e4e5ec;--app-mut:#5f6274;--app-fg:#211a61;--accent:#004dff;--g6:#00963a;--gold:#c99700;--z4:#d3263a;--heat:0,77,255;--sel:#e5edff;--bg:#fff;--surface:#fff;--fg:#211a61;--muted:#5f6274;--line:#e4e5ec;--fc:LPop;--ft:LExo;--fn:LPop;--display:LExo}
