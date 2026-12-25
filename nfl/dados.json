@@ -1,8 +1,8 @@
 {
  "competicao": "NFL 2026 — temporada regular",
- "data_base": "22/12/2026",
- "semana_base": "15ª completa",
- "nota_base": "placares atualizados automaticamente em 22/12/2026 pelo placar da ESPN; últimos incluídos: New England Patriots 23 x 20 Kansas City Chiefs (S15)",
+ "data_base": "25/12/2026",
+ "semana_base": "15ª completa + 1 jogo(s) da 16ª",
+ "nota_base": "placares atualizados automaticamente em 25/12/2026 pelo placar da ESPN; últimos incluídos: Houston Texans 17 x 13 Philadelphia Eagles (S16)",
  "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes, atualização automática no GitHub); linhas de aposta: DraftKings via ESPN",
  "times": {
   "Buffalo Bills": {
@@ -178,11 +178,11 @@
   },
   "Houston Texans": {
    "div": "AFC South",
-   "W": 5,
+   "W": 6,
    "L": 9,
    "T": 0,
-   "PF": 324,
-   "PA": 296,
+   "PF": 341,
+   "PA": 309,
    "div_rec": [
     3,
     2,
@@ -193,7 +193,7 @@
     6,
     0
    ],
-   "strk": "L3"
+   "strk": "W1"
   },
   "Indianapolis Colts": {
    "div": "AFC South",
@@ -369,10 +369,10 @@
   "Philadelphia Eagles": {
    "div": "NFC East",
    "W": 4,
-   "L": 10,
+   "L": 11,
    "T": 0,
-   "PF": 261,
-   "PA": 366,
+   "PF": 274,
+   "PA": 383,
    "div_rec": [
     2,
     3,
@@ -383,7 +383,7 @@
     8,
     0
    ],
-   "strk": "L3"
+   "strk": "L4"
   },
   "Detroit Lions": {
    "div": "NFC North",
@@ -615,13 +615,6 @@
   }
  },
  "jogos_restantes": [
-  {
-   "semana": 16,
-   "data": "Thu Dec 24",
-   "visitante": "Houston Texans",
-   "mandante": "Philadelphia Eagles",
-   "inicio": "2026-12-24T22:15"
-  },
   {
    "semana": 16,
    "data": "Fri Dec 25",
@@ -954,7 +947,7 @@
  ],
  "linhas_mercado": {
   "descricao": "spread do mandante (negativo = mandante favorito); margem esperada = mistura modelo + (−spread), com peso ajustado pelo acerto de cada um",
-  "fonte": "DraftKings via ESPN, consultado em 25/12/2026 01:18 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 25/12/2026 02:18 (Brasília)",
   "data": "25/12/2026",
   "jogos": [
    {
@@ -1933,7 +1926,7 @@
    "spread": 8.5,
    "gravado_em": "20/12/2026 22:51",
    "base": "20/12/2026",
-   "resultado": null
+   "resultado": 0
   },
   {
    "semana": 16,
@@ -2147,16 +2140,7 @@
   }
  ],
  "conferencia": {
-  "aguardando": {
-   "S16|Houston Texans|Philadelphia Eagles": {
-    "placar": [
-     13,
-     17
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-25T01:18-03:00"
-   }
-  }
+  "aguardando": {}
  },
  "historico_chances": [
   {
@@ -2652,18 +2636,47 @@
     "Tennessee Titans": 0.0,
     "Washington Commanders": 4.8
    }
-  }
- ],
- "provisorios": [
+  },
   {
-   "semana": 16,
-   "visitante": "Houston Texans",
-   "mandante": "Philadelphia Eagles",
-   "pm": 13,
-   "pv": 17,
-   "provisorio": "só ESPN por enquanto"
+   "base": "25/12/2026 · 15ª completa + 1 jogo(s) da 16ª",
+   "rotulo": "S15 25/12",
+   "chances": {
+    "Arizona Cardinals": 0.0,
+    "Atlanta Falcons": 0.0,
+    "Baltimore Ravens": 0.0,
+    "Buffalo Bills": 100.0,
+    "Carolina Panthers": 100.0,
+    "Chicago Bears": 99.1,
+    "Cincinnati Bengals": 92.0,
+    "Cleveland Browns": 51.1,
+    "Dallas Cowboys": 0.0,
+    "Denver Broncos": 100.0,
+    "Detroit Lions": 99.0,
+    "Green Bay Packers": 16.5,
+    "Houston Texans": 0.0,
+    "Indianapolis Colts": 0.0,
+    "Jacksonville Jaguars": 100.0,
+    "Kansas City Chiefs": 95.7,
+    "Las Vegas Raiders": 0.0,
+    "Los Angeles Chargers": 0.0,
+    "Los Angeles Rams": 21.0,
+    "Miami Dolphins": 0.0,
+    "Minnesota Vikings": 98.3,
+    "New England Patriots": 77.4,
+    "New Orleans Saints": 0.0,
+    "New York Giants": 95.2,
+    "New York Jets": 0.0,
+    "Philadelphia Eagles": 0.0,
+    "Pittsburgh Steelers": 83.8,
+    "San Francisco 49ers": 100.0,
+    "Seattle Seahawks": 66.2,
+    "Tampa Bay Buccaneers": 0.0,
+    "Tennessee Titans": 0.0,
+    "Washington Commanders": 4.8
+   }
   }
  ],
+ "provisorios": [],
  "qb": {
   "Philadelphia Eagles": {
    "jogador": "Joe Milton III",
