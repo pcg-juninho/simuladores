@@ -12,7 +12,8 @@ ou se algum texto não couber na página.
 Se o JSON tiver o campo "times" (jogo entre dois times) ou "jogos" (grade de jogos), usa o layout de jogo de
 scripts/render_jogo.py: logos, barra de probabilidade nas cores dos times, forma em bolinhas,
 cartões de quarterbacks ou destaques, barras lado a lado, caixas de linhas e placar com logos.
-Sem "times", usa o layout simples abaixo.
+Se tiver "blocos" (resumão de segunda), usa scripts/render_resumao.py.
+Sem nenhum desses, usa o layout simples abaixo.
 """
 import json
 import os
@@ -254,7 +255,13 @@ def main():
         sys.exit(1)
     with tempfile.TemporaryDirectory() as tmp:
         pdf = os.path.join(tmp, "estudo.pdf")
-        if d.get("times") or d.get("jogos"):
+        if d.get("blocos"):
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import render_resumao
+            render_resumao.BASES.append(os.path.dirname(os.path.abspath(sys.argv[1])))
+            render_resumao.desenha(d, pdf)
+            FALHAS.extend(render_resumao.FALHAS)
+        elif d.get("times") or d.get("jogos"):
             sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
             import render_jogo
             render_jogo.BASES.append(os.path.dirname(os.path.abspath(sys.argv[1])))

@@ -2,14 +2,16 @@
 
 O tema sai sozinho da competição do JSON (campos `tipo` e `competicao`), então os JSONs de antes
 continuam funcionando sem campo novo. Para forçar um tema, use o campo opcional `visual`
-("nfl", "champions", "nba", "brasileirao", "premier" ou "padrao").
+(uma chave de TEMAS, ex.: "nfl", "laliga", "paulistao", ou "padrao").
 
     NFL         -> faixa azul, cabeçalho branco, letra preta inclinada (Barlow + Archivo), detalhes em vermelho
     Champions   -> azul-noite com degradê e detalhes em ciano (Manrope)
     NBA         -> faixa azul, barra preta, detalhes em amarelo (Roboto e Roboto Condensed)
     Brasileirão -> azul e amarelo, etiqueta verde (Exo e Poppins)
     Premier     -> roxo com verde-limão e magenta (Poppins e Archivo)
-    padrao      -> o visual de antes (Barcelona, Corinthians, Seleção, F1, resumão)
+    Jogos de Corinthians e Barcelona seguem a competição do jogo: LaLiga, Copa do Rei, Paulistão, Copa do Brasil,
+    Libertadores, Sul-Americana (e Brasileirão/Champions, acima)
+    padrao      -> o visual de antes (Seleção, F1 e competições sem tema)
 
 As fontes ficam em estudos/fontes (TTF convertidas de comum/fontes). Se faltar alguma, o estudo sai no
 visual padrão, com Helvetica.
@@ -104,6 +106,80 @@ TEMAS = {
 }
 
 
+
+def _claro(cab, topo, acento, selo_txt, faixa2, fontes, texto="#111827", texto2="#5B6170", cartao="#F4F5F8",
+           empate="#8F93A8", ver=None, sep=None, inclinado=False, cab_degrade=None, selo_comp=None):
+    """Tema de página clara com cabeçalho na cor da competição (usado nas competições dos times)."""
+    F, FB, FT = fontes
+    return {
+        "F": F, "FB": FB, "FT": FT, "FN": FT,
+        "pagina": "#FFFFFF", "texto": texto, "texto2": texto2, "cartao": cartao, "vazio": "#E4E5EC",
+        "neutro": "#C5C8D6", "empate": empate,
+        "cab_fundo": cab, "cab_degrade": cab_degrade, "cab_topo": topo, "cab_topo_alt": 40 if topo else 0,
+        "cab_comp": "#FFFFFF" if topo else acento, "cab_nome": "#FFFFFF", "cab_sep": sep or acento,
+        "cab_sub": "#E6E8EF", "selo_fundo": acento, "selo_txt": selo_txt,
+        "faixa1": acento, "faixa2": faixa2, "tit_barra": faixa2 if faixa2 != "#FFFFFF" else acento,
+        "tit_inclinado": inclinado, "ver_fundo": ver or cab, "ver_tit": acento, "ver_txt": "#FFFFFF",
+        "selo_comp": selo_comp,
+    }
+
+
+# competições dos jogos de Corinthians e Barcelona (25/12/2026): cores dos logos oficiais, fontes do site
+TEMAS.update({
+    "laliga": _claro("#0B0B0D", None, "#FF4B44", "#FFFFFF", "#0B0B0D", ("ArcR", "ArcB", "ManB"),
+                     cab_degrade=("#0B0B0D", "#0B0B0D", "#2A0F12")),
+    "copadorei": _claro("#AA151B", "#5E0B0F", "#F1BF00", "#3D0709", "#AA151B", ("RobR", "RobB", "RocB")),
+    "paulistao": _claro("#111111", "#C8102E", "#FFFFFF", "#111111", "#C8102E", ("ArcR", "ArcB", "BarI9"),
+                        sep="#E8303F", ver="#111111"),
+    "sulamericana": _claro("#0E2A63", "#081A40", "#F2C230", "#0E2A63", "#2E6BD9", ("ManR", "ManB", "Exo9"),
+                           selo_comp="#F2C230"),
+    "libertadores": _claro("#0A0A0A", None, "#C9A24D", "#0A0A0A", "#C9A24D", ("ManR", "ManB", "BarI8"),
+                           cab_degrade=("#0A0A0A", "#0A0A0A", "#2B2416")),
+    "copadobrasil": _claro("#0B6B3A", "#064424", "#F2C94C", "#064424", "#0B6B3A", ("PopR", "PopS", "Exo9"),
+                           inclinado=True),
+})
+TEMAS["paulistao"].update({"faixa1": "#C8102E", "faixa2": "#111111", "tit_barra": "#C8102E"})
+
+# cores das competições nas faixas e etiquetas do resumão: (fundo, texto, destaque, fonte do título)
+COMPETICOES = {
+    "nfl": ("#0B45C9", "#FFFFFF", "#D50A0A", "BarI9"),
+    "nba": ("#000000", "#FFFFFF", "#FFC72C", "RocB"),
+    "f1": ("#15151E", "#FFFFFF", "#E10600", "BarI9"),
+    "champions": ("#10155A", "#FFFFFF", "#45E0EF", "ManB"),
+    "premier": ("#37003C", "#FFFFFF", "#00FF85", "PopS"),
+    "laliga": ("#0B0B0D", "#FFFFFF", "#FF4B44", "ManB"),
+    "seriea": ("#0C2C83", "#FFFFFF", "#3CB4E5", "ManB"),
+    "bundesliga": ("#D20515", "#FFFFFF", "#FFFFFF", "ArcB"),
+    "ligue1": ("#091C3E", "#FFFFFF", "#DAE025", "ManB"),
+    "copadorei": ("#AA151B", "#FFFFFF", "#F1BF00", "RocB"),
+    "brasileirao": ("#004DFF", "#FFFFFF", "#FFCF00", "Exo9"),
+    "paulistao": ("#111111", "#FFFFFF", "#C8102E", "BarI9"),
+    "copadobrasil": ("#0B6B3A", "#FFFFFF", "#F2C94C", "Exo9"),
+    "libertadores": ("#0A0A0A", "#FFFFFF", "#C9A24D", "BarI8"),
+    "sulamericana": ("#0E2A63", "#FFFFFF", "#F2C230", "Exo9"),
+    "selecoes": ("#B45309", "#FFFFFF", "#FDE68A", "ArcB"),
+    "europa": ("#4C1D95", "#FFFFFF", "#C4B5FD", "ManB"),
+    "brasil": ("#16A34A", "#FFFFFF", "#FDE047", "Exo9"),
+}
+
+
+def chave_competicao(texto):
+    """Nome de competição (ou chave já pronta) -> chave de COMPETICOES/TEMAS, ou "" se não reconhecer."""
+    t = str(texto).strip().lower()
+    if t in COMPETICOES:
+        return t
+    pares = [("nfl", "nfl"), ("nba", "nba"), ("fórmula 1", "f1"), ("formula 1", "f1"), ("champions", "champions"),
+             ("premier league", "premier"), ("laliga", "laliga"), ("la liga", "laliga"), ("copa do rei", "copadorei"),
+             ("copa del rey", "copadorei"), ("serie a", "seriea"), ("bundesliga", "bundesliga"), ("ligue 1", "ligue1"),
+             ("brasileir", "brasileirao"), ("paulist", "paulistao"), ("copa do brasil", "copadobrasil"),
+             ("libertadores", "libertadores"), ("sul-americana", "sulamericana"), ("sulamericana", "sulamericana"),
+             ("sudamericana", "sulamericana")]
+    for k, v in pares:
+        if k in t:
+            return v
+    return ""
+
+
 def nome_tema(d):
     """Escolhe o tema pela competição do estudo."""
     v = str(d.get("visual", "")).strip().lower()
@@ -119,9 +195,8 @@ def nome_tema(d):
         return "champions"
     if tipo in ("pl", "premier", "premier_dia") or "premier league" in comp:
         return "premier"
-    if "brasileir" in comp:
-        return "brasileirao"
-    return "padrao"
+    k = chave_competicao(comp)
+    return k if k in TEMAS else "padrao"
 
 
 def _registra(nomes):

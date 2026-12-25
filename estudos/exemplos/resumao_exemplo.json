@@ -1,0 +1,556 @@
+{
+ "tipo": "resumao",
+ "competicao": "Resumão",
+ "titulo": "Resumão do fim de semana",
+ "periodo": "18 a 20/12/2026",
+ "subtitulo": "Resumão de segunda • NFL semana 15 • Futebol europeu",
+ "ligas": "NFL • Premier League • LaLiga • Serie A • Bundesliga • Copa da França",
+ "horario_brt": "08h00",
+ "data": "21/12/2026",
+ "cor": "#111827",
+ "cor_destaque": "#16A34A",
+ "destaque": {
+  "titulo": "Destaque da semana",
+  "a": {
+   "sigla": "ATL",
+   "campanha": "4-10",
+   "logo": "nfl/escudos/atlanta-falcons.png"
+  },
+  "b": {
+   "sigla": "WSH",
+   "campanha": "6-7-1",
+   "logo": "nfl/escudos/washington-commanders.png"
+  },
+  "placar": "22 x 21",
+  "texto": "Falcons vencem em Washington",
+  "nota": "Maior zebra: 32% de chance antes"
+ },
+ "blocos": [
+  {
+   "comp": "nfl",
+   "titulo": "NFL • Semana 15",
+   "nota": "campanhas atualizadas; Monday Night: Patriots @ Chiefs hoje à noite",
+   "logo": "logos/nfl.png",
+   "separador": "@",
+   "jogos": [
+    {
+     "a": {
+      "sigla": "SF",
+      "campanha": "13-1",
+      "logo": "nfl/escudos/san-francisco-49ers.png"
+     },
+     "b": {
+      "sigla": "LAC",
+      "campanha": "2-12",
+      "logo": "nfl/escudos/los-angeles-chargers.png"
+     },
+     "placar": [
+      31,
+      21
+     ],
+     "dia": "Qui"
+    },
+    {
+     "a": {
+      "sigla": "SEA",
+      "campanha": "9-5",
+      "logo": "nfl/escudos/seattle-seahawks.png"
+     },
+     "b": {
+      "sigla": "PHI",
+      "campanha": "4-10",
+      "logo": "nfl/escudos/philadelphia-eagles.png"
+     },
+     "placar": [
+      25,
+      17
+     ],
+     "dia": "Sáb"
+    },
+    {
+     "a": {
+      "sigla": "CHI",
+      "campanha": "11-3",
+      "logo": "nfl/escudos/chicago-bears.png"
+     },
+     "b": {
+      "sigla": "BUF",
+      "campanha": "12-2",
+      "logo": "nfl/escudos/buffalo-bills.png"
+     },
+     "placar": [
+      28,
+      34
+     ],
+     "dia": "Sáb"
+    },
+    {
+     "a": {
+      "sigla": "CIN",
+      "campanha": "9-5",
+      "logo": "nfl/escudos/cincinnati-bengals.png"
+     },
+     "b": {
+      "sigla": "CAR",
+      "campanha": "8-6",
+      "logo": "nfl/escudos/carolina-panthers.png"
+     },
+     "placar": [
+      20,
+      45
+     ],
+     "dia": "Dom"
+    },
+    {
+     "a": {
+      "sigla": "MIA",
+      "campanha": "1-13",
+      "logo": "nfl/escudos/miami-dolphins.png"
+     },
+     "b": {
+      "sigla": "GB",
+      "campanha": "8-6",
+      "logo": "nfl/escudos/green-bay-packers.png"
+     },
+     "placar": [
+      7,
+      28
+     ],
+     "dia": "Dom"
+    },
+    {
+     "a": {
+      "sigla": "JAX",
+      "campanha": "10-4",
+      "logo": "nfl/escudos/jacksonville-jaguars.png"
+     },
+     "b": {
+      "sigla": "HOU",
+      "campanha": "5-9",
+      "logo": "nfl/escudos/houston-texans.png"
+     },
+     "placar": [
+      16,
+      10
+     ],
+     "dia": "Dom"
+    },
+    {
+     "a": {
+      "sigla": "CLE",
+      "campanha": "8-6",
+      "logo": "nfl/escudos/cleveland-browns.png"
+     },
+     "b": {
+      "sigla": "NYG",
+      "campanha": "8-5-1",
+      "logo": "nfl/escudos/new-york-giants.png"
+     },
+     "placar": [
+      13,
+      21
+     ],
+     "dia": "Dom"
+    },
+    {
+     "a": {
+      "sigla": "IND",
+      "campanha": "4-10",
+      "logo": "nfl/escudos/indianapolis-colts.png"
+     },
+     "b": {
+      "sigla": "TEN",
+      "campanha": "3-11",
+      "logo": "nfl/escudos/tennessee-titans.png"
+     },
+     "placar": [
+      14,
+      20
+     ],
+     "dia": "Dom"
+    },
+    {
+     "a": {
+      "sigla": "BAL",
+      "campanha": "4-9-1",
+      "logo": "nfl/escudos/baltimore-ravens.png"
+     },
+     "b": {
+      "sigla": "PIT",
+      "campanha": "8-5-1",
+      "logo": "nfl/escudos/pittsburgh-steelers.png"
+     },
+     "placar": [
+      13,
+      13
+     ],
+     "dia": "Dom"
+    },
+    {
+     "a": {
+      "sigla": "NO",
+      "campanha": "4-10",
+      "logo": "nfl/escudos/new-orleans-saints.png"
+     },
+     "b": {
+      "sigla": "TB",
+      "campanha": "5-9",
+      "logo": "nfl/escudos/tampa-bay-buccaneers.png"
+     },
+     "placar": [
+      32,
+      20
+     ],
+     "dia": "Dom"
+    },
+    {
+     "a": {
+      "sigla": "ATL",
+      "campanha": "4-10",
+      "logo": "nfl/escudos/atlanta-falcons.png"
+     },
+     "b": {
+      "sigla": "WSH",
+      "campanha": "6-7-1",
+      "logo": "nfl/escudos/washington-commanders.png"
+     },
+     "placar": [
+      22,
+      21
+     ],
+     "dia": "Dom"
+    },
+    {
+     "a": {
+      "sigla": "NYJ",
+      "campanha": "5-9",
+      "logo": "nfl/escudos/new-york-jets.png"
+     },
+     "b": {
+      "sigla": "ARI",
+      "campanha": "4-10",
+      "logo": "nfl/escudos/arizona-cardinals.png"
+     },
+     "placar": [
+      35,
+      14
+     ],
+     "dia": "Dom"
+    },
+    {
+     "a": {
+      "sigla": "DEN",
+      "campanha": "11-3",
+      "logo": "nfl/escudos/denver-broncos.png"
+     },
+     "b": {
+      "sigla": "LV",
+      "campanha": "5-9",
+      "logo": "nfl/escudos/las-vegas-raiders.png"
+     },
+     "placar": [
+      31,
+      30
+     ],
+     "dia": "Dom"
+    },
+    {
+     "a": {
+      "sigla": "DAL",
+      "campanha": "5-9",
+      "logo": "nfl/escudos/dallas-cowboys.png"
+     },
+     "b": {
+      "sigla": "LAR",
+      "campanha": "8-6",
+      "logo": "nfl/escudos/los-angeles-rams.png"
+     },
+     "placar": [
+      23,
+      30
+     ],
+     "dia": "Dom"
+    },
+    {
+     "a": {
+      "sigla": "DET",
+      "campanha": "11-3",
+      "logo": "nfl/escudos/detroit-lions.png"
+     },
+     "b": {
+      "sigla": "MIN",
+      "campanha": "10-4",
+      "logo": "nfl/escudos/minnesota-vikings.png"
+     },
+     "placar": [
+      27,
+      24
+     ],
+     "dia": "Dom"
+    }
+   ],
+   "caixas": [
+    {
+     "titulo": "Seeds dos playoffs (antes do Monday Night)",
+     "linhas": [
+      "AFC: 1 BUF 12-2 • 2 DEN 11-3 • 3 JAX 10-4 • 4 CIN 9-5 • 5 KC 9-4 • 6 PIT 8-5-1 • 7 CLE 8-6",
+      "NFC: 1 SF 13-1 • 2 CHI 11-3 • 3 NYG 8-5-1 • 4 CAR 8-6 • 5 DET 11-3 • 6 MIN 10-4 • 7 SEA 9-5"
+     ]
+    },
+    {
+     "titulo": "Destaques",
+     "itens": [
+      "49ers 13-1: sete vitórias seguidas e seed 1 da NFC.",
+      "Panthers atropelam os Bengals (45 x 20) e lideram a NFC South.",
+      "Broncos 31 x 30 em Las Vegas; Lions 27 x 24 no Sunday Night.",
+      "Steelers e Ravens empatam (13 x 13): ninguém sai feliz."
+     ]
+    }
+   ]
+  },
+  {
+   "comp": "europa",
+   "titulo": "Futebol europeu",
+   "nota": "resultados de sexta a domingo",
+   "grupos": [
+    {
+     "comp": "premier",
+     "nome": "Inglaterra",
+     "logo": "estudos/logos/competicoes/premier-league.png",
+     "jogos": [
+      {
+       "a": {
+        "sigla": "ARS",
+        "logo": "estudos/logos/clubes/arsenal.png"
+       },
+       "b": {
+        "sigla": "MUN",
+        "logo": "estudos/logos/clubes/manchester-united.png"
+       },
+       "placar": "3 x 2",
+       "nota": "Tzolis, Hincapié, Havertz; Bruno 2. Arsenal 1º (37), United 20º"
+      },
+      {
+       "a": {
+        "sigla": "LIV",
+        "logo": "estudos/logos/clubes/liverpool-inglaterra.png"
+       },
+       "b": {
+        "sigla": "TOT",
+        "logo": "estudos/logos/clubes/tottenham-hotspur.png"
+       },
+       "placar": "2 x 1",
+       "nota": "Gakpo 2; Maddison. Liverpool 4º (29)"
+      },
+      {
+       "a": {
+        "sigla": "MCI",
+        "logo": "estudos/logos/clubes/manchester-city.png"
+       },
+       "b": {
+        "sigla": "HUL",
+        "logo": "estudos/logos/clubes/hull-city.png"
+       },
+       "placar": "2 x 1",
+       "nota": "Haaland 2; Ansah. City 2º (31)"
+      },
+      {
+       "a": {
+        "sigla": "CHE",
+        "logo": "estudos/logos/clubes/chelsea.png"
+       },
+       "b": {
+        "sigla": "AVL",
+        "logo": "estudos/logos/clubes/aston-villa.png"
+       },
+       "placar": "HOJE",
+       "nota": "Chelsea x Aston Villa é hoje"
+      }
+     ]
+    },
+    {
+     "comp": "laliga",
+     "nome": "Espanha",
+     "logo": "estudos/logos/competicoes/laliga.png",
+     "jogos": [
+      {
+       "a": {
+        "sigla": "BAR",
+        "logo": "estudos/logos/clubes/barcelona.png"
+       },
+       "b": {
+        "sigla": "RSO",
+        "logo": "estudos/logos/clubes/real-sociedad.png"
+       },
+       "placar": "3 x 0",
+       "nota": "Raphinha 2, Cancelo. Barça 1º (51), com 10"
+      },
+      {
+       "a": {
+        "sigla": "DEP",
+        "logo": "estudos/logos/clubes/deportivo.png"
+       },
+       "b": {
+        "sigla": "RMA",
+        "logo": "estudos/logos/clubes/real-madrid.png"
+       },
+       "placar": "0 x 3",
+       "nota": "Mbappé 2, Bellingham. Real 2º (43)"
+      },
+      {
+       "a": {
+        "sigla": "CEL",
+        "logo": "estudos/logos/clubes/celta-vigo.png"
+       },
+       "b": {
+        "sigla": "ATM",
+        "logo": "estudos/logos/clubes/atletico-madrid.png"
+       },
+       "placar": "0 x 2",
+       "nota": "Llorente, Hancko. Atlético 3º (38)"
+      }
+     ]
+    },
+    {
+     "comp": "seriea",
+     "nome": "Itália",
+     "logo": "estudos/logos/competicoes/serie-a.png",
+     "jogos": [
+      {
+       "a": {
+        "sigla": "LEC",
+        "logo": "estudos/logos/clubes/lecce.png"
+       },
+       "b": {
+        "sigla": "INT",
+        "logo": "estudos/logos/clubes/internazionale.png"
+       },
+       "placar": "1 x 5",
+       "nota": "Barella 2, Esposito, Thuram, Bonny. Inter 2º"
+      },
+      {
+       "a": {
+        "sigla": "MIL",
+        "logo": "estudos/logos/clubes/ac-milan.png"
+       },
+       "b": {
+        "sigla": "COM",
+        "logo": "estudos/logos/clubes/como.png"
+       },
+       "placar": "1 x 1",
+       "nota": "Pulisic; Nico Paz. Milan 3º, Como 5º"
+      },
+      {
+       "a": {
+        "sigla": "ROM",
+        "logo": "estudos/logos/clubes/as-roma.png"
+       },
+       "b": {
+        "sigla": "JUV",
+        "logo": "estudos/logos/clubes/juventus.png"
+       },
+       "placar": "0 x 3",
+       "nota": "Kolo Muani, Woltemade, Conceição. Juve 7º"
+      }
+     ]
+    },
+    {
+     "comp": "bundesliga",
+     "nome": "Alemanha",
+     "logo": "estudos/logos/competicoes/bundesliga.png",
+     "jogos": [
+      {
+       "a": {
+        "sigla": "BAY",
+        "logo": "estudos/logos/clubes/bayern-munich.png"
+       },
+       "b": {
+        "sigla": "SVW",
+        "logo": "estudos/logos/clubes/werder-bremen.png"
+       },
+       "placar": "2 x 0",
+       "nota": "Luis Díaz, Upamecano. Bayern 4º (29)"
+      },
+      {
+       "a": {
+        "sigla": "RBL",
+        "logo": "estudos/logos/clubes/rb-leipzig.png"
+       },
+       "b": {
+        "sigla": "BVB",
+        "logo": "estudos/logos/clubes/borussia-dortmund.png"
+       },
+       "placar": "2 x 0",
+       "nota": "Nkunku 2; BVB com 2 expulsos, 3º (30)"
+      }
+     ]
+    },
+    {
+     "comp": "ligue1",
+     "nome": "França",
+     "logo": "estudos/logos/competicoes/ligue-1.png",
+     "jogos": [
+      {
+       "a": {
+        "sigla": "SPM",
+        "logo": ""
+       },
+       "b": {
+        "sigla": "PSG",
+        "logo": "estudos/logos/clubes/paris-saint-germain.png"
+       },
+       "placar": "0 x 6",
+       "nota": "Copa da França: Akliouche 2, Ndjantou, Ferran, Idder, Mayulu"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "comp": "brasileirao",
+   "titulo": "Brasil • 12 grandes",
+   "logo": "estudos/logos/competicoes/brasileirao.png",
+   "texto": "Temporada 2026 encerrada: os 12 grandes não jogaram (Brasileirão acabou em 02/12; final da Copa do Brasil em 06/12)."
+  }
+ ],
+ "de_olho": [
+  {
+   "nome": "Cody Gakpo",
+   "time": "LIV • 2 gols",
+   "texto": "Abriu o placar e decidiu de cabeça aos 83' contra o Tottenham.",
+   "logo": "estudos/logos/clubes/liverpool-inglaterra.png"
+  },
+  {
+   "nome": "Raphinha",
+   "time": "BAR • 2 gols em 5 min",
+   "texto": "Resolveu o jogo cedo; o Barça abriu 11 pontos de vantagem.",
+   "logo": "estudos/logos/clubes/barcelona.png"
+  },
+  {
+   "nome": "Christopher Nkunku",
+   "time": "RBL • 2 gols",
+   "texto": "Derrubou o Dortmund e embolou o topo da Bundesliga.",
+   "logo": "estudos/logos/clubes/rb-leipzig.png"
+  }
+ ],
+ "analise": "O melhor do fim de semana foi o Barcelona: 3 a 0 com dez homens e 11 pontos de folga na LaLiga. A decepção é o Manchester United, que perdeu de novo, chega ao Natal na lanterna da Premier e não sustenta a defesa. Agora vem a semana 16 da NFL, com Bills x Broncos e Rams x Seahawks valendo topo de chave, e o Boxing Day da Premier em 26/12.",
+ "rodape": {
+  "texto": "Resultados do fim de semana de 18 a 20/12/2026 • Informações apuradas em 21/12/2026, às 8h (Brasília)",
+  "fontes": [
+   "placares, campanhas e chance pré-jogo da NFL do simulador pcg-juninho (dados da ESPN e TheSportsDB)",
+   "Bleacher Report",
+   "Sky Sports (skysports.com)",
+   "Sports Mole",
+   "NBC Sports",
+   "Sportytrader",
+   "Khel Now",
+   "Estrella Digital",
+   "La Grada",
+   "Sportflash24",
+   "Flashscore",
+   "Kicker",
+   "ESPN. Destaque: menor chance pré-jogo do vencedor no modelo do simulador"
+  ]
+ },
+ "legenda": "Resumão do fim de semana • 18 a 20/12/2026 • Destaque: Falcons 22 x 21 Commanders #NFL #PremierLeague #LaLiga"
+}
