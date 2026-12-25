@@ -529,7 +529,7 @@ def _versao_comum(html):
     """Cache: acrescenta ?v=<hash> aos arquivos de comum/ (14/12/2026), para o navegador não usar a versão antiga."""
     import hashlib
     base = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "comum")
-    for nome in ("app.css", "app.js", "palpites.js"):
+    for nome in ("liga.css", "liga.js", "app.css", "app.js", "palpites.js"):
         try:
             v = hashlib.md5(open(os.path.join(base, nome), "rb").read()).hexdigest()[:8]
             html = html.replace(f'../comum/{nome}"', f'../comum/{nome}?v={v}"')
@@ -940,11 +940,13 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
 .evol .tog button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:var(--surface) }
 .imp th:not(:first-child), .imp td:not(:first-child) { width:18% !important }
 </style>
+<script>document.documentElement.dataset.liga = "champions"; document.documentElement.dataset.theme = "dark";</script>
 <link rel="stylesheet" href="../comum/app.css">
+<link rel="stylesheet" href="../comum/liga.css">
 <script type="application/json" id="br-data">__DATA__</script>
 <div class="wrap">
   <header>
-    <a class="app-home" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Todos os simuladores</a>
+    <a class="app-home" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Tabelas e simuladores</a>
     <div class="eyebrow" id="eyebrow">UEFA Champions League 2026-27 · fase de liga · média de __NSIM__ simulações</div>
     <h1 id="titulo">Champions League: fase de liga</h1>
     <details class="base"><summary id="base-sum">Atualizado</summary><p class="sub" id="base-txt"></p></details>
@@ -1782,6 +1784,7 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
 <script src="../comum/app.js"></script>
 <script>window.PALPITES = {"simulador": "champions", "chaves": ["ucl-sim:2026-27", "ucl-ko:2026-27", "ucl-sorteio:2026-27"], "ancora": "#sim-share"};</script>
 <script src="../comum/palpites.js"></script>
+<script src="../comum/liga.js"></script>
 <script>(function () { /* playoffs/mata-mata: o login dos palpites vai para a aba (a chave), como na NBA */
   var d = JSON.parse(document.getElementById('br-data').textContent); if (!(d.meta && (d.meta.liga_encerrada))) return;
   var p = document.querySelector('.palp'); if (!p) return; var s = document.createElement('section'); s.className = 'panel';

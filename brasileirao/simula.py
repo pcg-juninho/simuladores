@@ -530,7 +530,7 @@ def _versao_comum(html):
     """Cache: acrescenta ?v=<hash> aos arquivos de comum/ (14/12/2026), para o navegador não usar a versão antiga."""
     import hashlib
     base = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "comum")
-    for nome in ("app.css", "app.js", "palpites.js"):
+    for nome in ("liga.css", "liga.js", "app.css", "app.js", "palpites.js"):
         try:
             v = hashlib.md5(open(os.path.join(base, nome), "rb").read()).hexdigest()[:8]
             html = html.replace(f'../comum/{nome}"', f'../comum/{nome}?v={v}"')
@@ -538,7 +538,8 @@ def _versao_comum(html):
             pass
     return html
 
-TEMPLATE = r'''<meta charset="utf-8">
+TEMPLATE = r'''<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <title>Simulador do Brasileirão 2027</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -717,11 +718,13 @@ details.method[open] summary { margin-bottom:6px }
 .chip.riv { color:var(--accent); border-color:var(--accent) }
 @media (prefers-reduced-motion: no-preference) { .chart rect, .chart path { transition:opacity .2s } }
 </style>
+<script>document.documentElement.dataset.liga = "brasileirao"; document.documentElement.dataset.theme = "light";</script>
 <link rel="stylesheet" href="../comum/app.css">
+<link rel="stylesheet" href="../comum/liga.css">
 <script type="application/json" id="br-data">__DATA__</script>
 <div class="wrap">
   <header>
-    <a class="app-home" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Todos os simuladores</a>
+    <a class="app-home" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Tabelas e simuladores</a>
     <div class="eyebrow">Brasileirão Série A 2027 · simulação jogo a jogo</div>
     <h1>Brasileirão 2027</h1>
     <p class="sub" id="base-txt"></p>
@@ -1154,6 +1157,7 @@ details.method[open] summary { margin-bottom:6px }
 <script src="../comum/app.js"></script>
 <script>window.PALPITES = {"simulador": "brasileirao", "chaves": ["br-sim:2027"], "ancora": "#sim-clear"};</script>
 <script src="../comum/palpites.js"></script>
+<script src="../comum/liga.js"></script>
 '''
 
 

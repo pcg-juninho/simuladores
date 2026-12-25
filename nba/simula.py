@@ -324,7 +324,7 @@ def main():
         wr = csv.writer(f); wr.writerow(cols); [wr.writerow([x[k] for k in cols]) for x in tabela]
     html = TEMPLATE.replace("__NSIM__", f"{N:,}".replace(",", ".")).replace("__DATA__", json.dumps(D, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
     base = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "comum")
-    for nome in ("app.css", "palpites.js"):
+    for nome in ("liga.css", "liga.js", "app.css", "palpites.js"):
         try:
             v = hashlib.md5(open(os.path.join(base, nome), "rb").read()).hexdigest()[:8]
             html = html.replace(f'../comum/{nome}"', f'../comum/{nome}?v={v}"')
@@ -404,12 +404,14 @@ tr.sel td { background:color-mix(in srgb, var(--accent) 14%, transparent) } .ser
 .sj .hr { grid-column:1 / -1; font-size:.72rem; color:var(--app-mut) }
 .st td.pos { width:2em } .st tr.pi td { color:var(--app-mut) }
 </style>
+<script>document.documentElement.dataset.liga = "nba"; document.documentElement.dataset.theme = "light";</script>
 <link rel="stylesheet" href="../comum/app.css">
+<link rel="stylesheet" href="../comum/liga.css">
 </head>
 <body>
 <script type="application/json" id="br-data">__DATA__</script>
 <div class="wrap">
-  <header><a class="app-home" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Todos os simuladores</a><h1>NBA 2026-27</h1><p class="sub" id="base"></p></header>
+  <header><a class="app-home" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Tabelas e simuladores</a><h1>NBA 2026-27</h1><p class="sub" id="base"></p></header>
   <nav class="app-tabs" role="tablist" id="abas">
     <button type="button" data-v="class">Tabela</button>
     <button type="button" data-v="jogos">Jogos</button>
@@ -797,6 +799,7 @@ tr.sel td { background:color-mix(in srgb, var(--accent) 14%, transparent) } .ser
 </script>
 <script>window.PALPITES = {"simulador": "nba", "chaves": ["nba-sim:2027", "nba-po:2027"], "ancora": "#s-link"};</script>
 <script src="../comum/palpites.js"></script>
+<script src="../comum/liga.js"></script>
 <script>(function () { /* modo playoffs: o login dos palpites vai para a aba Playoffs (a chave) */
   var d = JSON.parse(document.getElementById('br-data').textContent); if (!(d.po && d.po.ativo)) return;
   var p = document.querySelector('.palp'); if (!p) return; var s = document.createElement('section'); s.className = 'panel';

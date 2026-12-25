@@ -1,0 +1,141 @@
+/* Visual inspirado no site de cada liga (25/12/2026). Carregado por último, por cima de app.css.
+   Bloco 1: estrutura do cabeçalho; bloco 2: NFL; 3: Champions; 4: NBA; 5: Brasileirão. */
+@font-face{font-family:LBar;font-weight:800;font-style:italic;font-display:swap;src:url(fontes/barlow-800i.woff2)}
+@font-face{font-family:LBar;font-weight:900;font-style:italic;font-display:swap;src:url(fontes/barlow-900i.woff2)}
+@font-face{font-family:LArc;font-weight:400;font-display:swap;src:url(fontes/archivo-400.woff2)}
+@font-face{font-family:LArc;font-weight:600;font-display:swap;src:url(fontes/archivo-600.woff2)}
+@font-face{font-family:LArc;font-weight:700;font-display:swap;src:url(fontes/archivo-700.woff2)}
+@font-face{font-family:LRob;font-weight:400;font-display:swap;src:url(fontes/roboto-400.woff2)}
+@font-face{font-family:LRob;font-weight:700;font-display:swap;src:url(fontes/roboto-700.woff2)}
+@font-face{font-family:LRoc;font-weight:700;font-display:swap;src:url(fontes/robotoc-700.woff2)}
+@font-face{font-family:LMan;font-weight:400;font-display:swap;src:url(fontes/manrope-400.woff2)}
+@font-face{font-family:LMan;font-weight:600;font-display:swap;src:url(fontes/manrope-600.woff2)}
+@font-face{font-family:LMan;font-weight:800;font-display:swap;src:url(fontes/manrope-800.woff2)}
+@font-face{font-family:LPop;font-weight:400;font-display:swap;src:url(fontes/poppins-400.woff2)}
+@font-face{font-family:LPop;font-weight:600;font-display:swap;src:url(fontes/poppins-600.woff2)}
+@font-face{font-family:LExo;font-weight:900;font-display:swap;src:url(fontes/exo-900.woff2)}
+
+/* ---------- 1. estrutura */
+html[data-liga]{--m:max(16px,calc((100vw - 1180px)/2 + 16px));overflow-x:clip}
+html[data-liga] body{margin:0 !important;padding:0 0 32px !important;font-family:var(--fc),system-ui,sans-serif;overflow-x:clip}
+html[data-liga] body::before{display:none !important}
+html[data-liga] .wrap{max-width:1180px !important;margin:0 auto !important;padding:22px 16px 0 !important;box-sizing:border-box}
+html[data-liga] :is(button,select,input){font-family:inherit}
+html[data-liga] :is(h1,#titulo){font-family:var(--ft) !important;font-size:clamp(1.7rem,4.6vw,2.6rem) !important;line-height:1.05 !important;text-wrap:balance}
+html[data-liga] :is(.panel h2,.panel>header h2,.jg-dia){font-family:var(--ft) !important}
+html[data-liga] :is(.panel h3,.bcol h3,.card .big,td.pos){font-family:var(--fc) !important}
+.lg-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;padding:0 var(--m);padding-top:env(safe-area-inset-top,0px);font-size:.84rem;font-weight:600}
+html[data-liga] .app-home.lg-volta{background:none;box-shadow:none;color:inherit !important;margin:0;padding:0 8px 0 0;font-size:inherit;font-weight:inherit}
+.lg-temp{opacity:.85;white-space:nowrap}
+.lg-barra{position:sticky;top:0;z-index:40;display:flex;align-items:stretch;gap:18px;padding:0 var(--m);padding-right:0}
+.lg-marca{display:grid;place-items:center;flex:none;padding:7px 0}
+.lg-marca img{height:44px;width:auto;max-width:70px;object-fit:contain;display:block}
+html[data-liga] .lg-barra .app-tabs{position:static;margin:0;padding:0 16px 0 0;border:0;background:none;flex:1;min-width:0;gap:0;align-items:stretch}
+html[data-liga] .lg-barra .app-tabs button{display:flex;align-items:center;margin:0;padding:3px 14px 0;font-family:var(--fn);font-size:1rem;color:inherit;border-bottom:4px solid transparent;border-radius:0}
+.lg-jogos{display:flex;gap:8px;overflow-x:auto;padding:8px var(--m);scrollbar-width:thin}
+.lg-rot{flex:none;display:grid;place-items:center;text-align:center;width:74px;padding:6px;font-size:.76rem;font-weight:700;line-height:1.2}
+html[data-liga] .lg-jogo{all:unset;box-sizing:border-box;cursor:pointer;flex:none;width:172px;display:grid;gap:4px;padding:8px 10px;font-family:var(--fc)}
+.lg-jogo .q{font-size:.72rem;font-weight:700}
+.lg-jogo .l{display:flex;align-items:center;gap:7px;min-width:0;font-size:.86rem}
+.lg-jogo .l i{width:20px;height:20px;flex:none}.lg-jogo .l img{width:20px;height:20px;object-fit:contain;display:block}
+.lg-jogo .l b{font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lg-jogo .l small{font-size:.72rem;opacity:.7;font-variant-numeric:tabular-nums;white-space:nowrap}
+html[data-liga] :is(.lg-jogo,.lg-barra .app-tabs button):focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+.lg-rodape{max-width:1180px;margin:28px auto 0;padding:14px 16px 0;font-size:.78rem;color:var(--app-mut);border-top:1px solid var(--app-line)}
+.lg-rodape p{margin:0}
+html[data-liga] .filters :is(select,button){min-height:44px}
+@media(max-width:620px){
+ .lg-barra{gap:8px}.lg-marca img{height:36px;max-width:52px}
+ html[data-liga] .lg-barra .app-tabs button{padding:3px 10px 0;font-size:.93rem;min-height:48px;box-sizing:border-box}
+ html[data-liga] .lg-jogo{width:156px}
+}
+
+/* painéis que acompanham a rolagem ficam abaixo da barra */
+@media(min-width:881px){html[data-liga] :is(.sim-side,.sim-lado){top:calc(var(--lg-barra,60px) + 10px) !important;max-height:calc(100vh - var(--lg-barra,60px) - 20px) !important;overflow:auto}}
+@media(max-width:880px){html[data-liga] body.aba-sim{padding-bottom:104px !important}}
+
+/* acertos que valem para todas */
+html[data-liga] .wrap>header{padding-top:0 !important}
+html[data-liga] :is(h1,#titulo){margin:0 !important}
+html[data-liga] .evol .tog button[aria-pressed=true]{background:var(--accent) !important;color:var(--app-card) !important}
+html[data-liga] #series .panel{align-content:start}
+html[data-liga] .sim-tools{align-items:center}
+/* barra de chances: cor só em quem é favorito (NFL e NBA) */
+html:is([data-liga=nfl],[data-liga=nba]) .jg .pb b{background:#c3c7cf}
+html:is([data-liga=nfl],[data-liga=nba]) :is(.jg.fav-a .pb .a,.jg.fav-c .pb .c){background:var(--accent)}
+
+/* ---------- 2. NFL: faixa azul, placar claro, menu branco com letra preta inclinada */
+:root[data-liga=nfl][data-theme]{--app-bg:#f3f4f6;--app-card:#fff;--app-line:#e1e4e9;--app-mut:#5c6370;--app-fg:#0b0d12;--accent:#0b45c9;--g6:#0b45c9;--gold:#b98900;--z4:#d50a0a;--heat:11,69,201;--sel:#e6edfd;--bg:#f3f4f6;--surface:#fff;--fg:#0b0d12;--muted:#5c6370;--line:#e1e4e9;--fc:LArc;--ft:LBar;--fn:LBar;--display:LBar}
+html[data-liga=nfl] .lg-topo{background:#0b45c9;color:#fff}
+html[data-liga=nfl] .lg-jogos{background:#fff;gap:0;border-bottom:1px solid var(--app-line);padding-block:0}
+html[data-liga=nfl] .lg-rot{font:italic 900 1rem/1.05 LBar;text-transform:uppercase;border-right:1px solid var(--app-line)}
+html[data-liga=nfl] .lg-jogo{border-right:1px solid var(--app-line)}
+html[data-liga=nfl] .lg-jogo:hover{background:#f3f6fd}
+html[data-liga=nfl] .lg-jogo .q{order:3;color:var(--app-mut);font-weight:600;border-top:1px solid var(--app-line);padding-top:4px;margin-top:2px;text-transform:uppercase}
+html[data-liga=nfl] .lg-jogo .l b{font:italic 800 .95rem/1.2 LBar;text-transform:uppercase}
+html[data-liga=nfl] .lg-barra{background:#fff;color:#0b0d12;box-shadow:0 1px 0 var(--app-line),0 4px 10px #0b0d120d}
+html[data-liga=nfl] .lg-barra .app-tabs button{font-style:italic;font-weight:900;font-size:1.12rem;text-transform:uppercase}
+html[data-liga=nfl] .lg-barra .app-tabs button[aria-selected=true]{border-color:#d50a0a}
+html[data-liga=nfl] :is(h1,#titulo){font-style:italic;font-weight:900 !important;text-transform:uppercase}
+html[data-liga=nfl] .panel h2{font-style:italic;font-weight:900 !important;font-size:1.3rem !important;text-transform:uppercase !important}
+html[data-liga=nfl] :is(.panel,.card,.tbl-wrap){border-radius:8px !important}
+html[data-liga=nfl] .jg-dia{font-style:italic;font-weight:800;font-size:.95rem;color:var(--app-fg)}
+html[data-liga=nfl] :is(.btn,.sim-tools button){border-radius:4px !important;font-weight:700}
+
+/* ---------- 3. Champions: azul-noite, degradê e detalhes em ciano */
+:root[data-liga=champions][data-theme]{--app-bg:#070a3a;--app-card:#10155a;--app-line:#2a3180;--app-mut:#aab1e0;--app-fg:#fff;--accent:#45e0ef;--g6:#6d9bff;--gold:#ffd36b;--z4:#ff7d92;--heat:69,224,239;--sel:#1d2a86;--bg:#070a3a;--surface:#10155a;--fg:#fff;--muted:#aab1e0;--line:#2a3180;--faint:#39419a;--fc:LMan;--ft:LMan;--fn:LMan;--display:LMan;color-scheme:dark}
+html[data-liga=champions],html[data-liga=champions] body{background:#070a3a radial-gradient(1100px 620px at 82% 0,#2a37c8 0,#141b7a 45%,transparent 75%) no-repeat !important}
+html[data-liga=champions] .lg-topo{background:#03051f;color:#fff}
+html[data-liga=champions] .lg-barra{background:linear-gradient(90deg,#1d46f0,#1a22a6 60%,#10155a);color:#fff}
+html[data-liga=champions] .lg-marca img{filter:brightness(0) invert(1);height:52px}
+html[data-liga=champions] .lg-barra .app-tabs button{font-weight:600}
+html[data-liga=champions] .lg-barra .app-tabs button[aria-selected=true]{border-color:#45e0ef;font-weight:800}
+html[data-liga=champions] .lg-jogos{padding-block:14px;border-bottom:1px solid #ffffff24;scrollbar-color:#45e0ef #0000}
+html[data-liga=champions] .lg-rot{color:#45e0ef;border:1px solid #45e0ef;border-radius:8px}
+html[data-liga=champions] .lg-jogo{background:#0b1050cc;border:1px solid #ffffff24;border-radius:8px}
+html[data-liga=champions] .lg-jogo:hover{border-color:#45e0ef}
+html[data-liga=champions] .lg-jogo .q{color:#aab1e0;font-weight:600}
+html[data-liga=champions] :is(h1,#titulo,.panel h2){font-weight:800 !important}
+html[data-liga=champions] .panel h2{font-size:1.2rem !important}
+html[data-liga=champions] :is(.btn.pri,.tab[aria-selected=true]){color:#04113a !important}
+html[data-liga=champions] :is(.btn,.sim-tools button){border-radius:8px !important;border-color:#45e0ef80 !important}
+html[data-liga=champions] .filters :is(select,button){color:#fff}
+
+/* ---------- 4. NBA: barra preta, cartões brancos de placar, títulos condensados */
+:root[data-liga=nba][data-theme]{--app-bg:#f4f4f5;--app-card:#fff;--app-line:#e2e3e6;--app-mut:#62656c;--app-fg:#0a0a0b;--accent:#1555c0;--g6:#c8102e;--sel:#e7effc;--fc:LRob;--ft:LRoc;--fn:LRob}
+html[data-liga=nba] .lg-topo{background:#1555c0;color:#fff}
+html[data-liga=nba] .lg-barra{background:#000;color:#fff}
+html[data-liga=nba] .lg-barra .app-tabs button{font-weight:700}
+html[data-liga=nba] .lg-barra .app-tabs button[aria-selected=true]{border-color:#ffc72c;color:#ffc72c}
+html[data-liga=nba] .lg-jogos{gap:5px;padding-block:6px}
+html[data-liga=nba] .lg-rot{width:52px;background:#e3e4e8;border-radius:4px;text-transform:uppercase}
+html[data-liga=nba] .lg-jogo{background:#fff;border:1px solid #d9dade;border-radius:4px}
+html[data-liga=nba] .lg-jogo:hover{border-color:#1555c0}
+html[data-liga=nba] .lg-jogo .l b{font-weight:400}
+html[data-liga=nba] :is(h1,#titulo,.panel h2){font-weight:700 !important;text-transform:uppercase !important}
+html[data-liga=nba] .panel h2{font-size:1.4rem !important}
+html[data-liga=nba] :is(.panel,.card){border-radius:4px !important}
+html[data-liga=nba] #v-chances :is(td,th){padding-inline:5px !important}
+html[data-liga=nba] #v-chances .panel{padding-inline:12px !important}
+html[data-liga=nba] .btn.pri{background:#ffc72c !important;color:#0a0a0b !important;font-weight:700}
+
+/* ---------- 5. Brasileirão: azul e amarelo, etiqueta verde inclinada, linhas alternadas */
+:root[data-liga=brasileirao][data-theme]{--app-bg:#fff;--app-card:#fff;--app-line:#e4e5ec;--app-mut:#5f6274;--app-fg:#211a61;--accent:#004dff;--g6:#00963a;--gold:#c99700;--z4:#d3263a;--heat:0,77,255;--sel:#e5edff;--bg:#fff;--surface:#fff;--fg:#211a61;--muted:#5f6274;--line:#e4e5ec;--fc:LPop;--ft:LExo;--fn:LPop;--display:LExo}
+html[data-liga=brasileirao] .lg-topo{background:#211a61;color:#fff}
+html[data-liga=brasileirao] .lg-barra{background:#004dff;color:#fff;padding-left:0}
+html[data-liga=brasileirao] .lg-marca{background:#ffcf00;padding:8px 34px 8px var(--m);clip-path:polygon(0 0,100% 0,calc(100% - 20px) 100%,0 100%)}
+html[data-liga=brasileirao] .lg-barra .app-tabs button{font-weight:600}
+html[data-liga=brasileirao] .lg-barra .app-tabs button[aria-selected=true]{border-color:#ffcf00}
+html[data-liga=brasileirao] .lg-jogos{background:#f5f6fa;padding-block:12px}
+html[data-liga=brasileirao] .lg-rot{background:#004dff;color:#fff;border-radius:14px;font:900 .95rem/1.1 LExo;text-transform:uppercase;width:92px}
+html[data-liga=brasileirao] .lg-jogo{background:#fff;border-radius:14px;border:1px solid var(--app-line);color:#211a61}
+html[data-liga=brasileirao] .lg-jogo:hover{border-color:#004dff}
+html[data-liga=brasileirao] .lg-jogo .q{color:#00963a;font-weight:600}
+html[data-liga=brasileirao] :is(h1,#titulo){color:#004dff;text-transform:uppercase;font-weight:900 !important}
+html[data-liga=brasileirao] .wrap>header::before{content:"Tabelas";justify-self:start;align-self:flex-start;background:#00963a;color:#fff;font-weight:600;font-size:.82rem;text-transform:uppercase;padding:4px 20px 4px 9px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);margin-bottom:6px}
+html[data-liga=brasileirao] .panel h2{font-weight:900 !important;font-size:1.25rem !important;text-transform:uppercase !important}
+html[data-liga=brasileirao] tbody tr:nth-child(odd):not(.sel) td{background:#f7f7fa}
+html[data-liga=brasileirao] :is(.panel,.card){box-shadow:0 0 0 1px var(--app-line) !important;border-radius:18px !important}
+html[data-liga=brasileirao] .badge:has(img){border:0 !important;background:none !important;box-shadow:none !important;outline:0 !important;padding:0 !important}
+html[data-liga=brasileirao] :is(.panel,.card){box-shadow:inset 0 0 0 1px var(--app-line) !important}
+html[data-liga=brasileirao] .sim-side .card .big{font-size:.95rem !important}
