@@ -9,7 +9,7 @@ Usuário: Juninho, fala português. Todos os estudos são imagens PNG para posta
 
 ## Layout padrão (vale para todos os estudos)
 - Página A4 em retrato, uma página só, sem sobreposição e sem grande espaço vazio.
-- Fonte Helvetica embutida, sem caracteres sobrescritos Unicode. Títulos de 20 pt ou mais, texto de 9 a 10 pt. Nenhum texto menor que 7 pt.
+- Visual de cada liga (desde 25/12/2026): NFL, Champions, NBA, Brasileirão e Premier League saem com as cores e fontes da liga, iguais às dos simuladores do site; os outros estudos ficam no visual padrão abaixo, com Helvetica. O script escolhe sozinho pela competição (`tipo`/`competicao`), sem campo novo no JSON (detalhes em `scripts/tema_estudo.py`). Sem caracteres sobrescritos Unicode. Títulos de 20 pt ou mais, texto de 9 a 10 pt. Nenhum texto menor que 7 pt.
 - Blocos sempre nesta ordem:
   1. **Cabeçalho** em fundo #111827: linha 1 com a competição ou fase em dourado (#F2B705); linha 2 com o título grande (ex.: "MANDANTE x VISITANTE") e os escudos ou logos ao lado; linha 3 com local, data e a competição; selo à direita com o horário de Brasília e os canais.
   2. **Faixa fina** com as cores da competição (tabela abaixo).
