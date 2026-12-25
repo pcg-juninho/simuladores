@@ -357,6 +357,8 @@ body { margin:0; padding-left:max(16px,env(safe-area-inset-left,0px)); padding-r
 .tm img { width:26px; height:26px; object-fit:contain; flex:none }
 .tm span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
 .card .big .tm img { width:40px; height:40px }
+.card .big { min-width:0 } .card .big .tm span { white-space:normal; overflow-wrap:anywhere; line-height:1.15 }
+html[data-liga=nba] .filters :is(select,button) { height:44px }
 .tbl-wrap { overflow-x:auto }
 table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; font-size:.88rem }
 th { text-align:right; text-transform:uppercase; letter-spacing:.06em; white-space:nowrap }
@@ -403,6 +405,7 @@ tr.sel td.pos { box-shadow:none }
 .sj .hr { grid-column:1 / -1; font-size:.72rem; color:var(--app-mut) }
 .st td.pos { width:2em } .st tr.pi td { color:var(--app-mut) }
 @media (max-width:620px) {
+  .cards { grid-template-columns:minmax(0,1fr) }
   .panel { padding:14px 12px !important }
   .sj { gap:5px } .sj .pl { gap:3px } .sj .pl input { width:40px }
   .sj button.lado { display:grid; grid-template-columns:auto minmax(0,1fr); gap:3px 6px; padding:7px 8px } .sj button.lado.r { grid-template-columns:minmax(0,1fr) auto }
