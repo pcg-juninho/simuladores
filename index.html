@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Simuladores esportivos</title>
+<title>Tabelas e simuladores</title>
 <style>
   :root { --bg:#fafafa; --card:#fff; --line:#e3e3e3; --fg:#1d1d1f; --mut:#666; --ac:#0f7a4a; --gold:#a8790b }
   @media (prefers-color-scheme: dark) { :root { --bg:#111; --card:#1b1b1d; --line:#2c2c30; --fg:#eee; --mut:#9a9a9f; --ac:#3fbf82; --gold:#e0b44a } }
@@ -38,9 +38,14 @@
 </style>
 </head>
 <body>
-<h1>Simuladores esportivos</h1>
-<p class="sub">50.000 simulações em cada simulador. Resumo da última atualização.</p>
+<h1>Tabelas e simuladores</h1>
+<p class="sub">Tabelas da Fórmula 1 e simuladores com 50.000 simulações cada. Resumo da última atualização.</p>
 
+<a class="card" href="f1/" id="c-f1">
+  <div class="top"><b class="lg"><img src="f1/logos/f1.png" alt="" style="width:38px" onerror="this.replaceWith('🏎️')"></b><span>Fórmula 1<small id="f1-at">Calendário, resultados, classificação, pilotos e equipes</small></span></div>
+  <div class="res" id="f1-res"></div>
+  <span class="vai">Abrir a Fórmula 1 →</span>
+</a>
 <a class="card" href="nfl/" id="c-nfl">
   <div class="top"><b class="lg"><img src="logos/nfl.png" alt="" onerror="this.replaceWith('🏈')"></b><span>NFL 2026<small id="nfl-at">Classificação, projeção e playoffs</small></span></div>
   <div class="res" id="nfl-res"></div>
@@ -61,7 +66,7 @@
   <div class="res" id="bra-res"></div>
   <span class="vai" id="bra-vai">Abrir o simulador do Brasileirão →</span>
 </a>
-<footer>Estimativas, não previsões. Resumo lido das páginas de cada simulador.</footer>
+<footer>Nos simuladores, os números são estimativas, não previsões. Resumo lido das páginas de cada campeonato.</footer>
 <script>
 (function () {
   const pct = (p) => (p >= 99.95 ? '>99,9' : p < 0.1 ? '<0,1' : p.toLocaleString('pt-BR', { maximumFractionDigits: 1 })) + '%';
@@ -70,6 +75,19 @@
   });
   const bloco = (box, lbl, html) => { const d = document.createElement('div'); d.innerHTML = `<b>${lbl}</b>${html}`; box.appendChild(d); };
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  fetch('f1/resumo.json', { cache: 'no-cache' }).then((r) => r.json()).then((R) => {
+    const box = document.getElementById('f1-res');
+    document.getElementById('f1-at').textContent = `Atualizado em ${R.gerado} · tabelas, sem simulação`;
+    const px = R.corridas.find((c) => new Date(c.corrida) - Date.now() > -4 * 36e5);
+    if (px) {
+      const d = new Date(px.corrida), f = (o) => d.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', ...o });
+      bloco(box, 'Próxima corrida', `<span><strong>${esc(px.nome)}</strong></span><span class="p">${f({ day: '2-digit', month: '2-digit', year: 'numeric' })}</span>`);
+    }
+    if (R.lider) {
+      bloco(box, `${R.encerrada ? 'Campeão' : 'Líder'} ${R.ano}`, `<span><strong>${esc(R.lider[0])}</strong></span><span class="p">${R.lider[1].toLocaleString('pt-BR')} pts</span>`);
+      bloco(box, `${R.encerrada ? 'Campeã de construtores' : 'Líder de construtores'} ${R.ano}`, `<span><strong>${esc(R.equipe[0])}</strong></span><span class="p">${R.equipe[1].toLocaleString('pt-BR')} pts</span>`);
+    }
+  }).catch(() => {});
   ler('nfl/index.html').then((D) => {
     if (!D) return; const box = document.getElementById('nfl-res');
     document.getElementById('nfl-at').textContent = `Atualizado em ${D.meta.gerado} · semana ${String(D.meta.semana_base).replace('ª', '').split(' ')[0]}`;

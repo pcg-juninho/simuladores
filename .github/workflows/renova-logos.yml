@@ -28,7 +28,7 @@ jobs:
         run: python3 scripts/renova_logos.py
       - name: Publicar se mudou
         run: |
-          git add champions/escudos nfl/escudos logos estudos/logos
+          git add champions/escudos nfl/escudos logos estudos/logos f1/logos
           if git diff --cached --quiet; then echo "Nenhum logo mudou."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"

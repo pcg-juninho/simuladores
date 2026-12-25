@@ -1,9 +1,10 @@
-# Simuladores esportivos
+# Tabelas e simuladores
 
-Simulações Monte Carlo (50.000 sorteios desde 14/12/2026; antes 10.000) de duas competições da temporada 2026, com página interativa para cada uma.
+Simulações Monte Carlo (50.000 sorteios desde 14/12/2026; antes 10.000) com página interativa para cada competição, e as tabelas da Fórmula 1.
 
-| Simulador | Pasta | Site |
+| Página | Pasta | Site |
 |---|---|---|
+| Fórmula 1 (só tabelas, sem simulação) | [`f1/`](f1/) | https://pcg-juninho.github.io/simuladores/f1/ |
 | NFL 2026 (temporada regular e playoffs) | [`nfl/`](nfl/) | https://pcg-juninho.github.io/simuladores/nfl/ |
 | Champions League 2026/27 (fase de liga e mata-mata) | [`champions/`](champions/) | https://pcg-juninho.github.io/simuladores/champions/ |
 | NBA 2026-27 (temporada regular, play-in e playoffs) | [`nba/`](nba/) | https://pcg-juninho.github.io/simuladores/nba/ |
@@ -75,3 +76,5 @@ NBA, modo playoffs (14/12/2026): a partir de 12/04/2027 o `scripts/atualiza_nba.
 
 
 Gerenciar @ (14/12/2026): página `admin/` (não linkada, noindex) protegida por senha de administrador guardada com bcrypt na tabela `admin_config` do Supabase (5 erros bloqueiam 30 min). Funções `admin_listar`, `admin_acao` (excluir, resetar_pin, desbloquear) e `admin_trocar_senha`. A senha nunca vai para o repositório.
+
+Fórmula 1 (25/12/2026, `f1/`, `scripts/atualiza_f1.py`, `.github/workflows/atualiza-f1.yml`): calendário em horário de Brasília, resultados de todas as sessões, classificação de pilotos e construtores, corrida a corrida, perfil de cada piloto e de cada equipe, com as cores, os logos e uma letra de número por equipe. Não tem simulação nem projeção. Dados e traçados do [f1db](https://github.com/f1db/f1db) (CC BY 4.0), conferidos a cada 2 horas; a pontuação é comparada com a API Jolpica e o resultado aparece no rodapé. Cada nova temporada entra sozinha quando o f1db publica o calendário e as inscrições (mostra de 2026 em diante). Logos em `f1/logos/` (renovados todo mês), símbolos recortados em `f1/simbolos/`, bandeiras do flag-icons (MIT), letras com licença OFL em `f1/fontes/`. As cores e a letra de cada equipe ficam no começo de `f1/f1.css`. Fotos dos pilotos são opcionais: um arquivo `f1/fotos/<id do piloto>.png` (por exemplo `kimi-antonelli.png`, fundo transparente) entra sozinho no cartão e no perfil.
