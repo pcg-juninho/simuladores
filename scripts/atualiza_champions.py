@@ -252,10 +252,33 @@ def grava_linhas(d, linhas, pend, agora):
     return False
 
 
+def atualiza_horarios(api, pend, clubes, apelidos):
+    """Data e horário (Brasília) dos jogos que faltam na fase de liga, pelo football-data.org. Só vale o horário já
+    confirmado (status TIMED): em SCHEDULED a hora ainda pode ser provisória. Devolve True se algo mudou."""
+    mudou = False
+    for m in api.get("matches", []):
+        if m.get("status") != "TIMED" or m.get("stage") in FASES_FD or not m.get("utcDate"):
+            continue
+        if not all((m.get(k) or {}).get("name") for k in ("homeTeam", "awayTeam")):
+            continue
+        j = pend.get((identifica(m["homeTeam"], clubes, apelidos), identifica(m["awayTeam"], clubes, apelidos)))
+        if j is None:
+            continue
+        quando = datetime.fromisoformat(m["utcDate"].replace("Z", "+00:00")).astimezone(BRT)
+        novo = dict(data=f"{quando:%d/%m/%Y}", inicio=f"{quando:%Y-%m-%dT%H:%M}")
+        if any(j.get(k) != x for k, x in novo.items()):
+            print(f"Horário: {j['mandante']} x {j['visitante']}: {j.get('inicio') or j['data']} -> {novo['inicio']}")
+            j.update(novo)
+            mudou = True
+    return mudou
+
+
 def parte_liga(d, api, clubes, apelidos, agora, amostras):
     """Fase de liga. Devolve (novos definitivos, provisórios, mudou_linha, pend)."""
     restantes = d["jogos_restantes"]
     pend = {(j["mandante"], j["visitante"]): j for j in restantes}
+
+    mudou_hora = atualiza_horarios(api, pend, clubes, apelidos)
 
     # fonte 1: football-data.org
     fd, desconhecidos = {}, set()
@@ -301,7 +324,7 @@ def parte_liga(d, api, clubes, apelidos, agora, amostras):
 
     futuros = {k: j for k, j in pend.items() if k not in {(r["mandante"], r["visitante"]) for r in prov}}
     linhas = busca_cotacoes(futuros, clubes, apelidos, agora, amostras)
-    mudou_linha = grava_linhas(d, linhas, futuros, agora)
+    mudou_linha = grava_linhas(d, linhas, futuros, agora) or mudou_hora
 
     novos.sort(key=lambda r: (r["rodada"], datetime.strptime(r["data"], "%d/%m/%Y"), r["mandante"]))
     if novos:

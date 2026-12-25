@@ -1349,217 +1349,253 @@
    "rodada": 7,
    "data": "19/01/2027",
    "mandante": "AEK Athens",
-   "visitante": "Roma"
+   "visitante": "Roma",
+   "inicio": "2027-01-19T17:00"
   },
   {
    "rodada": 7,
    "data": "19/01/2027",
    "mandante": "Aston Villa",
-   "visitante": "Borussia Dortmund"
+   "visitante": "Borussia Dortmund",
+   "inicio": "2027-01-19T17:00"
   },
   {
    "rodada": 7,
    "data": "19/01/2027",
    "mandante": "Bodo/Glimt",
-   "visitante": "Atletico Madrid"
+   "visitante": "Atletico Madrid",
+   "inicio": "2027-01-19T14:45"
   },
   {
    "rodada": 7,
    "data": "19/01/2027",
    "mandante": "Porto",
-   "visitante": "Slavia Prague"
+   "visitante": "Slavia Prague",
+   "inicio": "2027-01-19T17:00"
   },
   {
    "rodada": 7,
    "data": "19/01/2027",
    "mandante": "Real Madrid",
-   "visitante": "LASK"
+   "visitante": "LASK",
+   "inicio": "2027-01-19T17:00"
   },
   {
    "rodada": 7,
    "data": "19/01/2027",
    "mandante": "Galatasaray",
-   "visitante": "Feyenoord"
+   "visitante": "Feyenoord",
+   "inicio": "2027-01-19T14:45"
   },
   {
    "rodada": 7,
    "data": "19/01/2027",
    "mandante": "Inter Milan",
-   "visitante": "Liverpool"
+   "visitante": "Liverpool",
+   "inicio": "2027-01-19T17:00"
   },
   {
    "rodada": 7,
    "data": "19/01/2027",
    "mandante": "Lille",
-   "visitante": "Slovan Bratislava"
+   "visitante": "Slovan Bratislava",
+   "inicio": "2027-01-19T17:00"
   },
   {
    "rodada": 7,
    "data": "19/01/2027",
    "mandante": "Stuttgart",
-   "visitante": "Club Brugge"
+   "visitante": "Club Brugge",
+   "inicio": "2027-01-19T17:00"
   },
   {
    "rodada": 7,
    "data": "20/01/2027",
    "mandante": "Como",
-   "visitante": "Paris Saint-Germain"
+   "visitante": "Paris Saint-Germain",
+   "inicio": "2027-01-20T17:00"
   },
   {
    "rodada": 7,
    "data": "20/01/2027",
    "mandante": "Lens",
-   "visitante": "Manchester City"
+   "visitante": "Manchester City",
+   "inicio": "2027-01-20T17:00"
   },
   {
    "rodada": 7,
    "data": "20/01/2027",
    "mandante": "RB Leipzig",
-   "visitante": "Shakhtar Donetsk"
+   "visitante": "Shakhtar Donetsk",
+   "inicio": "2027-01-20T17:00"
   },
   {
    "rodada": 7,
    "data": "20/01/2027",
    "mandante": "Manchester United",
-   "visitante": "Bayern Munich"
+   "visitante": "Bayern Munich",
+   "inicio": "2027-01-20T17:00"
   },
   {
    "rodada": 7,
    "data": "20/01/2027",
    "mandante": "Real Betis",
-   "visitante": "Arsenal"
+   "visitante": "Arsenal",
+   "inicio": "2027-01-20T17:00"
   },
   {
    "rodada": 7,
    "data": "20/01/2027",
    "mandante": "Sabah",
-   "visitante": "Napoli"
+   "visitante": "Napoli",
+   "inicio": "2027-01-20T14:45"
   },
   {
    "rodada": 7,
    "data": "20/01/2027",
    "mandante": "Sporting CP",
-   "visitante": "Barcelona"
+   "visitante": "Barcelona",
+   "inicio": "2027-01-20T17:00"
   },
   {
    "rodada": 7,
    "data": "20/01/2027",
    "mandante": "Viking",
-   "visitante": "PSV Eindhoven"
+   "visitante": "PSV Eindhoven",
+   "inicio": "2027-01-20T17:00"
   },
   {
    "rodada": 7,
    "data": "20/01/2027",
    "mandante": "Fenerbahce",
-   "visitante": "Villarreal"
+   "visitante": "Villarreal",
+   "inicio": "2027-01-20T14:45"
   },
   {
    "rodada": 8,
    "data": "27/01/2027",
    "mandante": "Borussia Dortmund",
-   "visitante": "AEK Athens"
+   "visitante": "AEK Athens",
+   "inicio": "2027-01-27T17:00"
   },
   {
    "rodada": 8,
    "data": "27/01/2027",
    "mandante": "Arsenal",
-   "visitante": "Sabah"
+   "visitante": "Sabah",
+   "inicio": "2027-01-27T17:00"
   },
   {
    "rodada": 8,
    "data": "27/01/2027",
    "mandante": "Atletico Madrid",
-   "visitante": "Fenerbahce"
+   "visitante": "Fenerbahce",
+   "inicio": "2027-01-27T17:00"
   },
   {
    "rodada": 8,
    "data": "27/01/2027",
    "mandante": "Barcelona",
-   "visitante": "Como"
+   "visitante": "Como",
+   "inicio": "2027-01-27T17:00"
   },
   {
    "rodada": 8,
    "data": "27/01/2027",
    "mandante": "Bayern Munich",
-   "visitante": "Real Betis"
+   "visitante": "Real Betis",
+   "inicio": "2027-01-27T17:00"
   },
   {
    "rodada": 8,
    "data": "27/01/2027",
    "mandante": "Club Brugge",
-   "visitante": "Bodo/Glimt"
+   "visitante": "Bodo/Glimt",
+   "inicio": "2027-01-27T17:00"
   },
   {
    "rodada": 8,
    "data": "27/01/2027",
    "mandante": "Feyenoord",
-   "visitante": "RB Leipzig"
+   "visitante": "RB Leipzig",
+   "inicio": "2027-01-27T17:00"
   },
   {
    "rodada": 8,
    "data": "27/01/2027",
    "mandante": "LASK",
-   "visitante": "Porto"
+   "visitante": "Porto",
+   "inicio": "2027-01-27T17:00"
   },
   {
    "rodada": 8,
    "data": "27/01/2027",
    "mandante": "Liverpool",
-   "visitante": "Lens"
+   "visitante": "Lens",
+   "inicio": "2027-01-27T17:00"
   },
   {
    "rodada": 8,
    "data": "27/01/2027",
    "mandante": "Manchester City",
-   "visitante": "Sporting CP"
+   "visitante": "Sporting CP",
+   "inicio": "2027-01-27T17:00"
   },
   {
    "rodada": 8,
    "data": "27/01/2027",
    "mandante": "Napoli",
-   "visitante": "Viking"
+   "visitante": "Viking",
+   "inicio": "2027-01-27T17:00"
   },
   {
    "rodada": 8,
    "data": "27/01/2027",
    "mandante": "Paris Saint-Germain",
-   "visitante": "Galatasaray"
+   "visitante": "Galatasaray",
+   "inicio": "2027-01-27T17:00"
   },
   {
    "rodada": 8,
    "data": "27/01/2027",
    "mandante": "PSV Eindhoven",
-   "visitante": "Stuttgart"
+   "visitante": "Stuttgart",
+   "inicio": "2027-01-27T17:00"
   },
   {
    "rodada": 8,
    "data": "27/01/2027",
    "mandante": "Shakhtar Donetsk",
-   "visitante": "Real Madrid"
+   "visitante": "Real Madrid",
+   "inicio": "2027-01-27T17:00"
   },
   {
    "rodada": 8,
    "data": "27/01/2027",
    "mandante": "Roma",
-   "visitante": "Lille"
+   "visitante": "Lille",
+   "inicio": "2027-01-27T17:00"
   },
   {
    "rodada": 8,
    "data": "27/01/2027",
    "mandante": "Slavia Prague",
-   "visitante": "Aston Villa"
+   "visitante": "Aston Villa",
+   "inicio": "2027-01-27T17:00"
   },
   {
    "rodada": 8,
    "data": "27/01/2027",
    "mandante": "Slovan Bratislava",
-   "visitante": "Inter Milan"
+   "visitante": "Inter Milan",
+   "inicio": "2027-01-27T17:00"
   },
   {
    "rodada": 8,
    "data": "27/01/2027",
    "mandante": "Villarreal",
-   "visitante": "Manchester United"
+   "visitante": "Manchester United",
+   "inicio": "2027-01-27T17:00"
   }
  ],
  "confrontos": [

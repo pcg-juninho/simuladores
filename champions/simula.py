@@ -12,7 +12,7 @@ dados.json:
                          gm, gv}]  # previsões gravadas ANTES dos jogos; o script acrescenta a próxima rodada
                                    # e preenche gm/gv a partir de "resultados" (ATENÇÃO: regrava o dados.json)
   pote: {clube: 1..4}, pais: {clube: "ENG"...}        # pote do sorteio e país (força de base)
-  jogos_restantes: [{rodada, data, mandante, visitante}]
+  jogos_restantes: [{rodada, data, inicio (opcional, 'AAAA-MM-DDTHH:MM' de Brasília), mandante, visitante}]
 O script confere J + jogos restantes = 8 para todos.
 
 MODELO
@@ -331,7 +331,7 @@ def main():
             vm, e_, vv = int((gh > ga).sum()), int((gh == ga).sum()), int((gh < ga).sum())
             k = int(np.argmax([vm, e_, vv])); m = (gh > ga) if k == 0 else (gh == ga) if k == 1 else (gh < ga)
             cnt = np.bincount(np.minimum(gh[m], 15) * 16 + np.minimum(ga[m], 15), minlength=256); sh, sa = divmod(int(cnt.argmax()), 16)
-            jogos.append(dict(rodada=r, data=j.get("data", ""), mandante=j["mandante"], visitante=j["visitante"],
+            jogos.append(dict(rodada=r, data=j.get("data", ""), inicio=j.get("inicio", ""), mandante=j["mandante"], visitante=j["visitante"],
                               xg_mandante=round(lh, 2), xg_visitante=round(la, 2),
                               sim_vit_mandante=vm, sim_empates=e_, sim_vit_visitante=vv,
                               p_mandante=round(vm / N * 100, 1), p_empate=round(e_ / N * 100, 1), p_visitante=round(vv / N * 100, 1),
@@ -385,7 +385,7 @@ def main():
                                       t8=[r1(c8[k, t]) for k in ordem_], t24=[r1(c24[k, t]) for k in ordem_])
         sw8 = c8.max(0) - c8.min(0); sw24 = c24.max(0) - c24.min(0); sw = np.maximum(sw8, sw24)
         top = [t for t in np.argsort(-sw) if sw[t] >= 0.01][:5]
-        impactos.append(dict(rodada=j["rodada"], data=j.get("data", ""), mandante=j["mandante"], visitante=j["visitante"],
+        impactos.append(dict(rodada=j["rodada"], data=j.get("data", ""), inicio=j.get("inicio", ""), mandante=j["mandante"], visitante=j["visitante"],
                              peso=round(float((sw8 + sw24).sum()) * 100, 1),
                              times=[[clubes[t], "top 8" if sw8[t] >= sw24[t] else "top 24"] + [r1(x) for x in (c8 if sw8[t] >= sw24[t] else c24)[:, t]] for t in top]))
     impactos.sort(key=lambda z: -z["peso"])
@@ -430,7 +430,7 @@ def main():
             if mk_:
                 lh_ = (1 - PESO_MERCADO) * lh_m + PESO_MERCADO * mk_[0][0]; la_ = (1 - PESO_MERCADO) * la_m + PESO_MERCADO * mk_[0][1]
             perna = "jogo único" if neutro else ("ida" if k_ == 0 else "volta")
-            proximos.append(dict(rodada=f'{NOME_FASE[c["fase"]]} ({perna})', fase=c["fase"], data=jg.get("data", ""),
+            proximos.append(dict(rodada=f'{NOME_FASE[c["fase"]]} ({perna})', fase=c["fase"], data=jg.get("data", ""), inicio=jg.get("inicio", ""),
                                  mandante=jg["mandante"], visitante=jg["visitante"],
                                  p_mandante=round(p1x2(lh_, la_)[0] * 100, 1), p_empate=round(p1x2(lh_, la_)[1] * 100, 1),
                                  p_visitante=round(p1x2(lh_, la_)[2] * 100, 1), xg=[round(lh_, 2), round(la_, 2)],
@@ -1406,14 +1406,17 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
     if (st.time) { const r = t.find((x) => x.clube === st.time); if (r) el('div', { class: 'me' }, bar, `${st.time}: ${r.pos}º · ${r.P} pts`); }
     bar.onclick = () => $('sim-tbl').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+  // horário de Brasília (25/12/2026): "2027-01-19T14:45" -> "14h45"
+  const hora = (j) => { const m = /T(\d\d):(\d\d)/.exec(j.inicio || ''); return m ? `${m[1]}h${m[2] === '00' ? '' : m[2]}` : ''; };
+  const ordemData = (j) => String(j.data).split('/').reverse().join('') + (j.inicio || '').slice(10);
   function simJogos() {
     const box = $('sim-games'); box.replaceChildren();
     const rf = st.rod;
     const lista = D.jogos.filter((j) => (!rf || String(j.rodada) === rf) && (!st.time || j.mandante === st.time || j.visitante === st.time))
-      .slice().sort((a, b) => a.rodada - b.rodada || String(a.data).split('/').reverse().join('').localeCompare(String(b.data).split('/').reverse().join('')));
+      .slice().sort((a, b) => a.rodada - b.rodada || ordemData(a).localeCompare(ordemData(b)));
     if (!lista.length) { el('p', { class: 'empty' }, box, 'Nenhum jogo restante para este filtro.'); return; }
     const DS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
-    const quando = (j) => { const m = /^(\d\d)\/(\d\d)\/(\d{4})/.exec(String(j.data)); return m ? `${DS[new Date(+m[3], +m[2] - 1, +m[1]).getDay()]} ${m[1]}/${m[2]}` : String(j.data); };
+    const quando = (j) => { const m = /^(\d\d)\/(\d\d)\/(\d{4})/.exec(String(j.data)); return m ? `${DS[new Date(+m[3], +m[2] - 1, +m[1]).getDay()]} ${m[1]}/${m[2]}${j.inicio ? ' · ' + hora(j) + ' (Brasília)' : ''}` : String(j.data); };
     let rodAtual = null, q0 = null;
     for (const j of lista) {
       if (j.rodada !== rodAtual) { rodAtual = j.rodada; q0 = null; el('h3', {}, box, `${j.rodada}ª rodada`); }
@@ -1514,7 +1517,7 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
     $('imp-tit').textContent = `Jogos que mais mexem · ${L[0].rodada}ª rodada`;
     for (const g of L.slice(0, st.time ? 6 : 5)) {
       const c = el('div', { class: 'imp' }, box); const ih = el('div', { class: 'ih' }, c);
-      el('span', {}, ih, `${g.mandante} × ${g.visitante}`); el('span', { class: 'q' }, ih, String(g.data).slice(0, 5));
+      el('span', {}, ih, `${g.mandante} × ${g.visitante}`); el('span', { class: 'q' }, ih, String(g.data).slice(0, 5) + (g.inicio ? ' · ' + hora(g) : ''));
       const tb = el('table', {}, c); const hr = el('tr', {}, el('thead', {}, tb));
       el('th', {}, hr, 'Chance'); el('th', {}, hr, `${sig(g.mandante)} vence`); el('th', {}, hr, 'empate'); el('th', {}, hr, `${sig(g.visitante)} vence`);
       const bd = el('tbody', {}, tb);
@@ -1588,7 +1591,7 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
   let sorteio = null; try { sorteio = JSON.parse(localStorage.getItem(DKEY) || 'null'); } catch (e) {}
   if (!sorteio || !validas.includes(sorteio.cfg)) sorteio = { po: [false, false, false, false], r16: [false, false, false, false], cfg: validas[0] };
   $('ko-draw').onclick = () => { sorteio = novoSorteio(); try { localStorage.setItem(DKEY, JSON.stringify(sorteio)); } catch (e) {} koRender(); };
-  const fmtLeg = (j) => j.gm == null ? `${j.data ? j.data.slice(0, 5) + ' ' : ''}${j.mandante} x ${j.visitante}` : `${j.mandante} ${j.gm} x ${j.gv} ${j.visitante}`;
+  const fmtLeg = (j) => j.gm == null ? `${j.data ? j.data.slice(0, 5) + ' ' + (j.inicio ? hora(j) + ' ' : '') : ''}${j.mandante} x ${j.visitante}` : `${j.mandante} ${j.gm} x ${j.gv} ${j.visitante}`;
   function koRender() {
     let base, aviso = '';
     if (!D.jogos.length) base = D.tabela.map((r) => r.clube);
@@ -1701,7 +1704,7 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
     const prox = (MATA.proximos || []).filter((j) => !st.time || j.mandante === st.time || j.visitante === st.time);
     $('p-ko-prox').hidden = !prox.length; const ul = $('ko-prox'); ul.replaceChildren();
     for (const j of prox) {
-      const li = el('li', {}, ul); el('div', { class: 'cnt' }, li, `${j.rodada}${j.data ? ' · ' + j.data : ''}`);
+      const li = el('li', {}, ul); el('div', { class: 'cnt' }, li, `${j.rodada}${j.data ? ' · ' + j.data : ''}${j.inicio ? ' · ' + hora(j) + ' (Brasília)' : ''}`);
       const tm = el('div', { class: 'teams' }, li); nome(el('span', {}, tm), j.mandante); el('span', { class: 'sc' }, tm, 'x'); nome(el('span', {}, tm), j.visitante, true);
       const bar = el('div', { class: 'bar' }, li);
       for (const [k, cl] of [['p_mandante', 'bm'], ['p_empate', 'be'], ['p_visitante', 'bv']]) { const i_ = el('i', { class: cl, style: `width:${j[k]}%` }, bar, j[k] >= 9 ? Math.round(j[k]) + '%' : ''); }
@@ -1742,7 +1745,7 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
     const box = $('jt'); box.replaceChildren();
     const meu = (j) => j.m === st.time || j.v === st.time;
     const feitos = JT_RES.filter(meu).sort((a, b) => a.r - b.r);
-    const prox = D.jogos.map((j) => ({ r: j.rodada, data: String(j.data).slice(0, 5), m: j.mandante, v: j.visitante, pm: j.p_mandante, pv: j.p_visitante })).filter(meu).sort((a, b) => a.r - b.r);
+    const prox = D.jogos.map((j) => ({ r: j.rodada, data: String(j.data).slice(0, 5) + (j.inicio ? ' ' + hora(j) : ''), m: j.mandante, v: j.visitante, pm: j.p_mandante, pv: j.p_visitante })).filter(meu).sort((a, b) => a.r - b.r);
     const linha = (j, fut) => {
       const casa = j.m === st.time, adv = casa ? j.v : j.m;
       const row = el('div', { class: 'jt-row' }, box);

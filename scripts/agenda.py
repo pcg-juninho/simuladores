@@ -27,6 +27,9 @@ def inicios_champions(d):
     """[(início, já tem placar?)] de todos os jogos conhecidos."""
     out = []
     for j in d.get("jogos_restantes", []):
+        if j.get("inicio"):
+            out.append((datetime.fromisoformat(j["inicio"]).replace(tzinfo=BRT), False))
+            continue
         dia = datetime.strptime(j["data"], "%d/%m/%Y")
         out.append((dia.replace(hour=14, minute=45, tzinfo=BRT), False))        # 18h45 da Europa central
     for c in (d.get("mata_mata") or {}).get("confrontos", []):
