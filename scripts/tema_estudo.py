@@ -14,7 +14,8 @@ continuam funcionando sem campo novo. Para forçar um tema, use o campo opcional
     Seleção     -> verde, amarelo e azul da CBF (amistosos); Eliminatórias/Copa América e Copa do Mundo com o
                    visual da competição
     F1          -> preto e vermelho (Exo e Archivo)
-    padrao      -> o visual de antes (competições sem tema)
+    Amistosos de Corinthians e Barcelona (e competição sem tema) -> cores do próprio clube
+    padrao      -> o visual de antes (competições sem tema de outros tipos)
 
 As fontes ficam em estudos/fontes (TTF convertidas de comum/fontes). Se faltar alguma, o estudo sai no
 visual padrão, com Helvetica.
@@ -150,6 +151,15 @@ TEMAS.update({
     "copadomundo": _claro("#0B0B0B", "#326295", "#FFFFFF", "#0B0B0B", "#326295", ("ArcR", "ArcB", "ManB")),
     "f1": _claro("#15151E", "#E10600", "#E10600", "#FFFFFF", "#15151E", ("ArcR", "ArcB", "Exo9")),
 })
+# amistosos (e competições sem tema) de Corinthians e Barcelona: as cores do próprio clube
+TEMAS.update({
+    "corinthians": _claro("#000000", None, "#FFFFFF", "#000000", "#000000", ("ArcR", "ArcB", "BarI9"),
+                          ver="#000000"),
+    "barcelona": _claro("#A50044", "#004D98", "#EDBB00", "#0E1E5B", "#004D98", ("ManR", "ManB", "ManB"),
+                        cab_degrade=("#A50044", "#7A0F45", "#004D98")),
+})
+TEMAS["corinthians"].update({"faixa1": "#000000", "faixa2": "#D9D9D9", "tit_barra": "#000000", "cab_sub": "#CFCFCF"})
+TEMAS["barcelona"].update({"faixa1": "#EDBB00", "faixa2": "#A50044", "tit_barra": "#A50044"})
 TEMAS["copadomundo"].update({"faixa1": "#326295", "faixa2": "#0B0B0B", "tit_barra": "#326295"})
 TEMAS["f1"].update({"cab_comp": "#FFFFFF", "ver_tit": "#E10600", "tit_barra": "#E10600"})
 TEMAS["paulistao"].update({"faixa1": "#C8102E", "faixa2": "#111111", "tit_barra": "#C8102E"})
@@ -220,7 +230,7 @@ def nome_tema(d):
     k = chave_competicao(comp)
     if k in TEMAS:
         return k
-    return "selecao" if tipo == "sel" else "padrao"
+    return {"sel": "selecao", "cor": "corinthians", "bar": "barcelona"}.get(tipo, "padrao")
 
 
 def _registra(nomes):
