@@ -11,7 +11,10 @@ continuam funcionando sem campo novo. Para forçar um tema, use o campo opcional
     Premier     -> roxo com verde-limão e magenta (Poppins e Archivo)
     Jogos de Corinthians e Barcelona seguem a competição do jogo: LaLiga, Copa do Rei, Paulistão, Copa do Brasil,
     Libertadores, Sul-Americana (e Brasileirão/Champions, acima)
-    padrao      -> o visual de antes (Seleção, F1 e competições sem tema)
+    Seleção     -> verde, amarelo e azul da CBF (amistosos); Eliminatórias/Copa América e Copa do Mundo com o
+                   visual da competição
+    F1          -> preto e vermelho (Exo e Archivo)
+    padrao      -> o visual de antes (competições sem tema)
 
 As fontes ficam em estudos/fontes (TTF convertidas de comum/fontes). Se faltar alguma, o estudo sai no
 visual padrão, com Helvetica.
@@ -138,6 +141,17 @@ TEMAS.update({
     "copadobrasil": _claro("#0B6B3A", "#064424", "#F2C94C", "#064424", "#0B6B3A", ("PopR", "PopS", "Exo9"),
                            inclinado=True),
 })
+# Seleção (por competição) e Fórmula 1
+TEMAS.update({
+    "selecao": _claro("#009C3B", "#002776", "#FFDF00", "#002776", "#002776", ("ManR", "ManB", "Exo9"),
+                      texto="#0B2A1A", inclinado=True),
+    "eliminatorias": _claro("#0A2351", "#061636", "#00B2E3", "#061636", "#0A2351", ("ArcR", "ArcB", "BarI9"),
+                            selo_comp="#00B2E3"),
+    "copadomundo": _claro("#0B0B0B", "#326295", "#FFFFFF", "#0B0B0B", "#326295", ("ArcR", "ArcB", "ManB")),
+    "f1": _claro("#15151E", "#E10600", "#E10600", "#FFFFFF", "#15151E", ("ArcR", "ArcB", "Exo9")),
+})
+TEMAS["copadomundo"].update({"faixa1": "#326295", "faixa2": "#0B0B0B", "tit_barra": "#326295"})
+TEMAS["f1"].update({"cab_comp": "#FFFFFF", "ver_tit": "#E10600", "tit_barra": "#E10600"})
 TEMAS["paulistao"].update({"faixa1": "#C8102E", "faixa2": "#111111", "tit_barra": "#C8102E"})
 
 # cores das competições nas faixas e etiquetas do resumão: (fundo, texto, destaque, fonte do título)
@@ -158,6 +172,9 @@ COMPETICOES = {
     "libertadores": ("#0A0A0A", "#FFFFFF", "#C9A24D", "BarI8"),
     "sulamericana": ("#0E2A63", "#FFFFFF", "#F2C230", "Exo9"),
     "selecoes": ("#B45309", "#FFFFFF", "#FDE68A", "ArcB"),
+    "selecao": ("#009C3B", "#FFFFFF", "#FFDF00", "Exo9"),
+    "eliminatorias": ("#0A2351", "#FFFFFF", "#00B2E3", "BarI9"),
+    "copadomundo": ("#0B0B0B", "#FFFFFF", "#326295", "ManB"),
     "europa": ("#4C1D95", "#FFFFFF", "#C4B5FD", "ManB"),
     "brasil": ("#16A34A", "#FFFFFF", "#FDE047", "Exo9"),
 }
@@ -173,7 +190,10 @@ def chave_competicao(texto):
              ("copa del rey", "copadorei"), ("serie a", "seriea"), ("bundesliga", "bundesliga"), ("ligue 1", "ligue1"),
              ("brasileir", "brasileirao"), ("paulist", "paulistao"), ("copa do brasil", "copadobrasil"),
              ("libertadores", "libertadores"), ("sul-americana", "sulamericana"), ("sulamericana", "sulamericana"),
-             ("sudamericana", "sulamericana")]
+             ("sudamericana", "sulamericana"), ("supercopa da espanha", "copadorei"),
+             ("supercopa de espanha", "copadorei"), ("supercopa do brasil", "copadobrasil"),
+             ("eliminat", "eliminatorias"), ("copa américa", "eliminatorias"), ("copa america", "eliminatorias"),
+             ("copa do mundo", "copadomundo"), ("mundial", "copadomundo"), ("amistoso", "selecao")]
     for k, v in pares:
         if k in t:
             return v
@@ -195,8 +215,12 @@ def nome_tema(d):
         return "champions"
     if tipo in ("pl", "premier", "premier_dia") or "premier league" in comp:
         return "premier"
+    if tipo.startswith("f1") or "fórmula 1" in comp or "formula 1" in comp:
+        return "f1"
     k = chave_competicao(comp)
-    return k if k in TEMAS else "padrao"
+    if k in TEMAS:
+        return k
+    return "selecao" if tipo == "sel" else "padrao"
 
 
 def _registra(nomes):

@@ -35,6 +35,10 @@ CINZA_CLARO = HexColor("#E5E7EB")
 CINZA_TEXTO = HexColor("#6B7280")
 CINZA_BLOCO = HexColor("#F3F4F6")
 F, FB = "Helvetica", "Helvetica-Bold"
+FT = FB
+TEXTO = black
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tema_estudo  # noqa: E402
 OBRIGATORIOS = ["tipo", "competicao", "titulo", "horario_brt", "data", "cor", "cor_destaque", "rodape", "legenda"]
 FALHAS = []
 
@@ -63,8 +67,10 @@ def quebra(texto, fonte, tamanho, largura):
     return linhas
 
 
-def escreve(c, x, y, texto, fonte=F, tamanho=9, largura=None, cor_texto=black, entrelinha=None, limite_y=60):
+def escreve(c, x, y, texto, fonte=None, tamanho=9, largura=None, cor_texto=None, entrelinha=None, limite_y=60):
     """Escreve um bloco de texto e devolve o y final. Registra falha se passar do limite."""
+    fonte = fonte or F
+    cor_texto = TEXTO if cor_texto is None else cor_texto
     entrelinha = entrelinha or tamanho * 1.35
     c.setFont(fonte, tamanho)
     c.setFillColor(cor_texto)
@@ -78,11 +84,11 @@ def escreve(c, x, y, texto, fonte=F, tamanho=9, largura=None, cor_texto=black, e
     return y
 
 
-def titulo_bloco(c, x, y, texto, cor_titulo=black):
+def titulo_bloco(c, x, y, texto, cor_titulo=None):
     """Desenha o título abaixo de y e devolve a linha usada (mesma convenção de escreve)."""
     y = y - 18
-    c.setFont(FB, 12)
-    c.setFillColor(cor_titulo)
+    c.setFont(FT, 12 if FT == FB else 13)
+    c.setFillColor(TEXTO if cor_titulo is None else cor_titulo)
     c.drawString(x, y, texto)
     return y
 
@@ -108,36 +114,59 @@ def folhas(obj):
             yield from folhas(v)
 
 
+def aplica_tema(d):
+    """Cores e fontes do visual da competição (scripts/tema_estudo.py); no padrão, fica igual ao de antes."""
+    global F, FB, FT, TEXTO, FUNDO_CABECALHO, DOURADO, CINZA_CLARO, CINZA_TEXTO, CINZA_BLOCO
+    t = tema_estudo.tema(d)
+    if t["nome"] == "padrao":
+        return t
+    F, FB, FT = t["F"], t["FB"], t["FT"]
+    TEXTO, CINZA_TEXTO, CINZA_BLOCO = HexColor(t["texto"]), HexColor(t["texto2"]), HexColor(t["cartao"])
+    return t
+
+
 def desenha(d, pdf):
-    c = canvas.Canvas(pdf, pagesize=A4)
+    t = aplica_tema(d)
+    c = tema_estudo.Tela(pdf, pagesize=A4)
     cor_principal = cor(d["cor"], "#111827")
     cor_dest = cor(d["cor_destaque"], "#F2B705")
 
     # Cabeçalho
-    c.setFillColor(FUNDO_CABECALHO)
+    c.setFillColor(HexColor(t["cab_fundo"]))
     c.rect(0, H - 130, W, 130, fill=1, stroke=0)
-    c.setFillColor(DOURADO)
+    if t.get("cab_topo"):
+        c.setFillColor(HexColor(t["cab_topo"]))
+        c.rect(0, H - 40, W, 40, fill=1, stroke=0)
+    c.setFillColor(HexColor(t["cab_comp"]))
     c.setFont(FB, 10)
     c.drawString(MARGEM, H - 26, d["competicao"].upper() + (" • " + d["subtitulo"].upper() if d.get("subtitulo") else ""))
-    c.setFillColor(white)
+    c.setFillColor(HexColor(t["cab_nome"]))
     tamanho_titulo = 24
-    while stringWidth(d["titulo"], FB, tamanho_titulo) > W - 2 * MARGEM - 150 and tamanho_titulo > 14:
+    while stringWidth(d["titulo"], FT, tamanho_titulo) > W - 2 * MARGEM - 150 and tamanho_titulo > 14:
         tamanho_titulo -= 1
-    c.setFont(FB, tamanho_titulo)
-    c.drawString(MARGEM, H - 62, d["titulo"])
+    c.setFont(FT, tamanho_titulo)
+    c.drawString(MARGEM, H - 68 if t.get("cab_topo") else H - 62, d["titulo"])
     c.setFont(F, 10)
-    c.setFillColor(CINZA_CLARO)
-    c.drawString(MARGEM, H - 84, d.get("local", ""))
-    c.drawString(MARGEM, H - 100, "Canais no Brasil: " + d.get("canais", "a confirmar"))
-    c.setFillColor(DOURADO)
-    c.roundRect(W - 150, H - 108, 120, 56, 6, fill=1, stroke=0)
-    c.setFillColor(FUNDO_CABECALHO)
-    c.setFont(FB, 14)
-    c.drawCentredString(W - 90, H - 74, d["horario_brt"])
+    c.setFillColor(HexColor(t["cab_sub"]))
+    c.drawString(MARGEM, H - 90 if t.get("cab_topo") else H - 84, d.get("local", ""))
+    c.drawString(MARGEM, H - 105 if t.get("cab_topo") else H - 100, "Canais no Brasil: " + d.get("canais", "a confirmar"))
+    c.setFillColor(HexColor(t["selo_fundo"]))
+    c.roundRect(W - 150, H - 114 if t.get("cab_topo") else H - 108, 120, 56, 6, fill=1, stroke=0)
+    c.setFillColor(HexColor(t["selo_txt"]))
+    yselo = -6 if t.get("cab_topo") else 0
+    c.setFont(t["FN"] if t["nome"] != "padrao" else FB, 14 if t["nome"] == "padrao" else 17)
+    c.drawCentredString(W - 90, H - 74 + yselo, d["horario_brt"])
     c.setFont(F, 8)
-    c.drawCentredString(W - 90, H - 88, "Brasília • " + d["data"])
-    c.setFillColor(cor_dest)
-    c.rect(0, H - 138, W, 8, fill=1, stroke=0)
+    c.drawCentredString(W - 90, H - 88 + yselo, "Brasília • " + d["data"])
+    if t.get("faixa1"):
+        c.setFillColor(HexColor(t["faixa1"]))
+        c.rect(0, H - 134, W, 4, fill=1, stroke=0)
+        c.setFillColor(HexColor(t["faixa2"]))
+        c.rect(0, H - 138, W, 4, fill=1, stroke=0)
+    else:
+        c.setFillColor(cor_dest)
+        c.rect(0, H - 138, W, 8, fill=1, stroke=0)
+    FUNDO_VER, TIT_VER = HexColor(t["ver_fundo"]), HexColor(t["ver_tit"])
 
     y = H - 170
     # Panorama
@@ -156,7 +185,7 @@ def desenha(d, pdf):
                 x += largura
             rot = pan.get("rotulos", [])
             c.setFont(FB, 9)
-            c.setFillColor(black)
+            c.setFillColor(TEXTO)
             if rot:
                 c.drawString(MARGEM, y - 40, " • ".join(f"{r} {p}%" for r, p in zip(rot, probs)))
             y -= 46
@@ -200,7 +229,7 @@ def desenha(d, pdf):
             c.roundRect(x, topo_cartao - altura, largura_cartao, altura, 6, fill=1, stroke=0)
             c.setFillColor(cor_dest)
             c.rect(x, topo_cartao - altura, 4, altura, fill=1, stroke=0)
-            c.setFillColor(black)
+            c.setFillColor(TEXTO)
             c.setFont(FB, 9)
             c.drawString(x + 10, topo_cartao - 16, str(jog.get("nome", ""))[:34])
             c.setFont(F, 8)
@@ -215,16 +244,17 @@ def desenha(d, pdf):
         altura = 110
         if y - altura < 70:
             FALHAS.append("veredito não cabe na página")
-        c.setFillColor(FUNDO_CABECALHO)
+        c.setFillColor(FUNDO_VER)
         c.roundRect(MARGEM, y - altura, W - 2 * MARGEM, altura, 6, fill=1, stroke=0)
-        c.setFillColor(DOURADO)
-        c.setFont(FB, 11)
+        c.setFillColor(TIT_VER)
+        c.setFont(FT, 11 if FT == FB else 13)
         c.drawString(MARGEM + 14, y - 20, "VEREDITO DO COMENTARISTA")
         escreve(c, MARGEM + 14, y - 22, ver.get("texto", ""), tamanho=9, largura=W - 2 * MARGEM - 28, cor_texto=white, limite_y=y - altura + 36)
         placar = ver.get("placar", {})
         rot = ver.get("rotulos", ["A", "B"])
         if placar:
-            c.setFillColor(cor_principal)
+            # no visual da liga, a caixa da esquerda não pode sumir no fundo do veredito
+            c.setFillColor(HexColor("#3A3A44") if cor_principal.hexval() == FUNDO_VER.hexval() else cor_principal)
             c.roundRect(MARGEM + 14, y - altura + 12, 150, 22, 4, fill=1, stroke=0)
             c.setFillColor(cor_dest)
             c.roundRect(W - MARGEM - 164, y - altura + 12, 150, 22, 4, fill=1, stroke=0)
