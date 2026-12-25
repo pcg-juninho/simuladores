@@ -252,3 +252,7 @@ a.ce:hover{filter:brightness(1.1)}
  td .pil{gap:7px}td .pil .nr{width:35px;height:26px}td .pil .nr b{font-size:calc(18px*var(--ne))}
  td .simb.livre{width:26px;height:22px}td .pil b,td.d{font-size:.87rem}td .pil .nr b{font-weight:400}td .pil small{font-size:.74rem}
 }
+/* logo solto nos cartões de piloto e no perfil */
+.cp .simb.livre{width:50px;height:36px}.perfil .simb.livre{width:44px;height:32px}
+.cp .simb.livre img{object-position:right top;filter:drop-shadow(0 1px 3px #0006)}
+@media(max-width:759px){.grade .cp .simb.livre,.podio .cp .simb.livre{width:36px;height:28px}}

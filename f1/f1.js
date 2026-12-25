@@ -36,7 +36,9 @@
   const nomeEq = (a, id) => { const e = eqDe(a, id); return e ? e.nome : id; };
   const ban = (c) => `<img class="ban" src="bandeiras/${esc(c)}.svg" alt="${esc(nomePais(c))}" width="24" height="18" loading="lazy">`;
   const nr = (num, eq) => `<span class="nr eq eq-${esc(eq)}"><b>${esc(num)}</b></span>`;
-  const simb = (eq, nome) => `<span class="simb eq eq-${esc(eq)}"><img src="simbolos/${esc(eq)}.png" alt="${esc(nome || '')}" onerror="this.remove()"></span>`;
+  // nos cartões coloridos, sem caixinha: quem sumiria na cor da própria equipe usa a versão clara
+  const CLARO_CARTAO = ['mercedes', 'williams', 'aston-martin', 'racing-bulls', 'haas', 'audi', 'mclaren'];
+  const simb = (eq) => `<span class="simb livre"><img src="simbolos/${esc(eq)}${CLARO_CARTAO.includes(eq) ? '-claro' : ''}.png" alt="" onerror="this.remove()"></span>`;
   // sem caixinha, para listas e tabelas de fundo escuro (logos pretos têm versão clara)
   const CLARO = ['mercedes', 'williams', 'aston-martin', 'racing-bulls'];
   const simbL = (eq) => `<span class="simb livre"><img src="simbolos/${esc(eq)}${CLARO.includes(eq) ? '-claro' : ''}.png" alt="" onerror="this.remove()"></span>`;
