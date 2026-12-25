@@ -1,0 +1,41 @@
+name: Logos das equipes de F1
+
+on:
+  push:
+    paths:
+      - scripts/baixa_logos_f1.py
+      - .github/workflows/logos-f1.yml
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: logos-f1
+  cancel-in-progress: false
+
+jobs:
+  logos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow numpy imagequant pyoxipng
+      - run: python3 scripts/baixa_logos_f1.py
+      - name: Publicar se mudou
+        run: |
+          git add f1/logos
+          if git diff --cached --quiet; then echo "Sem mudanças."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Logos das equipes de F1"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+      - name: Issue de alerta (abre se deu problema, fecha quando voltar ao normal)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/aviso_issue.sh "logos das equipes de F1" "${{ job.status }}"
