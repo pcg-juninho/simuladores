@@ -193,7 +193,7 @@ def chave_competicao(texto):
              ("sudamericana", "sulamericana"), ("supercopa da espanha", "copadorei"),
              ("supercopa de espanha", "copadorei"), ("supercopa do brasil", "copadobrasil"),
              ("eliminat", "eliminatorias"), ("copa américa", "eliminatorias"), ("copa america", "eliminatorias"),
-             ("copa do mundo", "copadomundo"), ("mundial", "copadomundo"), ("amistoso", "selecao")]
+             ("copa do mundo", "copadomundo"), ("mundial", "copadomundo")]
     for k, v in pares:
         if k in t:
             return v
