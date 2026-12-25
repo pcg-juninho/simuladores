@@ -1,18 +1,10 @@
 {
-  "gerado_em": "2026-12-24T12:15-03:00",
-  "janela_ate": "2027-01-03T12:15-03:00",
+  "gerado_em": "2026-12-25T00:15-03:00",
+  "janela_ate": "2027-01-04T00:15-03:00",
   "avisos": [
     "ESPN conmebol.worldq: campeonato não encontrado (400); ajustar o nome em LIGAS_FUTEBOL"
   ],
   "eventos": [
-    {
-      "id": "nfl-202612242215-houston-texans-philadelphia-eagles-prime",
-      "tipo": "nfl",
-      "competicao": "NFL",
-      "titulo": "Houston Texans @ Philadelphia Eagles (prime)",
-      "inicio_brt": "2026-12-24T22:15-03:00",
-      "estudo_brt": "2026-12-24T20:15-03:00"
-    },
     {
       "id": "nfl-202612251500-green-bay-packers-chicago-bears-prime",
       "tipo": "nfl",
@@ -150,6 +142,14 @@
       "titulo": "Denver Broncos @ New England Patriots (prime)",
       "inicio_brt": "2027-01-03T22:20-03:00",
       "estudo_brt": "2027-01-03T20:20-03:00"
+    },
+    {
+      "id": "nfl-202701042215-houston-texans-green-bay-packers-prime",
+      "tipo": "nfl",
+      "competicao": "NFL",
+      "titulo": "Houston Texans @ Green Bay Packers (prime)",
+      "inicio_brt": "2027-01-04T22:15-03:00",
+      "estudo_brt": "2027-01-04T20:15-03:00"
     }
   ]
 }
