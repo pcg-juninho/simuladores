@@ -4623,8 +4623,7 @@
    "mandante": "Boston Celtics",
    "visitante": "Miami Heat",
    "pm": 131,
-   "pv": 85,
-   "provisorio": "só ESPN por enquanto"
+   "pv": 85
   },
   {
    "id": "401909099",
@@ -12715,7 +12714,7 @@
    "spread": -6.5,
    "peso_mercado": 0.49,
    "gravado_em": "23/12/2026 23:34",
-   "resultado": null
+   "resultado": 1
   },
   {
    "id": "401909099",
@@ -12872,29 +12871,77 @@
    "peso_mercado": 0,
    "gravado_em": "25/12/2026 18:20",
    "resultado": null
+  },
+  {
+   "id": "401910198",
+   "inicio": "2026-12-27T20:00",
+   "mandante": "New York Knicks",
+   "visitante": "Brooklyn Nets",
+   "p_mandante": 71.7,
+   "margem": 7.2,
+   "margem_modelo": 7.2,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "25/12/2026 20:19",
+   "resultado": null
+  },
+  {
+   "id": "401910197",
+   "inicio": "2026-12-27T20:00",
+   "mandante": "Miami Heat",
+   "visitante": "Charlotte Hornets",
+   "p_mandante": 66.9,
+   "margem": 5.5,
+   "margem_modelo": 5.5,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "25/12/2026 20:19",
+   "resultado": null
+  },
+  {
+   "id": "401910196",
+   "inicio": "2026-12-27T20:00",
+   "mandante": "Cleveland Cavaliers",
+   "visitante": "Washington Wizards",
+   "p_mandante": 68.4,
+   "margem": 6.0,
+   "margem_modelo": 6.0,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "25/12/2026 20:19",
+   "resultado": null
+  },
+  {
+   "id": "401910199",
+   "inicio": "2026-12-27T20:00",
+   "mandante": "Orlando Magic",
+   "visitante": "Milwaukee Bucks",
+   "p_mandante": 81.3,
+   "margem": 11.1,
+   "margem_modelo": 11.1,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "25/12/2026 20:19",
+   "resultado": null
+  },
+  {
+   "id": "401910200",
+   "inicio": "2026-12-27T20:00",
+   "mandante": "Sacramento Kings",
+   "visitante": "Utah Jazz",
+   "p_mandante": 42.7,
+   "margem": -2.3,
+   "margem_modelo": -2.3,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "25/12/2026 20:19",
+   "resultado": null
   }
  ],
  "conferencia": {
-  "aguardando": {
-   "NBA|401909098": {
-    "placar": [
-     131,
-     85
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-25T19:23-03:00"
-   }
-  }
+  "aguardando": {}
  },
- "provisorios": [
-  {
-   "id": "401909098",
-   "mandante": "Boston Celtics",
-   "visitante": "Miami Heat",
-   "pm": 131,
-   "pv": 85
-  }
- ],
+ "provisorios": [],
  "linhas_mercado": {
   "fonte": "DraftKings via ESPN, consultado em 25/12/2026 19:23 (Brasília)",
   "jogos": [
@@ -12915,6 +12962,6 @@
   ]
  },
  "data_base": "25/12/2026",
- "nota_base": "1 placar(es) provisório(s), aguardando a 2ª fonte",
- "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 453 jogos gravados"
+ "nota_base": "",
+ "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 454 jogos gravados"
 }
