@@ -947,7 +947,7 @@
  ],
  "linhas_mercado": {
   "descricao": "spread do mandante (negativo = mandante favorito); margem esperada = mistura modelo + (−spread), com peso ajustado pelo acerto de cada um",
-  "fonte": "DraftKings via ESPN, consultado em 25/12/2026 15:45 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 25/12/2026 16:28 (Brasília)",
   "data": "25/12/2026",
   "jogos": [
    {
@@ -2640,32 +2640,32 @@
     "Buffalo Bills": 100.0,
     "Carolina Panthers": 100.0,
     "Chicago Bears": 99.1,
-    "Cincinnati Bengals": 92.6,
-    "Cleveland Browns": 51.4,
+    "Cincinnati Bengals": 92.5,
+    "Cleveland Browns": 51.3,
     "Dallas Cowboys": 0.0,
     "Denver Broncos": 100.0,
     "Detroit Lions": 99.0,
-    "Green Bay Packers": 16.4,
+    "Green Bay Packers": 16.6,
     "Houston Texans": 0.0,
     "Indianapolis Colts": 0.0,
     "Jacksonville Jaguars": 100.0,
-    "Kansas City Chiefs": 95.9,
+    "Kansas City Chiefs": 95.8,
     "Las Vegas Raiders": 0.0,
     "Los Angeles Chargers": 0.0,
-    "Los Angeles Rams": 20.9,
+    "Los Angeles Rams": 20.8,
     "Miami Dolphins": 0.0,
-    "Minnesota Vikings": 98.3,
-    "New England Patriots": 75.8,
+    "Minnesota Vikings": 98.4,
+    "New England Patriots": 75.9,
     "New Orleans Saints": 0.0,
-    "New York Giants": 95.0,
+    "New York Giants": 95.3,
     "New York Jets": 0.0,
     "Philadelphia Eagles": 0.0,
-    "Pittsburgh Steelers": 84.3,
+    "Pittsburgh Steelers": 84.5,
     "San Francisco 49ers": 100.0,
-    "Seattle Seahawks": 66.3,
+    "Seattle Seahawks": 66.1,
     "Tampa Bay Buccaneers": 0.0,
     "Tennessee Titans": 0.0,
-    "Washington Commanders": 5.0
+    "Washington Commanders": 4.7
    }
   }
  ],
@@ -2680,6 +2680,13 @@
   },
   "New England Patriots": {
    "jogador": "Drake Maye",
+   "status": "Out",
+   "desde": "2026-12-25",
+   "ate_fim": false,
+   "semana": 16
+  },
+  "Arizona Cardinals": {
+   "jogador": "Kedon Slovis",
    "status": "Out",
    "desde": "2026-12-25",
    "ate_fim": false,
