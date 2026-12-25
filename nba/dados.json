@@ -4622,8 +4622,9 @@
    "inicio": "2026-12-25T16:30",
    "mandante": "Boston Celtics",
    "visitante": "Miami Heat",
-   "pm": null,
-   "pv": null
+   "pm": 131,
+   "pv": 85,
+   "provisorio": "só ESPN por enquanto"
   },
   {
    "id": "401909099",
@@ -12874,36 +12875,46 @@
   }
  ],
  "conferencia": {
-  "aguardando": {}
+  "aguardando": {
+   "NBA|401909098": {
+    "placar": [
+     131,
+     85
+    ],
+    "fonte": "ESPN",
+    "desde": "2026-12-25T19:23-03:00"
+   }
+  }
  },
- "provisorios": [],
+ "provisorios": [
+  {
+   "id": "401909098",
+   "mandante": "Boston Celtics",
+   "visitante": "Miami Heat",
+   "pm": 131,
+   "pv": 85
+  }
+ ],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 25/12/2026 17:21 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 25/12/2026 19:23 (Brasília)",
   "jogos": [
-   {
-    "mandante": "Los Angeles Lakers",
-    "visitante": "Philadelphia 76ers",
-    "inicio": "2026-12-25T19:00",
-    "spread_mandante": -1.5,
-    "fonte": "Draft Kings via ESPN, 25/12"
-   },
    {
     "mandante": "Minnesota Timberwolves",
     "visitante": "Oklahoma City Thunder",
     "inicio": "2026-12-25T22:00",
     "spread_mandante": -4.5,
-    "fonte": "Draft Kings via ESPN, 25/12"
+    "fonte": "DraftKings via ESPN, 25/12"
    },
    {
     "mandante": "Golden State Warriors",
     "visitante": "Denver Nuggets",
     "inicio": "2026-12-26T00:30",
     "spread_mandante": 4.5,
-    "fonte": "Draft Kings via ESPN, 25/12"
+    "fonte": "DraftKings via ESPN, 25/12"
    }
   ]
  },
  "data_base": "25/12/2026",
- "nota_base": "",
+ "nota_base": "1 placar(es) provisório(s), aguardando a 2ª fonte",
  "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 453 jogos gravados"
 }
