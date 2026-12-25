@@ -77,6 +77,8 @@ h2{font-weight:900;font-size:1.35rem;line-height:1.15}
 .simb{display:block;flex:none;width:40px;height:30px;border-radius:6px;background:var(--tile);padding:3px 4px}
 .simb img{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}
 
+.simb.livre{background:none;padding:0;width:38px;height:28px}
+
 /* próxima corrida */
 .prox{position:relative;overflow:hidden;border-radius:16px;background:var(--placa);display:grid;gap:22px;padding:22px 20px;grid-template-columns:minmax(0,1fr)}
 .prox .pista{height:190px}
@@ -185,9 +187,9 @@ select{font:inherit;font-weight:700;color:#fff;background:var(--placa);border:1p
 .mat th,.mat td{padding:6px 3px;text-align:center}
 .mat th:first-child,.mat td:first-child{position:sticky;left:0;z-index:2;background:var(--placa);text-align:left;padding:6px 10px;box-shadow:1px 0 0 var(--linha)}
 .mat th .ban{width:20px;height:15px;margin:0 auto 3px}
-.mat td i{display:grid;place-items:center;width:32px;height:26px;margin:auto;border-radius:5px;font-style:normal;font-weight:700;font-variant-numeric:tabular-nums;background:#ffffff0d;color:var(--mut)}
-.mat i.o{background:var(--ouro);color:#1c1500}.mat i.pr{background:var(--prata);color:#17191d}.mat i.br{background:var(--bronze);color:#1f0f03}
-.mat i.pts{background:#2f7d54;color:#fff}.mat i.ab{background:#7c2630;color:#ffd9dc;font-size:.7rem}
+.mat td i{display:grid;place-items:center;width:32px;height:26px;margin:auto;border-radius:5px;font-style:normal;font-weight:700;font-variant-numeric:tabular-nums;font-weight:400;color:#8d8d9c}
+.mat i.o{background:var(--ouro);color:#1c1500}.mat i.o,.mat i.pod,.mat i.pts{font-weight:700}.mat i.pod{background:#ffffff2b;color:#fff}
+.mat i.pts{color:var(--fg)}.mat i.ab{font-size:.7rem}
 .leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8rem;color:var(--mut)}
 .leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 
@@ -244,3 +246,9 @@ a.ce:hover{filter:brightness(1.1)}
 }
 @media(prefers-reduced-motion:no-preference){a.cp,a.ce,a.gpc{transition:filter .15s,background-color .15s}}
 @media(max-width:350px){.grade{grid-template-columns:minmax(0,1fr)}.conta div{min-width:0;flex:1}.podio .cp .n2{font-size:.84rem}.podio .cp{--gt:50px}}
+/* celular: tabelas mais compactas, para número, logo, nome e tempo caberem na tela */
+@media(max-width:759px){
+ td,th{padding-left:6px;padding-right:6px}
+ td .pil{gap:7px}td .pil .nr{width:35px;height:26px}td .pil .nr b{font-size:calc(18px*var(--ne))}
+ td .simb.livre{width:26px;height:22px}td .pil b,td.d{font-size:.87rem}td .pil .nr b{font-weight:400}td .pil small{font-size:.74rem}
+}

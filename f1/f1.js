@@ -37,6 +37,9 @@
   const ban = (c) => `<img class="ban" src="bandeiras/${esc(c)}.svg" alt="${esc(nomePais(c))}" width="24" height="18" loading="lazy">`;
   const nr = (num, eq) => `<span class="nr eq eq-${esc(eq)}"><b>${esc(num)}</b></span>`;
   const simb = (eq, nome) => `<span class="simb eq eq-${esc(eq)}"><img src="simbolos/${esc(eq)}.png" alt="${esc(nome || '')}" onerror="this.remove()"></span>`;
+  // sem caixinha, para listas e tabelas de fundo escuro (logos pretos têm versão clara)
+  const CLARO = ['mercedes', 'williams', 'aston-martin', 'racing-bulls'];
+  const simbL = (eq) => `<span class="simb livre"><img src="simbolos/${esc(eq)}${CLARO.includes(eq) ? '-claro' : ''}.png" alt="" onerror="this.remove()"></span>`;
   const logo = (eq, nome) => `<img src="logos/${esc(eq)}.png" alt="Logo ${esc(nome)}" onerror="this.remove()">`;
   const pista = (c) => `<div class="pista" style="--t:url(circuitos/${esc(c.tracado)}.svg)" role="img" aria-label="Traçado de ${esc(c.circ)}"></div>`;
   const cab = (t, link, rot) => `<header><h2>${t}</h2>${link ? `<a href="${link}">${rot} →</a>` : ''}</header>`;
@@ -55,7 +58,7 @@
   const linhaP = (a, p, max) => `<a class="lin eq eq-${esc(p.eq)}" href="#piloto/${esc(p.id)}"><span class="p">${p.pos || '–'}</span>${nr(p.num, p.eq)}
     <span class="nm"><b>${esc(pil(p.id).nome)} ${esc(pil(p.id).sobrenome)}</b><span>${esc(nomeEq(a, p.eq))}</span><i style="--w:${max ? Math.max(p.pts / max * 100, p.pts ? 1 : 0) : 0}%"></i></span>
     <span class="pt">${n(p.pts)}<span>${mov(p)}</span></span></a>`;
-  const linhaE = (a, e, max) => `<a class="lin e eq eq-${esc(e.id)}" href="#equipe/${esc(e.id)}"><span class="p">${e.pos || '–'}</span>${simb(e.id, '')}
+  const linhaE = (a, e, max) => `<a class="lin e eq eq-${esc(e.id)}" href="#equipe/${esc(e.id)}"><span class="p">${e.pos || '–'}</span>${simbL(e.id)}
     <span class="nm"><b>${esc(e.nome)}</b><span>${e.pilotos.map((d) => esc(pil(d).sobrenome)).join(' · ')}</span><i style="--w:${max ? Math.max(e.pts / max * 100, e.pts ? 1 : 0) : 0}%"></i></span>
     <span class="pt">${n(e.pts)}<span>${mov(e)}</span></span></a>`;
   const mov = (x) => (x.mov > 0 ? `<b class="sobe" title="Subiu na última etapa">▲ ${x.mov}</b>` : x.mov < 0 ? `<b class="desce" title="Caiu na última etapa">▼ ${-x.mov}</b>` : 'pts');
@@ -122,7 +125,7 @@
       ${pista(c)}<ul class="sess">${sessoes(c)}</ul></div></section>`;
     return h;
   };
-  const cel = (a, r) => `<td><a class="pil" href="#piloto/${esc(r[1])}">${nr(r[3], r[2])}<span class="nn"><b>${esc(pil(r[1]).nome)} ${esc(pil(r[1]).sobrenome)}</b><small>${esc(nomeEq(a, r[2]))}</small></span></a></td>`;
+  const cel = (a, r) => `<td><a class="pil" href="#piloto/${esc(r[1])}">${nr(r[3], r[2])}${simbL(r[2])}<span class="nn"><b>${esc(pil(r[1]).nome)} ${esc(pil(r[1]).sobrenome)}</b><small>${esc(nomeEq(a, r[2]))}</small></span></a></td>`;
   function tabela(a, c, s) {
     const R = c.res[s];
     if (s === 'corrida' || s === 'sprint') {
@@ -148,19 +151,19 @@
     const lid = L[0].pts;
     return h + `<p class="mut">${t.encerrada ? `Classificação final, depois das ${t.feitas} etapas.` : `Depois de ${t.feitas} de ${t.corridas.length} etapas.`} Pole é quem largou em 1º na corrida de domingo.</p>
       <div class="rol"><table><thead><tr><th>Pos.</th><th>${eq ? 'Equipe' : 'Piloto'}</th><th class="d">Pontos</th><th class="d">Dif. líder</th>${cs.map((c) => `<th class="d">${c[0]}</th>`).join('')}</tr></thead><tbody>${L.map((x) =>
-        `<tr class="cl"><td class="p">${x.pos || '–'}</td>${eq ? `<td><a class="pil" href="#equipe/${esc(x.id)}">${simb(x.id, '')}<span class="nn"><b>${esc(x.nome)}</b><small>${esc(x.fmotor === x.nome ? x.chassi : `Motor ${x.fmotor}`)}</small></span></a></td>` : cel(a, [0, x.id, x.eq, x.num])}
+        `<tr class="cl"><td class="p">${x.pos || '–'}</td>${eq ? `<td><a class="pil" href="#equipe/${esc(x.id)}">${simbL(x.id)}<span class="nn"><b>${esc(x.nome)}</b><small>${esc(x.fmotor === x.nome ? x.chassi : `Motor ${x.fmotor}`)}</small></span></a></td>` : cel(a, [0, x.id, x.eq, x.num])}
         <td class="d"><b>${n(x.pts)}</b></td><td class="d mut">${lid - x.pts ? `−${n(lid - x.pts)}` : '–'}</td>${cs.map((c) => `<td class="d">${x[c[1]] || '<span class="mut">0</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   };
   function posicao(r) {
     if (!r) return '<td></td>';
-    const p = r[0], k = p === 1 ? 'o' : p === 2 ? 'pr' : p === 3 ? 'br' : typeof p !== 'number' ? 'ab' : r[7] > 0 ? 'pts' : '';
+    const p = r[0], k = p === 1 ? 'o' : p === 2 || p === 3 ? 'pod' : typeof p !== 'number' ? 'ab' : r[7] > 0 ? 'pts' : '';
     return `<td><i class="${k}" title="${esc(typeof p === 'number' ? `${p}º, ${n(r[7])} pts` : r[8] || p)}">${p}</i></td>`;
   }
   function matriz(a) {
     const t = T[a], cs = t.corridas;
-    return `<div class="rol mat"><table><thead><tr><th>Piloto</th>${cs.map((c) => `<th><a href="${link(a, c)}" title="${esc(c.nome)}">${ban(c.pais)}${esc(c.sigla)}</a></th>`).join('')}<th>Pts</th></tr></thead><tbody>${t.pilotos.map((p) =>
+    return `<div class="rol mat"><table><thead><tr><th>Piloto</th>${cs.map((c) => `<th><a href="${link(a, c)}" title="${esc(c.nome)}">${esc(c.sigla)}</a></th>`).join('')}<th>Pts</th></tr></thead><tbody>${t.pilotos.map((p) =>
       `<tr><td><a class="pil" href="#piloto/${esc(p.id)}">${nr(p.num, p.eq)}<b>${esc(pil(p.id).sigla)}</b></a></td>${cs.map((c) => posicao(feita(c) && c.res.corrida.find((r) => r[1] === p.id))).join('')}<td class="d"><b>${n(p.pts)}</b></td></tr>`).join('')}</tbody></table></div>
-      <p class="leg"><span><i style="background:var(--ouro)"></i>1º</span><span><i style="background:var(--prata)"></i>2º</span><span><i style="background:var(--bronze)"></i>3º</span><span><i style="background:#2f7d54"></i>Nos pontos</span><span><i style="background:#7c2630"></i>Não terminou (DNF, NC) ou não largou (DNS)</span></p>
+      <p class="leg"><span><i style="background:var(--ouro)"></i>Vitória</span><span><i style="background:#ffffff2b"></i>Pódio</span><span><b style="color:var(--fg)">8</b> Nos pontos</span><span>14 Fora dos pontos</span><span>DNF e NC: não terminou · DNS: não largou</span></p>
       <p class="mut">Posição na corrida de domingo. O total inclui os pontos das Sprints.</p>`;
   }
 
