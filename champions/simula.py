@@ -943,6 +943,7 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
 <script>document.documentElement.dataset.liga = "champions"; document.documentElement.dataset.theme = "dark";</script>
 <link rel="stylesheet" href="../comum/app.css">
 <link rel="stylesheet" href="../comum/liga.css">
+<link rel="icon" type="image/png" href="../logos/icones/champions.png">
 <script type="application/json" id="br-data">__DATA__</script>
 <div class="wrap">
   <header>

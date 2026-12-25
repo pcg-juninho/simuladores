@@ -789,6 +789,7 @@ details.method[open] summary { margin-bottom:6px }
 <script>document.documentElement.dataset.liga = "nfl"; document.documentElement.dataset.theme = "light";</script>
 <link rel="stylesheet" href="../comum/app.css">
 <link rel="stylesheet" href="../comum/liga.css">
+<link rel="icon" type="image/png" href="../logos/icones/nfl.png">
 <style>
 .divgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr)); gap:16px }
 .seedlist { display:grid; gap:6px; margin:0; padding:0; list-style:none }

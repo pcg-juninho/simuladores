@@ -721,6 +721,7 @@ details.method[open] summary { margin-bottom:6px }
 <script>document.documentElement.dataset.liga = "brasileirao"; document.documentElement.dataset.theme = "light";</script>
 <link rel="stylesheet" href="../comum/app.css">
 <link rel="stylesheet" href="../comum/liga.css">
+<link rel="icon" type="image/png" href="../logos/icones/brasileirao.png">
 <script type="application/json" id="br-data">__DATA__</script>
 <div class="wrap">
   <header>

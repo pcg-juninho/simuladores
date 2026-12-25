@@ -407,6 +407,7 @@ tr.sel td { background:color-mix(in srgb, var(--accent) 14%, transparent) } .ser
 <script>document.documentElement.dataset.liga = "nba"; document.documentElement.dataset.theme = "light";</script>
 <link rel="stylesheet" href="../comum/app.css">
 <link rel="stylesheet" href="../comum/liga.css">
+<link rel="icon" type="image/png" href="../logos/icones/nba.png">
 </head>
 <body>
 <script type="application/json" id="br-data">__DATA__</script>
