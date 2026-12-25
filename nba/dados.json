@@ -12754,6 +12754,110 @@
    "peso_mercado": 0.49,
    "gravado_em": "24/12/2026 00:35",
    "resultado": null
+  },
+  {
+   "id": "401910187",
+   "inicio": "2026-12-26T15:00",
+   "mandante": "Washington Wizards",
+   "visitante": "Portland Trail Blazers",
+   "p_mandante": 35.7,
+   "margem": -4.6,
+   "margem_modelo": -4.6,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "25/12/2026 09:23",
+   "resultado": null
+  },
+  {
+   "id": "401910188",
+   "inicio": "2026-12-26T17:30",
+   "mandante": "Atlanta Hawks",
+   "visitante": "Charlotte Hornets",
+   "p_mandante": 72.6,
+   "margem": 7.5,
+   "margem_modelo": 7.5,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "25/12/2026 09:23",
+   "resultado": null
+  },
+  {
+   "id": "401910189",
+   "inicio": "2026-12-26T19:00",
+   "mandante": "Utah Jazz",
+   "visitante": "Indiana Pacers",
+   "p_mandante": 39.6,
+   "margem": -3.3,
+   "margem_modelo": -3.3,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "25/12/2026 09:23",
+   "resultado": null
+  },
+  {
+   "id": "401910190",
+   "inicio": "2026-12-26T20:00",
+   "mandante": "Brooklyn Nets",
+   "visitante": "New Orleans Pelicans",
+   "p_mandante": 62.3,
+   "margem": 3.9,
+   "margem_modelo": 3.9,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "25/12/2026 09:23",
+   "resultado": null
+  },
+  {
+   "id": "401910191",
+   "inicio": "2026-12-26T21:00",
+   "mandante": "Orlando Magic",
+   "visitante": "Toronto Raptors",
+   "p_mandante": 60.8,
+   "margem": 3.4,
+   "margem_modelo": 3.4,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "25/12/2026 09:23",
+   "resultado": null
+  },
+  {
+   "id": "401910192",
+   "inicio": "2026-12-26T22:00",
+   "mandante": "Chicago Bulls",
+   "visitante": "Detroit Pistons",
+   "p_mandante": 42.4,
+   "margem": -2.4,
+   "margem_modelo": -2.4,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "25/12/2026 09:23",
+   "resultado": null
+  },
+  {
+   "id": "401910193",
+   "inicio": "2026-12-26T22:00",
+   "mandante": "Dallas Mavericks",
+   "visitante": "Phoenix Suns",
+   "p_mandante": 67.0,
+   "margem": 5.5,
+   "margem_modelo": 5.5,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "25/12/2026 09:23",
+   "resultado": null
+  },
+  {
+   "id": "401910194",
+   "inicio": "2026-12-27T00:30",
+   "mandante": "LA Clippers",
+   "visitante": "Memphis Grizzlies",
+   "p_mandante": 23.7,
+   "margem": -9.0,
+   "margem_modelo": -9.0,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "25/12/2026 09:23",
+   "resultado": null
   }
  ],
  "conferencia": {
@@ -12761,46 +12865,46 @@
  },
  "provisorios": [],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 24/12/2026 06:34 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 25/12/2026 09:23 (Brasília)",
   "jogos": [
    {
     "mandante": "New York Knicks",
     "visitante": "San Antonio Spurs",
     "inicio": "2026-12-25T14:00",
-    "spread_mandante": 4.5,
-    "fonte": "DraftKings via ESPN, 24/12"
+    "spread_mandante": 5.5,
+    "fonte": "DraftKings via ESPN, 25/12"
    },
    {
     "mandante": "Boston Celtics",
     "visitante": "Miami Heat",
     "inicio": "2026-12-25T16:30",
     "spread_mandante": -6.5,
-    "fonte": "DraftKings via ESPN, 24/12"
+    "fonte": "DraftKings via ESPN, 25/12"
    },
    {
     "mandante": "Los Angeles Lakers",
     "visitante": "Philadelphia 76ers",
     "inicio": "2026-12-25T19:00",
-    "spread_mandante": -3.5,
-    "fonte": "DraftKings via ESPN, 24/12"
+    "spread_mandante": 1.5,
+    "fonte": "DraftKings via ESPN, 25/12"
    },
    {
     "mandante": "Minnesota Timberwolves",
     "visitante": "Oklahoma City Thunder",
     "inicio": "2026-12-25T22:00",
     "spread_mandante": -5.5,
-    "fonte": "DraftKings via ESPN, 24/12"
+    "fonte": "DraftKings via ESPN, 25/12"
    },
    {
     "mandante": "Golden State Warriors",
     "visitante": "Denver Nuggets",
     "inicio": "2026-12-26T00:30",
-    "spread_mandante": 2.5,
-    "fonte": "DraftKings via ESPN, 24/12"
+    "spread_mandante": 4.5,
+    "fonte": "DraftKings via ESPN, 25/12"
    }
   ]
  },
- "data_base": "24/12/2026",
+ "data_base": "25/12/2026",
  "nota_base": "",
  "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 452 jogos gravados"
 }
