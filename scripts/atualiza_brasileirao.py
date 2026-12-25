@@ -166,7 +166,8 @@ def main():
     futuros = {k: dict(j, rodada=j["rodada"]) for k, j in pend.items() if k not in chaves_prov}
     mudou_linha = AC.grava_linhas(d, AC.busca_cotacoes(futuros, clubes, apelidos, agora, a.amostras_espn), futuros, agora)
     mudou = json.dumps([d.get("jogos_restantes"), prov], sort_keys=True, ensure_ascii=False) != antes
-    if not (novos or mudou or mudou_linha) and os.path.exists(os.path.join(PASTA, "index.html")):
+    # mudança no código ou execução manual: refaz a página mesmo sem dado novo (25/12/2026)
+    if not (novos or mudou or mudou_linha or os.environ.get("GITHUB_EVENT_NAME") in ("push", "workflow_dispatch")) and os.path.exists(os.path.join(PASTA, "index.html")):
         print("Nada novo: nenhum jogo conferido; tabela, provisórios e cotações iguais.")
         if json.dumps(d.get("conferencia", {}), sort_keys=True) != estado_antes:
             json.dump(d, open(DADOS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

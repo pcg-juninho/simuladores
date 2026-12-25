@@ -449,7 +449,8 @@ def main():
     mudou_prov = json.dumps(prov, sort_keys=True, ensure_ascii=False) != prov_antes
     mudou_estado = json.dumps(d.get("conferencia", {}), sort_keys=True) != estado_antes
 
-    if not (novos or mudou_linha or mudou_prov or mudou_mata):
+    # mudança no código ou execução manual: refaz a página mesmo sem dado novo (25/12/2026)
+    if not (novos or mudou_linha or mudou_prov or mudou_mata or os.environ.get("GITHUB_EVENT_NAME") in ("push", "workflow_dispatch")):
         print("Nenhum jogo novo, nenhum placar provisório novo e cotações iguais.")
         if mudou_estado:
             json.dump(d, open(DADOS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

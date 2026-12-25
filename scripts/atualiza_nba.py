@@ -238,7 +238,8 @@ def main():
         d["linhas_mercado"] = dict(fonte=f"DraftKings via ESPN, consultado em {agora:%d/%m/%Y %H:%M} (Brasília)" if linhas else "",
                                    jogos=linhas)
     mudou = json.dumps([d["jogos"], d["provisorios"], d.get("playoffs")], sort_keys=True, ensure_ascii=False) != antes
-    if not (mudou or mudou_linha) and os.path.exists(os.path.join(PASTA, "index.html")):
+    # mudança no código ou execução manual: refaz a página mesmo sem dado novo (25/12/2026)
+    if not (mudou or mudou_linha or os.environ.get("GITHUB_EVENT_NAME") in ("push", "workflow_dispatch")) and os.path.exists(os.path.join(PASTA, "index.html")):
         print("Nada novo.")
         if json.dumps(d.get("conferencia", {}), sort_keys=True) != estado:
             json.dump(d, open(DADOS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

@@ -385,7 +385,9 @@ def main():
     mudou_linha = sorted(map(chave_l, linhas)) != sorted(map(chave_l, [x for x in antigas.get("jogos", [])
                                                                        if (x["semana"], x["visitante"], x["mandante"]) in ainda]))
     mudou_prov = json.dumps(prov, sort_keys=True, ensure_ascii=False) != prov_antes
-    if not (novos or mudou_linha or mudou_hora or mudou_prov or mudou_po or mudou_qb):
+    # mudança no código ou execução manual: refaz a página mesmo sem dado novo (25/12/2026)
+    if not (novos or mudou_linha or mudou_hora or mudou_prov or mudou_po or mudou_qb
+            or os.environ.get("GITHUB_EVENT_NAME") in ("push", "workflow_dispatch")):
         print("Nada novo: nenhum jogo conferido, linhas, horários e quarterbacks iguais.")
         if json.dumps(d.get("conferencia", {}), sort_keys=True) != estado_antes:
             json.dump(d, open(DADOS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
