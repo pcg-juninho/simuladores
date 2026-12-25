@@ -64,3 +64,25 @@
   const rp = mk('footer', 'lg-rodape'); mk('p', null, `Página de fã, sem vínculo com ${L.dono} ou os times. Marcas e logos pertencem aos seus donos. Horários de Brasília.`, rp);
   document.body.appendChild(rp);
 })();
+
+// versão nova sozinha: o celular guarda a página por uns 10 min (GitHub Pages). Ao abrir ou voltar para a tela,
+// confere no servidor e recarrega se mudou. Não recarrega com um campo em uso nem duas vezes para a mesma versão.
+(function () {
+  const atual = document.getElementById('br-data'); if (!atual || !location.protocol.startsWith('http')) return;
+  const CH = 'versao-nova:' + location.pathname; let ultima = 0;
+  const ocupado = () => /^(INPUT|SELECT|TEXTAREA)$/.test((document.activeElement || {}).tagName || '');
+  async function confere() {
+    if (document.hidden || Date.now() - ultima < 30000) return; ultima = Date.now();
+    try {
+      const r = await fetch(location.pathname, { cache: 'no-cache' }); if (!r.ok) return;
+      const m = (await r.text()).match(/<script[^>]*id="br-data"[^>]*>([\s\S]*?)<\/script>/);
+      if (!m || m[1] === atual.textContent) return;
+      let h = 0; for (let i = 0; i < m[1].length; i++) h = (h * 31 + m[1].charCodeAt(i)) | 0;
+      if (sessionStorage.getItem(CH) === String(h)) return;
+      if (ocupado()) { ultima = 0; return; }
+      sessionStorage.setItem(CH, String(h)); location.reload();
+    } catch (e) {}
+  }
+  confere();
+  document.addEventListener('visibilitychange', confere); window.addEventListener('pageshow', confere);
+})();

@@ -1785,7 +1785,7 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
 <script src="../comum/app.js"></script>
 <script>window.PALPITES = {"simulador": "champions", "chaves": ["ucl-sim:2026-27", "ucl-ko:2026-27", "ucl-sorteio:2026-27"], "ancora": "#sim-share"};</script>
 <script src="../comum/palpites.js"></script>
-<script src="../comum/liga.js"></script>
+<script src="../comum/liga.js"></script>  <!-- liga.js também busca a versão nova da página ao abrir -->
 <script>(function () { /* playoffs/mata-mata: o login dos palpites vai para a aba (a chave), como na NBA */
   var d = JSON.parse(document.getElementById('br-data').textContent); if (!(d.meta && (d.meta.liga_encerrada))) return;
   var p = document.querySelector('.palp'); if (!p) return; var s = document.createElement('section'); s.className = 'panel';

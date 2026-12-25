@@ -1158,7 +1158,7 @@ details.method[open] summary { margin-bottom:6px }
 <script src="../comum/app.js"></script>
 <script>window.PALPITES = {"simulador": "brasileirao", "chaves": ["br-sim:2027"], "ancora": "#sim-clear"};</script>
 <script src="../comum/palpites.js"></script>
-<script src="../comum/liga.js"></script>
+<script src="../comum/liga.js"></script>  <!-- liga.js também busca a versão nova da página ao abrir -->
 '''
 
 

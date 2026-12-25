@@ -835,7 +835,7 @@ tr.sel td.pos { box-shadow:none }
 </script>
 <script>window.PALPITES = {"simulador": "nba", "chaves": ["nba-sim:2027", "nba-po:2027"], "ancora": "#s-link"};</script>
 <script src="../comum/palpites.js"></script>
-<script src="../comum/liga.js"></script>
+<script src="../comum/liga.js"></script>  <!-- liga.js também busca a versão nova da página ao abrir -->
 <script>(function () { /* modo playoffs: o login dos palpites vai para a aba Playoffs (a chave) */
   var d = JSON.parse(document.getElementById('br-data').textContent); if (!(d.po && d.po.ativo)) return;
   var p = document.querySelector('.palp'); if (!p) return; var s = document.createElement('section'); s.className = 'panel';
