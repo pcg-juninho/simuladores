@@ -21,7 +21,7 @@ API = "https://api.jolpi.ca/ergast/f1"
 
 
 def pega(caminho):
-    for t in range(5):
+    for t in range(4):
         try:
             time.sleep(.5)                       # limite da Jolpica: 4 por segundo e 500 por hora
             req = urllib.request.Request(f"{API}/{caminho}", headers={"User-Agent": "pcg-juninho-simuladores/1.0"})
@@ -84,13 +84,20 @@ def corrida(ano, c):
 def main():
     d = json.load(open(os.path.join(F1, "dados.json"), encoding="utf-8"))
     os.makedirs(DEST, exist_ok=True)
-    for ano, t in d["temporadas"].items():
-        for c in t["corridas"]:
+    inicio = time.time()
+    for ano, t in reversed(d["temporadas"].items()):
+        for c in reversed(t["corridas"]):         # da mais recente para a mais antiga
+            if time.time() - inicio > 480:
+                print("  limite de 8 minutos: o resto fica para a próxima execução")
+                return
             arq = os.path.join(DEST, f"{ano}-{c['r']}.json")
             if "corrida" not in c.get("res", {}) or os.path.exists(arq):
                 continue
             try:
                 v = corrida(ano, c)
+            except RuntimeError as e:             # limite de consultas ou fonte fora do ar: guarda o que já veio e continua na próxima
+                print(f"  {ano}/{c['r']}: {e}")
+                return
             except Exception as e:  # noqa: BLE001 - a página continua no ar sem o fluxo desta etapa
                 print(f"  {ano}/{c['r']}: {e}")
                 continue
