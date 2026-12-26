@@ -62,7 +62,7 @@ tr.sel td.pos { box-shadow:none }
 .sj button.lado.r { flex-direction:row-reverse; text-align:right }
 .sj button.lado img { width:26px; height:26px; object-fit:contain; flex:none }
 .sj button.lado .nm { display:grid; min-width:0 } .sj button.lado .nm b { overflow:hidden; text-overflow:ellipsis; white-space:nowrap } .sj button.lado .nm small { color:var(--app-mut); font-weight:600; font-size:.72rem }
-.sj button.lado.ven { background:var(--accent); color:#fff } .sj button.lado.ven small { color:#ffe }
+.sj button.lado.ven { background:var(--accent); color:var(--no-accent,#fff) } .sj button.lado.ven small { color:inherit; opacity:.85 }
 .sj .pl { display:flex; align-items:center; gap:4px } .sj .pl input { width:44px; font:inherit; font-size:.9rem; text-align:center; padding:6px 2px; border-radius:8px; border:1px solid var(--app-line); background:var(--app-card); color:var(--app-fg) }
 .sj .pl span { color:var(--app-mut); font-size:.8rem }
 .sj .hr { grid-column:1 / -1; font-size:.72rem; color:var(--app-mut) }
@@ -98,9 +98,12 @@ tr.sel td.pos { box-shadow:none }
   .sj button.lado .nm b { font-size:.64rem }
 }
 </style>
-<script>document.documentElement.dataset.liga = "nba"; document.documentElement.dataset.theme = "light";</script>
+<script>(function () { /* claro ou escuro conforme o sistema, e troca na hora se o sistema mudar (25/12/2026) */
+  var r = document.documentElement, m = window.matchMedia('(prefers-color-scheme: dark)');
+  function tema() { r.dataset.theme = m.matches ? 'dark' : 'light'; }
+  r.dataset.liga = "nba"; tema(); if (m.addEventListener) m.addEventListener('change', tema); else m.addListener(tema); })();</script>
 <link rel="stylesheet" href="../comum/app.css?v=bc8411c5">
-<link rel="stylesheet" href="../comum/liga.css?v=14f9dddc">
+<link rel="stylesheet" href="../comum/liga.css?v=4c624587">
 <link rel="icon" type="image/png" href="../logos/icones/nba.png">
 </head>
 <body>
@@ -298,7 +301,7 @@ tr.sel td.pos { box-shadow:none }
       if (!pk && poModo) { pk = poModo === 'proj' ? (ph >= 0.5 ? h : v) : (Math.random() < ph ? h : v); picks[id] = pk; }
       for (const [t, p, dir] of [[h, ph, false], [v, 1 - ph, true]]) {
         const lado = el('button', 'tm' + (dir ? ' r' : ''), null, card); lado.type = 'button';
-        lado.style.cssText = `all:unset;cursor:${fixo ? 'default' : 'pointer'};display:inline-flex;align-items:center;gap:6px;min-width:0;${dir ? 'justify-content:flex-end;' : ''}padding:6px 8px;border-radius:10px;${pk === t ? 'background:var(--accent);color:#fff;' : ''}`;
+        lado.style.cssText = `all:unset;cursor:${fixo ? 'default' : 'pointer'};display:inline-flex;align-items:center;gap:6px;min-width:0;${dir ? 'justify-content:flex-end;' : ''}padding:6px 8px;border-radius:10px;${pk === t ? 'background:var(--accent);color:var(--no-accent,#fff);' : ''}`;
         const parts = [el('span', 'sd', (seedDe[t] || '') + 'º'), null]; const nm = document.createElement('span'); tm(t, nm, true);
         if (dir) lado.append(nm, parts[0]); else lado.append(parts[0], nm);
         if (!fixo) lado.addEventListener('click', () => { if (picks[id] === t) delete picks[id]; else picks[id] = t; delete picks[id + '#']; salvaP(); chave(); });

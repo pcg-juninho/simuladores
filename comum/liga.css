@@ -82,6 +82,13 @@ html[data-liga=nfl] :is(.panel,.card,.tbl-wrap){border-radius:8px !important}
 html[data-liga=nfl] .jg-dia{font-style:italic;font-weight:800;font-size:.95rem;color:var(--app-fg)}
 html[data-liga=nfl] :is(.btn,.sim-tools button){border-radius:4px !important;font-weight:700}
 
+/* NFL, modo noturno (data-theme=dark, segue o sistema) */
+:root[data-liga=nfl][data-theme=dark]{--app-bg:#0b0d12;--app-card:#151922;--app-line:#29303d;--app-mut:#a3abb9;--app-fg:#f2f4f8;--accent:#86a9ff;--g6:#86a9ff;--gold:#e8b93c;--z4:#ff7070;--heat:96,140,255;--sel:#1d2b50;--bg:#0b0d12;--surface:#151922;--fg:#f2f4f8;--muted:#a3abb9;--line:#29303d;--faint:#3d4658;color-scheme:dark}
+html[data-liga=nfl][data-theme=dark] .lg-jogos{background:#11141b}
+html[data-liga=nfl][data-theme=dark] .lg-jogo:hover{background:#1a2030}
+html[data-liga=nfl][data-theme=dark] .lg-barra{background:#11141b;color:#fff;box-shadow:0 1px 0 var(--app-line),0 4px 10px #0006}
+html[data-liga=nfl][data-theme=dark] .lg-barra .app-tabs button[aria-selected=true]{border-color:#ff3b3b}
+
 /* ---------- 3. Champions: azul-noite, degradê e detalhes em ciano */
 :root[data-liga=champions][data-theme]{--app-bg:#070a3a;--app-card:#10155a;--app-line:#2a3180;--app-mut:#aab1e0;--app-fg:#fff;--accent:#45e0ef;--g6:#6d9bff;--gold:#ffd36b;--z4:#ff7d92;--heat:69,224,239;--sel:#1d2a86;--bg:#070a3a;--surface:#10155a;--fg:#fff;--muted:#aab1e0;--line:#2a3180;--faint:#39419a;--fc:LMan;--ft:LMan;--fn:LMan;--display:LMan;color-scheme:dark}
 html[data-liga=champions],html[data-liga=champions] body{background:#070a3a radial-gradient(1100px 620px at 82% 0,#2a37c8 0,#141b7a 45%,transparent 75%) no-repeat !important}
@@ -118,6 +125,20 @@ html[data-liga=nba] :is(.panel,.card){border-radius:4px !important}
 html[data-liga=nba] #v-chances :is(td,th){padding-inline:5px !important}
 html[data-liga=nba] #v-chances .panel{padding-inline:12px !important}
 html[data-liga=nba] .btn.pri{color-scheme:only light;background:#ffc72c !important;color:#0a0a0b !important;font-weight:700}
+
+/* NBA, modo noturno (data-theme=dark, segue o sistema) */
+:root[data-liga=nba][data-theme=dark]{--app-bg:#0c0c0e;--app-card:#18191c;--app-line:#2d2f35;--app-mut:#a6a9b1;--app-fg:#f4f4f6;--accent:#7fb0ff;--g6:#ff6b7d;--sel:#1b2a47;color-scheme:dark}
+html[data-liga=nba][data-theme=dark] .lg-barra{box-shadow:0 1px 0 var(--app-line)}
+html[data-liga=nba][data-theme=dark] .lg-rot{background:#26282d}
+html[data-liga=nba][data-theme=dark] .lg-jogo{background:#18191c;border-color:#2d2f35}
+html[data-liga=nba][data-theme=dark] .lg-jogo:hover{border-color:var(--accent)}
+
+/* modo noturno, NFL e NBA: texto escuro sobre o azul claro, barra de chances e escudos escuros com um fio de luz */
+html:is([data-liga=nfl],[data-liga=nba])[data-theme=dark]{--no-accent:#0b0d12}
+html[data-liga=nfl][data-theme=dark] :is(.btn.pri,.bar i){color:#0b0d12 !important}
+html:is([data-liga=nfl],[data-liga=nba])[data-theme=dark] .jg .pb b{background:#505868}
+html:is([data-liga=nfl],[data-liga=nba])[data-theme=dark] :is(.jg.fav-a .pb .a,.jg.fav-c .pb .c){background:var(--accent)}
+html:is([data-liga=nfl],[data-liga=nba])[data-theme=dark] img[src*="escudos/"]{filter:drop-shadow(0 0 .6px #ffffffd9) drop-shadow(0 0 .6px #ffffff80)}
 
 /* ---------- 5. Brasileirão: azul e amarelo, etiqueta verde inclinada, linhas alternadas */
 :root[data-liga=brasileirao][data-theme]{--app-bg:#fff;--app-card:#fff;--app-line:#e4e5ec;--app-mut:#5f6274;--app-fg:#211a61;--accent:#004dff;--g6:#00963a;--gold:#c99700;--z4:#d3263a;--heat:0,77,255;--sel:#e5edff;--bg:#fff;--surface:#fff;--fg:#211a61;--muted:#5f6274;--line:#e4e5ec;--fc:LPop;--ft:LExo;--fn:LPop;--display:LExo}
