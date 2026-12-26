@@ -1,34 +1,10 @@
 {
-  "gerado_em": "2026-12-25T12:07-03:00",
-  "janela_ate": "2027-01-04T12:07-03:00",
+  "gerado_em": "2026-12-26T00:10-03:00",
+  "janela_ate": "2027-01-05T00:10-03:00",
   "avisos": [
     "ESPN conmebol.worldq: campeonato não encontrado (400); ajustar o nome em LIGAS_FUTEBOL"
   ],
   "eventos": [
-    {
-      "id": "nfl-202612251500-green-bay-packers-chicago-bears-prime",
-      "tipo": "nfl",
-      "competicao": "NFL",
-      "titulo": "Green Bay Packers @ Chicago Bears (prime)",
-      "inicio_brt": "2026-12-25T15:00-03:00",
-      "estudo_brt": "2026-12-25T13:00-03:00"
-    },
-    {
-      "id": "nfl-202612251830-buffalo-bills-denver-broncos-prime",
-      "tipo": "nfl",
-      "competicao": "NFL",
-      "titulo": "Buffalo Bills @ Denver Broncos (prime)",
-      "inicio_brt": "2026-12-25T18:30-03:00",
-      "estudo_brt": "2026-12-25T16:30-03:00"
-    },
-    {
-      "id": "nfl-202612252215-los-angeles-rams-seattle-seahawks-prime",
-      "tipo": "nfl",
-      "competicao": "NFL",
-      "titulo": "Los Angeles Rams @ Seattle Seahawks (prime)",
-      "inicio_brt": "2026-12-25T22:15-03:00",
-      "estudo_brt": "2026-12-25T20:15-03:00"
-    },
     {
       "id": "premier_dia-202612260930-boxing-day-2026-7-jogos",
       "tipo": "premier_dia",
