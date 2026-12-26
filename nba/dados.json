@@ -4649,8 +4649,9 @@
    "inicio": "2026-12-26T00:30",
    "mandante": "Golden State Warriors",
    "visitante": "Denver Nuggets",
-   "pm": null,
-   "pv": null
+   "pm": 108,
+   "pv": 116,
+   "provisorio": "só ESPN por enquanto"
   },
   {
    "id": "401910187",
@@ -13017,11 +13018,28 @@
   }
  ],
  "conferencia": {
-  "aguardando": {}
+  "aguardando": {
+   "NBA|401909101": {
+    "placar": [
+     108,
+     116
+    ],
+    "fonte": "ESPN",
+    "desde": "2026-12-26T03:22-03:00"
+   }
+  }
  },
- "provisorios": [],
+ "provisorios": [
+  {
+   "id": "401909101",
+   "mandante": "Golden State Warriors",
+   "visitante": "Denver Nuggets",
+   "pm": 108,
+   "pv": 116
+  }
+ ],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 26/12/2026 01:29 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 26/12/2026 03:22 (Brasília)",
   "jogos": [
    {
     "mandante": "Washington Wizards",
@@ -13034,14 +13052,14 @@
     "mandante": "Atlanta Hawks",
     "visitante": "Charlotte Hornets",
     "inicio": "2026-12-26T17:30",
-    "spread_mandante": -4.5,
+    "spread_mandante": -5.5,
     "fonte": "DraftKings via ESPN, 26/12"
    },
    {
     "mandante": "Utah Jazz",
     "visitante": "Indiana Pacers",
     "inicio": "2026-12-26T19:00",
-    "spread_mandante": 2.5,
+    "spread_mandante": 3.5,
     "fonte": "DraftKings via ESPN, 26/12"
    },
    {
@@ -13082,6 +13100,6 @@
   ]
  },
  "data_base": "26/12/2026",
- "nota_base": "",
+ "nota_base": "1 placar(es) provisório(s), aguardando a 2ª fonte",
  "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 456 jogos gravados"
 }
