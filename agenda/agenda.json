@@ -1,20 +1,10 @@
 {
-  "gerado_em": "2026-12-26T00:10-03:00",
-  "janela_ate": "2027-01-05T00:10-03:00",
+  "gerado_em": "2026-12-26T11:57-03:00",
+  "janela_ate": "2027-01-05T11:57-03:00",
   "avisos": [
     "ESPN conmebol.worldq: campeonato não encontrado (400); ajustar o nome em LIGAS_FUTEBOL"
   ],
   "eventos": [
-    {
-      "id": "premier_dia-202612260930-boxing-day-2026-7-jogos",
-      "tipo": "premier_dia",
-      "competicao": "Premier League",
-      "titulo": "Boxing Day 2026 (7 jogos)",
-      "inicio_brt": "2026-12-26T09:30-03:00",
-      "estudo_brt": "2026-12-26T07:30-03:00",
-      "instrucoes": "estudos/instrucoes/premier.md",
-      "motivo": "Pedido do Juninho em 22/12/2026: estudo do Boxing Day da Premier League no dia. Primeiro jogo 9h30 de Brasília (Aston Villa x Leeds)."
-    },
     {
       "id": "nfl-202612261830-cincinnati-bengals-indianapolis-colts-pr",
       "tipo": "nfl",
