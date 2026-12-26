@@ -1,5 +1,5 @@
 /* Página da Fórmula 1 (25/12/2026). Lê dados.json (scripts/atualiza_f1.py) e desenha as telas pelo endereço:
-   #inicio  #calendario  #resultados/2026/21/corrida  #classificacao/pilotos|equipes|corridas  #pilotos  #piloto/<id>  #equipes  #equipe/<id> */
+   #inicio  #calendario  #resultados/2026/21/corrida (ou /fluxo)  #classificacao/pilotos|equipes|corridas  #pilotos  #piloto/<id>  #equipes  #equipe/<id> */
 (async function () {
   const tela = document.getElementById('tela');
   let D;
@@ -107,10 +107,12 @@
     const t = T[a];
     const c = t.corridas.find((x) => String(x.r) === et) || [...t.corridas].reverse().find(feita) || t.corridas[0];
     const tem = ['corrida', 'quali', 'sprint', 'qsprint', 'tl3', 'tl2', 'tl1'].filter((k) => c.res && c.res[k]);
+    if (tem[0] === 'corrida') tem.splice(1, 0, 'fluxo');
     if (!tem.includes(s)) s = tem[0];
     let h = `<h1>${esc(c.nome)} ${a}</h1><div class="ctl"><select id="etapa" aria-label="Etapa">${t.corridas.map((x) => `<option value="${x.r}"${x === c ? ' selected' : ''}>${x.r}. ${esc(x.nome)}</option>`).join('')}</select>
-      ${tem.length ? `<div class="chips">${tem.map((k) => `<a href="${link(a, c, k)}"${k === s ? ' aria-current="true"' : ''}>${SESS[k]}</a>`).join('')}</div>` : ''}</div>`;
-    if (s) {
+      ${tem.length ? `<div class="chips">${tem.map((k) => `<a href="${link(a, c, k)}"${k === s ? ' aria-current="true"' : ''}>${k === 'fluxo' ? 'Fluxo da corrida' : SESS[k]}</a>`).join('')}</div>` : ''}</div>`;
+    if (s === 'fluxo') h += `<div id="fluxo" data-ano="${a}" data-et="${c.r}"><p class="vazio">Carregando…</p></div>`;
+    else if (s) {
       if (s === 'corrida') {
         const f = [];
         const g = c.res.corrida[0], q = (id) => esc(`${pil(id).nome} ${pil(id).sobrenome}`);
@@ -127,6 +129,116 @@
       ${pista(c)}<ul class="sess">${sessoes(c)}</ul></div></section>`;
     return h;
   };
+
+  // ---------- fluxo da corrida: posição de cada piloto volta a volta (voltas/<ano>-<etapa>.json, 25/12/2026)
+  const FLX = {};                                        // arquivos já lidos e pilotos escolhidos, por etapa
+  let paraFluxo = () => {};
+  async function fluxo() {
+    paraFluxo();
+    const cx = document.getElementById('fluxo'); if (!cx) return;
+    const a = +cx.dataset.ano, c = T[a].corridas.find((x) => String(x.r) === cx.dataset.et), ch = `${a}-${c.r}`;
+    if (!FLX[ch]) {
+      try { const r = await fetch(`voltas/${ch}.json`, { cache: 'no-cache' }); if (!r.ok) throw r.status; FLX[ch] = { d: await r.json() }; }
+      catch (e) { if (cx.isConnected) cx.innerHTML = `<p class="vazio">${e === 404 ? 'As posições volta a volta desta corrida ainda não foram publicadas. Elas costumam sair algumas horas depois da bandeirada.' : 'Não consegui carregar as voltas agora. Atualize a página em alguns minutos.'}</p>`; return; }
+      if (!cx.isConnected) return;
+    }
+    const F = FLX[ch], d = F.d, N = d.voltas, R = c.res.corrida;
+    // linha de cada piloto: índice 0 é o grid; quem largou dos boxes ou sem posição vai para o fim
+    const grid = R.map((r) => [r[1], typeof r[6] === 'number' && r[6] ? r[6] : 99]).sort((x, y) => x[1] - y[1]).map((x) => x[0]);
+    const L = R.filter((r) => d.pos[r[1]]).map((r) => {
+      const v = [grid.indexOf(r[1]) + 1];
+      d.pos[r[1]].forEach((p) => v.push(p || v[v.length - 1]));
+      return { id: r[1], eq: r[2], num: r[3], res: r[0], fim: typeof r[0] === 'number' || r[0] === 'DSQ', v, pit: new Map(d.pit[r[1]] || []) };
+    });
+    // retardatário que recebeu a bandeirada: a linha segue até o fim, na ordem de chegada na pista
+    const cheg = L.filter((p) => p.fim).sort((x, y) => y.v.length - x.v.length || x.v[x.v.length - 1] - y.v[y.v.length - 1]);
+    cheg.forEach((p, i) => { while (p.v.length <= N) p.v.push(i + 1); });
+    const visto = new Set();
+    L.forEach((p) => { p.seg = visto.has(p.eq); visto.add(p.eq); });   // segundo carro da equipe: linha tracejada
+    const podio = L.slice(0, 3).map((p) => p.id);
+    F.sel = F.sel || new Set(podio);
+    const nP = L.reduce((m, p) => Math.max(m, ...p.v), 1);
+    const eqs = [...new Set(L.map((p) => p.eq))].sort((x, y) => nomeEq(a, x).localeCompare(nomeEq(a, y)));
+    cx.innerHTML = `<div class="flx"><div class="fc"><select id="flq" aria-label="Pilotos em destaque"><option value="podio">Pódio</option><option value="todos">Todos os pilotos</option>${eqs.map((e) => `<option value="${esc(e)}">${esc(nomeEq(a, e))}</option>`).join('')}<option value="meu" hidden>Minha escolha</option></select>
+      <button type="button" id="flr"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Rever corrida</span></button></div>
+      <p class="fl" id="fll"></p>
+      <div class="fg" id="flg" role="slider" tabindex="0" aria-label="Volta" aria-valuemin="0" aria-valuemax="${N}" aria-valuenow="${N}"></div>
+      <div class="fp" role="group" aria-label="Escolha os pilotos">${L.map((p) => `<button type="button" class="eq eq-${esc(p.eq)}" data-p="${esc(p.id)}" title="${esc(pil(p.id).nome)} ${esc(pil(p.id).sobrenome)}">${nr(p.num, p.eq)}${esc(pil(p.id).sigla)}</button>`).join('')}</div></div>
+      <p class="leg"><span><i class="bol"></i>Parada nos boxes</span><span><b class="xis">×</b> Abandono</span><span><i class="trc"></i>Segundo carro da equipe</span></p>
+      <p class="mut">Toque nos pilotos para destacar e arraste no gráfico para ver cada volta. É a posição na pista ao fim da volta, então uma punição pode deixar o resultado oficial diferente da chegada. Dados: Jolpica.</p>`;
+    const G = document.getElementById('flg'), leg = document.getElementById('fll'), flq = document.getElementById('flq'), bot = document.getElementById('flr');
+    let W, H, X, Y, t = N, raf = 0;
+    const passo = () => (N > 60 ? 10 : 5) * (W < 520 ? 2 : 1);
+    const em = (p, x) => { const i = Math.min(Math.floor(x), p.v.length - 1), k = Math.min(i + 1, p.v.length - 1), f = Math.min(x, p.v.length - 1) - i; return p.v[i] + (p.v[k] - p.v[i]) * (f * f * (3 - 2 * f)); };
+    const curva = (p) => { let s = `M${X(0)} ${Y(p.v[0])}`; for (let i = 1; i < p.v.length; i++) { const m = (X(i - 1) + X(i)) / 2; s += p.v[i] === p.v[i - 1] ? `H${X(i)}` : `C${m} ${Y(p.v[i - 1])} ${m} ${Y(p.v[i])} ${X(i)} ${Y(p.v[i])}`; } return s; };
+    function monta() {
+      W = G.clientWidth; if (!W) return;
+      const e = 26, dir = 40, cima = 14, lin = W < 520 ? 22 : 25;
+      H = cima + lin * (nP - 1) + 38;
+      const rd = (v) => Math.round(v * 10) / 10;
+      X = (v) => rd(e + 8 + v * (W - e - 8 - dir) / N); Y = (p) => rd(cima + (p - 1) * lin);
+      const ord = [...L].sort((x, y) => F.sel.has(x.id) - F.sel.has(y.id) || L.indexOf(y) - L.indexOf(x));
+      let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><clipPath id="flc"><rect x="0" y="0" height="${H}" width="${W}"/></clipPath></defs>`;
+      for (let p = 1; p <= nP; p++) s += `<line class="gr" x1="${X(0)}" x2="${X(N)}" y1="${Y(p)}" y2="${Y(p)}"/><text class="ey" x="${e - 8}" y="${Y(p) + 4}">${p}</text>`;
+      const q = passo(); let vs = [0]; for (let v = q; v < N - q * .45; v += q) vs.push(v); vs.push(N);
+      s += vs.map((v) => `<text class="ex" x="${X(v)}" y="${H - 8}">${v || 'Grid'}</text>`).join('') + '<g clip-path="url(#flc)">';
+      for (const p of ord) {
+        const on = F.sel.has(p.id);
+        s += `<g class="eq eq-${esc(p.eq)} ${on ? 'on' : 'off'}"><path class="ln${p.seg ? ' sg' : ''}" d="${curva(p)}"/>`;
+        if (on) {
+          for (const [v] of p.pit) if (v < p.v.length) s += `<circle cx="${X(v)}" cy="${Y(p.v[v])}" r="${W < 520 ? 4 : 5}"/>`;
+          if (!p.fim) s += `<text class="fx" x="${X(p.v.length - 1)}" y="${Y(p.v[p.v.length - 1]) + 6}">×</text>`;
+        }
+        s += '</g>';
+      }
+      s += '</g><line class="cur" id="flv" y1="4" y2="' + (H - 26) + '"/>';
+      for (const p of ord) if (F.sel.has(p.id)) s += `<g class="eq eq-${esc(p.eq)} cab" data-c="${esc(p.id)}"><rect x="0" y="-10" width="30" height="20" rx="5"/><text x="15" y="0">${esc(p.num)}</text></g>`;
+      G.innerHTML = s + '</svg>';
+      G.parentElement.querySelectorAll('[data-p]').forEach((b) => b.setAttribute('aria-pressed', F.sel.has(b.dataset.p)));
+      const S = [...F.sel].sort().join(), ig = (l) => [...l].sort().join() === S;
+      flq.value = ig(podio) ? 'podio' : F.sel.size === L.length ? 'todos' : eqs.find((x) => ig(L.filter((p) => p.eq === x).map((p) => p.id))) || 'meu';
+      poe(t);
+    }
+    function poe(x, correndo) {
+      t = Math.max(0, Math.min(N, x));
+      const v = Math.round(correndo ? Math.floor(t) : t), fim = t === N;
+      G.querySelector('#flc rect').setAttribute('width', correndo ? X(t) : W);
+      const cur = G.querySelector('#flv'); cur.setAttribute('x1', X(t)); cur.setAttribute('x2', X(t)); cur.style.display = fim ? 'none' : '';
+      G.querySelectorAll('[data-c]').forEach((g) => {
+        const p = L.find((y) => y.id === g.dataset.c), fora = !p.fim && t > p.v.length - 1;
+        g.style.display = fora ? 'none' : '';
+        g.setAttribute('transform', `translate(${Math.min(X(t) + 7, W - 31)} ${Y(em(p, t))})`);
+      });
+      const on = L.filter((p) => F.sel.has(p.id)).map((p) => ({ p, q: v < p.v.length ? p.v[v] : 99 })).sort((x, y) => x.q - y.q).slice(0, 4);
+      const txt = on.map(({ p, q }) => { const s = p.pit.get(v); return `<span><b>${q === 99 ? 'Fora' : q + 'º'}</b> ${esc(pil(p.id).sigla)}${p.pit.has(v) ? ` <small>parou${s && s < 120 ? ` (${n(s)} s nos boxes)` : ''}</small>` : ''}${v === N && p.res !== q && q !== 99 ? ` <small>(${typeof p.res === 'number' ? p.res + 'º' : esc(p.res)} no resultado)</small>` : ''}</span>`; }).join('');
+      leg.innerHTML = `<strong>${v === 0 ? 'Grid' : v === N ? 'Chegada' : `Volta ${v}`}</strong>${txt || '<span class="mut">Nenhum piloto escolhido</span>'}`;
+      G.setAttribute('aria-valuenow', v);
+      G.setAttribute('aria-valuetext', `${v === 0 ? 'Grid' : `Volta ${v}`}: ${on.map(({ p, q }) => `${pil(p.id).sobrenome} ${q === 99 ? 'fora' : q + 'º'}`).join(', ')}`);
+    }
+    const para = () => { cancelAnimationFrame(raf); raf = 0; bot.querySelector('span').textContent = 'Rever corrida'; bot.querySelector('path').setAttribute('d', 'M8 5v14l11-7z'); if (G.isConnected && X) poe(Math.round(t)); };
+    bot.addEventListener('click', () => {
+      if (raf) { para(); return; }
+      bot.querySelector('span').textContent = 'Pausar'; bot.querySelector('path').setAttribute('d', 'M7 5h4v14H7zM13 5h4v14h-4z');
+      let ant = 0, x = t >= N ? 0 : t;
+      const anda = (ms) => { if (!G.isConnected) return; if (ant) x += Math.min(ms - ant, 100) / 1000 * N / 12; ant = ms; if (x >= N) { t = N; para(); return; } poe(x, true); raf = requestAnimationFrame(anda); };   // a corrida inteira em 12 s
+      raf = requestAnimationFrame(anda);
+    });
+    flq.addEventListener('change', () => { const v = flq.value; F.sel = new Set(v === 'podio' ? podio : L.filter((p) => v === 'todos' || p.eq === v).map((p) => p.id)); monta(); });
+    cx.querySelector('.fp').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (!b) return; F.sel.has(b.dataset.p) ? F.sel.delete(b.dataset.p) : F.sel.add(b.dataset.p); monta(); });
+    const aqui = (e) => { if (raf) para(); poe(Math.round((e.clientX - G.getBoundingClientRect().left - X(0)) / (X(N) - X(0)) * N)); };
+    let dedo = false;
+    G.addEventListener('pointerdown', (e) => { dedo = true; if (e.pointerType !== 'mouse') try { G.setPointerCapture(e.pointerId); } catch (x) {} aqui(e); });
+    G.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' ? !raf : dedo) aqui(e); });
+    G.addEventListener('pointerup', () => { dedo = false; });
+    G.addEventListener('pointercancel', () => { dedo = false; });
+    G.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !raf) poe(N); });
+    G.addEventListener('keydown', (e) => { const k = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -10, PageUp: 10, Home: -N, End: N }[e.key]; if (!k) return; e.preventDefault(); if (raf) para(); poe(Math.round(t) + k); });
+    const ro = new ResizeObserver(() => { if (G.clientWidth && G.clientWidth !== W) monta(); });
+    ro.observe(G);
+    paraFluxo = () => { cancelAnimationFrame(raf); raf = 0; ro.disconnect(); };
+    monta();
+  }
+
   const cel = (a, r) => `<td><a class="pil" href="#piloto/${esc(r[1])}">${nr(r[3], r[2])}${simbL(r[2])}<span class="nn"><b>${esc(pil(r[1]).nome)} ${esc(pil(r[1]).sobrenome)}</b><small>${esc(nomeEq(a, r[2]))}</small></span></a></td>`;
   function tabela(a, c, s) {
     const R = c.res[s];
@@ -234,14 +346,14 @@
     document.title = `${at === 'inicio' ? '' : MENU.find((m) => m[0] === at)[1] + ' · '}Fórmula 1 · Tabelas e simuladores`;
     const ch = document.querySelector('.chips [aria-current]'); if (ch) ch.parentElement.scrollLeft = ch.offsetLeft - ch.parentElement.offsetLeft - 20;
     if (!primeira) { window.scrollTo(0, 0); tela.focus({ preventScroll: true }); }
-    primeira = false; tique();
+    primeira = false; tique(); fluxo();
   }
   document.getElementById('anos').addEventListener('click', (e) => {
     const b = e.target.closest('[data-ano]'); if (!b) return;
     anoEscolhido = +b.dataset.ano;
     if (location.hash.startsWith('#resultados/')) location.hash = `#resultados/${anoEscolhido}`; else desenha();
   });
-  tela.addEventListener('change', (e) => { if (e.target.id === 'etapa') { const a = document.querySelector('#anos [aria-pressed=true]').dataset.ano; location.hash = `#resultados/${a}/${e.target.value}/corrida`; } });
+  tela.addEventListener('change', (e) => { if (e.target.id === 'etapa') { const a = document.querySelector('#anos [aria-pressed=true]').dataset.ano; location.hash = `#resultados/${a}/${e.target.value}/${document.getElementById('fluxo') ? 'fluxo' : 'corrida'}`; } });
   function tique() {
     const el = document.getElementById('conta'); if (!el || !PROX) return;
     if (!temHora(PROX.corrida)) { el.remove(); return; }

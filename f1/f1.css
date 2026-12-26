@@ -256,3 +256,33 @@ a.ce:hover{filter:brightness(1.1)}
 .cp .simb.livre{width:50px;height:36px}.perfil .simb.livre{width:44px;height:32px}
 .cp .simb.livre img{object-position:right top;filter:drop-shadow(0 1px 3px #0006)}
 @media(max-width:759px){.grade .cp .simb.livre,.podio .cp .simb.livre{width:36px;height:28px}}
+
+/* fluxo da corrida (25/12/2026) */
+.flx{background:var(--placa);border-radius:14px;padding:16px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.flx .fc{display:flex;gap:8px}
+.flx select{background:var(--placa2);flex:1;min-width:0;width:auto;max-width:280px}
+.flx .fc button{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:8px;background:var(--verm);color:#fff;font-weight:700;padding:0 14px 0 10px;min-height:44px;white-space:nowrap;cursor:pointer}
+.flx .fc svg{width:20px;height:20px}
+.fl{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline;align-content:start;font-variant-numeric:tabular-nums}
+.fl strong{font-weight:900;font-size:1.15rem;min-width:4.6em}.fl small{color:var(--mut)}
+.fg{touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none;border-radius:6px}
+.fg svg{display:block}
+.fg .eq{--lc:var(--c)}.fg .eq-red-bull{--lc:#4d82ea}.fg .eq-williams{--lc:#3f9bff}.fg .eq-aston-martin{--lc:#2fb58b}.fg .eq-ferrari{--lc:#ff3049}.fg .eq-audi{--lc:#ff5a3c}
+.fg .gr{stroke:#ffffff14;stroke-width:1}
+.fg text{font:400 12px Tit,sans-serif;fill:var(--mut);font-variant-numeric:tabular-nums}
+.fg .ey{text-anchor:end}.fg .ex{text-anchor:middle}
+.fg .ln{fill:none;stroke:var(--lc);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+.fg .on .sg{stroke-dasharray:7 6}
+.fg .off .ln{stroke-width:1.5;opacity:.2}
+.fg circle{fill:var(--placa);stroke:var(--lc);stroke-width:2.5}
+.fg .fx{font:900 20px Tit,sans-serif;fill:var(--lc);text-anchor:middle;paint-order:stroke;stroke:var(--placa);stroke-width:4px}
+.fg .cur{stroke:#fff;stroke-width:1;opacity:.55}
+.fg .cab rect{fill:var(--c);stroke:var(--placa);stroke-width:2}
+.fg .cab text{font:400 calc(16px*var(--ne))/1 var(--nf);fill:var(--nc);paint-order:stroke;stroke:var(--ns);stroke-width:2px;text-anchor:middle;dominant-baseline:central}
+.fp{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
+.fp button{display:flex;align-items:center;gap:7px;border:0;border-radius:8px;background:var(--fundo);color:var(--mut);font-weight:700;padding:0 6px;min-height:44px;cursor:pointer}
+.fp .nr{width:36px;height:26px}.fp .nr b{font-size:calc(18px*var(--ne))}
+.fp button[aria-pressed=false] .nr{opacity:.45}
+.fp button[aria-pressed=true]{background:#fff;color:#15151e}
+.leg i.bol{border-radius:50%;border:2.5px solid var(--fg);background:none}.leg .xis{color:var(--fg);font-weight:900}.leg i.trc{width:22px;height:0;border-radius:0;border-top:3px dashed var(--fg);vertical-align:3px}
+@media(max-width:759px){.flx{padding:12px 10px}.fl{font-size:.92rem;min-height:3.1em}}
