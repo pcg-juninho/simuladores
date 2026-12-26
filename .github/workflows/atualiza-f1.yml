@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - scripts/atualiza_f1.py
+      - scripts/atualiza_f1_voltas.py
       - .github/workflows/atualiza-f1.yml
       - "f1/fotos/**"
 
@@ -30,6 +31,8 @@ jobs:
       - run: pip install pyyaml
       - name: Buscar calendário, resultados e classificação
         run: python3 scripts/atualiza_f1.py
+      - name: Buscar posições volta a volta (fluxo da corrida)
+        run: python3 scripts/atualiza_f1_voltas.py
       - name: Publicar se mudou
         run: |
           git add f1

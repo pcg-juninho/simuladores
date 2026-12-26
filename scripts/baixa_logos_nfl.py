@@ -23,6 +23,23 @@ ESC = os.path.join(PASTA, "escudos")
 MAPA = os.path.join(ESC, "escudos.json")
 TIMES = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams"
 LADO = 160
+# times que mudaram de logo e a ESPN ainda não trocou: {time: (cor do logo, cor do contorno)}.
+# Rams (25/12/2026): desde 16/04/2026 o "LA" é todo amarelo (Sol); a ESPN segue mandando o azul. O contorno azul
+# (Royal) é nosso, para o amarelo aparecer também no fundo branco.
+PINTA = {"Los Angeles Rams": ("#FFD100", "#003594")}
+
+
+def pinta(im, cor, contorno):
+    """Troca a cor de um logo de uma cor só, mantendo o desenho, e põe um contorno fino em volta."""
+    from PIL import Image, ImageChops, ImageFilter
+    a = im.getchannel("A")
+    borda = max(3, round(im.width * .022)) | 1
+    fora = ImageChops.lighter(a.filter(ImageFilter.GaussianBlur(borda * .75)).point(lambda v: min(255, max(0, (v - 14) * 9))), a)
+    out = Image.new("RGBA", im.size, contorno)
+    out.putalpha(fora)
+    out.paste(Image.new("RGBA", im.size, cor), (0, 0), a)
+    out.putalpha(fora)
+    return out
 
 
 def baixa(url):
@@ -55,6 +72,8 @@ def main():
             continue
         try:
             im = Image.open(io.BytesIO(baixa(u))).convert("RGBA")
+            if t in PINTA:
+                im = pinta(im, *PINTA[t])
             im.thumbnail((LADO, LADO))
             arq = re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-") + ".png"
             grava_png(im, os.path.join(ESC, arq))
