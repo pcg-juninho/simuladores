@@ -155,8 +155,19 @@ html[data-liga=brasileirao] .lg-jogo .q{color:#00963a;font-weight:600}
 html[data-liga=brasileirao] :is(h1,#titulo){color:#004dff;text-transform:uppercase;font-weight:900 !important}
 html[data-liga=brasileirao] .wrap>header::before{content:"Tabelas";justify-self:start;align-self:flex-start;background:#00963a;color:#fff;font-weight:600;font-size:.82rem;text-transform:uppercase;padding:4px 20px 4px 9px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);margin-bottom:6px}
 html[data-liga=brasileirao] .panel h2{font-weight:900 !important;font-size:1.25rem !important;text-transform:uppercase !important}
-html[data-liga=brasileirao] tbody tr:nth-child(odd):not(.sel) td{background:#f7f7fa}
+html[data-liga=brasileirao] tbody tr:nth-child(odd):not(.sel) td:not(.hm){background:#f7f7fa}
 html[data-liga=brasileirao] :is(.panel,.card){box-shadow:0 0 0 1px var(--app-line) !important;border-radius:18px !important}
 html[data-liga=brasileirao] .badge:has(img){border:0 !important;background:none !important;box-shadow:none !important;outline:0 !important;padding:0 !important}
 html[data-liga=brasileirao] :is(.panel,.card){box-shadow:inset 0 0 0 1px var(--app-line) !important}
 html[data-liga=brasileirao] .sim-side .card .big{font-size:.95rem !important}
+
+/* Brasileirão, modo noturno (data-theme=dark, segue o sistema): azul-marinho da CBF */
+:root[data-liga=brasileirao][data-theme=dark]{--app-bg:#0d0b22;--app-card:#171436;--app-line:#2d2958;--app-mut:#aeabcf;--app-fg:#f4f3ff;--accent:#86a6ff;--g6:#43d17c;--gold:#ffcf3d;--z4:#ff7a8a;--heat:70,104,225;--sel:#25306b;--bg:#0d0b22;--surface:#171436;--fg:#f4f3ff;--muted:#aeabcf;--line:#2d2958;--faint:#454080;color-scheme:dark}
+html[data-liga=brasileirao][data-theme=dark] .lg-jogos{background:#120f2c}
+html[data-liga=brasileirao][data-theme=dark] .lg-jogo{background:#171436;color:#f4f3ff}
+html[data-liga=brasileirao][data-theme=dark] .lg-jogo:hover{border-color:var(--accent)}
+html[data-liga=brasileirao][data-theme=dark] .lg-jogo .q{color:var(--g6)}
+html[data-liga=brasileirao][data-theme=dark] :is(h1,#titulo){color:var(--accent)}
+html[data-liga=brasileirao][data-theme=dark] tbody tr:nth-child(odd):not(.sel) td:not(.hm){background:#1c1940}
+html[data-liga=brasileirao][data-theme=dark] :is(.btn.pri,.bar i){color:#0b0d12 !important}
+html[data-liga=brasileirao][data-theme=dark] img[src*="escudos/"]{filter:drop-shadow(0 0 .6px #ffffffd9) drop-shadow(0 0 .6px #ffffff80)}

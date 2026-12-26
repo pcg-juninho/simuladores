@@ -718,7 +718,10 @@ details.method[open] summary { margin-bottom:6px }
 .chip.riv { color:var(--accent); border-color:var(--accent) }
 @media (prefers-reduced-motion: no-preference) { .chart rect, .chart path { transition:opacity .2s } }
 </style>
-<script>document.documentElement.dataset.liga = "brasileirao"; document.documentElement.dataset.theme = "light";</script>
+<script>(function () { /* claro ou escuro conforme o sistema, e troca na hora se o sistema mudar (25/12/2026) */
+  var r = document.documentElement, m = window.matchMedia('(prefers-color-scheme: dark)');
+  function tema() { r.dataset.theme = m.matches ? 'dark' : 'light'; }
+  r.dataset.liga = "brasileirao"; tema(); if (m.addEventListener) m.addEventListener('change', tema); else m.addListener(tema); })();</script>
 <link rel="stylesheet" href="../comum/app.css">
 <link rel="stylesheet" href="../comum/liga.css">
 <link rel="icon" type="image/png" href="../logos/icones/brasileirao.png">
