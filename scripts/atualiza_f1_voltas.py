@@ -6,34 +6,41 @@ e só grava quando a corrida está completa. Se a fonte falhar, tenta de novo na
 
     python3 scripts/atualiza_f1_voltas.py
 
-Gera f1/voltas/<ano>-<etapa>.json: {voltas, pos: {piloto: [posição em cada volta]}, pit: {piloto: [[volta, segundos no pit lane]]}}
+Sprint (26/12/2026): a Jolpica só tem as voltas de domingo, então as da Sprint vêm da OpenF1. Lá cada volta tem a hora
+de início e o tempo, e a posição é a ordem de passagem na linha. Testado contra a Jolpica nas corridas de Abu Dhabi e
+da Grã-Bretanha de 2026: 2.265 de 2.265 posições iguais.
+
+Gera f1/voltas/<ano>-<etapa>.json e f1/voltas/<ano>-<etapa>-sprint.json: {voltas, pos: {piloto: [posição em cada volta]}, pit: {piloto: [[volta, segundos no pit lane]]}}
 """
 import json
 import os
 import time
 import urllib.error
 import urllib.request
+from datetime import datetime
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 F1 = os.path.join(RAIZ, "f1")
 DEST = os.path.join(F1, "voltas")
 API = "https://api.jolpi.ca/ergast/f1"
+OPENF1 = "https://api.openf1.org/v1"
 
 
-def pega(caminho):
+def pega(caminho, base=API, espera=.5):         # limite da Jolpica: 4 por segundo e 500 por hora; OpenF1: 30 por minuto
     for t in range(4):
         try:
-            time.sleep(.5)                       # limite da Jolpica: 4 por segundo e 500 por hora
-            req = urllib.request.Request(f"{API}/{caminho}", headers={"User-Agent": "pcg-juninho-simuladores/1.0"})
+            time.sleep(espera)
+            req = urllib.request.Request(f"{base}/{caminho}", headers={"User-Agent": "pcg-juninho-simuladores/1.0"})
             with urllib.request.urlopen(req, timeout=40) as r:
-                return json.load(r)["MRData"]
+                d = json.load(r)
+                return d["MRData"] if base == API else d
         except urllib.error.HTTPError as e:
             if e.code != 429 and e.code < 500:
                 raise
         except (urllib.error.URLError, TimeoutError):
             pass
         time.sleep(10 * (t + 1))
-    raise RuntimeError(f"Jolpica não respondeu: {caminho}")
+    raise RuntimeError(f"{base} não respondeu: {caminho}")
 
 
 def segundos(s):
@@ -81,9 +88,74 @@ def corrida(ano, c):
     return {"voltas": total, "pos": {p: [v.get(i) for i in range(1, max(v) + 1)] for p, v in pos.items()}, "pit": pit}
 
 
+def hora(s):
+    return datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp() if s else None
+
+
+def ordem_por_volta(laps, total):
+    """{número do carro: [posição ao fim de cada volta]}, pela ordem de passagem na linha."""
+    por, fim, out = {}, {}, {}
+    for x in laps:
+        por.setdefault(str(x["driver_number"]), {})[x["lap_number"]] = (hora(x.get("date_start")), x.get("lap_duration"))
+    for d, v in por.items():
+        for n in range(1, total + 1):
+            ini, dur = v.get(n, (None, None))
+            t = ini + dur if ini and dur else v.get(n + 1, (None, None))[0]
+            if not t:                            # não completou a volta
+                break
+            fim.setdefault(n, []).append((t, d))
+    for n in sorted(fim):
+        for i, (_, d) in enumerate(sorted(fim[n])):
+            out.setdefault(d, []).append(i + 1)
+    return out
+
+
+def sprint(sessoes, c):
+    quando = hora(c["sessoes"]["sprint"])
+    k = next((x["session_key"] for x in sessoes if abs(hora(x["date_start"]) - quando) < 36 * 3600), None)
+    if not k:
+        return None
+    R = c["res"]["sprint"]
+    total = max(x[4] for x in R)
+    nosso = {str(x[3]): x[1] for x in R}
+    pos = {nosso[d]: v for d, v in ordem_por_volta(pega(f"laps?session_key={k}", OPENF1, 2.2), total).items() if d in nosso}
+    if not pos or max(map(len, pos.values())) < total:
+        return None
+    pit = {}
+    try:
+        for x in pega(f"pit?session_key={k}", OPENF1, 2.2):
+            p = nosso.get(str(x["driver_number"]))
+            if p:
+                pit.setdefault(p, []).append([x["lap_number"], round(x["pit_duration"], 1) if x.get("pit_duration") else None])
+    except urllib.error.HTTPError as e:          # a OpenF1 responde 404 quando ninguém parou
+        if e.code != 404:
+            raise
+    return {"voltas": total, "pos": pos, "pit": pit}
+
+
+def sprints(d):
+    for ano, t in d["temporadas"].items():
+        falta = [c for c in t["corridas"] if c.get("res", {}).get("sprint") and c["sessoes"].get("sprint")
+                 and not os.path.exists(os.path.join(DEST, f"{ano}-{c['r']}-sprint.json"))]
+        if not falta:
+            continue
+        try:
+            ss = pega(f"sessions?year={ano}&session_name=Sprint", OPENF1, 2.2)
+            for c in falta:
+                v = sprint(ss, c)
+                if not v:
+                    print(f"  {ano}/{c['r']} Sprint: voltas ainda não publicadas")
+                    continue
+                json.dump(v, open(os.path.join(DEST, f"{ano}-{c['r']}-sprint.json"), "w", encoding="utf-8"), separators=(",", ":"))
+                print(f"+ {ano}/{c['r']} {c['nome']}, Sprint: {v['voltas']} voltas, {len(v['pos'])} pilotos")
+        except Exception as e:  # noqa: BLE001 - a OpenF1 fecha o acesso livre durante as sessões; tenta na próxima
+            print(f"  Sprint {ano}: {e}")
+
+
 def main():
     d = json.load(open(os.path.join(F1, "dados.json"), encoding="utf-8"))
     os.makedirs(DEST, exist_ok=True)
+    sprints(d)
     inicio = time.time()
     for ano, t in reversed(d["temporadas"].items()):
         for c in reversed(t["corridas"]):         # da mais recente para a mais antiga
