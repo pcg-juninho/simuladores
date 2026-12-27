@@ -32,6 +32,11 @@
     // NFL: campanha atual (V-D ou V-D-E) embaixo do nome (26/12/2026)
     const camp = {};
     for (const r of D.tabela || []) if (r.W != null) camp[r.time] = `${r.W}-${r.L}${r.T ? '-' + r.T : ''}`;
+    // Champions: pontos e posição ATUAIS (27/12/2026). D.tabela.pos é a posição projetada; a atual é a 1ª foto de D.evol
+    if (C.chave === 'ucl-app-aba') {
+      const r0 = Object.keys(D.evol || {}).map(Number).sort((a, b) => a - b)[0];
+      for (const r of (D.evol || {})[r0] || []) camp[r.clube] = `${r.P} pts · ${r.pos}º`;
+    }
     function lado(c, dir) {
       const t = mk('div', 't' + (dir ? ' r' : ''));
       let nm = mk('span', '', C.apelido ? c.split(' ').pop() : c); nm.title = c;
