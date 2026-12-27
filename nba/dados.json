@@ -4706,8 +4706,8 @@
    "inicio": "2026-12-26T22:00",
    "mandante": "Chicago Bulls",
    "visitante": "Detroit Pistons",
-   "pm": null,
-   "pv": null
+   "pm": 106,
+   "pv": 115
   },
   {
    "id": "401910193",
@@ -4715,8 +4715,8 @@
    "inicio": "2026-12-26T22:00",
    "mandante": "Dallas Mavericks",
    "visitante": "Phoenix Suns",
-   "pm": null,
-   "pv": null
+   "pm": 117,
+   "pv": 109
   },
   {
    "id": "401910194",
@@ -12834,7 +12834,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "25/12/2026 09:23",
-   "resultado": null
+   "resultado": 0
   },
   {
    "id": "401910193",
@@ -12847,7 +12847,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "25/12/2026 09:23",
-   "resultado": null
+   "resultado": 1
   },
   {
    "id": "401910194",
@@ -13213,5 +13213,5 @@
  },
  "data_base": "27/12/2026",
  "nota_base": "3 placar(es) provisório(s), aguardando a 2ª fonte",
- "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 459 jogos gravados"
+ "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 461 jogos gravados"
 }
