@@ -501,6 +501,13 @@ tr.sel td.pos { box-shadow:none }
   let ESC = {}, FT = ''; try { FT = sessionStorage.getItem('nba-filtro') || ''; } catch (e) {}
   const T = Object.fromEntries(D.tabela.map((r) => [r.time, r]));
   const apelido = (t) => t === 'Portland Trail Blazers' ? 'Trail Blazers' : t.split(' ').pop();
+  // campanha atual (V-D) embaixo do nome na lista de jogos (27/12/2026)
+  function campanha(s, t) {
+    const r = T[t], nm = s.lastChild; if (!r || r.V == null || !nm) return;
+    const n = el('span', 'n'); s.replaceChild(n, nm);
+    if (nm.nodeType === 3) el('span', null, nm.textContent, n); else n.appendChild(nm);
+    el('small', null, `${r.V}-${r.D}`, n);
+  }
   function tm(t, pai, curto) {
     const s = el('span', 'tm', null, pai);
     if (ESC[t]) { const im = el('img', null, null, s); im.src = ESC[t]; im.alt = ''; im.loading = 'lazy'; }
@@ -561,11 +568,11 @@ tr.sel td.pos { box-shadow:none }
       const fd = `${DIAS[dt.getDay()]} ${String(dt.getDate()).padStart(2, '0')}/${String(dt.getMonth() + 1).padStart(2, '0')}`;
       if (fd !== dia) { dia = fd; el('div', 'jg-dia', fd, box); }
       const row = el('div', 'jg ' + (j.p_visitante >= j.p_mandante ? 'fav-a' : 'fav-c'), null, box);
-      const a = el('div', 't', null, row); tm(j.visitante, a, true);
+      const a = el('div', 't', null, row); campanha(tm(j.visitante, a, true), j.visitante);
       const m = el('div', 'm', null, row); el('span', null, `${dt.getHours()}h${dt.getMinutes() ? String(dt.getMinutes()).padStart(2, '0') : ''} · @`, m);
       const pb = el('div', 'pb', null, m); el('b', 'a', null, pb).style.width = j.p_visitante + '%'; el('b', 'c', null, pb).style.width = j.p_mandante + '%';
       const pp = el('div', 'pp', null, m); el('span', null, Math.round(j.p_visitante) + '%', pp); el('span', null, '', pp); el('span', null, (100 - Math.round(j.p_visitante)) + '%', pp);
-      const h = el('div', 't r', null, row); const s = tm(j.mandante, h, true); s.style.flexDirection = 'row-reverse';
+      const h = el('div', 't r', null, row); const s = tm(j.mandante, h, true); s.style.flexDirection = 'row-reverse'; campanha(s, j.mandante);
       row.title = j.spread != null ? `Linha: ${j.spread < 0 ? j.mandante : j.visitante} −${Math.abs(j.spread)}` : '';
     }
   }
