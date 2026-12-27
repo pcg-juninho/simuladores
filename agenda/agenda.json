@@ -1,26 +1,10 @@
 {
-  "gerado_em": "2026-12-26T11:57-03:00",
-  "janela_ate": "2027-01-05T11:57-03:00",
+  "gerado_em": "2026-12-27T00:14-03:00",
+  "janela_ate": "2027-01-06T00:14-03:00",
   "avisos": [
     "ESPN conmebol.worldq: campeonato não encontrado (400); ajustar o nome em LIGAS_FUTEBOL"
   ],
   "eventos": [
-    {
-      "id": "nfl-202612261830-cincinnati-bengals-indianapolis-colts-pr",
-      "tipo": "nfl",
-      "competicao": "NFL",
-      "titulo": "Cincinnati Bengals @ Indianapolis Colts (prime)",
-      "inicio_brt": "2026-12-26T18:30-03:00",
-      "estudo_brt": "2026-12-26T16:30-03:00"
-    },
-    {
-      "id": "nfl-202612262200-washington-commanders-minnesota-vikings-",
-      "tipo": "nfl",
-      "competicao": "NFL",
-      "titulo": "Washington Commanders @ Minnesota Vikings (prime)",
-      "inicio_brt": "2026-12-26T22:00-03:00",
-      "estudo_brt": "2026-12-26T20:00-03:00"
-    },
     {
       "id": "nfl_faixa-202612271500-faixa-de-domingo-13h-et-2026-12-27",
       "tipo": "nfl_faixa",
