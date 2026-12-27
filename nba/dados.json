@@ -4669,7 +4669,7 @@
    "visitante": "Charlotte Hornets",
    "pm": 107,
    "pv": 111,
-   "provisorio": "só ESPN por enquanto"
+   "provisorio": "só ESPN desde 26/12 20:14"
   },
   {
    "id": "401910189",
@@ -13039,15 +13039,8 @@
   }
  ],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 26/12/2026 20:14 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 26/12/2026 21:14 (Brasília)",
   "jogos": [
-   {
-    "mandante": "Orlando Magic",
-    "visitante": "Toronto Raptors",
-    "inicio": "2026-12-26T21:00",
-    "spread_mandante": -4.5,
-    "fonte": "DraftKings via ESPN, 26/12"
-   },
    {
     "mandante": "Chicago Bulls",
     "visitante": "Detroit Pistons",
@@ -13073,7 +13066,7 @@
     "mandante": "Houston Rockets",
     "visitante": "Oklahoma City Thunder",
     "inicio": "2026-12-27T17:30",
-    "spread_mandante": -7.5,
+    "spread_mandante": -13.5,
     "fonte": "DraftKings via ESPN, 26/12"
    }
   ]
