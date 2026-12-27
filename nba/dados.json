@@ -13077,7 +13077,7 @@
  },
  "provisorios": [],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 27/12/2026 05:28 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 27/12/2026 12:05 (Brasília)",
   "jogos": [
    {
     "mandante": "Houston Rockets",
@@ -13111,7 +13111,7 @@
     "mandante": "Orlando Magic",
     "visitante": "Milwaukee Bucks",
     "inicio": "2026-12-27T20:00",
-    "spread_mandante": -7.5,
+    "spread_mandante": -8.5,
     "fonte": "Draft Kings via ESPN, 27/12"
    },
    {
@@ -13139,7 +13139,7 @@
     "mandante": "Denver Nuggets",
     "visitante": "Indiana Pacers",
     "inicio": "2026-12-27T22:00",
-    "spread_mandante": -9.5,
+    "spread_mandante": -10.5,
     "fonte": "Draft Kings via ESPN, 27/12"
    },
    {
