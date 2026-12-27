@@ -36,6 +36,13 @@ def apara(im):
     return im.crop(im.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox())
 
 
+def iguais(a, b):
+    if abs(a.width / a.height - b.width / b.height) > .02:
+        return False
+    x, y = (list(i.getchannel("A").resize((24, 24)).getdata()) for i in (a, b))
+    return sum(abs(m - n) for m, n in zip(x, y)) / len(x) < 6
+
+
 def limpo(s):
     return re.sub(r"[^a-z]", "", unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower())
 
@@ -49,22 +56,42 @@ def main():
             usos.setdefault((p["id"], str(p["num"])), []).append((int(ano), p["eq"]))
     arq = os.path.join(DEST, "indice.json")
     ind = json.load(open(arq)) if os.path.exists(arq) else {}
-    for (pid, num), onde in usos.items():
-        i = d["pilotos"][pid]
-        cod = CODIGOS.get(pid) or limpo(i["nome"])[:3] + limpo(i["sobrenome"])[:3] + "01"
-        for ano, eq in onde + ANTERIORES.get((pid, num), []):
-            im = None
+    memo = {}
+
+    def arte(pid, ano, eq):
+        """Desenho do piloto naquela temporada, ou None."""
+        if (pid, ano, eq) not in memo:
+            i, im = d["pilotos"][pid], None
+            cod = CODIGOS.get(pid) or limpo(i["nome"])[:3] + limpo(i["sobrenome"])[:3] + "01"
             for e in EQUIPES.get(eq, [eq]):
                 try:
                     im = apara(baixa(BASE.format(h=360, ano=ano, eq=e) + f"{cod}/{ano}{e}{cod}numberwhitefrless.webp"))
                     break
                 except Exception as x:  # noqa: BLE001
-                    print(f"  {pid} {num}: {ano}/{e}/{cod} ({x})")
+                    print(f"  {pid}: {ano}/{e}/{cod} ({x})")
+            memo[pid, ano, eq] = im
+        return memo[pid, ano, eq]
+
+    for (pid, num), onde in usos.items():
+        chave = f"{pid}-{num}"
+        # no começo do ano a F1 copia a arte da temporada anterior: se o piloto trocou de número, ela mostra o antigo
+        antigas = [arte(pid, a, e) for (q, n), l in usos.items() if q == pid and n != num
+                   for a, e in l if a < max(o[0] for o in onde)]
+        achou = repetida = False
+        for ano, eq in onde + ANTERIORES.get((pid, num), []):
+            im = arte(pid, ano, eq)
+            if im and any(o and iguais(im, o) for o in antigas):
+                print(f"  {chave}: arte de {ano} ainda é a do número antigo")
+                repetida = True
+                continue
             if im:
-                im.save(os.path.join(DEST, f"{pid}-{num}.webp"), quality=90, method=6)
-                ind[f"{pid}-{num}"] = round(im.width / im.height, 3)
-                print(f"+ {pid} {num}: {ano} {im.size}")
+                im.save(os.path.join(DEST, chave + ".webp"), quality=90, method=6)
+                ind[chave] = round(im.width / im.height, 3)
+                print(f"+ {chave}: {ano} {im.size}")
+                achou = True
                 break
+        if repetida and not achou and ind.pop(chave, None):
+            os.remove(os.path.join(DEST, chave + ".webp"))
     json.dump(ind, open(arq, "w"), indent=0, sort_keys=True)
     ano = max(int(a) for a in d["temporadas"])
     for sufixo, nome in (("", "alpine.png"), ("white", "alpine-claro.png")):
