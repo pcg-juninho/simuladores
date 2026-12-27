@@ -29,9 +29,13 @@
     const fmtDia = (d) => d ? `${DIAS[d.getDay()]} ${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}` : 'Data a definir';
     const fmtHora = (d, j) => (d && j.inicio) ? `${d.getHours()}h${d.getMinutes() ? String(d.getMinutes()).padStart(2, '0') : ''}` : '';
     const sigla = (c) => c.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean).map((w) => w[0]).join('').slice(0, 3).toUpperCase();
+    // NFL: campanha atual (V-D ou V-D-E) embaixo do nome (26/12/2026)
+    const camp = {};
+    for (const r of D.tabela || []) if (r.W != null) camp[r.time] = `${r.W}-${r.L}${r.T ? '-' + r.T : ''}`;
     function lado(c, dir) {
       const t = mk('div', 't' + (dir ? ' r' : ''));
-      const nm = mk('span', '', C.apelido ? c.split(' ').pop() : c); nm.title = c;
+      let nm = mk('span', '', C.apelido ? c.split(' ').pop() : c); nm.title = c;
+      if (camp[c]) { const n = mk('div', 'n'); n.append(nm, mk('small', '', camp[c])); nm = n; }
       let ic;
       if (ESC[c]) { ic = document.createElement('img'); ic.src = ESC[c]; ic.alt = ''; ic.loading = 'lazy'; ic.onerror = () => ic.replaceWith(mk('i', '', sigla(c))); }
       else ic = mk('i', '', sigla(c));

@@ -88,6 +88,8 @@ td.club .badge, .jrow .badge { width:28px; height:28px }
 .jg .t { display:flex; align-items:center; gap:8px; min-width:0; font-weight:600; font-size:.9rem }
 .jg .t.r { justify-content:flex-end; text-align:right }
 .jg .t span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.jg .t .n { display:grid; min-width:0; line-height:1.25 }
+.jg .t small { font-size:.75rem; font-weight:500; color:var(--app-mut); font-variant-numeric:tabular-nums }
 .jg .t img, .jg .t i { width:28px; height:28px; flex:none; object-fit:contain }
 .jg .t i { display:inline-grid; place-items:center; border-radius:50%; background:var(--app-line); font:800 9px/1 Inter,sans-serif; font-style:normal; color:var(--app-mut) }
 .jg .m { display:grid; gap:4px; justify-items:center; font-size:.72rem; color:var(--app-mut) }
