@@ -98,6 +98,9 @@ td.club .badge, .jrow .badge { width:28px; height:28px }
 .jg .pp { display:flex; justify-content:space-between; width:100%; font-variant-numeric:tabular-nums; font-weight:700; color:var(--app-fg) }
 .jg.fav-a .pp span:first-child, .jg.fav-c .pp span:last-child { color:var(--accent, #0f7a4a) }
 @media (max-width:520px) { .jg { grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr); gap:6px } .jg .t { font-size:.82rem; gap:6px } .jg .t img, .jg .t i { width:24px; height:24px } }
+/* Champions no celular: nome comprido quebra em duas linhas em vez de cortar (27/12/2026) */
+@media (max-width:520px) { html[data-liga=champions] .jg .t .n > span { white-space:normal; line-height:1.15 } }
+@media (max-width:380px) { html[data-liga=champions] .jg { grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr); gap:5px } html[data-liga=champions] .jg .t { font-size:.76rem; gap:5px } html[data-liga=champions] .jg .t small { font-size:.7rem } }
 
 /* simulador e chaves: o escudo oficial no lugar do selo de uniforme (14/12/2026) */
 button .badge.esc { background:none !important; border-radius:0 !important; box-shadow:none !important; padding-top:0 !important }
