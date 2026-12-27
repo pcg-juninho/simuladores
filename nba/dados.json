@@ -4726,7 +4726,7 @@
    "visitante": "Memphis Grizzlies",
    "pm": 100,
    "pv": 122,
-   "provisorio": "só ESPN desde 27/12 03:22"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910195",
@@ -12861,7 +12861,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "25/12/2026 09:23",
-   "resultado": null
+   "resultado": 0
   },
   {
    "id": "401910195",
@@ -13073,26 +13073,9 @@
   }
  ],
  "conferencia": {
-  "aguardando": {
-   "NBA|401910194": {
-    "placar": [
-     100,
-     122
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-27T03:22-03:00"
-   }
-  }
+  "aguardando": {}
  },
- "provisorios": [
-  {
-   "id": "401910194",
-   "mandante": "LA Clippers",
-   "visitante": "Memphis Grizzlies",
-   "pm": 100,
-   "pv": 122
-  }
- ],
+ "provisorios": [],
  "linhas_mercado": {
   "fonte": "DraftKings via ESPN, consultado em 27/12/2026 05:28 (Brasília)",
   "jogos": [
@@ -13183,6 +13166,6 @@
   ]
  },
  "data_base": "27/12/2026",
- "nota_base": "1 placar(es) provisório(s), aguardando a 2ª fonte",
- "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 464 jogos gravados"
+ "nota_base": "",
+ "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 465 jogos gravados"
 }
