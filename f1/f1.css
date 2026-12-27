@@ -286,3 +286,18 @@ a.ce:hover{filter:brightness(1.1)}
 .fp button[aria-pressed=true]{background:#fff;color:#15151e}
 .leg i.bol{border-radius:50%;border:2.5px solid var(--fg);background:none}.leg .xis{color:var(--fg);font-weight:900}.leg i.trc{width:22px;height:0;border-radius:0;border-top:3px dashed var(--fg);vertical-align:3px}
 @media(max-width:759px){.flx{padding:12px 10px}.fl{font-size:.92rem;min-height:3.1em}}
+
+/* número oficial de cada piloto (27/12/2026): desenho próprio, na cor da equipe; em branco sobre os cartões coloridos */
+.eq{--cn:#e6e9ec}.eq-mercedes{--cn:#00d7b6}.eq-ferrari{--cn:#ff3049}.eq-red-bull{--cn:#5b8bef}.eq-mclaren{--cn:#ff8000}.eq-racing-bulls{--cn:#8ea6ff}.eq-alpine{--cn:#19a7f5}.eq-audi{--cn:#ff4a2b}.eq-williams{--cn:#4fa3ff}.eq-aston-martin{--cn:#cedc00}.eq-cadillac{--cn:#c3c5da}
+.nr:has(i){background:none;border-radius:0;overflow:visible}
+.nr i{display:block;width:100%;height:80%;background:var(--cn);-webkit-mask:var(--u) center/contain no-repeat;mask:var(--u) center/contain no-repeat}
+.ce li .nr:has(i){box-shadow:none}.ce li .nr i{background:#fff}
+.gig.art{--ga:calc(var(--gt)*.72);height:min(var(--ga),calc(var(--ga)*1.45/var(--r)));width:auto;aspect-ratio:var(--r);bottom:14px;transform:none;filter:drop-shadow(0 2px 6px #0005)}
+.perfil .gig.art{bottom:22px;right:20px}
+.fg .cab:has(image) rect{fill:var(--k)}
+@media(max-width:759px){.grade .cp .gig.art,.podio .cp .gig.art{bottom:11px;right:10px}}
+.fp button[aria-pressed=true] .nr i{background:color-mix(in srgb,var(--k) 85%,#000)}
+@media(max-width:759px){.podio .cp .gig.art{--ga:calc(var(--gt)*.6)}}
+/* sem desenho oficial: letra da equipe, mas lisa e sem caixinha, como os demais */
+.nr:has(b){background:none;overflow:visible}.nr b{color:var(--cn);-webkit-text-stroke:0}.ce li .nr:has(b){box-shadow:none}.ce li .nr b{color:#fff}
+span.gig,.cp span.gig,.perfil span.gig{color:#fff;-webkit-text-stroke:0!important;text-shadow:0 2px 6px #0005}

@@ -6,6 +6,10 @@
   try { const r = await fetch('dados.json', { cache: 'no-cache' }); if (!r.ok) throw 0; D = await r.json(); }
   catch (e) { tela.innerHTML = '<p class="vazio">Não consegui carregar os dados agora. Atualize a página em alguns minutos.</p>'; return; }
 
+  // desenho oficial do número de cada piloto (scripts/baixa_numeros_f1.py); sem desenho, fica a letra da equipe
+  let NUM = {};
+  try { const r = await fetch('numeros/indice.json', { cache: 'no-cache' }); if (r.ok) NUM = await r.json(); } catch (e) {}
+
   const TZ = 'America/Sao_Paulo';
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const n = (v) => Number(v || 0).toLocaleString('pt-BR');
@@ -35,9 +39,11 @@
   const pilDe = (a, id) => T[a].pilotos.find((p) => p.id === id);
   const nomeEq = (a, id) => { const e = eqDe(a, id); return e ? e.nome : id; };
   const ban = (c) => `<img class="ban" src="bandeiras/${esc(c)}.svg" alt="${esc(nomePais(c))}" width="24" height="18" loading="lazy">`;
-  const nr = (num, eq) => `<span class="nr eq eq-${esc(eq)}"><b>${esc(num)}</b></span>`;
+  const arte = (id, num) => (NUM[`${id}-${num}`] ? `numeros/${esc(id)}-${esc(num)}.webp` : '');
+  const nr = (id, num, eq) => { const u = arte(id, num); return `<span class="nr eq eq-${esc(eq)}">${u ? `<i role="img" aria-label="${esc(num)}" style="--u:url(${u})"></i>` : `<b>${esc(num)}</b>`}</span>`; };
+  const gig = (p) => { const u = arte(p.id, p.num); return u ? `<img class="gig art" src="${u}" alt="Número ${esc(p.num)}" style="--r:${NUM[`${p.id}-${p.num}`]}">` : `<span class="gig" aria-label="Número ${esc(p.num)}">${esc(p.num)}</span>`; };
   // nos cartões coloridos, sem caixinha: quem sumiria na cor da própria equipe usa a versão clara
-  const CLARO_CARTAO = ['mercedes', 'williams', 'aston-martin', 'racing-bulls', 'haas', 'audi', 'mclaren'];
+  const CLARO_CARTAO = ['alpine', 'mercedes', 'williams', 'aston-martin', 'racing-bulls', 'haas', 'audi', 'mclaren'];
   const simb = (eq) => `<span class="simb livre"><img src="simbolos/${esc(eq)}${CLARO_CARTAO.includes(eq) ? '-claro' : ''}.png" alt="" onerror="this.remove()"></span>`;
   // sem caixinha, para listas e tabelas de fundo escuro (logos pretos têm versão clara)
   const CLARO = ['mercedes', 'williams', 'aston-martin', 'racing-bulls'];
@@ -55,9 +61,9 @@
     const f = i.foto ? `<img class="foto" src="fotos/${esc(i.foto)}" alt="${esc(i.completo)}">` : '';
     return `<a class="cp eq eq-${esc(p.eq)}${f ? ' cf' : ''}" href="#piloto/${esc(p.id)}">
       ${topo || ''}<div class="alto"><div><div class="n1">${esc(i.nome)}</div><div class="n2">${esc(i.sobrenome)}</div><div class="eqn">${esc(nomeEq(a, p.eq))}</div></div>${topo ? '' : simb(p.eq, '')}</div>
-      ${topo ? '' : ban(i.pais)}${f}<span class="gig" aria-label="Número ${esc(p.num)}">${esc(p.num)}</span><div class="pp">${meio}</div></a>`;
+      ${topo ? '' : ban(i.pais)}${f}${gig(p)}<div class="pp">${meio}</div></a>`;
   }
-  const linhaP = (a, p, max) => `<a class="lin eq eq-${esc(p.eq)}" href="#piloto/${esc(p.id)}"><span class="p">${p.pos || '–'}</span>${nr(p.num, p.eq)}
+  const linhaP = (a, p, max) => `<a class="lin eq eq-${esc(p.eq)}" href="#piloto/${esc(p.id)}"><span class="p">${p.pos || '–'}</span>${nr(p.id, p.num, p.eq)}
     <span class="nm"><b>${esc(pil(p.id).nome)} ${esc(pil(p.id).sobrenome)}</b><span>${esc(nomeEq(a, p.eq))}</span><i style="--w:${max ? Math.max(p.pts / max * 100, p.pts ? 1 : 0) : 0}%"></i></span>
     <span class="pt">${n(p.pts)}<span>${mov(p)}</span></span></a>`;
   const linhaE = (a, e, max) => `<a class="lin e eq eq-${esc(e.id)}" href="#equipe/${esc(e.id)}"><span class="p">${e.pos || '–'}</span>${simbL(e.id)}
@@ -95,7 +101,7 @@
 
   function gpc(a, c) {
     const ok = feita(c), seg = PROX && PROX.ano === a && PROX.r === c.r;
-    const top = ok ? `<ol class="res3">${c.res.corrida.slice(0, 3).map((r) => `<li><em>${r[0]}</em>${nr(r[3], r[2])}${esc(pil(r[1]).sigla)}</li>`).join('')}</ol>`
+    const top = ok ? `<ol class="res3">${c.res.corrida.slice(0, 3).map((r) => `<li><em>${r[0]}</em>${nr(r[1], r[3], r[2])}${esc(pil(r[1]).sigla)}</li>`).join('')}</ol>`
       : `<p class="mut">Corrida às ${hora(c.corrida)}<br>${esc(c.cidade)}</p>`;
     return `<a class="gpc${seg ? ' seg' : ''}" href="${link(a, c)}"><div class="et"><span>Etapa ${c.r}</span><span>${c.sprint ? '<span class="selo">Sprint</span>' : ''}</span></div>
       <h2>${ban(c.pais)}${esc(c.nome)}</h2><p class="dd">${datas(c)}</p>${top}${pista(c)}</a>`;
@@ -164,7 +170,7 @@
       <button type="button" id="flr"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>${rever}</span></button></div>
       <p class="fl" id="fll"></p>
       <div class="fg" id="flg" role="slider" tabindex="0" aria-label="Volta" aria-valuemin="0" aria-valuemax="${N}" aria-valuenow="${N}"></div>
-      <div class="fp" role="group" aria-label="Escolha os pilotos">${L.map((p) => `<button type="button" class="eq eq-${esc(p.eq)}" data-p="${esc(p.id)}" title="${esc(pil(p.id).nome)} ${esc(pil(p.id).sobrenome)}">${nr(p.num, p.eq)}${esc(pil(p.id).sigla)}</button>`).join('')}</div></div>
+      <div class="fp" role="group" aria-label="Escolha os pilotos">${L.map((p) => `<button type="button" class="eq eq-${esc(p.eq)}" data-p="${esc(p.id)}" title="${esc(pil(p.id).nome)} ${esc(pil(p.id).sobrenome)}">${nr(p.id, p.num, p.eq)}${esc(pil(p.id).sigla)}</button>`).join('')}</div></div>
       <p class="leg"><span><i class="bol"></i>Parada nos boxes</span><span><b class="xis">×</b> Abandono</span><span><i class="trc"></i>Segundo carro da equipe</span></p>
       <p class="mut">Toque nos pilotos para destacar e arraste no gráfico para ver cada volta. É a posição na pista ao fim da volta, então uma punição pode deixar o resultado oficial diferente da chegada. Dados: ${spr ? 'OpenF1' : 'Jolpica'}.</p>`;
     const G = document.getElementById('flg'), leg = document.getElementById('fll'), flq = document.getElementById('flq'), bot = document.getElementById('flr');
@@ -193,7 +199,7 @@
         s += '</g>';
       }
       s += '</g><line class="cur" id="flv" y1="4" y2="' + (H - 26) + '"/>';
-      for (const p of ord) if (F.sel.has(p.id)) s += `<g class="eq eq-${esc(p.eq)} cab" data-c="${esc(p.id)}"><rect x="0" y="-10" width="30" height="20" rx="5"/><text x="15" y="0">${esc(p.num)}</text></g>`;
+      for (const p of ord) if (F.sel.has(p.id)) s += `<g class="eq eq-${esc(p.eq)} cab" data-c="${esc(p.id)}"><rect x="0" y="-10" width="30" height="20" rx="5"/>${arte(p.id, p.num) ? `<image href="${arte(p.id, p.num)}" x="4" y="-6.5" width="22" height="13"/>` : `<text x="15" y="0">${esc(p.num)}</text>`}</g>`;
       G.innerHTML = s + '</svg>';
       G.parentElement.querySelectorAll('[data-p]').forEach((b) => b.setAttribute('aria-pressed', F.sel.has(b.dataset.p)));
       const S = [...F.sel].sort().join(), ig = (l) => [...l].sort().join() === S;
@@ -240,7 +246,7 @@
     monta();
   }
 
-  const cel = (a, r) => `<td><a class="pil" href="#piloto/${esc(r[1])}">${nr(r[3], r[2])}${simbL(r[2])}<span class="nn"><b>${esc(pil(r[1]).nome)} ${esc(pil(r[1]).sobrenome)}</b><small>${esc(nomeEq(a, r[2]))}</small></span></a></td>`;
+  const cel = (a, r) => `<td><a class="pil" href="#piloto/${esc(r[1])}">${nr(r[1], r[3], r[2])}${simbL(r[2])}<span class="nn"><b>${esc(pil(r[1]).nome)} ${esc(pil(r[1]).sobrenome)}</b><small>${esc(nomeEq(a, r[2]))}</small></span></a></td>`;
   function tabela(a, c, s) {
     const R = c.res[s];
     if (s === 'corrida' || s === 'sprint') {
@@ -277,7 +283,7 @@
   function matriz(a) {
     const t = T[a], cs = t.corridas;
     return `<div class="rol mat"><table><thead><tr><th>Piloto</th>${cs.map((c) => `<th><a href="${link(a, c)}" title="${esc(c.nome)}">${esc(c.sigla)}</a></th>`).join('')}<th>Pts</th></tr></thead><tbody>${t.pilotos.map((p) =>
-      `<tr><td><a class="pil" href="#piloto/${esc(p.id)}">${nr(p.num, p.eq)}<b>${esc(pil(p.id).sigla)}</b></a></td>${cs.map((c) => posicao(feita(c) && c.res.corrida.find((r) => r[1] === p.id))).join('')}<td class="d"><b>${n(p.pts)}</b></td></tr>`).join('')}</tbody></table></div>
+      `<tr><td><a class="pil" href="#piloto/${esc(p.id)}">${nr(p.id, p.num, p.eq)}<b>${esc(pil(p.id).sigla)}</b></a></td>${cs.map((c) => posicao(feita(c) && c.res.corrida.find((r) => r[1] === p.id))).join('')}<td class="d"><b>${n(p.pts)}</b></td></tr>`).join('')}</tbody></table></div>
       <p class="leg"><span><i style="background:var(--ouro)"></i>Vitória</span><span><i style="background:#ffffff2b"></i>Pódio</span><span><b style="color:var(--fg)">8</b> Nos pontos</span><span>14 Fora dos pontos</span><span>DNF e NC: não terminou · DNS: não largou</span></p>
       <p class="mut">Posição na corrida de domingo. O total inclui os pontos das Sprints.</p>`;
   }
@@ -288,7 +294,7 @@
     return `<h1>Pilotos ${a}</h1><div class="grade">${tit.map((p) => cartao(a, p, meio(p))).join('')}</div>${out.length ? `<section class="sec">${cab(`Também correram em ${a}`)}<div class="grade">${out.map((p) => cartao(a, p, meio(p))).join('')}</div></section>` : ''}`;
   };
   TELAS.equipes = (a) => `<h1>Equipes ${a}</h1><div class="eqs">${T[a].equipes.map((e) => `<a class="ce eq eq-${esc(e.id)}" href="#equipe/${esc(e.id)}"><div class="cab"><div><b>${esc(e.nome)}</b>${e.pos && T[a].feitas ? `${e.pos}º · ${n(e.pts)} pts` : esc(e.chassi)}</div><div class="lgo">${logo(e.id, e.nome)}</div></div>
-    <ul>${e.pilotos.map((d) => { const p = pilDe(a, d); return `<li>${nr(p.num, e.id)}<span>${esc(pil(d).nome)} ${esc(pil(d).sobrenome)}</span><span>${T[a].feitas ? `${n(p.pts)} pts` : ''}</span></li>`; }).join('')}</ul></a>`).join('')}</div>`;
+    <ul>${e.pilotos.map((d) => { const p = pilDe(a, d); return `<li>${nr(p.id, p.num, e.id)}<span>${esc(pil(d).nome)} ${esc(pil(d).sobrenome)}</span><span>${T[a].feitas ? `${n(p.pts)} pts` : ''}</span></li>`; }).join('')}</ul></a>`).join('')}</div>`;
 
   const est = (x) => `<dl class="fatos est">${[['Posição', x.pos ? `${x.pos}º` : '–'], ['Pontos', n(x.pts)], ['Vitórias', x.vit || 0], ['Pódios', x.pod || 0], ['Poles', x.pole || 0], ['Voltas rápidas', x.vmr || 0], ['Vitórias em Sprint', x.sprint || 0], ['Abandonos', x.dnf || 0]].map((k) => `<div><dt>${k[0]}</dt><dd class="g">${k[1]}</dd></div>`).join('')}</dl>`;
   TELAS.piloto = (a, [id]) => {
@@ -297,7 +303,7 @@
     const t = T[a], p = pilDe(a, id), i = P[id];
     const hoje = new Date(), nas = i.nasc ? i.nasc.split('-').map(Number) : null;
     const idade = nas ? hoje.getFullYear() - nas[0] - ((hoje.getMonth() + 1) * 100 + hoje.getDate() < nas[1] * 100 + nas[2] ? 1 : 0) : null;
-    let h = `<section class="perfil eq eq-${esc(p.eq)}">${i.foto ? `<img class="foto" src="fotos/${esc(i.foto)}" alt="${esc(i.completo)}">` : `<span class="gig" aria-label="Número ${esc(p.num)}">${esc(p.num)}</span>`}<h1><span>${esc(i.nome)}</span>${esc(i.sobrenome)}</h1>
+    let h = `<section class="perfil eq eq-${esc(p.eq)}">${i.foto ? `<img class="foto" src="fotos/${esc(i.foto)}" alt="${esc(i.completo)}">` : gig(p)}<h1><span>${esc(i.nome)}</span>${esc(i.sobrenome)}</h1>
       <a class="inf" href="#equipe/${esc(p.eq)}">${simb(p.eq, '')}${esc(nomeEq(a, p.eq))}</a><p class="inf">${ban(i.pais)}${esc(nomePais(i.pais))}</p></section>`;
     if (t.feitas) h += `<section class="sec">${cab(`Temporada ${a}`)}${est(p)}</section>`;
     else h += naoComecou(a);
