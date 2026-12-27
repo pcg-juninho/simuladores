@@ -26,9 +26,11 @@ jobs:
         env:
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
         run: python3 scripts/renova_logos.py
+      - name: Números dos pilotos de F1 e símbolo da Alpine
+        run: python3 scripts/baixa_numeros_f1.py
       - name: Publicar se mudou
         run: |
-          git add champions/escudos nfl/escudos logos estudos/logos f1/logos
+          git add champions/escudos nfl/escudos logos estudos/logos f1/logos f1/numeros f1/simbolos
           if git diff --cached --quiet; then echo "Nenhum logo mudou."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
