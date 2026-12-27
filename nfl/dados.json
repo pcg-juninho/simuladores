@@ -870,7 +870,7 @@
  ],
  "linhas_mercado": {
   "descricao": "spread do mandante (negativo = mandante favorito); margem esperada = mistura modelo + (−spread), com peso ajustado pelo acerto de cada um",
-  "fonte": "DraftKings via ESPN, consultado em 27/12/2026 18:54 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 27/12/2026 20:52 (Brasília)",
   "data": "27/12/2026",
   "jogos": [
    {
@@ -878,126 +878,126 @@
     "visitante": "Jacksonville Jaguars",
     "mandante": "Dallas Cowboys",
     "spread_mandante": 3.0,
-    "fonte": "Draft Kings via ESPN, 27/12"
+    "fonte": "DraftKings via ESPN, 27/12"
    },
    {
     "semana": 16,
     "visitante": "New York Giants",
     "mandante": "Detroit Lions",
     "spread_mandante": -6.0,
-    "fonte": "Draft Kings via ESPN, 27/12"
+    "fonte": "DraftKings via ESPN, 27/12"
    },
    {
     "semana": 17,
     "visitante": "Baltimore Ravens",
     "mandante": "Cincinnati Bengals",
     "spread_mandante": -7.0,
-    "fonte": "Draft Kings via ESPN, 27/12"
+    "fonte": "DraftKings via ESPN, 27/12"
    },
    {
     "semana": 17,
     "visitante": "Washington Commanders",
     "mandante": "Jacksonville Jaguars",
     "spread_mandante": -7.5,
-    "fonte": "Draft Kings via ESPN, 27/12"
+    "fonte": "DraftKings via ESPN, 27/12"
    },
    {
     "semana": 17,
     "visitante": "Kansas City Chiefs",
     "mandante": "Los Angeles Chargers",
     "spread_mandante": 7.5,
-    "fonte": "Draft Kings via ESPN, 27/12"
+    "fonte": "DraftKings via ESPN, 27/12"
    },
    {
     "semana": 17,
     "visitante": "New Orleans Saints",
     "mandante": "Atlanta Falcons",
-    "spread_mandante": -1.5,
-    "fonte": "Draft Kings via ESPN, 27/12"
+    "spread_mandante": 2.5,
+    "fonte": "DraftKings via ESPN, 27/12"
    },
    {
     "semana": 17,
     "visitante": "Indianapolis Colts",
     "mandante": "Cleveland Browns",
-    "spread_mandante": -6.5,
-    "fonte": "Draft Kings via ESPN, 27/12"
+    "spread_mandante": -6.0,
+    "fonte": "DraftKings via ESPN, 27/12"
    },
    {
     "semana": 17,
     "visitante": "New York Giants",
     "mandante": "Dallas Cowboys",
     "spread_mandante": -2.5,
-    "fonte": "Draft Kings via ESPN, 27/12"
+    "fonte": "DraftKings via ESPN, 27/12"
    },
    {
     "semana": 17,
     "visitante": "Pittsburgh Steelers",
     "mandante": "Tennessee Titans",
     "spread_mandante": 2.5,
-    "fonte": "Draft Kings via ESPN, 27/12"
+    "fonte": "DraftKings via ESPN, 27/12"
    },
    {
     "semana": 17,
     "visitante": "Buffalo Bills",
     "mandante": "Miami Dolphins",
     "spread_mandante": 15.5,
-    "fonte": "Draft Kings via ESPN, 27/12"
+    "fonte": "DraftKings via ESPN, 27/12"
    },
    {
     "semana": 17,
     "visitante": "Minnesota Vikings",
     "mandante": "New York Jets",
-    "spread_mandante": 3.0,
-    "fonte": "Draft Kings via ESPN, 27/12"
+    "spread_mandante": 4.5,
+    "fonte": "DraftKings via ESPN, 27/12"
    },
    {
     "semana": 17,
     "visitante": "Los Angeles Rams",
     "mandante": "Tampa Bay Buccaneers",
     "spread_mandante": 3.5,
-    "fonte": "Draft Kings via ESPN, 27/12"
+    "fonte": "DraftKings via ESPN, 27/12"
    },
    {
     "semana": 17,
     "visitante": "Seattle Seahawks",
     "mandante": "Carolina Panthers",
     "spread_mandante": 3.5,
-    "fonte": "Draft Kings via ESPN, 27/12"
+    "fonte": "DraftKings via ESPN, 27/12"
    },
    {
     "semana": 17,
     "visitante": "Las Vegas Raiders",
     "mandante": "Arizona Cardinals",
-    "spread_mandante": 3.0,
-    "fonte": "Draft Kings via ESPN, 27/12"
+    "spread_mandante": 4.5,
+    "fonte": "DraftKings via ESPN, 27/12"
    },
    {
     "semana": 17,
     "visitante": "Detroit Lions",
     "mandante": "Chicago Bears",
     "spread_mandante": -3.5,
-    "fonte": "Draft Kings via ESPN, 27/12"
+    "fonte": "DraftKings via ESPN, 27/12"
    },
    {
     "semana": 17,
     "visitante": "Philadelphia Eagles",
     "mandante": "San Francisco 49ers",
-    "spread_mandante": -16.5,
-    "fonte": "Draft Kings via ESPN, 27/12"
+    "spread_mandante": -17.5,
+    "fonte": "DraftKings via ESPN, 27/12"
    },
    {
     "semana": 17,
     "visitante": "Denver Broncos",
     "mandante": "New England Patriots",
-    "spread_mandante": 3.0,
-    "fonte": "Draft Kings via ESPN, 27/12"
+    "spread_mandante": 3.5,
+    "fonte": "DraftKings via ESPN, 27/12"
    },
    {
     "semana": 17,
     "visitante": "Houston Texans",
     "mandante": "Green Bay Packers",
     "spread_mandante": -4.5,
-    "fonte": "Draft Kings via ESPN, 27/12"
+    "fonte": "DraftKings via ESPN, 27/12"
    }
   ]
  },
@@ -2708,31 +2708,31 @@
     "Carolina Panthers": 100.0,
     "Chicago Bears": 100.0,
     "Cincinnati Bengals": 99.3,
-    "Cleveland Browns": 41.3,
+    "Cleveland Browns": 41.0,
     "Dallas Cowboys": 0.0,
     "Denver Broncos": 100.0,
     "Detroit Lions": 100.0,
-    "Green Bay Packers": 5.9,
+    "Green Bay Packers": 6.1,
     "Houston Texans": 0.0,
     "Indianapolis Colts": 0.0,
     "Jacksonville Jaguars": 100.0,
-    "Kansas City Chiefs": 98.7,
+    "Kansas City Chiefs": 98.8,
     "Las Vegas Raiders": 0.0,
     "Los Angeles Chargers": 0.0,
-    "Los Angeles Rams": 3.9,
+    "Los Angeles Rams": 3.5,
     "Miami Dolphins": 0.0,
-    "Minnesota Vikings": 96.1,
-    "New England Patriots": 77.0,
+    "Minnesota Vikings": 96.5,
+    "New England Patriots": 76.8,
     "New Orleans Saints": 0.0,
-    "New York Giants": 85.2,
+    "New York Giants": 85.3,
     "New York Jets": 0.0,
     "Philadelphia Eagles": 0.0,
-    "Pittsburgh Steelers": 83.7,
+    "Pittsburgh Steelers": 84.0,
     "San Francisco 49ers": 100.0,
-    "Seattle Seahawks": 94.1,
+    "Seattle Seahawks": 93.9,
     "Tampa Bay Buccaneers": 0.0,
     "Tennessee Titans": 0.0,
-    "Washington Commanders": 14.8
+    "Washington Commanders": 14.7
    }
   }
  ],
