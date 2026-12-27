@@ -1793,6 +1793,22 @@
 },
 {
 "semana": 16,
+"data": "27/12",
+"mandante": "Atlanta Falcons",
+"visitante": "Tampa Bay Buccaneers",
+"pm": 9,
+"pv": 26
+},
+{
+"semana": 16,
+"data": "27/12",
+"mandante": "Baltimore Ravens",
+"visitante": "Cleveland Browns",
+"pm": 23,
+"pv": 20
+},
+{
+"semana": 16,
 "data": "25/12",
 "mandante": "Chicago Bears",
 "visitante": "Green Bay Packers",
@@ -1817,6 +1833,14 @@
 },
 {
 "semana": 16,
+"data": "27/12",
+"mandante": "Miami Dolphins",
+"visitante": "Los Angeles Chargers",
+"pm": 20,
+"pv": 22
+},
+{
+"semana": 16,
 "data": "26/12",
 "mandante": "Minnesota Vikings",
 "visitante": "Washington Commanders",
@@ -1825,11 +1849,35 @@
 },
 {
 "semana": 16,
+"data": "27/12",
+"mandante": "New Orleans Saints",
+"visitante": "Arizona Cardinals",
+"pm": 41,
+"pv": 16
+},
+{
+"semana": 16,
+"data": "27/12",
+"mandante": "New York Jets",
+"visitante": "New England Patriots",
+"pm": 34,
+"pv": 0
+},
+{
+"semana": 16,
 "data": "24/12",
 "mandante": "Philadelphia Eagles",
 "visitante": "Houston Texans",
 "pm": 13,
 "pv": 17
+},
+{
+"semana": 16,
+"data": "27/12",
+"mandante": "Pittsburgh Steelers",
+"visitante": "Carolina Panthers",
+"pm": 6,
+"pv": 16
 },
 {
 "semana": 16,
