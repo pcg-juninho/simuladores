@@ -13250,7 +13250,7 @@
   }
  ],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 28/12/2026 03:43 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 28/12/2026 07:37 (Brasília)",
   "jogos": [
    {
     "mandante": "Toronto Raptors",
@@ -13277,7 +13277,7 @@
     "mandante": "Denver Nuggets",
     "visitante": "Minnesota Timberwolves",
     "inicio": "2026-12-29T00:30",
-    "spread_mandante": -4.5,
+    "spread_mandante": -5.5,
     "fonte": "DraftKings via ESPN, 28/12"
    }
   ]
