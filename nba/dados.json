@@ -4736,7 +4736,7 @@
    "visitante": "Oklahoma City Thunder",
    "pm": 102,
    "pv": 119,
-   "provisorio": "só ESPN por enquanto"
+   "provisorio": "só ESPN desde 27/12 20:15"
   },
   {
    "id": "401910198",
@@ -13071,6 +13071,45 @@
    "peso_mercado": 0,
    "gravado_em": "27/12/2026 00:32",
    "resultado": null
+  },
+  {
+   "id": "401910211",
+   "inicio": "2026-12-29T21:00",
+   "mandante": "Atlanta Hawks",
+   "visitante": "Chicago Bulls",
+   "p_mandante": 70.9,
+   "margem": 6.9,
+   "margem_modelo": 6.9,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "27/12/2026 21:19",
+   "resultado": null
+  },
+  {
+   "id": "401910212",
+   "inicio": "2026-12-29T21:00",
+   "mandante": "Charlotte Hornets",
+   "visitante": "Orlando Magic",
+   "p_mandante": 46.6,
+   "margem": -1.1,
+   "margem_modelo": -1.1,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "27/12/2026 21:19",
+   "resultado": null
+  },
+  {
+   "id": "401910213",
+   "inicio": "2026-12-29T21:00",
+   "mandante": "Indiana Pacers",
+   "visitante": "LA Clippers",
+   "p_mandante": 77.7,
+   "margem": 9.5,
+   "margem_modelo": 9.5,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "27/12/2026 21:19",
+   "resultado": null
   }
  ],
  "conferencia": {
@@ -13095,22 +13134,8 @@
   }
  ],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 27/12/2026 20:15 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 27/12/2026 21:19 (Brasília)",
   "jogos": [
-   {
-    "mandante": "Detroit Pistons",
-    "visitante": "Portland Trail Blazers",
-    "inicio": "2026-12-27T21:00",
-    "spread_mandante": -1.5,
-    "fonte": "DraftKings via ESPN, 27/12"
-   },
-   {
-    "mandante": "San Antonio Spurs",
-    "visitante": "Atlanta Hawks",
-    "inicio": "2026-12-27T21:00",
-    "spread_mandante": -5.5,
-    "fonte": "DraftKings via ESPN, 27/12"
-   },
    {
     "mandante": "Denver Nuggets",
     "visitante": "Indiana Pacers",
@@ -13122,7 +13147,7 @@
     "mandante": "Golden State Warriors",
     "visitante": "Minnesota Timberwolves",
     "inicio": "2026-12-27T22:30",
-    "spread_mandante": 1.5,
+    "spread_mandante": -1.5,
     "fonte": "DraftKings via ESPN, 27/12"
    },
    {
@@ -13136,7 +13161,7 @@
     "mandante": "Los Angeles Lakers",
     "visitante": "Memphis Grizzlies",
     "inicio": "2026-12-27T23:00",
-    "spread_mandante": -2.5,
+    "spread_mandante": 1.5,
     "fonte": "DraftKings via ESPN, 27/12"
    }
   ]
