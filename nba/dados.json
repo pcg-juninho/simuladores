@@ -4823,7 +4823,7 @@
    "visitante": "Minnesota Timberwolves",
    "pm": 105,
    "pv": 104,
-   "provisorio": "só ESPN desde 28/12 01:50"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910205",
@@ -4833,7 +4833,7 @@
    "visitante": "Philadelphia 76ers",
    "pm": 117,
    "pv": 119,
-   "provisorio": "só ESPN desde 28/12 01:50"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910206",
@@ -4843,7 +4843,7 @@
    "visitante": "Memphis Grizzlies",
    "pm": 110,
    "pv": 98,
-   "provisorio": "só ESPN desde 28/12 01:50"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910207",
@@ -13000,7 +13000,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "26/12/2026 01:29",
-   "resultado": null
+   "resultado": 1
   },
   {
    "id": "401910205",
@@ -13013,7 +13013,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "26/12/2026 01:29",
-   "resultado": null
+   "resultado": 0
   },
   {
    "id": "401910206",
@@ -13026,7 +13026,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "26/12/2026 01:29",
-   "resultado": null
+   "resultado": 1
   },
   {
    "id": "401910207",
@@ -13199,56 +13199,9 @@
   }
  ],
  "conferencia": {
-  "aguardando": {
-   "NBA|401910204": {
-    "placar": [
-     105,
-     104
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-28T01:50-03:00"
-   },
-   "NBA|401910205": {
-    "placar": [
-     117,
-     119
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-28T01:50-03:00"
-   },
-   "NBA|401910206": {
-    "placar": [
-     110,
-     98
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-28T01:50-03:00"
-   }
-  }
+  "aguardando": {}
  },
- "provisorios": [
-  {
-   "id": "401910204",
-   "mandante": "Golden State Warriors",
-   "visitante": "Minnesota Timberwolves",
-   "pm": 105,
-   "pv": 104
-  },
-  {
-   "id": "401910205",
-   "mandante": "LA Clippers",
-   "visitante": "Philadelphia 76ers",
-   "pm": 117,
-   "pv": 119
-  },
-  {
-   "id": "401910206",
-   "mandante": "Los Angeles Lakers",
-   "visitante": "Memphis Grizzlies",
-   "pm": 110,
-   "pv": 98
-  }
- ],
+ "provisorios": [],
  "linhas_mercado": {
   "fonte": "DraftKings via ESPN, consultado em 28/12/2026 07:37 (Brasília)",
   "jogos": [
@@ -13283,6 +13236,6 @@
   ]
  },
  "data_base": "28/12/2026",
- "nota_base": "3 placar(es) provisório(s), aguardando a 2ª fonte",
- "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 474 jogos gravados"
+ "nota_base": "",
+ "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 477 jogos gravados"
 }
