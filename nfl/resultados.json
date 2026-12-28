@@ -1834,6 +1834,22 @@
 {
 "semana": 16,
 "data": "27/12",
+"mandante": "Kansas City Chiefs",
+"visitante": "San Francisco 49ers",
+"pm": 20,
+"pv": 9
+},
+{
+"semana": 16,
+"data": "27/12",
+"mandante": "Las Vegas Raiders",
+"visitante": "Tennessee Titans",
+"pm": 16,
+"pv": 10
+},
+{
+"semana": 16,
+"data": "27/12",
 "mandante": "Miami Dolphins",
 "visitante": "Los Angeles Chargers",
 "pm": 20,
