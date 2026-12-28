@@ -4736,7 +4736,7 @@
    "visitante": "Oklahoma City Thunder",
    "pm": 102,
    "pv": 119,
-   "provisorio": "só ESPN desde 27/12 20:15"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910198",
@@ -4823,7 +4823,7 @@
    "visitante": "Minnesota Timberwolves",
    "pm": 105,
    "pv": 104,
-   "provisorio": "só ESPN por enquanto"
+   "provisorio": "só ESPN desde 28/12 01:50"
   },
   {
    "id": "401910205",
@@ -4833,7 +4833,7 @@
    "visitante": "Philadelphia 76ers",
    "pm": 117,
    "pv": 119,
-   "provisorio": "só ESPN por enquanto"
+   "provisorio": "só ESPN desde 28/12 01:50"
   },
   {
    "id": "401910206",
@@ -4843,7 +4843,7 @@
    "visitante": "Memphis Grizzlies",
    "pm": 110,
    "pv": 98,
-   "provisorio": "só ESPN por enquanto"
+   "provisorio": "só ESPN desde 28/12 01:50"
   },
   {
    "id": "401910207",
@@ -12883,7 +12883,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "25/12/2026 18:20",
-   "resultado": null
+   "resultado": 0
   },
   {
    "id": "401910198",
@@ -13200,14 +13200,6 @@
  ],
  "conferencia": {
   "aguardando": {
-   "NBA|401910195": {
-    "placar": [
-     102,
-     119
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-27T20:15-03:00"
-   },
    "NBA|401910198": {
     "placar": [
      115,
@@ -13276,13 +13268,6 @@
  },
  "provisorios": [
   {
-   "id": "401910195",
-   "mandante": "Houston Rockets",
-   "visitante": "Oklahoma City Thunder",
-   "pm": 102,
-   "pv": 119
-  },
-  {
    "id": "401910198",
    "mandante": "New York Knicks",
    "visitante": "Brooklyn Nets",
@@ -13340,32 +13325,39 @@
   }
  ],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 28/12/2026 01:50 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 28/12/2026 02:45 (Brasília)",
   "jogos": [
    {
     "mandante": "Toronto Raptors",
     "visitante": "New Orleans Pelicans",
     "inicio": "2026-12-28T21:30",
     "spread_mandante": -5.5,
-    "fonte": "DraftKings via ESPN, 28/12"
+    "fonte": "Draft Kings via ESPN, 28/12"
    },
    {
     "mandante": "Boston Celtics",
     "visitante": "Cleveland Cavaliers",
     "inicio": "2026-12-28T22:00",
     "spread_mandante": -10.5,
-    "fonte": "DraftKings via ESPN, 28/12"
+    "fonte": "Draft Kings via ESPN, 28/12"
    },
    {
     "mandante": "Phoenix Suns",
     "visitante": "Golden State Warriors",
     "inicio": "2026-12-28T23:00",
-    "spread_mandante": -9.5,
-    "fonte": "DraftKings via ESPN, 28/12"
+    "spread_mandante": -10.5,
+    "fonte": "Draft Kings via ESPN, 28/12"
+   },
+   {
+    "mandante": "Denver Nuggets",
+    "visitante": "Minnesota Timberwolves",
+    "inicio": "2026-12-29T00:30",
+    "spread_mandante": -5.5,
+    "fonte": "Draft Kings via ESPN, 28/12"
    }
   ]
  },
  "data_base": "28/12/2026",
- "nota_base": "9 placar(es) provisório(s), aguardando a 2ª fonte",
- "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 468 jogos gravados"
+ "nota_base": "8 placar(es) provisório(s), aguardando a 2ª fonte",
+ "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 469 jogos gravados"
 }
