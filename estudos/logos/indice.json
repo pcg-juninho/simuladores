@@ -3780,20 +3780,20 @@
   "Liverpool": [
    {
     "nome": "Liverpool",
-    "pais": "uruguai",
-    "logo": "clubes/liverpool-uruguai.png",
-    "competicoes": [
-     "Campeonato Uruguaio",
-     "Libertadores"
-    ]
-   },
-   {
-    "nome": "Liverpool",
     "pais": "inglaterra",
     "logo": "clubes/liverpool-inglaterra.png",
     "competicoes": [
      "Champions League",
      "Premier League"
+    ]
+   },
+   {
+    "nome": "Liverpool",
+    "pais": "uruguai",
+    "logo": "clubes/liverpool-uruguai.png",
+    "competicoes": [
+     "Campeonato Uruguaio",
+     "Libertadores"
     ]
    }
   ],
@@ -3819,6 +3819,14 @@
   "Santos": [
    {
     "nome": "Santos",
+    "pais": "mexico",
+    "logo": "clubes/santos-mexico.png",
+    "competicoes": [
+     "Liga MX"
+    ]
+   },
+   {
+    "nome": "Santos",
     "pais": "brasil",
     "logo": "clubes/santos-brasil.png",
     "competicoes": [
@@ -3826,14 +3834,6 @@
      "Copa do Brasil",
      "Paulistão",
      "Sul-Americana"
-    ]
-   },
-   {
-    "nome": "Santos",
-    "pais": "mexico",
-    "logo": "clubes/santos-mexico.png",
-    "competicoes": [
-     "Liga MX"
     ]
    }
   ]
