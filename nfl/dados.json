@@ -849,7 +849,7 @@
  ],
  "linhas_mercado": {
   "descricao": "spread do mandante (negativo = mandante favorito); margem esperada = mistura modelo + (−spread), com peso ajustado pelo acerto de cada um",
-  "fonte": "DraftKings via ESPN, consultado em 28/12/2026 03:21 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 28/12/2026 09:06 (Brasília)",
   "data": "28/12/2026",
   "jogos": [
    {
@@ -863,7 +863,7 @@
     "semana": 17,
     "visitante": "Baltimore Ravens",
     "mandante": "Cincinnati Bengals",
-    "spread_mandante": -7.5,
+    "spread_mandante": -8.5,
     "fonte": "Draft Kings via ESPN, 28/12"
    },
    {
@@ -891,7 +891,7 @@
     "semana": 17,
     "visitante": "Indianapolis Colts",
     "mandante": "Cleveland Browns",
-    "spread_mandante": -5.5,
+    "spread_mandante": -4.5,
     "fonte": "Draft Kings via ESPN, 28/12"
    },
    {
@@ -940,14 +940,14 @@
     "semana": 17,
     "visitante": "Las Vegas Raiders",
     "mandante": "Arizona Cardinals",
-    "spread_mandante": 5.5,
+    "spread_mandante": 6.0,
     "fonte": "Draft Kings via ESPN, 28/12"
    },
    {
     "semana": 17,
     "visitante": "Detroit Lions",
     "mandante": "Chicago Bears",
-    "spread_mandante": -3.5,
+    "spread_mandante": -4.5,
     "fonte": "Draft Kings via ESPN, 28/12"
    },
    {
@@ -2979,8 +2979,8 @@
     "Buffalo Bills": 100.0,
     "Carolina Panthers": 100.0,
     "Chicago Bears": 100.0,
-    "Cincinnati Bengals": 99.2,
-    "Cleveland Browns": 39.9,
+    "Cincinnati Bengals": 99.3,
+    "Cleveland Browns": 39.2,
     "Dallas Cowboys": 0.0,
     "Denver Broncos": 100.0,
     "Detroit Lions": 100.0,
@@ -2991,15 +2991,15 @@
     "Kansas City Chiefs": 99.8,
     "Las Vegas Raiders": 0.0,
     "Los Angeles Chargers": 0.0,
-    "Los Angeles Rams": 3.7,
+    "Los Angeles Rams": 3.6,
     "Miami Dolphins": 0.0,
-    "Minnesota Vikings": 96.3,
-    "New England Patriots": 76.8,
+    "Minnesota Vikings": 96.4,
+    "New England Patriots": 77.2,
     "New Orleans Saints": 0.0,
     "New York Giants": 85.7,
     "New York Jets": 0.0,
     "Philadelphia Eagles": 0.0,
-    "Pittsburgh Steelers": 84.4,
+    "Pittsburgh Steelers": 84.5,
     "San Francisco 49ers": 100.0,
     "Seattle Seahawks": 94.2,
     "Tampa Bay Buccaneers": 0.0,
