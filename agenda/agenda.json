@@ -1,18 +1,10 @@
 {
-  "gerado_em": "2026-12-28T12:14-03:00",
-  "janela_ate": "2027-01-07T12:14-03:00",
+  "gerado_em": "2026-12-29T01:30-03:00",
+  "janela_ate": "2027-01-08T01:30-03:00",
   "avisos": [
     "ESPN conmebol.worldq: campeonato não encontrado (400); ajustar o nome em LIGAS_FUTEBOL"
   ],
   "eventos": [
-    {
-      "id": "nfl-202612282215-new-york-giants-detroit-lions-prime",
-      "tipo": "nfl",
-      "competicao": "NFL",
-      "titulo": "New York Giants @ Detroit Lions (prime)",
-      "inicio_brt": "2026-12-28T22:15-03:00",
-      "estudo_brt": "2026-12-28T20:15-03:00"
-    },
     {
       "id": "nfl-202612312215-baltimore-ravens-cincinnati-bengals-prim",
       "tipo": "nfl",
