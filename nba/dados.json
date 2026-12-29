@@ -4878,8 +4878,9 @@
    "inicio": "2026-12-29T00:30",
    "mandante": "Denver Nuggets",
    "visitante": "Minnesota Timberwolves",
-   "pm": null,
-   "pv": null
+   "pm": 101,
+   "pv": 113,
+   "provisorio": "só ESPN por enquanto"
   },
   {
    "id": "401910211",
@@ -13277,9 +13278,26 @@
   }
  ],
  "conferencia": {
-  "aguardando": {}
+  "aguardando": {
+   "NBA|401910210": {
+    "placar": [
+     101,
+     113
+    ],
+    "fonte": "ESPN",
+    "desde": "2026-12-29T03:56-03:00"
+   }
+  }
  },
- "provisorios": [],
+ "provisorios": [
+  {
+   "id": "401910210",
+   "mandante": "Denver Nuggets",
+   "visitante": "Minnesota Timberwolves",
+   "pm": 101,
+   "pv": 113
+  }
+ ],
  "linhas_mercado": {
   "fonte": "DraftKings via ESPN, consultado em 29/12/2026 02:38 (Brasília)",
   "jogos": [
@@ -13349,6 +13367,6 @@
   ]
  },
  "data_base": "29/12/2026",
- "nota_base": "",
+ "nota_base": "1 placar(es) provisório(s), aguardando a 2ª fonte",
  "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 480 jogos gravados"
 }
