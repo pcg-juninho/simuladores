@@ -4915,8 +4915,9 @@
    "inicio": "2026-12-29T22:00",
    "mandante": "Dallas Mavericks",
    "visitante": "Miami Heat",
-   "pm": null,
-   "pv": null
+   "pm": 115,
+   "pv": 99,
+   "provisorio": "só ESPN por enquanto"
   },
   {
    "id": "401910215",
@@ -4926,7 +4927,7 @@
    "visitante": "San Antonio Spurs",
    "pm": 104,
    "pv": 123,
-   "provisorio": "só ESPN por enquanto"
+   "provisorio": "só ESPN desde 30/12 00:38"
   },
   {
    "id": "401910216",
@@ -4936,7 +4937,7 @@
    "visitante": "Milwaukee Bucks",
    "pm": 116,
    "pv": 104,
-   "provisorio": "só ESPN por enquanto"
+   "provisorio": "só ESPN desde 30/12 00:38"
   },
   {
    "id": "401910217",
@@ -13413,10 +13414,25 @@
     ],
     "fonte": "ESPN",
     "desde": "2026-12-30T00:38-03:00"
+   },
+   "NBA|401910214": {
+    "placar": [
+     115,
+     99
+    ],
+    "fonte": "ESPN",
+    "desde": "2026-12-30T01:40-03:00"
    }
   }
  },
  "provisorios": [
+  {
+   "id": "401910214",
+   "mandante": "Dallas Mavericks",
+   "visitante": "Miami Heat",
+   "pm": 115,
+   "pv": 99
+  },
   {
    "id": "401910215",
    "mandante": "Memphis Grizzlies",
@@ -13466,6 +13482,6 @@
   ]
  },
  "data_base": "30/12/2026",
- "nota_base": "2 placar(es) provisório(s), aguardando a 2ª fonte",
+ "nota_base": "3 placar(es) provisório(s), aguardando a 2ª fonte",
  "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 484 jogos gravados"
 }
