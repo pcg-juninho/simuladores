@@ -4917,7 +4917,7 @@
    "visitante": "Miami Heat",
    "pm": 115,
    "pv": 99,
-   "provisorio": "só ESPN desde 30/12 01:40"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910215",
@@ -13137,7 +13137,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "27/12/2026 22:54",
-   "resultado": null
+   "resultado": 1
   },
   {
    "id": "401910215",
@@ -13402,14 +13402,6 @@
  ],
  "conferencia": {
   "aguardando": {
-   "NBA|401910214": {
-    "placar": [
-     115,
-     99
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-30T01:40-03:00"
-   },
    "NBA|401910217": {
     "placar": [
      132,
@@ -13438,13 +13430,6 @@
  },
  "provisorios": [
   {
-   "id": "401910214",
-   "mandante": "Dallas Mavericks",
-   "visitante": "Miami Heat",
-   "pm": 115,
-   "pv": 99
-  },
-  {
    "id": "401910217",
    "mandante": "Portland Trail Blazers",
    "visitante": "Brooklyn Nets",
@@ -13467,7 +13452,7 @@
   }
  ],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 30/12/2026 06:34 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 30/12/2026 08:26 (Brasília)",
   "jogos": [
    {
     "mandante": "Detroit Pistons",
@@ -13508,12 +13493,12 @@
     "mandante": "Golden State Warriors",
     "visitante": "Houston Rockets",
     "inicio": "2026-12-31T00:00",
-    "spread_mandante": 6.5,
+    "spread_mandante": 7.5,
     "fonte": "DraftKings via ESPN, 30/12"
    }
   ]
  },
  "data_base": "30/12/2026",
- "nota_base": "4 placar(es) provisório(s), aguardando a 2ª fonte",
- "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 486 jogos gravados"
+ "nota_base": "3 placar(es) provisório(s), aguardando a 2ª fonte",
+ "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 487 jogos gravados"
 }
