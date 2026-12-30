@@ -4927,7 +4927,7 @@
    "visitante": "San Antonio Spurs",
    "pm": 104,
    "pv": 123,
-   "provisorio": "só ESPN desde 30/12 00:38"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910216",
@@ -4937,7 +4937,7 @@
    "visitante": "Milwaukee Bucks",
    "pm": 116,
    "pv": 104,
-   "provisorio": "só ESPN desde 30/12 00:38"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910217",
@@ -13150,7 +13150,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "27/12/2026 22:54",
-   "resultado": null
+   "resultado": 0
   },
   {
    "id": "401910216",
@@ -13163,7 +13163,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "27/12/2026 22:54",
-   "resultado": null
+   "resultado": 1
   },
   {
    "id": "401910217",
@@ -13402,22 +13402,6 @@
  ],
  "conferencia": {
   "aguardando": {
-   "NBA|401910215": {
-    "placar": [
-     104,
-     123
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-30T00:38-03:00"
-   },
-   "NBA|401910216": {
-    "placar": [
-     116,
-     104
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-30T00:38-03:00"
-   },
    "NBA|401910214": {
     "placar": [
      115,
@@ -13459,20 +13443,6 @@
    "visitante": "Miami Heat",
    "pm": 115,
    "pv": 99
-  },
-  {
-   "id": "401910215",
-   "mandante": "Memphis Grizzlies",
-   "visitante": "San Antonio Spurs",
-   "pm": 104,
-   "pv": 123
-  },
-  {
-   "id": "401910216",
-   "mandante": "Oklahoma City Thunder",
-   "visitante": "Milwaukee Bucks",
-   "pm": 116,
-   "pv": 104
   },
   {
    "id": "401910217",
@@ -13544,6 +13514,6 @@
   ]
  },
  "data_base": "30/12/2026",
- "nota_base": "6 placar(es) provisório(s), aguardando a 2ª fonte",
- "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 484 jogos gravados"
+ "nota_base": "4 placar(es) provisório(s), aguardando a 2ª fonte",
+ "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 486 jogos gravados"
 }
