@@ -4967,7 +4967,7 @@
    "visitante": "Houston Rockets",
    "pm": 131,
    "pv": 113,
-   "provisorio": "só ESPN desde 30/12 03:39"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910220",
@@ -13202,7 +13202,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "28/12/2026 00:39",
-   "resultado": null
+   "resultado": 1
   },
   {
    "id": "401910220",
@@ -13401,28 +13401,11 @@
   }
  ],
  "conferencia": {
-  "aguardando": {
-   "NBA|401910219": {
-    "placar": [
-     131,
-     113
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-30T03:39-03:00"
-   }
-  }
+  "aguardando": {}
  },
- "provisorios": [
-  {
-   "id": "401910219",
-   "mandante": "Los Angeles Lakers",
-   "visitante": "Houston Rockets",
-   "pm": 131,
-   "pv": 113
-  }
- ],
+ "provisorios": [],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 30/12/2026 09:26 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 30/12/2026 10:44 (Brasília)",
   "jogos": [
    {
     "mandante": "Detroit Pistons",
@@ -13442,21 +13425,21 @@
     "mandante": "Chicago Bulls",
     "visitante": "Boston Celtics",
     "inicio": "2026-12-30T22:00",
-    "spread_mandante": 11.5,
+    "spread_mandante": 12.5,
     "fonte": "Draft Kings via ESPN, 30/12"
    },
    {
     "mandante": "Phoenix Suns",
     "visitante": "Philadelphia 76ers",
     "inicio": "2026-12-30T23:00",
-    "spread_mandante": -4.5,
+    "spread_mandante": -3.5,
     "fonte": "Draft Kings via ESPN, 30/12"
    },
    {
     "mandante": "Utah Jazz",
     "visitante": "New York Knicks",
     "inicio": "2026-12-30T23:00",
-    "spread_mandante": 5.5,
+    "spread_mandante": 4.5,
     "fonte": "Draft Kings via ESPN, 30/12"
    },
    {
@@ -13469,6 +13452,6 @@
   ]
  },
  "data_base": "30/12/2026",
- "nota_base": "1 placar(es) provisório(s), aguardando a 2ª fonte",
- "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 489 jogos gravados"
+ "nota_base": "",
+ "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 490 jogos gravados"
 }
