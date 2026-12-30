@@ -13497,49 +13497,49 @@
   }
  ],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 30/12/2026 03:39 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 30/12/2026 06:34 (Brasília)",
   "jogos": [
    {
     "mandante": "Detroit Pistons",
     "visitante": "New Orleans Pelicans",
     "inicio": "2026-12-30T21:00",
-    "spread_mandante": -9.5,
-    "fonte": "Draft Kings via ESPN, 30/12"
+    "spread_mandante": -8.5,
+    "fonte": "DraftKings via ESPN, 30/12"
    },
    {
     "mandante": "Toronto Raptors",
     "visitante": "Washington Wizards",
     "inicio": "2026-12-30T21:30",
     "spread_mandante": -8.5,
-    "fonte": "Draft Kings via ESPN, 30/12"
+    "fonte": "DraftKings via ESPN, 30/12"
    },
    {
     "mandante": "Chicago Bulls",
     "visitante": "Boston Celtics",
     "inicio": "2026-12-30T22:00",
     "spread_mandante": 11.5,
-    "fonte": "Draft Kings via ESPN, 30/12"
+    "fonte": "DraftKings via ESPN, 30/12"
    },
    {
     "mandante": "Phoenix Suns",
     "visitante": "Philadelphia 76ers",
     "inicio": "2026-12-30T23:00",
-    "spread_mandante": -4.5,
-    "fonte": "Draft Kings via ESPN, 30/12"
+    "spread_mandante": -3.5,
+    "fonte": "DraftKings via ESPN, 30/12"
    },
    {
     "mandante": "Utah Jazz",
     "visitante": "New York Knicks",
     "inicio": "2026-12-30T23:00",
     "spread_mandante": 5.5,
-    "fonte": "Draft Kings via ESPN, 30/12"
+    "fonte": "DraftKings via ESPN, 30/12"
    },
    {
     "mandante": "Golden State Warriors",
     "visitante": "Houston Rockets",
     "inicio": "2026-12-31T00:00",
     "spread_mandante": 6.5,
-    "fonte": "Draft Kings via ESPN, 30/12"
+    "fonte": "DraftKings via ESPN, 30/12"
    }
   ]
  },
