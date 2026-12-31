@@ -5004,7 +5004,7 @@
    "visitante": "New York Knicks",
    "pm": 111,
    "pv": 115,
-   "provisorio": "só ESPN desde 31/12 02:38"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910223",
@@ -5024,7 +5024,7 @@
    "visitante": "Houston Rockets",
    "pm": 106,
    "pv": 105,
-   "provisorio": "só ESPN desde 31/12 02:38"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910226",
@@ -13257,7 +13257,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "29/12/2026 02:39",
-   "resultado": null
+   "resultado": 0
   },
   {
    "id": "401910223",
@@ -13283,7 +13283,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "29/12/2026 02:39",
-   "resultado": null
+   "resultado": 1
   },
   {
    "id": "401910226",
@@ -13482,41 +13482,9 @@
   }
  ],
  "conferencia": {
-  "aguardando": {
-   "NBA|401910224": {
-    "placar": [
-     111,
-     115
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-31T02:38-03:00"
-   },
-   "NBA|401910225": {
-    "placar": [
-     106,
-     105
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-31T02:38-03:00"
-   }
-  }
+  "aguardando": {}
  },
- "provisorios": [
-  {
-   "id": "401910224",
-   "mandante": "Utah Jazz",
-   "visitante": "New York Knicks",
-   "pm": 111,
-   "pv": 115
-  },
-  {
-   "id": "401910225",
-   "mandante": "Golden State Warriors",
-   "visitante": "Houston Rockets",
-   "pm": 106,
-   "pv": 105
-  }
- ],
+ "provisorios": [],
  "linhas_mercado": {
   "fonte": "DraftKings via ESPN, consultado em 31/12/2026 02:38 (Brasília)",
   "jogos": [
@@ -13586,6 +13554,6 @@
   ]
  },
  "data_base": "31/12/2026",
- "nota_base": "2 placar(es) provisório(s), aguardando a 2ª fonte",
- "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 494 jogos gravados"
+ "nota_base": "",
+ "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 496 jogos gravados"
 }
