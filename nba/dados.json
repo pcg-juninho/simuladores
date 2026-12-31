@@ -5044,7 +5044,7 @@
    "visitante": "Milwaukee Bucks",
    "pm": 128,
    "pv": 111,
-   "provisorio": "só ESPN por enquanto"
+   "provisorio": "só ESPN desde 31/12 19:23"
   },
   {
    "id": "401910228",
@@ -5054,7 +5054,7 @@
    "visitante": "LA Clippers",
    "pm": 135,
    "pv": 123,
-   "provisorio": "só ESPN por enquanto"
+   "provisorio": "só ESPN desde 31/12 19:23"
   },
   {
    "id": "401910229",
@@ -5062,8 +5062,9 @@
    "inicio": "2026-12-31T17:00",
    "mandante": "Indiana Pacers",
    "visitante": "Orlando Magic",
-   "pm": null,
-   "pv": null
+   "pm": 110,
+   "pv": 135,
+   "provisorio": "só ESPN por enquanto"
   },
   {
    "id": "401910230",
@@ -13535,6 +13536,14 @@
     ],
     "fonte": "ESPN",
     "desde": "2026-12-31T19:23-03:00"
+   },
+   "NBA|401910229": {
+    "placar": [
+     110,
+     135
+    ],
+    "fonte": "ESPN",
+    "desde": "2026-12-31T20:19-03:00"
    }
   }
  },
@@ -13559,42 +13568,42 @@
    "visitante": "LA Clippers",
    "pm": 135,
    "pv": 123
+  },
+  {
+   "id": "401910229",
+   "mandante": "Indiana Pacers",
+   "visitante": "Orlando Magic",
+   "pm": 110,
+   "pv": 135
   }
  ],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 31/12/2026 18:22 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 31/12/2026 20:19 (Brasília)",
   "jogos": [
-   {
-    "mandante": "Sacramento Kings",
-    "visitante": "Brooklyn Nets",
-    "inicio": "2026-12-31T20:00",
-    "spread_mandante": 5.5,
-    "fonte": "Draft Kings via ESPN, 31/12"
-   },
    {
     "mandante": "New Orleans Pelicans",
     "visitante": "Los Angeles Lakers",
     "inicio": "2026-12-31T22:00",
     "spread_mandante": 10.5,
-    "fonte": "Draft Kings via ESPN, 31/12"
+    "fonte": "DraftKings via ESPN, 31/12"
    },
    {
     "mandante": "Oklahoma City Thunder",
     "visitante": "Miami Heat",
     "inicio": "2026-12-31T22:00",
     "spread_mandante": -2.5,
-    "fonte": "Draft Kings via ESPN, 31/12"
+    "fonte": "DraftKings via ESPN, 31/12"
    },
    {
     "mandante": "Phoenix Suns",
     "visitante": "New York Knicks",
     "inicio": "2026-12-31T23:00",
     "spread_mandante": -1.5,
-    "fonte": "Draft Kings via ESPN, 31/12"
+    "fonte": "DraftKings via ESPN, 31/12"
    }
   ]
  },
  "data_base": "31/12/2026",
- "nota_base": "3 placar(es) provisório(s), aguardando a 2ª fonte",
+ "nota_base": "4 placar(es) provisório(s), aguardando a 2ª fonte",
  "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 496 jogos gravados"
 }
