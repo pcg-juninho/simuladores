@@ -5002,8 +5002,9 @@
    "inicio": "2026-12-30T23:00",
    "mandante": "Utah Jazz",
    "visitante": "New York Knicks",
-   "pm": null,
-   "pv": null
+   "pm": 111,
+   "pv": 115,
+   "provisorio": "só ESPN por enquanto"
   },
   {
    "id": "401910223",
@@ -5013,7 +5014,7 @@
    "visitante": "Philadelphia 76ers",
    "pm": 123,
    "pv": 117,
-   "provisorio": "só ESPN por enquanto"
+   "provisorio": "só ESPN desde 31/12 01:40"
   },
   {
    "id": "401910225",
@@ -5021,8 +5022,9 @@
    "inicio": "2026-12-31T00:00",
    "mandante": "Golden State Warriors",
    "visitante": "Houston Rockets",
-   "pm": null,
-   "pv": null
+   "pm": 106,
+   "pv": 105,
+   "provisorio": "só ESPN por enquanto"
   },
   {
    "id": "401910226",
@@ -13488,20 +13490,50 @@
     ],
     "fonte": "ESPN",
     "desde": "2026-12-31T01:40-03:00"
+   },
+   "NBA|401910224": {
+    "placar": [
+     111,
+     115
+    ],
+    "fonte": "ESPN",
+    "desde": "2026-12-31T02:38-03:00"
+   },
+   "NBA|401910225": {
+    "placar": [
+     106,
+     105
+    ],
+    "fonte": "ESPN",
+    "desde": "2026-12-31T02:38-03:00"
    }
   }
  },
  "provisorios": [
+  {
+   "id": "401910224",
+   "mandante": "Utah Jazz",
+   "visitante": "New York Knicks",
+   "pm": 111,
+   "pv": 115
+  },
   {
    "id": "401910223",
    "mandante": "Phoenix Suns",
    "visitante": "Philadelphia 76ers",
    "pm": 123,
    "pv": 117
+  },
+  {
+   "id": "401910225",
+   "mandante": "Golden State Warriors",
+   "visitante": "Houston Rockets",
+   "pm": 106,
+   "pv": 105
   }
  ],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 31/12/2026 01:40 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 31/12/2026 02:38 (Brasília)",
   "jogos": [
    {
     "mandante": "Charlotte Hornets",
@@ -13558,10 +13590,17 @@
     "inicio": "2026-12-31T22:00",
     "spread_mandante": -2.5,
     "fonte": "DraftKings via ESPN, 31/12"
+   },
+   {
+    "mandante": "Phoenix Suns",
+    "visitante": "New York Knicks",
+    "inicio": "2026-12-31T23:00",
+    "spread_mandante": 2.5,
+    "fonte": "DraftKings via ESPN, 31/12"
    }
   ]
  },
  "data_base": "31/12/2026",
- "nota_base": "1 placar(es) provisório(s), aguardando a 2ª fonte",
+ "nota_base": "3 placar(es) provisório(s), aguardando a 2ª fonte",
  "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 493 jogos gravados"
 }
