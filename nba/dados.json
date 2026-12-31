@@ -4985,8 +4985,7 @@
    "mandante": "Toronto Raptors",
    "visitante": "Washington Wizards",
    "pm": 113,
-   "pv": 100,
-   "provisorio": "só ESPN por enquanto"
+   "pv": 100
   },
   {
    "id": "401910222",
@@ -4995,8 +4994,7 @@
    "mandante": "Chicago Bulls",
    "visitante": "Boston Celtics",
    "pm": 100,
-   "pv": 115,
-   "provisorio": "só ESPN por enquanto"
+   "pv": 115
   },
   {
    "id": "401910224",
@@ -5013,8 +5011,9 @@
    "inicio": "2026-12-30T23:00",
    "mandante": "Phoenix Suns",
    "visitante": "Philadelphia 76ers",
-   "pm": null,
-   "pv": null
+   "pm": 123,
+   "pv": 117,
+   "provisorio": "só ESPN por enquanto"
   },
   {
    "id": "401910225",
@@ -13230,7 +13229,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "29/12/2026 02:39",
-   "resultado": null
+   "resultado": 1
   },
   {
    "id": "401910222",
@@ -13243,7 +13242,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "29/12/2026 02:39",
-   "resultado": null
+   "resultado": 0
   },
   {
    "id": "401910224",
@@ -13482,102 +13481,87 @@
  ],
  "conferencia": {
   "aguardando": {
-   "NBA|401910221": {
+   "NBA|401910223": {
     "placar": [
-     113,
-     100
+     123,
+     117
     ],
     "fonte": "ESPN",
-    "desde": "2026-12-31T00:35-03:00"
-   },
-   "NBA|401910222": {
-    "placar": [
-     100,
-     115
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-31T00:35-03:00"
+    "desde": "2026-12-31T01:40-03:00"
    }
   }
  },
  "provisorios": [
   {
-   "id": "401910221",
-   "mandante": "Toronto Raptors",
-   "visitante": "Washington Wizards",
-   "pm": 113,
-   "pv": 100
-  },
-  {
-   "id": "401910222",
-   "mandante": "Chicago Bulls",
-   "visitante": "Boston Celtics",
-   "pm": 100,
-   "pv": 115
+   "id": "401910223",
+   "mandante": "Phoenix Suns",
+   "visitante": "Philadelphia 76ers",
+   "pm": 123,
+   "pv": 117
   }
  ],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 31/12/2026 00:35 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 31/12/2026 01:40 (Brasília)",
   "jogos": [
    {
     "mandante": "Charlotte Hornets",
     "visitante": "San Antonio Spurs",
     "inicio": "2026-12-31T15:00",
     "spread_mandante": 8.5,
-    "fonte": "Draft Kings via ESPN, 31/12"
+    "fonte": "DraftKings via ESPN, 31/12"
    },
    {
     "mandante": "Atlanta Hawks",
     "visitante": "Milwaukee Bucks",
     "inicio": "2026-12-31T17:00",
-    "spread_mandante": -9.5,
-    "fonte": "Draft Kings via ESPN, 31/12"
+    "spread_mandante": -10.5,
+    "fonte": "DraftKings via ESPN, 31/12"
    },
    {
     "mandante": "Cleveland Cavaliers",
     "visitante": "LA Clippers",
     "inicio": "2026-12-31T17:00",
     "spread_mandante": -11.5,
-    "fonte": "Draft Kings via ESPN, 31/12"
+    "fonte": "DraftKings via ESPN, 31/12"
    },
    {
     "mandante": "Indiana Pacers",
     "visitante": "Orlando Magic",
     "inicio": "2026-12-31T17:00",
     "spread_mandante": -2.5,
-    "fonte": "Draft Kings via ESPN, 31/12"
+    "fonte": "DraftKings via ESPN, 31/12"
    },
    {
     "mandante": "Minnesota Timberwolves",
     "visitante": "Denver Nuggets",
     "inicio": "2026-12-31T18:00",
     "spread_mandante": 2.5,
-    "fonte": "Draft Kings via ESPN, 31/12"
+    "fonte": "DraftKings via ESPN, 31/12"
    },
    {
     "mandante": "Sacramento Kings",
     "visitante": "Brooklyn Nets",
     "inicio": "2026-12-31T20:00",
     "spread_mandante": 4.5,
-    "fonte": "Draft Kings via ESPN, 31/12"
+    "fonte": "DraftKings via ESPN, 31/12"
    },
    {
     "mandante": "New Orleans Pelicans",
     "visitante": "Los Angeles Lakers",
     "inicio": "2026-12-31T22:00",
     "spread_mandante": 12.5,
-    "fonte": "Draft Kings via ESPN, 31/12"
+    "fonte": "DraftKings via ESPN, 31/12"
    },
    {
     "mandante": "Oklahoma City Thunder",
     "visitante": "Miami Heat",
     "inicio": "2026-12-31T22:00",
     "spread_mandante": -2.5,
-    "fonte": "Draft Kings via ESPN, 31/12"
+    "fonte": "DraftKings via ESPN, 31/12"
    }
   ]
  },
  "data_base": "31/12/2026",
- "nota_base": "2 placar(es) provisório(s), aguardando a 2ª fonte",
- "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 491 jogos gravados"
+ "nota_base": "1 placar(es) provisório(s), aguardando a 2ª fonte",
+ "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 493 jogos gravados"
 }
