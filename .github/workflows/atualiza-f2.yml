@@ -38,6 +38,10 @@ jobs:
       - name: Buscar resultados
         if: steps.agenda.outputs.rodar == 'true' && github.event_name != 'push' && !inputs.teste
         run: python3 scripts/atualiza_f2.py
+      - name: Classificação e voltas (fluxo)
+        if: steps.agenda.outputs.rodar == 'true' && github.event_name != 'push' && !inputs.teste
+        continue-on-error: true   # se a FIA limitar os pedidos, tenta na próxima
+        run: python3 scripts/atualiza_f2_voltas.py
       - name: Publicar se mudou
         if: steps.agenda.outputs.rodar == 'true' && github.event_name != 'push'
         run: |

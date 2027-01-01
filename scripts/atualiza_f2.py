@@ -25,6 +25,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import unicodedata
 import urllib.error
 import urllib.request
@@ -91,8 +92,18 @@ def le_corrida(txt, P):
 
 
 def pdf(nome, am):
+    if not am: time.sleep(2)                              # a FIA limita quem pede demais
     b = baixa(FIA + nome + ".pdf", am and os.path.join(am, nome + ".txt"))
     if b is None or am: return b and b.decode()
+    return texto(b)
+
+
+def pdf_url(url):
+    b = baixa(url)
+    return b and texto(b)
+
+
+def texto(b):
     with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
         f.write(b); f.flush()
         return subprocess.run(["pdftotext", "-layout", f.name, "-"], capture_output=True, text=True, check=True).stdout

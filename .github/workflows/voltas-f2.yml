@@ -19,4 +19,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
-      - run: python3 scripts/atualiza_f2_voltas.py
+      - run: python3 scripts/atualiza_f2_voltas.py --2026
+      - name: Publicar se mudou
+        if: always()
+        run: |
+          git add f2
+          if git diff --cached --quiet; then echo "Sem mudanças."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git commit -m "F2: classificação e voltas de 2026"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin main && exit 0; sleep 5; done
+          exit 1
