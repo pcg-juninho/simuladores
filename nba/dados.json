@@ -5074,7 +5074,7 @@
    "visitante": "Denver Nuggets",
    "pm": 114,
    "pv": 123,
-   "provisorio": "só ESPN desde 31/12 21:19"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910231",
@@ -13354,7 +13354,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "29/12/2026 23:34",
-   "resultado": null
+   "resultado": 0
   },
   {
    "id": "401910231",
@@ -13619,14 +13619,6 @@
  ],
  "conferencia": {
   "aguardando": {
-   "NBA|401910230": {
-    "placar": [
-     114,
-     123
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-31T21:19-03:00"
-   },
    "NBA|401910231": {
     "placar": [
      105,
@@ -13638,13 +13630,6 @@
   }
  },
  "provisorios": [
-  {
-   "id": "401910230",
-   "mandante": "Minnesota Timberwolves",
-   "visitante": "Denver Nuggets",
-   "pm": 114,
-   "pv": 123
-  },
   {
    "id": "401910231",
    "mandante": "Sacramento Kings",
@@ -13701,6 +13686,6 @@
   ]
  },
  "data_base": "01/01/2027",
- "nota_base": "2 placar(es) provisório(s), aguardando a 2ª fonte",
- "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 503 jogos gravados"
+ "nota_base": "1 placar(es) provisório(s), aguardando a 2ª fonte",
+ "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 504 jogos gravados"
 }
