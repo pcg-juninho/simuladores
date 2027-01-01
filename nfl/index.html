@@ -189,7 +189,7 @@ details.method[open] summary { margin-bottom:6px }
   function tema() { r.dataset.theme = m.matches ? 'dark' : 'light'; }
   r.dataset.liga = "nfl"; tema(); if (m.addEventListener) m.addEventListener('change', tema); else m.addListener(tema); })();</script>
 <link rel="stylesheet" href="../comum/app.css?v=ffb6be15">
-<link rel="stylesheet" href="../comum/liga.css?v=8c6ef5ed">
+<link rel="stylesheet" href="../comum/liga.css?v=7fcb55e9">
 <link rel="icon" type="image/png" href="../logos/icones/nfl.png">
 <style>
 .divgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr)); gap:16px }
@@ -1281,7 +1281,7 @@ try { if (!localStorage.getItem('palpites-usuario') || !/^[0-9]{4}$/.test(localS
 <script src="../comum/app.js?v=f0942a55"></script>
 <script>window.PALPITES = {"simulador": "nfl", "chaves": ["nfl-sim:2026", "nfl-po:2026"], "ancora": "#sim-share"};</script>
 <script src="../comum/palpites.js?v=a95e27d8"></script>
-<script src="../comum/liga.js?v=41d27146"></script>  <!-- liga.js também busca a versão nova da página ao abrir -->
+<script src="../comum/liga.js?v=24053243"></script>  <!-- liga.js também busca a versão nova da página ao abrir -->
 <script>(function () { /* playoffs/mata-mata: o login dos palpites vai para a aba (a chave), como na NBA */
   var d = JSON.parse(document.getElementById('br-data').textContent); if (!(d.meta && (d.meta.fim_regular))) return;
   var p = document.querySelector('.palp'); if (!p) return; var s = document.createElement('section'); s.className = 'panel';

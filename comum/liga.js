@@ -13,7 +13,12 @@
   // faixa do topo com a volta para a página inicial
   const topo = mk('div', 'lg-topo');
   const volta = document.querySelector('.app-home');
-  if (volta) { volta.lastChild.textContent = 'Tabelas e simuladores'; volta.classList.add('lg-volta'); topo.appendChild(volta); }
+  if (volta) {                             // dois caminhos de volta: início do site e o grupo do esporte (01/01/2027)
+    volta.lastChild.textContent = 'Início'; volta.classList.add('lg-volta'); volta.title = 'Tabelas e simuladores';
+    const cam = mk('nav', 'lg-cam', null, topo); cam.setAttribute('aria-label', 'Voltar'); cam.appendChild(volta);
+    const g = liga === 'nfl' || liga === 'nba' ? ['americanos', 'Esportes americanos'] : ['futebol', 'Futebol'];
+    const a = mk('a', 'lg-grupo', g[1], cam); a.href = '../#' + g[0];
+  }
   mk('span', 'lg-temp', liga === 'nfl' ? 'Temporada 2026' : liga === 'brasileirao' ? 'Série A 2027' : liga === 'paulistao' ? 'Série A1 2027' : 'Temporada 2026/27', topo);
 
   // barra com o logo e as abas (fica presa no topo)

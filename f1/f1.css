@@ -43,10 +43,13 @@ img{display:block}
 main:focus{outline:0}
 
 /* topo */
-.topo{position:sticky;top:0;z-index:30;background:var(--carbono);padding-top:env(safe-area-inset-top,0px)}
+.topo{position:sticky;top:-36px;z-index:30;background:var(--carbono);padding-top:env(safe-area-inset-top,0px)}
 .faixa{display:flex;align-items:center;gap:12px;max-width:1200px;margin:auto;padding:8px var(--m);min-height:56px}
-.volta{display:inline-flex;align-items:center;gap:4px;min-height:40px;color:var(--mut);font-weight:600;font-size:.86rem;flex:1}
-.volta:hover{color:#fff}.volta svg{width:20px;height:20px;flex:none}
+/* início do site e grupo do esporte; some ao rolar (o topo gruda 36px acima) */
+.cam{display:flex;align-items:stretch;height:36px;max-width:1200px;margin:auto;padding:0 var(--m);font-size:.86rem;font-weight:600}
+.cam a{display:inline-flex;align-items:center;gap:4px;padding-right:12px;color:#d5d5dd}.cam a:hover{color:#fff}.cam svg{width:18px;height:18px;flex:none;margin-left:-4px}
+.cam .gr::before{content:"";width:1px;height:16px;background:currentColor;opacity:.4;margin-right:8px}
+.vao{flex:1}
 .marca img{width:88px;height:auto}
 .anos{flex:1;display:flex;justify-content:flex-end;gap:4px}
 .anos button{border:0;background:transparent;border-radius:6px;padding:0 10px;min-height:40px;font-weight:700;color:var(--mut);cursor:pointer}
@@ -239,7 +242,6 @@ a.ce:hover{filter:brightness(1.1)}
  .podio .cp .pp{margin-top:0;padding-top:6px;font-size:.82rem}
  .podio .cp .simb{width:34px;height:26px}
  .podio .cp{min-height:176px}.podio li:nth-child(1) .cp{min-height:206px}.podio li:nth-child(3) .cp{min-height:158px}
- .volta span{display:none}
  .grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.grade .cp{min-height:196px;padding:11px;--gt:76px}.grade .cp .n1{font-size:.88rem}.grade .cp .n2{font-size:1.12rem;letter-spacing:-.01em}.grade .cp .gig{-webkit-text-stroke-width:5px;right:8px;bottom:0}
  .grade .cp .simb{width:34px;height:26px}
  .grade .cp .pp{font-size:.88rem}
