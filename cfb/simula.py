@@ -606,8 +606,8 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
 .ser .lado { min-height:44px } .scores input { min-height:36px; width:60px }
 tr.fora td { color:var(--app-mut) } tr.fora .badge { opacity:.5 }
 </style>
-<script>/* o palpite não fica guardado: a página recarregada começa em branco */
-try { localStorage.removeItem('cfb-po:2026'); } catch (e) {}</script>
+<script>/* sem @ com PIN, o palpite não fica guardado: a página recarregada começa em branco */
+try { if (!localStorage.getItem('palpites-usuario') || !/^[0-9]{4}$/.test(localStorage.getItem('palpites-pin') || '')) localStorage.removeItem('cfb-po:2026'); } catch (e) {}</script>
 <script type="application/json" id="br-data">__DATA__</script>
 <div class="wrap">
   <header>
@@ -652,7 +652,7 @@ try { localStorage.removeItem('cfb-po:2026'); } catch (e) {}</script>
         <button type="button" class="btn" id="po-clear">Limpar tudo</button>
         <button type="button" class="btn" id="po-livre" aria-pressed="false">Refazer desde a 1ª rodada</button>
       </div>
-      <p class="sub" id="sim-share">Os palpites somem ao recarregar a página.</p>
+      <div id="sim-share"></div>
     </section>
     <div class="po-duas">
       <section class="panel"><h2>Caminho do Orange Bowl</h2><div class="bracket ko um" id="br-a"></div></section>
@@ -673,7 +673,7 @@ try { localStorage.removeItem('cfb-po:2026'); } catch (e) {}</script>
     <p id="m-mercado"></p>
     <p>Chave: 12 times, com os seeds 1 a 4 de folga na 1ª rodada. Quem vence 8 x 9 pega o seed 1, 5 x 12 o seed 4, 6 x 11 o seed 3 e 7 x 10 o seed 2. A chave é fixa até a final.</p>
     <p>Semifinais e final ainda sem confronto definido não têm linha de aposta, então usam só o modelo. Por isso a chance de título pode ser diferente da que as casas de aposta mostram.</p>
-    <p>Os palpites desta página ainda não são salvos no @: eles somem ao recarregar.</p>
+    <p>Para guardar os palpites e ver em qualquer aparelho, entre com um @ e um PIN de 4 números. Sem entrar, eles somem ao recarregar a página.</p>
     <p>É uma estimativa estatística, não uma previsão: lesões, escalações e clima não entram no modelo.</p>
   </details>
 </div>
@@ -884,10 +884,8 @@ try { localStorage.removeItem('cfb-po:2026'); } catch (e) {}</script>
 <script src="../comum/app.js"></script>
 <script>/* o gráfico mede a largura quando a aba Chances aparece */
 document.querySelectorAll('.app-tabs button').forEach(function (b) { b.addEventListener('click', function () { window.cfbRender(); }); });</script>
-<!-- login do @ (comum/palpites.js) desligado: falta liberar o simulador "cfb" em palpites_simulador_check, no Supabase. Depois:
-     window.PALPITES = {"simulador": "cfb", "chaves": ["cfb-po:2026"], "ancora": "#sim-share"} -->
-<script>/* palpite em andamento: versao.js não recarrega por cima dele */
-window.palpiteSemSalvar = function () { return !!localStorage.getItem('cfb-po:2026'); };</script>
+<script>window.PALPITES = {"simulador": "cfb", "chaves": ["cfb-po:2026"], "ancora": "#sim-share"};</script>
+<script src="../comum/palpites.js"></script>
 <script src="../comum/liga.js"></script>
 </html>
 '''
