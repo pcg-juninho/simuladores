@@ -36,3 +36,7 @@
 @media(max-width:400px){.grade .cp .n2{font-size:1.04rem}}
 .cp .n2.lng{font-size:1.1rem}@media(max-width:759px){.grade .cp .n2.lng{font-size:.86rem;padding-top:2px}}
 .cp.eq-hitech .gig,.perfil.eq-hitech .gig{--ne:.58;-webkit-text-stroke:2px #fff!important}.grade .cp.eq-hitech .gig{bottom:6px}
+/* início (01/01/2027) */
+.camp2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}.camp2 .cp{min-height:190px;--gt:130px}
+.cp .lge{position:absolute;right:16px;bottom:16px;width:170px;height:90px;object-fit:contain;object-position:right bottom;filter:brightness(0) invert(1) drop-shadow(0 1px 3px #0006)}
+.cp .tit{font-weight:700;margin-bottom:8px;text-shadow:0 1px 6px #0007}
