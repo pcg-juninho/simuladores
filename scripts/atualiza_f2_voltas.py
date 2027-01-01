@@ -73,7 +73,8 @@ def ordem(V):
     for n in range(1, N + 1):
         for c, _, t in V[n]: vt[c] = vt.get(c, 0) + 1; tt[c] = tt.get(c, 0) + t; col.setdefault(c, []).append(n)
         lid = V[n][0][0]
-        err += sum(1 for c, g, _ in V[n] if g is not None and abs(tt[c] - tt[lid] - g) > .02)      # a soma dos tempos tem de dar a diferença impressa
+        for c, g, _ in V[n]:
+            if g is not None and abs(tt[c] - tt[lid] - g) > .02: err += 1; tt[c] = tt[lid] + g      # a soma dos tempos tem de dar a diferença impressa, que vale mais
         for p, c in enumerate(sorted((c for c in vt if ult[c] >= n), key=lambda c: (-vt[c], tt[c])), 1): pos.setdefault(c, []).append(p)
     return pos, col, err
 
