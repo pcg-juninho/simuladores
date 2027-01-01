@@ -2,8 +2,8 @@
  "competicao": "College football 2026 (FBS) — College Football Playoff e bowls",
  "temporada": 2026,
  "data_base": "01/01/2027",
- "nota_base": "placares e linhas conferidos em 01/01/2027 às 18h13",
- "fonte": "placares e campanhas: ESPN, com conferência no TheSportsDB; ranking do comitê: ESPN; força: SP+, SRS e FPI (cfb.thesportswire.net, semana 16); linhas: DraftKings via ESPN e FanDuel via CBS Sports",
+ "nota_base": "placares e linhas conferidos em 01/01/2027 às 19h12",
+ "fonte": "placares e campanhas: ESPN, com conferência no TheSportsDB; ranking do comitê: ESPN; força: SP+, SRS e FPI (cfb.thesportswire.net, semana 16); linhas: Draft Kings via ESPN e DraftKings via ESPN",
  "seeds": [
   "Georgia",
   "Utah",
@@ -1406,8 +1406,8 @@
    "local": "Arlington, Texas",
    "mandante": "Notre Dame",
    "visitante": "Iowa",
-   "pm": null,
-   "pv": null,
+   "pm": 34,
+   "pv": 21,
    "spread": -10.5,
    "fonte_linha": "FanDuel via CBS Sports, 01/01/2027"
   },
@@ -1440,9 +1440,11 @@
    "inicio": "2027-01-15T21:30",
    "local": "Nova Orleans",
    "mandante": "Utah",
-   "visitante": null,
+   "visitante": "Notre Dame",
    "pm": null,
-   "pv": null
+   "pv": null,
+   "spread": 6.5,
+   "fonte_linha": "Draft Kings via ESPN, 01/01/2027"
   },
   {
    "id": "fin",
@@ -1753,19 +1755,8 @@
   }
  ],
  "encerrado": false,
- "provisorios": [
-  "qfc"
- ],
+ "provisorios": [],
  "conferencia": {
-  "aguardando": {
-   "qfc": {
-    "placar": [
-     34,
-     21
-    ],
-    "fonte": "ESPN",
-    "desde": "2027-01-01T18:13-03:00"
-   }
-  }
+  "aguardando": {}
  }
 }
