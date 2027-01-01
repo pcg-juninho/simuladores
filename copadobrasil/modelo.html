@@ -12,8 +12,8 @@
 <link rel="stylesheet" href="../comum/app.css">
 <link rel="stylesheet" href="../comum/liga.css">
 <link rel="icon" type="image/png" href="../logos/icones/copadobrasil.png">
-<script>/* login do @ (Supabase): false até a tabela "palpites" aceitar o simulador "copadobrasil" */
-window.LOGIN = false;
+<script>/* login do @ (Supabase), ligado em 01/01/2027 */
+window.LOGIN = true;
 /* sem @ com PIN, o palpite não fica guardado: a página recarregada começa em branco */
 try { if (!window.LOGIN || !localStorage.getItem('palpites-usuario') || !/^[0-9]{4}$/.test(localStorage.getItem('palpites-pin') || '')) localStorage.removeItem('cdb-sim:2027'); } catch (e) {}</script>
 <script type="application/json" id="br-data">__DATA__</script>

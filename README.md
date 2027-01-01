@@ -101,4 +101,4 @@ Copa do Brasil 2027 (01/01/2027, `copadobrasil/`): 128 clubes, 9 fases, 50.000 t
 
 Fórmula 2 2027 (01/01/2027, `f2/`): no visual da página da F1 (usa `f1/f1.css`), com palpites de Sprint e corrida principal (pole e volta mais rápida incluídas), quem ainda pode ser campeão, calendário, equipes e a classificação final de 2026. Sem projeção por sorteio, como na F1. Resultados reais entram em `res` de cada etapa no `f2/dados.json` (formato no começo de `f2/f2.js`); ainda não há automação.
 
-Login do @ nas duas páginas novas: `window.LOGIN` no `f2/index.html` e no `copadobrasil/modelo.html`. Só ligar depois de incluir `f2` e `copadobrasil` na regra `palpites_simulador_check` da tabela `palpites` no Supabase.
+Login do @ nas duas páginas novas ligado em 01/01/2027 (`f2` e `copadobrasil` incluídos na regra `palpites_simulador_check` da tabela `palpites`). Automação da Copa do Brasil: `.github/workflows/atualiza-copadobrasil.yml`, desde 01/01/2027, com a agenda por jogo dos outros.
