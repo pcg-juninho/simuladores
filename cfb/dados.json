@@ -2,8 +2,8 @@
  "competicao": "College football 2026 (FBS) — College Football Playoff e bowls",
  "temporada": 2026,
  "data_base": "01/01/2027",
- "nota_base": "campanhas e placares até os jogos de 31/12/2026",
- "fonte": "placares e campanhas: Sportradar; ranking do comitê: ESPN; força: SP+, SRS e FPI (cfb.thesportswire.net, semana 16); linhas: FanDuel via CBS Sports",
+ "nota_base": "placares e linhas conferidos em 01/01/2027 às 16h07",
+ "fonte": "placares, campanhas e linhas: ESPN (linhas da DraftKings), com conferência no TheSportsDB; ranking do comitê: ESPN; força: SP+, SRS e FPI (cfb.thesportswire.net, semana 16)",
  "seeds": [
   "Georgia",
   "Utah",
@@ -1389,7 +1389,7 @@
    "id": "qfb",
    "rodada": "Quartas",
    "nome": "Rose Bowl",
-   "inicio": "2027-01-01T22:00",
+   "inicio": "2027-01-02T18:00",
    "local": "Pasadena",
    "mandante": "Wake Forest",
    "visitante": "Texas",
@@ -1439,7 +1439,7 @@
    "nome": "Sugar Bowl",
    "inicio": "2027-01-15T21:30",
    "local": "Nova Orleans",
-   "mandante": null,
+   "mandante": "Utah",
    "visitante": null,
    "pm": null,
    "pv": null
@@ -1751,5 +1751,7 @@
    "pm": 31,
    "pv": 28
   }
- ]
+ ],
+ "encerrado": false,
+ "provisorios": []
 }
