@@ -13,7 +13,7 @@ ABERTA=$(gh issue list --state open --search "\"$TITULO\" in:title" --json numbe
 if [ -f alertas.txt ] || [ "$STATUS" != "success" ]; then
   if [ -f alertas.txt ]; then DET=$(sed 's/^/- /' alertas.txt); else DET="- A automação parou com erro (sem detalhe gravado)."; fi
   CORPO=$(printf "Execução de %s (Brasília):\n\n%s\n\nRegistro completo: %s\n\nEsta issue fecha sozinha quando a automação voltar a rodar sem problema." \
-          "$(TZ=America/Sao_Paulo date '+%d/%m/%Y %H:%M')" "$DET" "$LINK" "$DONO")
+          "$(TZ=America/Sao_Paulo date '+%d/%m/%Y %H:%M')" "$DET" "$LINK")
   if [ -n "$ABERTA" ]; then
     gh issue comment "$ABERTA" --body "$CORPO" && echo "Comentário na issue #$ABERTA."
   else

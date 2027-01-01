@@ -27,7 +27,7 @@ from conferencia import alerta, decide  # noqa: E402
 
 PASTA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "cfb")
 DADOS = os.path.join(PASTA, "dados.json")
-ESPN = "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&limit=300&dates={a}-{b}"
+ESPN = "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&limit=300&dates={dia}"
 TSDB = "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d={dia}&l=4479"
 TSDB_FINAL = {"FT", "AOT", "AET", "OT", "Match Finished", "Final", "FT/OT"}
 BRT = timezone(timedelta(hours=-3))
@@ -64,9 +64,15 @@ def main():
     if not pend:
         d["encerrado"] = True; json.dump(d, open(DADOS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print("Temporada encerrada."); return
-    dias = [datetime.fromisoformat(j["inicio"]) for j in pend]
-    url = ESPN.format(a=f"{min(dias) - timedelta(days=1):%Y%m%d}", b=f"{max(dias) + timedelta(days=1):%Y%m%d}")
-    eventos = baixa(url, os.path.join(am, "espn.json") if am else None).get("events") or []
+    # um dia por vez (data dos EUA = Brasília − 2h), só os dias com jogo em aberto
+    eventos, falhas = [], []
+    for dia in sorted({f"{datetime.fromisoformat(j['inicio']) - timedelta(hours=2):%Y%m%d}" for j in pend}) if not am else ["amostra"]:
+        try:
+            eventos += baixa(ESPN.format(dia=dia), os.path.join(am, "espn.json") if am else None).get("events") or []
+        except Exception as e:  # noqa: BLE001
+            falhas.append(f"{dia}: {e}")
+    if falhas:
+        alerta("College football: a ESPN falhou em " + "; ".join(falhas))
     print(f"ESPN: {len(eventos)} jogos")
     if not eventos:
         alerta("College football: a ESPN não devolveu nenhum jogo no período.")
@@ -151,4 +157,10 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as e:  # noqa: BLE001 — a causa vai para a issue de alerta
+        import traceback
+        q = traceback.extract_tb(e.__traceback__)[-1]
+        alerta(f"College football: {type(e).__name__}: {str(e)[:300]} ({os.path.basename(q.filename)}, linha {q.lineno}, {q.name})")
+        raise
