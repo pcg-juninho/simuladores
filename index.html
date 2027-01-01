@@ -37,6 +37,10 @@
   .lg { border:0; background:transparent }
   .res div { border:0; background:var(--app-bg); border-radius:10px }
   .res strong { color:var(--app-fg) }
+  h2.grupo { font-size:1.15rem; font-weight:800; letter-spacing:-.01em; margin:30px 0 0 }
+  p.sub + section h2.grupo { margin-top:22px }
+  footer a.adm { display:block; width:fit-content; margin-top:6px; padding:10px 0; font-size:.72rem; color:inherit; opacity:.75; text-decoration:none }
+  footer a.adm:hover, footer a.adm:focus-visible { opacity:1; text-decoration:underline }
   .top small, p.sub, footer { color:var(--app-mut) }
 </style>
 </head>
@@ -44,25 +48,12 @@
 <h1>Tabelas e simuladores</h1>
 <p class="sub">Tabelas da Fórmula 1 e simuladores com 50.000 simulações cada. Resumo da última atualização.</p>
 
-<a class="card" href="f1/" id="c-f1">
-  <div class="top"><b class="lg"><img src="f1/logos/f1.png" alt="" style="width:38px" onerror="this.replaceWith('🏎️')"></b><span>Fórmula 1<small id="f1-at">Calendário, resultados, classificação e simulador de palpites</small></span></div>
-  <div class="res" id="f1-res"></div>
-  <span class="vai">Abrir a Fórmula 1 →</span>
-</a>
-<a class="card" href="nfl/" id="c-nfl">
-  <div class="top"><b class="lg"><img src="logos/nfl.png" alt="" onerror="this.replaceWith('🏈')"></b><span>NFL 2026<small id="nfl-at">Classificação, projeção e playoffs</small></span></div>
-  <div class="res" id="nfl-res"></div>
-  <span class="vai">Abrir o simulador da NFL →</span>
-</a>
+<section aria-labelledby="g-fut">
+<h2 class="grupo" id="g-fut">Futebol</h2>
 <a class="card" href="champions/" id="c-ucl">
   <div class="top"><b class="lg"><img src="logos/champions.png" alt="" onerror="this.replaceWith('🏆')"></b><span>Champions League 2026/27<small id="ucl-at">Fase de liga e mata-mata</small></span></div>
   <div class="res" id="ucl-res"></div>
   <span class="vai">Abrir o simulador da Champions →</span>
-</a>
-<a class="card" href="nba/" id="c-nba">
-  <div class="top"><b class="lg"><img src="logos/nba.png" alt="" onerror="this.replaceWith('🏀')"></b><span>NBA 2026-27<small id="nba-at">Classificação, play-in e playoffs</small></span></div>
-  <div class="res" id="nba-res"></div>
-  <span class="vai">Abrir o simulador da NBA →</span>
 </a>
 <a class="card" href="paulistao/" id="c-pau">
   <div class="top"><b class="lg"><img src="estudos/logos/competicoes/paulistao.png" alt="" onerror="this.replaceWith('⚽')"></b><span>Paulistão 2027<small id="pau-at">1ª fase e mata-mata</small></span></div>
@@ -74,7 +65,29 @@
   <div class="res" id="bra-res"></div>
   <span class="vai" id="bra-vai">Abrir o simulador do Brasileirão →</span>
 </a>
-<footer>Nos simuladores, os números são estimativas, não previsões. Resumo lido das páginas de cada campeonato.</footer>
+</section>
+<section aria-labelledby="g-eua">
+<h2 class="grupo" id="g-eua">Esportes americanos</h2>
+<a class="card" href="nfl/" id="c-nfl">
+  <div class="top"><b class="lg"><img src="logos/nfl.png" alt="" onerror="this.replaceWith('🏈')"></b><span>NFL 2026<small id="nfl-at">Classificação, projeção e playoffs</small></span></div>
+  <div class="res" id="nfl-res"></div>
+  <span class="vai">Abrir o simulador da NFL →</span>
+</a>
+<a class="card" href="nba/" id="c-nba">
+  <div class="top"><b class="lg"><img src="logos/nba.png" alt="" onerror="this.replaceWith('🏀')"></b><span>NBA 2026-27<small id="nba-at">Classificação, play-in e playoffs</small></span></div>
+  <div class="res" id="nba-res"></div>
+  <span class="vai">Abrir o simulador da NBA →</span>
+</a>
+</section>
+<section aria-labelledby="g-aut">
+<h2 class="grupo" id="g-aut">Automobilismo</h2>
+<a class="card" href="f1/" id="c-f1">
+  <div class="top"><b class="lg"><img src="f1/logos/f1.png" alt="" style="width:38px" onerror="this.replaceWith('🏎️')"></b><span>Fórmula 1<small id="f1-at">Calendário, resultados, classificação e simulador de palpites</small></span></div>
+  <div class="res" id="f1-res"></div>
+  <span class="vai">Abrir a Fórmula 1 →</span>
+</a>
+</section>
+<footer>Nos simuladores, os números são estimativas, não previsões. Resumo lido das páginas de cada campeonato.<a class="adm" href="admin/" rel="nofollow">Gerenciar logins</a></footer>
 <script>
 (function () {
   const pct = (p) => (p >= 99.95 ? '>99,9' : p < 0.1 ? '<0,1' : p.toLocaleString('pt-BR', { maximumFractionDigits: 1 })) + '%';
