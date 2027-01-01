@@ -2,7 +2,7 @@
  "competicao": "College football 2026 (FBS) — College Football Playoff e bowls",
  "temporada": 2026,
  "data_base": "01/01/2027",
- "nota_base": "placares e linhas conferidos em 01/01/2027 às 17h16",
+ "nota_base": "placares e linhas conferidos em 01/01/2027 às 18h13",
  "fonte": "placares e campanhas: ESPN, com conferência no TheSportsDB; ranking do comitê: ESPN; força: SP+, SRS e FPI (cfb.thesportswire.net, semana 16); linhas: DraftKings via ESPN e FanDuel via CBS Sports",
  "seeds": [
   "Georgia",
@@ -299,7 +299,7 @@
    "conf": "Big Ten",
    "sigla": "IOWA",
    "W": 11,
-   "L": 2,
+   "L": 3,
    "conf_rec": "7-2",
    "espn_id": 2294,
    "forca": {
@@ -730,7 +730,7 @@
   "Notre Dame": {
    "conf": "Independentes",
    "sigla": "ND",
-   "W": 11,
+   "W": 12,
    "L": 1,
    "conf_rec": "0-0",
    "espn_id": 87,
@@ -1753,5 +1753,19 @@
   }
  ],
  "encerrado": false,
- "provisorios": []
+ "provisorios": [
+  "qfc"
+ ],
+ "conferencia": {
+  "aguardando": {
+   "qfc": {
+    "placar": [
+     34,
+     21
+    ],
+    "fonte": "ESPN",
+    "desde": "2027-01-01T18:13-03:00"
+   }
+  }
+ }
 }
