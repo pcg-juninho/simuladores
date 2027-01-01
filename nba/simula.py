@@ -444,6 +444,8 @@ tr.sel td.pos { box-shadow:none }
 <link rel="icon" type="image/png" href="../logos/icones/nba.png">
 </head>
 <body>
+<script>/* sem @ com PIN, o palpite não fica guardado: a página recarregada começa em branco (01/01/2027) */
+try { if (!localStorage.getItem('palpites-usuario') || !/^[0-9]{4}$/.test(localStorage.getItem('palpites-pin') || '')) for (const k of ["nba-sim:2027", "nba-po:2027"]) localStorage.removeItem(k); } catch (e) {}</script>
 <script type="application/json" id="br-data">__DATA__</script>
 <div class="wrap">
   <header><a class="app-home" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Tabelas e simuladores</a><h1>NBA 2026-27</h1><p class="sub" id="base"></p></header>

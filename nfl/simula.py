@@ -1022,6 +1022,8 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
   .sim-bar .me { font-weight:700; color:var(--accent) }
 }
 </style>
+<script>/* sem @ com PIN, o palpite não fica guardado: a página recarregada começa em branco (01/01/2027) */
+try { if (!localStorage.getItem('palpites-usuario') || !/^[0-9]{4}$/.test(localStorage.getItem('palpites-pin') || '')) for (const k of ["nfl-sim:2026", "nfl-po:2026"]) localStorage.removeItem(k); } catch (e) {}</script>
 <script type="application/json" id="br-data">__DATA__</script>
 <div class="wrap">
   <header>

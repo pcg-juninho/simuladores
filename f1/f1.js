@@ -335,6 +335,8 @@
 
   // ---------- simulador de palpites e quem ainda pode ser campeão (31/12/2026). As contas ficam em conta.js
   const K = window.F1Conta, LSF = 'f1-sim';              // f1-sim = { 2027: { "<gp>:c" ou "<gp>:s": [pilotos na ordem de chegada] } }
+  // sem @ com PIN, o palpite não fica guardado: a página recarregada começa em branco (01/01/2027)
+  try { if (!localStorage.getItem('palpites-usuario') || !/^[0-9]{4}$/.test(localStorage.getItem('palpites-pin') || '')) localStorage.removeItem(LSF); } catch (e) {}
   const ANOSIM = PROX ? PROX.ano : ANOS[ANOS.length - 1];
   const LOGIN = document.getElementById('entrar');
   const SIM = { prova: null, tipo: 'pil', com: false };

@@ -61,7 +61,7 @@
     if (!passo) {                                   // 1º passo: o @
       const inp = campo('seu @ (ex.: @juninho)');
       const b = mk('button', 'btn pri', 'Continuar'); b.type = 'button';
-      status = mk('span', 'st', 'Entre com um @ e um PIN para seus palpites ficarem salvos e aparecerem em qualquer aparelho.');
+      status = mk('span', 'st', 'Entre com um @ e um PIN para seus palpites ficarem salvos e aparecerem em qualquer aparelho. Sem entrar, eles somem ao recarregar a página.');
       const vai = () => {
         const u = normal(inp.value);
         if (!valido(u)) { msg('Use de 3 a 30 letras, números, ponto ou _ (sem espaço).'); return; }
@@ -119,6 +119,8 @@
     remOrig.call(this, k);
     if (this === ls && usuario && C.chaves.includes(k)) { clearTimeout(timer); timer = setTimeout(salvaAgora, 1200); }
   };
+  // sem @, o palpite vale só até recarregar: a página limpa as chaves ao abrir (01/01/2027) e o liga.js não recarrega sozinho por cima dele
+  window.palpiteSemSalvar = () => !usuario && Object.values(local()).some((v) => !['{}', '[]', 'null', ''].includes(v));
   desenha();
   // já logado: traz a versão do servidor (pode ter mudado em outro aparelho)
   if (usuario) {
