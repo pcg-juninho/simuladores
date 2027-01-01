@@ -1,5 +1,5 @@
 /* Página da Fórmula 1 (25/12/2026). Lê dados.json (scripts/atualiza_f1.py) e desenha as telas pelo endereço:
-   #inicio  #calendario  #resultados/2026/21/corrida (ou /fluxo, /fluxo-sprint)  #classificacao/pilotos|equipes|corridas  #pilotos  #piloto/<id>  #equipes  #equipe/<id> */
+   #inicio  #calendario  #resultados/2026/21/corrida (ou /fluxo, /fluxo-sprint)  #classificacao/pilotos|equipes|corridas  #simulador/palpites|titulo  #pilotos  #piloto/<id>  #equipes  #equipe/<id> */
 (async function () {
   const tela = document.getElementById('tela');
   let D;
@@ -32,7 +32,7 @@
   const PROX = pendentes[0] || null;
   const COMRES = [...ANOS].reverse().find((a) => T[a].feitas) || ANOS[0];
   let anoEscolhido = null;                               // vazio = cada tela usa a temporada que faz mais sentido
-  const anoDe = (v) => anoEscolhido || (v === 'calendario' && PROX ? PROX.ano : COMRES);
+  const anoDe = (v) => anoEscolhido || (['calendario', 'simulador'].includes(v) && PROX ? PROX.ano : COMRES);
 
   const pil = (id) => P[id] || { nome: '', sobrenome: id, sigla: '', pais: 'un' };
   const eqDe = (a, id) => T[a].equipes.find((e) => e.id === id);
@@ -333,8 +333,125 @@
     return h;
   };
 
+  // ---------- simulador de palpites e quem ainda pode ser campeão (31/12/2026). As contas ficam em conta.js
+  const K = window.F1Conta, LSF = 'f1-sim';              // f1-sim = { 2027: { "<gp>:c" ou "<gp>:s": [pilotos na ordem de chegada] } }
+  const ANOSIM = PROX ? PROX.ano : ANOS[ANOS.length - 1];
+  const LOGIN = document.getElementById('entrar');
+  const SIM = { prova: null, tipo: 'pil', com: false };
+  const nomeProva = (p) => `${p.k === 's' ? 'Sprint: ' : ''}${p.c.nome}`;
+  const lePal = () => { try { const x = JSON.parse(localStorage.getItem(LSF)) || {}; return x[ANOSIM] || {}; } catch (e) { return {}; } };
+  function gravaPal(o) {
+    let x = {}; try { x = JSON.parse(localStorage.getItem(LSF)) || {}; } catch (e) {}
+    for (const k of Object.keys(o)) if (!o[k].some(Boolean)) delete o[k];
+    if (Object.keys(o).length) x[ANOSIM] = o; else delete x[ANOSIM];
+    try { if (Object.keys(x).length) localStorage.setItem(LSF, JSON.stringify(x)); else localStorage.removeItem(LSF); } catch (e) {}
+  }
+  const noGrid = new Set(T[ANOSIM].pilotos.filter((p) => p.titular).map((p) => p.id));
+  const ordemDe = (pal, p) => { const v = Array.isArray(pal[p.id]) ? pal[p.id] : []; return K.PTS[p.k].map((_, i) => (noGrid.has(v[i]) ? v[i] : null)); };
+  const cheia = (o) => o.every(Boolean);
+  const chipsS = (m) => `<div class="chips">${[['palpites', 'Meus palpites'], ['titulo', 'Quem pode ser campeão']].map((x) => `<a href="#simulador/${x[0]}"${x[0] === m ? ' aria-current="true"' : ''}>${x[1]}</a>`).join('')}</div>`;
+  const abaTipo = `<div class="chips" role="group" aria-label="Campeonato">${[['pil', 'Pilotos'], ['eq', 'Construtores']].map((x) => `<button type="button" data-tipo="${x[0]}">${x[1]}</button>`).join('')}</div>`;
+
+  TELAS.simulador = (a, [m]) => {
+    m = m === 'titulo' ? m : 'palpites';
+    const ano = m === 'titulo' ? a : ANOSIM;
+    return `<h1>${m === 'titulo' ? 'Quem pode ser campeão' : 'Simulador'} ${ano}</h1>${chipsS(m)}<div id="sim" data-m="${m}" data-ano="${ano}"></div>`;
+  };
+  function simula() {
+    const cx = document.getElementById('sim'), log = LOGIN;
+    log.hidden = true; if (log.parentNode !== document.body) document.body.appendChild(log);   // o login é um só: muda de lugar, não é refeito
+    if (!cx) return;
+    cx.innerHTML = cx.dataset.m === 'titulo' ? titulo(+cx.dataset.ano) : palpites();
+    cx.querySelectorAll('[data-tipo]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tipo === SIM.tipo));
+    const v = document.getElementById('vaga-login'); if (v) { v.appendChild(log); log.hidden = false; }
+  }
+
+  function palpites() {
+    const t = T[ANOSIM], ab = K.abertas(t, agora());
+    if (!ab.length) return `<p class="vazio">A temporada ${ANOSIM} acabou. O simulador volta quando sair o calendário da próxima.</p>`;
+    const pal = lePal(), p = ab.find((x) => x.id === SIM.prova) || ab.find((x) => !cheia(ordemDe(pal, x))) || ab[0];
+    SIM.prova = p.id;
+    const i = ab.indexOf(p), ord = ordemDe(pal, p), E0 = K.hoje(t), E = K.hoje(t);
+    let feitos = 0; for (const x of ab) { const o = ordemDe(pal, x); if (cheia(o)) feitos++; K.palpite(E, x, o); }
+    const L = K.ordena(E[SIM.tipo]).filter((x) => SIM.tipo === 'eq' || noGrid.has(x.id) || x.pts), max = L[0].pts;
+    const tem = Object.values(pal).some((v) => Array.isArray(v) && v.some(Boolean)), cheio = cheia(ord), resto = ab.length - feitos;
+    const linha = (x, k) => {
+      const eq = SIM.tipo === 'eq', g = x.pts - E0[SIM.tipo][x.id].pts, q = eq ? { num: '' } : pilDe(ANOSIM, x.id);
+      return `<div class="lin${eq ? ' e' : ''} eq eq-${esc(eq ? x.id : x.eq)}"><span class="p">${max ? k + 1 : '–'}</span>${eq ? simbL(x.id) : nr(x.id, q.num, x.eq)}
+        <span class="nm"><b>${eq ? esc(nomeEq(ANOSIM, x.id)) : `${esc(pil(x.id).nome)} ${esc(pil(x.id).sobrenome)}`}</b><span>${eq ? eqDe(ANOSIM, x.id).pilotos.map((d) => esc(pil(d).sobrenome)).join(' · ') : esc(nomeEq(ANOSIM, x.eq))}</span><i style="--w:${max ? Math.max(x.pts / max * 100, x.pts ? 1 : 0) : 0}%"></i></span>
+        <span class="pt">${n(x.pts)}<span>${g && t.feitas ? `<b class="sobe">+${n(g)}</b>` : 'pts'}</span></span></div>`; };
+    return `<section class="sec"><div class="sp"><button type="button" data-ir="-1" aria-label="Prova anterior"${i ? '' : ' disabled'}>‹</button>
+        <select id="prova" aria-label="Prova">${ab.map((x) => `<option value="${esc(x.id)}"${x === p ? ' selected' : ''}>${cheia(ordemDe(pal, x)) ? '✓ ' : ''}${x.c.r}. ${esc(nomeProva(x))}</option>`).join('')}</select>
+        <button type="button" data-ir="1" aria-label="Próxima prova"${i < ab.length - 1 ? '' : ' disabled'}>›</button></div>
+      <p class="mut">${p.k === 's' ? 'Sprint' : 'Corrida'} em ${dia(p.k === 's' ? p.c.sessoes.sprint || p.c.corrida : p.c.corrida)}/${ANOSIM}. Toque nos pilotos na ordem de chegada. Toque de novo para tirar.</p>
+      <ol class="vagas" style="--l:${Math.ceil(ord.length / 2)}">${ord.map((id, k) => { const q = id && pilDe(ANOSIM, id); return `<li>${q ? `<button type="button" class="eq eq-${esc(q.eq)}" data-pil="${esc(id)}" aria-label="Tirar ${esc(pil(id).sobrenome)} do ${k + 1}º lugar"><em>${k + 1}</em>${nr(id, q.num, q.eq)}<b>${esc(pil(id).sigla)}</b><small>${K.PTS[p.k][k]}</small></button>` : `<span class="va"><em>${k + 1}</em><small>${K.PTS[p.k][k]} pts</small></span>`}</li>`; }).join('')}</ol>
+      <div class="fp" role="group" aria-label="Pilotos">${t.pilotos.filter((q) => q.titular).map((q) => `<button type="button" class="eq eq-${esc(q.eq)}" data-pil="${esc(q.id)}" aria-pressed="${ord.includes(q.id)}"${cheio && !ord.includes(q.id) ? ' disabled' : ''} title="${esc(pil(q.id).nome)} ${esc(pil(q.id).sobrenome)}">${nr(q.id, q.num, q.eq)}${esc(pil(q.id).sigla)}</button>`).join('')}</div>
+      <div class="acoes">${cheio && i < ab.length - 1 ? '<button type="button" class="btn pri" data-ir="1">Próxima prova</button>' : ''}
+        ${cheio && (p.k === 's' ? ab.some((x) => x.k === 's' && !ordemDe(pal, x).some(Boolean)) : resto) ? `<button type="button" class="btn" data-faz="repete">${p.k === 's' ? 'Repetir nas outras Sprints' : 'Repetir nas que faltam'}</button>` : ''}
+        ${ord.some(Boolean) ? '<button type="button" class="btn" data-faz="limpa">Limpar esta prova</button>' : ''}${tem ? '<button type="button" class="btn" data-faz="tudo">Limpar tudo</button>' : ''}</div></section>
+      <section class="sec">${cab('Classificação com os seus palpites')}<p class="mut">${n(feitos)} de ${pl(ab.length, 'prova', 'provas')} com palpite completo (corridas e Sprints).${t.feitas ? ' Em verde, os pontos que vêm dos palpites.' : ''}</p>${abaTipo}<div>${L.map(linha).join('')}</div></section>
+      <section class="sec">${cab('Salvar os palpites')}<div id="vaga-login"></div></section>
+      <p class="mut">Pontuação de ${ANOSIM}: corrida 25-18-15-12-10-8-6-4-2-1 e Sprint 8-7-6-5-4-3-2-1. Empate: mais vitórias aos domingos, depois mais segundos lugares, e assim por diante. Quando a prova acontece, o resultado real entra no lugar do palpite.</p>`;
+  }
+
+  function titulo(ano) {
+    const t = T[ano], tp = SIM.tipo, eq = tp === 'eq', quem = eq ? 'equipe' : 'piloto';
+    const nome = (id) => (eq ? nomeEq(ano, id) : `${pil(id).nome} ${pil(id).sobrenome}`);
+    const gp = (r) => t.corridas.find((c) => c.r === r);
+    const lin = (x, k, sub, dir, cls) => { const q = eq ? null : pilDe(ano, x.id); return `<div class="lin${eq ? ' e' : ''} eq eq-${esc(eq ? x.id : x.eq)} ${cls || ''}"><span class="p">${k}</span>${eq ? simbL(x.id) : nr(x.id, q.num, x.eq)}<span class="nm"><b>${esc(nome(x.id))}</b><span>${sub}</span></span><span class="pt">${n(x.pts)}<span>${dir}</span></span></div>`; };
+    const ab = t.encerrada ? [] : K.abertas(t, agora());
+    if (!ab.length) {                                    // temporada encerrada: como foi a disputa
+      if (!t.feitas) return naoComecou(ano);
+      const H = K.historia(t, tp), L = K.ordena(K.hoje(t)[tp]);
+      return `${abaTipo}<section class="sec">${cab(`A disputa de ${ano}`)}<p>${H.campeao ? `<b>${esc(nome(H.campeao.id))}</b> garantiu o título na etapa ${H.campeao.r} de ${t.corridas.length}, no GP: ${esc(gp(H.campeao.r).nome)} (${dia(gp(H.campeao.r).corrida)}/${ano}).` : ''} Abaixo, até quando cada ${quem} teve chance matemática.</p>
+        <div>${L.map((x, k) => lin(x, k + 1, H.saiu[x.id] ? `Saiu da briga na etapa ${H.saiu[x.id]}, ${esc(gp(H.saiu[x.id]).nome)}` : 'Ficou com o título', 'pts', H.saiu[x.id] ? '' : 'top1')).join('')}</div></section>`;
+    }
+    const pal = ano === ANOSIM ? lePal() : {}, comp = ab.filter((x) => cheia(ordemDe(pal, x))), com = SIM.com && comp.length > 0;
+    const E = K.hoje(t); if (com) for (const x of comp) K.palpite(E, x, ordemDe(pal, x));
+    const falta = com ? ab.filter((x) => !comp.includes(x)) : ab, R = K.resto(falta, tp);
+    const L = K.ordena(E[tp]).filter((x) => eq || noGrid.has(x.id) || x.pts), vivo = new Set(K.vivos(L, falta, tp));
+    const lid = L[0], camp = vivo.size === 1 ? lid : null, gs = falta.filter((x) => x.k === 'c').length, ss = falta.length - gs;
+    const r0 = falta.length ? Math.min(...falta.map((x) => x.c.r)) : 0, prox = gp(r0), depois = K.resto(falta.filter((x) => x.c.r !== r0), tp), noFim = K.resto(falta.filter((x) => x.c.r === r0), tp);
+    const vice = L[1], dif = lid.pts - vice.pts;
+    let frase;
+    if (camp) frase = `<b>${esc(nome(lid.id))}</b> já é ${eq ? 'campeã' : 'campeão'}${com ? ' nos seus palpites' : ''}: ninguém mais alcança.`;
+    else if (!falta.length) frase = `Empate total entre ${[...vivo].map((id) => esc(nome(id))).join(' e ')}.`;
+    else if (!lid.pts) frase = `Ninguém pontuou ainda, então todos têm chance. ${eq ? 'As equipes' : 'Os pilotos'} começam a sair da conta mais para o fim do ano.`;
+    else if (!depois) frase = `O título será decidido na última etapa, no GP: ${esc(prox.nome)}.`;
+    else if (dif + noFim > depois) frase = `O título pode sair já no GP: ${esc(prox.nome)}. Basta ${esc(nome(lid.id))} terminar a etapa com mais de ${n(depois)} pontos de vantagem sobre todos os rivais (hoje são ${n(dif)} para ${esc(nome(vice.id))}).`;
+    else frase = `O título ainda não pode ser decidido na próxima etapa (GP: ${esc(prox.nome)}).`;
+    return `${abaTipo}${comp.length ? `<div class="chips" role="group" aria-label="Base da conta"><button type="button" data-com="0" aria-pressed="${!com}">Situação de hoje</button><button type="button" data-com="1" aria-pressed="${com}">Com meus palpites</button></div>` : ''}
+      <dl class="fatos est"><div><dt>Pontos em jogo por ${quem}</dt><dd class="g">${n(R)}</dd></div><div><dt>${eq ? 'Equipes' : 'Pilotos'} com chance</dt><dd class="g">${vivo.size}</dd></div><div><dt>Corridas que faltam</dt><dd class="g">${gs}</dd></div><div><dt>Sprints que faltam</dt><dd class="g">${ss}</dd></div></dl>
+      <p>${frase}</p>
+      <section class="sec">${cab('Chance matemática')}<div>${L.map((x, k) => {
+        const v = vivo.has(x.id), d = lid.pts - x.pts;
+        const sub = camp === x ? (eq ? 'Campeã' : 'Campeão') : !v ? 'Sem chance de título' : !d ? `Pode chegar a ${n(x.pts + R)} pontos` : `${n(d)} atrás · pode chegar a ${n(x.pts + R)}${gs ? ` · tirar ${(d / gs).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} por etapa` : ''}`;
+        return lin(x, lid.pts ? k + 1 : '–', sub, 'pts', v ? (camp === x ? 'top1' : '') : 'fora'); }).join('')}</div></section>
+      <p class="mut">É só matemática, sem previsão. ${eq ? 'Uma equipe' : 'Um piloto'} tem chance se, ${eq ? 'fazendo dobradinha em tudo' : 'vencendo tudo'} o que falta e com os rivais zerados, terminar na frente. No empate em pontos, vale quem tem mais vitórias aos domingos.</p>`;
+  }
+  tela.addEventListener('click', (e) => {
+    const b = e.target.closest('#sim button'); if (!b || b.closest('#entrar')) return;
+    const d = b.dataset, ab = K.abertas(T[ANOSIM], agora()), i = ab.findIndex((x) => x.id === SIM.prova), p = ab[i], foco = d.pil ? `.fp [data-pil="${d.pil}"]` : d.tipo ? `[data-tipo="${d.tipo}"]` : d.com ? `[data-com="${d.com}"]` : d.ir ? `.sp [data-ir="${d.ir}"]` : '#prova';
+    if (d.tipo) SIM.tipo = d.tipo;
+    else if (d.com) SIM.com = d.com === '1';
+    else if (d.ir) SIM.prova = (ab[i + +d.ir] || p).id;
+    else {
+      const pal = lePal(), o = ordemDe(pal, p);
+      if (d.pil) { const k = o.indexOf(d.pil), v = o.indexOf(null); if (k >= 0) o[k] = null; else if (v >= 0) o[v] = d.pil; pal[p.id] = o; }
+      else if (d.faz === 'limpa') delete pal[p.id];
+      else if (d.faz === 'tudo') { if (!confirm(`Apagar todos os seus palpites de ${ANOSIM}?`)) return; for (const k of Object.keys(pal)) delete pal[k]; }
+      else if (d.faz === 'repete') for (const x of ab) { if ((p.k === 's' && x.k === 'c') || ordemDe(pal, x).some(Boolean)) continue; pal[x.id] = o.slice(0, K.PTS[x.k].length); }
+      else return;
+      gravaPal(pal);
+    }
+    simula();
+    const f = tela.querySelector(foco); if (f) f.focus({ preventScroll: true });
+    if (d.ir && !b.closest('.sp')) window.scrollTo(0, 0);
+  });
+  tela.addEventListener('change', (e) => { if (e.target.id === 'prova') { SIM.prova = e.target.value; simula(); } });
+
   // ---------- navegação
-  const MENU = [['inicio', 'Início'], ['calendario', 'Calendário'], ['resultados', 'Resultados'], ['classificacao', 'Classificação'], ['pilotos', 'Pilotos'], ['equipes', 'Equipes']];
+  const MENU = [['inicio', 'Início'], ['calendario', 'Calendário'], ['resultados', 'Resultados'], ['classificacao', 'Classificação'], ['simulador', 'Simulador'], ['pilotos', 'Pilotos'], ['equipes', 'Equipes']];
   const PAI = { piloto: 'pilotos', equipe: 'equipes' };
   const centraAba = () => { const ch = document.querySelector('.chips [aria-current]'); if (!ch) return; const c = ch.parentElement, r = ch.getBoundingClientRect(), k = c.getBoundingClientRect(); c.scrollLeft += r.left - k.left - (k.width - r.width) / 2; };
   let primeira = true;
@@ -350,11 +467,11 @@
     const cur = document.querySelector('.menu [aria-current]'), mn = document.getElementById('menu');
     if (cur) mn.scrollLeft = cur.offsetLeft - (mn.clientWidth - cur.offsetWidth) / 2;
     const cx = document.getElementById('anos');
-    cx.innerHTML = v === 'inicio' ? '' : ANOS.slice(-3).map((x) => `<button type="button" data-ano="${x}" aria-pressed="${x === a}">${x}</button>`).join('');
+    cx.innerHTML = v === 'inicio' || (v === 'simulador' && arg[0] !== 'titulo') ? '' : ANOS.slice(-3).map((x) => `<button type="button" data-ano="${x}" aria-pressed="${x === a}">${x}</button>`).join('');
     document.title = `${at === 'inicio' ? '' : MENU.find((m) => m[0] === at)[1] + ' · '}Fórmula 1 · Tabelas e simuladores`;
     centraAba(); if (document.fonts) document.fonts.ready.then(centraAba);
     if (!primeira) { window.scrollTo(0, 0); tela.focus({ preventScroll: true }); }
-    primeira = false; tique(); fluxo();
+    primeira = false; tique(); fluxo(); simula();
   }
   document.getElementById('anos').addEventListener('click', (e) => {
     const b = e.target.closest('[data-ano]'); if (!b) return;
@@ -375,4 +492,7 @@
   const cf = D.conferencia;
   document.getElementById('rod').textContent = `Dados atualizados em ${D.gerado}.` + (cf && cf.ok ? ` Pontuação conferida também na ${cf.fonte}.` : cf && cf.ok === false ? ` Atenção: a pontuação está diferente na ${cf.fonte}.` : '');
   desenha();
+  // login dos palpites (@ e PIN), o mesmo dos outros simuladores
+  window.PALPITES = { simulador: 'f1', chaves: [LSF], ancora: '#entrar i' };
+  const lg = document.createElement('script'); lg.src = '../comum/palpites.js'; document.body.appendChild(lg);
 })();

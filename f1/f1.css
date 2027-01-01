@@ -301,3 +301,29 @@ a.ce:hover{filter:brightness(1.1)}
 /* sem desenho oficial: letra da equipe, mas lisa e sem caixinha, como os demais */
 .nr:has(b){background:none;overflow:visible}.nr b{color:var(--cn);-webkit-text-stroke:0}.ce li .nr:has(b){box-shadow:none}.ce li .nr b{color:#fff}
 span.gig,.cp span.gig,.perfil span.gig{color:#fff;-webkit-text-stroke:0!important;text-shadow:0 2px 6px #0005}
+
+/* simulador de palpites (31/12/2026) */
+#sim{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+.sp{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px;max-width:560px}
+.sp button{border:0;border-radius:8px;background:var(--placa);font-size:1.6rem;line-height:1;min-height:48px;cursor:pointer}
+.sp button:disabled{opacity:.3;cursor:default}
+.sp select,.ctl .sp select{max-width:none;width:100%;min-height:48px;text-overflow:ellipsis}
+.vagas{display:grid;gap:6px;grid-auto-flow:column;grid-template-rows:repeat(var(--l),auto);grid-auto-columns:minmax(0,1fr)}
+.vagas button,.vagas .va{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;border:0;border-radius:8px;padding:0 10px;text-align:left}
+.vagas button{cursor:pointer;background:linear-gradient(100deg,color-mix(in srgb,var(--k) 45%,var(--e)),var(--e))}
+.vagas .va{background:none;box-shadow:inset 0 0 0 1px var(--linha);color:var(--mut)}
+.vagas em{font-style:normal;font-weight:900;width:1.3em;text-align:center;font-variant-numeric:tabular-nums}
+.vagas small{margin-left:auto;font-variant-numeric:tabular-nums}.vagas button small{font-weight:700}
+.vagas .nr{width:36px;height:26px}.vagas .nr i{background:#fff}.vagas .nr b{font-size:calc(18px*var(--ne));color:#fff}
+#sim .fp button{background:var(--placa);color:var(--fg)}
+#sim .fp button[aria-pressed=false] .nr{opacity:1}
+#sim .fp button[aria-pressed=true]{background:#fff;color:#15151e}
+#sim .fp button:disabled{opacity:.35;cursor:default}
+.acoes{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:0;border-radius:8px;background:var(--placa2);font-weight:700;padding:0 14px;min-height:44px;cursor:pointer}
+.btn.pri{background:var(--verm);color:#fff}
+.lin.fora{opacity:.5}.lin.top1{background:linear-gradient(100deg,color-mix(in srgb,var(--k) 45%,var(--e)),var(--e))}.lin.top1 .nm span,.lin.top1 .pt span{color:#ffffffd0}.lin.top1 .nr i{background:#fff}
+#entrar{--app-line:#4a4a5c;--app-card:var(--placa);--app-fg:var(--fg);--app-mut:var(--mut)}
+#entrar .palp input{font-size:16px;min-height:44px;border-radius:8px}#entrar .palp .st{font-size:.86rem}
+#sim .fp button[aria-pressed=true] .nr b{color:color-mix(in srgb,var(--k) 60%,#000)}
+#sim .lin .nm span{white-space:normal}

@@ -45,7 +45,7 @@
 <p class="sub">Tabelas da Fórmula 1 e simuladores com 50.000 simulações cada. Resumo da última atualização.</p>
 
 <a class="card" href="f1/" id="c-f1">
-  <div class="top"><b class="lg"><img src="f1/logos/f1.png" alt="" style="width:38px" onerror="this.replaceWith('🏎️')"></b><span>Fórmula 1<small id="f1-at">Calendário, resultados, classificação, pilotos e equipes</small></span></div>
+  <div class="top"><b class="lg"><img src="f1/logos/f1.png" alt="" style="width:38px" onerror="this.replaceWith('🏎️')"></b><span>Fórmula 1<small id="f1-at">Calendário, resultados, classificação e simulador de palpites</small></span></div>
   <div class="res" id="f1-res"></div>
   <span class="vai">Abrir a Fórmula 1 →</span>
 </a>
@@ -80,7 +80,7 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   fetch('f1/resumo.json', { cache: 'no-cache' }).then((r) => r.json()).then((R) => {
     const box = document.getElementById('f1-res');
-    document.getElementById('f1-at').textContent = `Atualizado em ${R.gerado} · tabelas, sem simulação`;
+    document.getElementById('f1-at').textContent = `Atualizado em ${R.gerado} · tabelas e simulador de palpites`;
     const px = R.corridas.find((c) => new Date(c.corrida) - Date.now() > -4 * 36e5);
     if (px) {
       const d = new Date(px.corrida), f = (o) => d.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', ...o });
