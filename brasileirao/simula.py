@@ -716,6 +716,19 @@ details.method[open] summary { margin-bottom:6px }
 .quick .opt .on > span:last-child { min-width:0; overflow:hidden; text-overflow:ellipsis }
 .h2h { grid-column:1 / -1; font-size:.72rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:center; text-align:center }
 .chip.riv { color:var(--accent); border-color:var(--accent) }
+.dz-leg { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:4px 12px; font-size:.78rem; color:var(--muted) }
+.dz-leg span::before { content:""; display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:6px; vertical-align:-1px; background:var(--z) }
+.zt { --z:#e0ab00; --zt:#2b2000 } .z1 { --z:#157a43; --zt:#fff } .z2 { --z:#9bd6ae; --zt:#0c3a20 } .z3 { --z:#dcdde6; --zt:#3b3d4c } .z4 { --z:#d3263a; --zt:#fff }
+:root[data-theme="dark"] .zt { --z:#ffcf3d; --zt:#2b2000 } :root[data-theme="dark"] .z1 { --z:#2fa565; --zt:#04140b } :root[data-theme="dark"] .z2 { --z:#1f5a3a; --zt:#d9f3e3 } :root[data-theme="dark"] .z3 { --z:#37335f; --zt:#d5d2ec } :root[data-theme="dark"] .z4 { --z:#ec5266; --zt:#170305 }
+#dz { display:grid }
+.dz-cab { display:flex; justify-content:space-between; font-size:.7rem; font-weight:600; color:var(--muted); padding-bottom:4px }
+.dz-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:5px 10px; align-items:center; padding:9px 0; border-top:1px solid var(--line); cursor:pointer }
+.dz-todos { justify-self:start; margin-top:8px }
+.dz-t { font-weight:600; font-size:.92rem; min-width:0 } .dz-t .badge { width:24px; height:24px }
+.dz-n { font-weight:700; font-size:1.05rem; font-variant-numeric:tabular-nums }
+.dz-b { grid-column:1 / -1; display:flex; gap:2px; height:22px; border-radius:6px; overflow:hidden }
+.dz-b i { background:var(--z); color:var(--zt); font-style:normal; font-size:.72rem; font-weight:700; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden }
+@media (min-width:760px) { .dz-row { grid-template-columns:170px minmax(0,1fr) 62px } .dz-b { grid-column:2; grid-row:1 } .dz-n { grid-column:3; text-align:right } }
 @media (prefers-reduced-motion: no-preference) { .chart rect, .chart path { transition:opacity .2s } }
 </style>
 <script>(function () { /* claro ou escuro conforme o sistema, e troca na hora se o sistema mudar (25/12/2026) */
@@ -763,9 +776,10 @@ try { if (!localStorage.getItem('palpites-usuario') || !/^[0-9]{4}$/.test(localS
     </section>
 
     <section class="panel" id="p-heat">
-      <h2>Chance de cada posição final (%)</h2>
-      <p class="sub">Times na ordem da tabela de hoje. Cada linha mostra a chance de terminar em cada posição, em __NSIM__ temporadas sorteadas; o contorno marca a posição atual. Clique num time para filtrar.</p>
-      <div class="tbl-wrap" style="border:0"><table class="heat"><thead id="hh"></thead><tbody id="hb"></tbody></table></div>
+      <h2>Onde cada time deve terminar</h2>
+      <div class="dz-leg"><span class="zt">1º: campeão</span><span class="z1">2º ao 4º: G4</span><span class="z2">5º e 6º: G6</span><span class="z3">7º ao 16º: meio da tabela</span><span class="z4">17º ao 20º: rebaixado</span></div>
+      <div id="dz"></div>
+      <p class="sub">A barra inteira são 100% das __NSIM__ temporadas sorteadas. Cada cor mostra em quantas delas o time termina naquela faixa. O número à direita é a chance de terminar no G6 (amarelo e os dois verdes somados), e a lista vai da maior para a menor. Toque num time para ver só ele; toque de novo para voltar a todos.</p>
     </section>
 
     <section class="panel" id="p-jogos">
@@ -986,19 +1000,20 @@ try { if (!localStorage.getItem('palpites-usuario') || !/^[0-9]{4}$/.test(localS
     }
   }
 
-  // ---- chance de cada posição (ordem da tabela de hoje)
+  // ---- onde cada time deve terminar: uma barra por time, em 5 faixas (01/01/2027, no lugar do mapa de posições)
   function heat() {
-    const hh = $('hh'); hh.replaceChildren(); const tr0 = el('tr', {}, hh);
-    el('th', {}, tr0, '#'); el('th', { class: 'l' }, tr0, 'Clube'); el('th', {}, tr0, 'Pts');
-    for (let i = 1; i <= 20; i++) el('th', { style: `color:${i === 1 || i <= 6 || i >= 17 ? zcor(i) : 'var(--muted)'}` }, tr0, i + 'º');
-    const hb = $('hb'); hb.replaceChildren();
-    for (const r of baseTab) {
-      const f = final[r.clube];
-      const tr = el('tr', { class: zona(r.pos) + (st.time === r.clube ? ' sel' : '') }, hb);
-      el('td', { class: 'pos' }, tr, r.pos); cel(tr, r.clube); el('td', { class: 'strong' }, tr, r.P);
-      f.probs_pos.forEach((p, i) => el('td', { class: 'hm' + (i + 1 === r.pos ? ' cur' : ''), style: `--a:${Math.min(p / 60, 1).toFixed(2)}`, title: `${r.clube} em ${i + 1}º: ${pct(p)}` }, tr, p < 0.5 ? '' : Math.round(p)));
-      tr.addEventListener('click', () => setTime(r.clube));
+    const box = $('dz'); box.replaceChildren();
+    const lst = D.tabela.filter((r) => !st.time || r.clube === st.time).sort((a, b) => b.prob_g6 - a.prob_g6 || b.prob_g4 - a.prob_g4 || a.prob_z4 - b.prob_z4);
+    const cab = el('div', { class: 'dz-cab' }, box); el('span', {}, cab, 'Time'); el('span', {}, cab, 'Chance de G6');
+    for (const f of lst) {
+      const meio = Math.max(0, 100 - f.prob_g6 - f.prob_z4), fx = [['zt', f.prob_titulo, 'título'], ['z1', f.prob_g4 - f.prob_titulo, '2º ao 4º'], ['z2', f.prob_g6 - f.prob_g4, '5º e 6º'], ['z3', meio, '7º ao 16º'], ['z4', f.prob_z4, 'rebaixado']];
+      const row = el('div', { class: 'dz-row' }, box);
+      nome(el('div', { class: 'dz-t' }, row), f.clube); el('div', { class: 'dz-n' }, row, f.prob_g6 >= 1 && f.prob_g6 <= 99 ? Math.round(f.prob_g6) + '%' : f.prob_g6 === 100 ? '100%' : pct(f.prob_g6));
+      const b = el('div', { class: 'dz-b', role: 'img', 'aria-label': fx.map(([, p, t]) => `${t} ${Math.round(p)}%`).join(', '), title: fx.map(([, p, t]) => `${t}: ${pct(Math.round(p * 10) / 10)}`).join(' · ') }, row);
+      for (const [c, p] of fx) if (p >= 0.05) el('i', { class: c, style: `width:${p}%` }, b, p >= 9 ? Math.round(p) + '%' : '');
+      row.addEventListener('click', () => setTime(f.clube));
     }
+    if (st.time) { const t = el('button', { type: 'button', class: 'btn dz-todos' }, box, 'Ver todos os times'); t.onclick = () => setTime(st.time); }
   }
 
   function textoConfronto(j) {

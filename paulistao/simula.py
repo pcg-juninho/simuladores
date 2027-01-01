@@ -782,7 +782,7 @@ details.method[open] summary { margin-bottom:6px }
 #dz { display:grid }
 .dz-cab { display:flex; justify-content:space-between; font-size:.7rem; font-weight:600; color:var(--muted); padding-bottom:4px }
 .dz-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:5px 10px; align-items:center; padding:9px 0; border-top:1px solid var(--line); cursor:pointer }
-.dz-row.sel { background:var(--sel); box-shadow:0 0 0 6px var(--sel); border-radius:4px }
+.dz-todos { justify-self:start; margin-top:8px }
 .dz-t { font-weight:600; font-size:.92rem; min-width:0 } .dz-t .badge { width:24px; height:24px }
 .dz-n { font-weight:700; font-size:1.05rem; font-variant-numeric:tabular-nums }
 .dz-b { grid-column:1 / -1; display:flex; gap:2px; height:22px; border-radius:6px; overflow:hidden }
@@ -874,7 +874,7 @@ try { if (!localStorage.getItem('palpites-usuario') || !/^[0-9]{4}$/.test(localS
       <h2>Onde cada time deve terminar</h2>
       <div class="dz-leg"><span class="z1">1º ao 4º: quartas em casa</span><span class="z2">5º ao 8º: quartas fora</span><span class="z3">9º ao 14º: eliminado</span><span class="z4">15º e 16º: rebaixado</span></div>
       <div id="dz"></div>
-      <p class="sub">A barra inteira são 100% das __NSIM__ temporadas sorteadas. Cada cor mostra em quantas delas o time termina naquela faixa da 1ª fase. O número à direita é a chance de ir às quartas (os dois verdes somados), e a lista vai da maior para a menor. Toque num time para filtrar.</p>
+      <p class="sub">A barra inteira são 100% das __NSIM__ temporadas sorteadas. Cada cor mostra em quantas delas o time termina naquela faixa da 1ª fase. O número à direita é a chance de ir às quartas (os dois verdes somados), e a lista vai da maior para a menor. Toque num time para ver só ele; toque de novo para voltar a todos.</p>
     </section>
 
     <section class="panel" id="p-jogos">
@@ -1121,16 +1121,17 @@ try { if (!localStorage.getItem('palpites-usuario') || !/^[0-9]{4}$/.test(localS
   // ---- onde cada time deve terminar: uma barra por time, em 4 faixas (01/01/2027, no lugar do mapa de posições)
   function heat() {
     const box = $('dz'); box.replaceChildren();
-    const lst = D.tabela.slice().sort((a, b) => b.prob_g8 - a.prob_g8 || b.prob_g4 - a.prob_g4 || a.prob_z2 - b.prob_z2);
+    const lst = D.tabela.filter((r) => !st.time || r.clube === st.time).sort((a, b) => b.prob_g8 - a.prob_g8 || b.prob_g4 - a.prob_g4 || a.prob_z2 - b.prob_z2);
     const cab = el('div', { class: 'dz-cab' }, box); el('span', {}, cab, 'Time'); el('span', {}, cab, 'Vai às quartas');
     for (const f of lst) {
       const meio = Math.max(0, 100 - f.prob_g8 - f.prob_z2), fx = [['z1', f.prob_g4, 'quartas em casa'], ['z2', f.prob_g8 - f.prob_g4, 'quartas fora'], ['z3', meio, 'eliminado'], ['z4', f.prob_z2, 'rebaixado']];
-      const row = el('div', { class: 'dz-row' + (st.time === f.clube ? ' sel' : '') }, box);
+      const row = el('div', { class: 'dz-row' }, box);
       nome(el('div', { class: 'dz-t' }, row), f.clube); el('div', { class: 'dz-n' }, row, f.prob_g8 >= 1 && f.prob_g8 <= 99 ? Math.round(f.prob_g8) + '%' : f.prob_g8 === 100 ? '100%' : pct(f.prob_g8));
       const b = el('div', { class: 'dz-b', role: 'img', 'aria-label': fx.map(([, p, t]) => `${t} ${Math.round(p)}%`).join(', '), title: fx.map(([, p, t]) => `${t}: ${pct(Math.round(p * 10) / 10)}`).join(' · ') }, row);
       for (const [c, p] of fx) if (p >= 0.05) el('i', { class: c, style: `width:${p}%` }, b, p >= 9 ? Math.round(p) + '%' : '');
       row.addEventListener('click', () => setTime(f.clube));
     }
+    if (st.time) { const t = el('button', { type: 'button', class: 'btn dz-todos' }, box, 'Ver todos os times'); t.onclick = () => setTime(st.time); }
   }
 
   function textoConfronto(j) {
@@ -1414,6 +1415,7 @@ try { if (!localStorage.getItem('palpites-usuario') || !/^[0-9]{4}$/.test(localS
     } else for (const [l, k] of [['Chance de quartas', 'prob_g8'], ['Chance de semifinal', 'ko_semi'], ['Chance de final', 'ko_final'], ['Chance de título', 'prob_titulo']]) el('div', { class: 'big' }, card(k === 'prob_titulo' ? 'gold' : '', l), pct(final[st.time][k]));
     const tb = $('tb-ko'); tb.replaceChildren();
     for (const r of fav) {
+      if (st.time && r.clube !== st.time) continue;      // filtro: só o time escolhido
       const tr = el('tr', { class: st.time === r.clube ? 'sel' : '' }, tb); cel(tr, r.clube);
       for (const k of ['prob_g8', 'ko_semi', 'ko_final', 'prob_titulo']) el('td', { class: k === 'prob_titulo' ? 'strong' : '' }, tr, pct(r[k]));
       tr.addEventListener('click', () => setTime(r.clube));
