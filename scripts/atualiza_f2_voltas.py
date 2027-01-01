@@ -118,7 +118,20 @@ def quali(ano, r, n, c, P, Q, extra=()):
     else: print("  sem classificação")
 
 
+def grupos(B):
+    """Mônaco: a classificação é em dois grupos, com arquivos próprios."""
+    return [(f"Grupo {g.upper()}", [f"{B}q{g}_timing_group{g}-qualifyingsessionprovisionalclassification_v01{x}" for x in ("", "_0")]) for g in "ab"]
+
+
 def main():
+    if os.environ.get("BRUTO"):
+        for nome, vs in (("2026_05_can_f2_r2_timing_featurerace", (26, 27, 30, 31, 32)), ("2026_06_mon_f2_r1_timing_sprintrace", (25, 26, 27, 28, 29, 30)), ("2026_11_hun_f2_r2_timing_featurerace", (4, 5, 6)), ("2026_14_esp_f2_r1_timing_sprintrace", (2, 3, 4, 16, 17))):
+            t = pdf(nome + "historychart_v01"); print("=====", nome); on = False
+            for ln in t.replace("\f", "\n").split("\n"):
+                l = [int(x) for x in re.findall(r"LAP\s+(\d+)\s+GAP", ln)]
+                if l: on = bool(set(l) & set(vs))
+                if on and ln.strip() and "©" not in ln and len(re.findall(r"\d", ln)) > 5: print(ln[:230])
+        return
     d = json.load(open(F.DADOS, encoding="utf-8")); Q = json.load(open(QUALI, encoding="utf-8")) if os.path.exists(QUALI) else {}
     try:
         if "--2026" in sys.argv:
@@ -135,8 +148,7 @@ def main():
                     quali(2026, r, n, c, P, Q, [(f"Classificação {g}", [f"{DOC}baku_event_-_f2_qualifying_{g}_-_provisional_classification.pdf"]) for g in (1, 2)])
                 elif r == 4:
                     monta(2026, r, "c", B + "r2_timing_featurerace", nums(x + 1), P)
-                    quali(2026, r, n, c, P, Q, [(f"Grupo {g.upper()}", [f"{B}q{j}_timing_qualifyingsessiongroup{g}provisionalclassification_v01", f"{B}q{j}_timing_qualifyinggroup{g}provisionalclassification_v01",
-                          f"{B}q0_timing_qualifyingsessiongroup{g}provisionalclassification_v01", f"{DOC}monaco_event_-_f2_qualifying_group_{g}_-_provisional_classification.pdf"]) for j, g in ((1, "a"), (2, "b"))])
+                    quali(2026, r, n, c, P, Q, grupos(B))
                 else:
                     monta(2026, r, "c", B + "r2_timing_featurerace", nums(x + 1), P); quali(2026, r, n, c, P, Q)
         hoje = datetime.now(F.BRT).date()
@@ -156,7 +168,7 @@ def main():
                         m = re.match(r"\s*(?:\d{1,2}\s+)?(\d{1,2})\s+[A-Z]", ln); i = m and F.acha(ln, P)
                         if i and i not in nums.values(): nums[int(m[1])] = i
                     achou = True; monta(d["ano"], e["r"], k, B + s, nums, P)
-                if achou or str(e["r"]) not in Q.get(str(d["ano"]), {}): quali(d["ano"], e["r"], n, c, P, Q)
+                if achou or str(e["r"]) not in Q.get(str(d["ano"]), {}): quali(d["ano"], e["r"], n, c, P, Q, grupos(B) if e["pais"] == "mc" else ())
                 if str(e["r"]) in Q.get(str(d["ano"]), {}): break
     except Calma as x: print("A FIA pediu calma; continuo na próxima vez:", x)
     Q = {a: v for a, v in Q.items() if v}

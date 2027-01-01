@@ -19,6 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
+      - run: BRUTO=1 python3 scripts/atualiza_f2_voltas.py
       - run: python3 scripts/atualiza_f2_voltas.py --2026
       - name: Publicar se mudou
         if: always()

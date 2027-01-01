@@ -41,3 +41,6 @@
 .cp .lge{position:absolute;right:16px;bottom:16px;width:170px;height:90px;object-fit:contain;object-position:right bottom;filter:brightness(0) invert(1) drop-shadow(0 1px 3px #0006)}
 .cp .tit{font-weight:700;margin-bottom:8px;text-shadow:0 1px 6px #0007}
 .lin .p.sgl{font-size:.78rem;color:var(--mut)}
+/* classificação e fluxo (01/01/2027) */
+.lin .pt.tp{font-size:1.02rem;display:grid;justify-items:end;gap:1px;font-variant-numeric:tabular-nums}.lin .pt.tp span{margin:0;font-size:.82rem}.lin .pt.tp.mel{color:#c77dff}
+.fg .eq-prema{--lc:#ff3d48}.fg .eq-trident{--lc:#7f97ff}.fg .eq-aix{--lc:#a5afbf}.fg .eq-dams{--lc:#45aaff}
