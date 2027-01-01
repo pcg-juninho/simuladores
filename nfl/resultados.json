@@ -1918,5 +1918,13 @@
 "visitante": "Los Angeles Rams",
 "pm": 20,
 "pv": 13
+},
+{
+"semana": 17,
+"data": "31/12",
+"mandante": "Cincinnati Bengals",
+"visitante": "Baltimore Ravens",
+"pm": 37,
+"pv": 30
 }
 ]
