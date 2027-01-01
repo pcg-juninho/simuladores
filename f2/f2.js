@@ -1,4 +1,4 @@
-/* Página da Fórmula 2 (01/01/2027). Lê dados.json e desenha: #inicio  #simulador/palpites|titulo  #calendario  #classificacao  #pilotos  #piloto/<id>  #equipes
+/* Página da Fórmula 2 (01/01/2027). Lê dados.json e desenha: #inicio  #simulador/palpites|titulo  #calendario  #classificacao  #resultados/<ano>/<etapa>/<s|c|c2>  #pilotos  #piloto/<id>  #equipes
    Resultado real de uma prova (em etapas[i].res): { s: { o: [pilotos na ordem], v: volta mais rápida }, c: { o: [...], p: pole, v: ... } }.
    Palpite em localStorage "f2-sim" = { "<etapa>:s" | "<etapa>:c": { o, p, v } }. */
 (async function () {
@@ -100,7 +100,7 @@
   }
 
   const etapa = (e) => {
-    const g = (k) => { const r = (e.res || {})[k]; return r ? ` · ${esc((P[r.o[0]] || { sob: '' }).sob)} venceu${r.prov ? ' (provisório)' : ''}` : ''; };
+    const g = (k) => { const r = (e.res || {})[k]; return r ? ` · <a href="#resultados/${D.ano}/${e.r}/${k}"><u>${esc((P[r.o[0]] || { sob: '' }).sob)} venceu</u></a>${r.prov ? ' (provisório)' : ''}` : ''; };
     return `<article class="etp${e === PROX ? ' prx' : ''}"><span class="et">${e === PROX ? 'Próxima etapa' : `Etapa ${e.r}`}</span><h3>${ban(e.pais)}${esc(e.nome)}</h3><p>${esc(e.cidade)}</p><p>Sprint ${dia(e.s)}${g('s')}<br>Principal ${dia(e.c)}${g('c')}</p><div class="pista" style="--t:url(../f1/circuitos/${e.tracado}.svg)" role="img" aria-label="Traçado de ${esc(e.cidade)}"></div></article>`; };
   TELAS.calendario = () => `<h1>Calendário ${D.ano}</h1><p class="mut">14 etapas, sempre com a Sprint no sábado e a corrida principal no domingo. Os horários ainda não foram divulgados.</p><div class="cal">${ET.map(etapa).join('')}</div>
     <p class="mut">A etapa da Turquia depende da homologação do circuito pela FIA.</p>`;
@@ -129,20 +129,20 @@
   };
   // provas de um piloto num ano: [{ nome, pais, s, c, pts }]; s e c = { p: posição ou sigla, v: pontos }
   const posc = (x) => { if (!x) return '<td class="mut">–</td>'; const k = x.p === 1 ? 'o' : x.p === 2 || x.p === 3 ? 'pod' : typeof x.p !== 'number' ? 'ab' : x.v > 0 ? 'pts' : ''; return `<td><i class="${k}"${x.t ? ` title="${esc(x.t)}"` : ''}>${x.p}</i></td>`; };
+  const le1 = (t, tab) => { if (!t) return null; const [a, b = ''] = t.split('^'), q = parseInt(a, 10), num = !isNaN(q), P1 = b.includes('P'), F = b.includes('F'); return { p: num ? q : { Ret: 'AB', DSQ: 'DSQ', DNS: 'NL', WD: 'NL', NC: 'NC' }[a.replace(/[^A-Za-z]/g, '')] || a, P: P1, F, v: (num ? tab[q - 1] || 0 : 0) + (P1 ? POLE : 0) + (F && num && q <= 10 ? VMR : 0) }; };
   function provas26(id) {
     const c = (FI[id] || {}).r26; if (!c || c.length !== 29) return [];
-    const le1 = (t, tab) => { if (!t) return null; const [a, b = ''] = t.split('^'), q = parseInt(a, 10), num = !isNaN(q), P1 = b.includes('P'), F = b.includes('F'); return { p: num ? q : { Ret: 'AB', DSQ: 'DSQ', DNS: 'NL', WD: 'NL', NC: 'NC' }[a.replace(/[^A-Za-z]/g, '')] || a, P: P1, F, v: (num ? tab[q - 1] || 0 : 0) + (P1 ? POLE : 0) + (F && num && q <= 10 ? VMR : 0) }; };
-    const R = []; A.etapas.forEach((e, r) => { const k = r < 12 ? 2 * r : 2 * r + 1; R.push({ ...e, s: le1(c[k], PTS.s), c: le1(c[k + 1], r === 13 ? RED : PTS.c) }); if (r === 11) R.push({ ...e, nome: e.nome + ' (2ª principal)', s: null, c: le1(c[24], PTS.c) }); });
+    const R = []; A.etapas.forEach((e, r) => { const k = r < 12 ? 2 * r : 2 * r + 1; R.push({ ...e, r: r + 1, s: le1(c[k], PTS.s), c: le1(c[k + 1], r === 13 ? RED : PTS.c) }); if (r === 11) R.push({ ...e, r: 12, k: 'c2', nome: e.nome + ' (2ª principal)', s: null, c: le1(c[24], PTS.c) }); });
     return R.filter((x) => x.s || x.c);
   }
+  const um27 = (id, e, k) => { const r = (e.res || {})[k]; if (!r) return null; const i = r.o.indexOf(id), X = { P: k === 'c' && r.p === id, F: r.v === id && i >= 0 && i < 10 }; if (i < 0 && !X.P && P[id].reserva) return null; return { ...X, p: i >= 0 ? i + 1 : 'AB', v: (i >= 0 ? (r.red ? RED : PTS[k])[i] || 0 : 0) + (X.P ? POLE : 0) + (X.F ? VMR : 0) }; };
   function provas27(id) {
-    const um = (e, k) => { const r = (e.res || {})[k]; if (!r) return null; const i = r.o.indexOf(id), X = { P: k === 'c' && r.p === id, F: r.v === id && i >= 0 && i < 10 }; if (i < 0 && !X.P && P[id].reserva) return null; return { ...X, p: i >= 0 ? i + 1 : 'AB', v: (i >= 0 ? (r.red ? RED : PTS[k])[i] || 0 : 0) + (X.P ? POLE : 0) + (X.F ? VMR : 0) }; };
-    return ET.map((e) => ({ nome: e.nome, pais: e.pais, s: um(e, 's'), c: um(e, 'c') })).filter((x) => x.s || x.c);
+    return ET.map((e) => ({ nome: e.nome, pais: e.pais, r: e.r, s: um27(id, e, 's'), c: um27(id, e, 'c') })).filter((x) => x.s || x.c);
   }
   function temporada(ano, R, pos, pts) {
     const q = (f, k) => R.filter((x) => (k ? x[k] && f(x[k]) : (x.s && f(x.s)) || (x.c && f(x.c)))).length, tot = (f) => q(f, 's') + q(f, 'c');
     return `<section class="sec">${cab(`Temporada ${ano}`)}<dl class="fatos est">${[['Posição', pos ? `${pos}º` : '–'], ['Pontos', n(pts)], ['Vitórias', q((x) => x.p === 1, 'c')], ['Vitórias em Sprint', q((x) => x.p === 1, 's')], ['Pódios', tot((x) => x.p <= 3)], ['Poles', q((x) => x.P, 'c')], ['Voltas rápidas', tot((x) => x.F)], ['Abandonos', tot((x) => x.p === 'AB')]].map((x) => `<div><dt>${x[0]}</dt><dd class="g">${x[1]}</dd></div>`).join('')}</dl></section>
-      <section class="sec">${cab(`Prova a prova ${ano}`)}<div class="rol mat" style="--x:0"><table><thead><tr><th>Etapa</th><th>Sprint</th><th>Principal</th><th>Pts</th></tr></thead><tbody>${R.map((x) => `<tr><td><span class="pil">${ban(x.pais)}<b>${esc(x.nome)}</b></span></td>${posc(x.s)}${posc(x.c)}<td>${n((x.s ? x.s.v : 0) + (x.c ? x.c.v : 0))}</td></tr>`).join('')}</tbody></table></div><p class="mut">AB: abandono. DSQ: desclassificado. NL: não largou. Os pontos incluem pole e volta mais rápida.</p></section>`;
+      <section class="sec">${cab(`Prova a prova ${ano}`)}<div class="rol mat" style="--x:0"><table><thead><tr><th>Etapa</th><th>Sprint</th><th>Principal</th><th>Pts</th></tr></thead><tbody>${R.map((x) => `<tr><td><a class="pil" href="${lnk(ano, x.r, x.k || (x.c ? 'c' : 's'))}">${ban(x.pais)}<b>${esc(x.nome)}</b></a></td>${posc(x.s)}${posc(x.c)}<td>${n((x.s ? x.s.v : 0) + (x.c ? x.c.v : 0))}</td></tr>`).join('')}</tbody></table></div><p class="mut">AB: abandono. DSQ: desclassificado. NL: não largou. Os pontos incluem pole e volta mais rápida.</p></section>`;
   }
   TELAS.piloto = (id) => {
     const p = P[id] || V[id]; if (!p) return '<p class="vazio">Piloto não encontrado. <a href="#pilotos"><u>Ver todos</u></a></p>';
@@ -157,6 +157,33 @@
     else h += `<section class="sec">${cab('Histórico na F2 e na F3')}<p class="mut">Não correu na F2 nem na F3 de 2022 a 2026.</p></section>`;
     if (r26.length) h += temporada(A.ano, r26, A.pilotos.findIndex((x) => x.id === id) + 1, V[id].pts);
     return h;
+  };
+
+  // ---------- resultados de cada prova: #resultados/<ano>/<etapa>/<s|c|c2>
+  const NS = { s: 'Sprint', c: 'Corrida principal', c2: '2ª corrida principal' }, lnk = (a, r, k) => `#resultados/${a}/${r}/${k}`;
+  // quem trocou de equipe em 2026: [até a etapa, equipe, número]
+  const TROCA26 = { bilinski: [12, 'dams', 8], montoya: [12, 'prema', 11] };
+  const col26 = (r, k) => (k === 'c2' ? (r === 12 ? 24 : -1) : 2 * (r - 1) + (r > 12 ? 1 : 0) + (k === 's' ? 0 : 1));
+  // [{ p: piloto, x: { p: posição ou sigla, P: pole, F: volta rápida, v: pontos } }] na ordem de chegada
+  function prova(a, r, k) {
+    let L;
+    if (a === A.ano) {
+      const c = col26(r, k); if (c < 0) return [];
+      L = A.pilotos.map((q) => { const t = TROCA26[q.id], p = t && r <= t[0] ? { ...V[q.id], eq: t[1], num: t[2] } : V[q.id]; return { p, x: le1(((FI[q.id] || {}).r26 || [])[c], k === 's' ? PTS.s : r === 14 ? RED : PTS.c) }; });
+    } else { const e = ET.find((x) => x.r === r); L = e && (e.res || {})[k] ? D.pilotos.map((p) => ({ p, x: um27(p.id, e, k) })) : []; }
+    return L.filter((q) => q.x).sort((m, o) => (typeof m.x.p === 'number' ? m.x.p : 99) - (typeof o.x.p === 'number' ? o.x.p : 99));
+  }
+  const etapasDe = (a) => (a === A.ano ? A.etapas.map((e, i) => ({ ...e, r: i + 1 })) : ET);
+  TELAS.resultados = (a0, r0, k0) => {
+    const a = +a0 === A.ano || +a0 === D.ano ? +a0 : feitas.length ? D.ano : A.ano, es = etapasDe(a), tem = (e) => Object.keys(NS).filter((k) => prova(a, e.r, k).length);
+    const e = es.find((x) => x.r === +r0) || [...es].reverse().find((x) => tem(x).length) || es[0], ks = tem(e), k = ks.includes(k0) ? k0 : ks[ks.length - 1];
+    let h = `<h1>${esc(e.nome)} ${a}</h1><div class="ctl"><select id="etapa" aria-label="Etapa">${es.map((x) => `<option value="${x.r}"${x === e ? ' selected' : ''}>${x.r}. ${esc(x.nome)}</option>`).join('')}</select>${ks.length ? `<div class="chips">${ks.map((x) => `<a href="${lnk(a, e.r, x)}"${x === k ? ' aria-current="true"' : ''}>${NS[x]}</a>`).join('')}</div>` : ''}</div>`;
+    if (!k) return h + `<p class="vazio">Os resultados entram aqui depois de cada prova${e.s ? `. Sprint em ${dia(e.s)} e corrida principal em ${dia(e.c)}/${a}` : ''}.</p>`;
+    const L = prova(a, e.r, k), nm = (q) => (q ? `${esc(q.p.nome)} ${esc(q.p.sob)}` : '–'), prov = a === D.ano && e.res[k].prov, red = a === A.ano ? k === 'c' && e.r === 14 : e.res[k].red;
+    h += `<dl class="fatos">${[['Vencedor', L[0]], ...(k === 's' ? [] : [['Pole', L.find((q) => q.x.P)]]), ['Volta mais rápida', L.find((q) => q.x.F)]].map(([t, q]) => `<div><dt>${t}</dt><dd>${nm(q)}${q ? `<br><small>${esc(NEQ(q.p.eq))}</small>` : ''}</dd></div>`).join('')}</dl>`;
+    if (prov) h += '<p class="mut">Resultado provisório, aguardando a conferência nas duas fontes.</p>';
+    h += `<div>${L.map(({ p, x }) => `<a href="#piloto/${p.id}" class="lin eq eq-${p.eq}${typeof x.p === 'number' ? '' : ' fora'}"><span class="p${typeof x.p === 'number' ? '' : ' sgl'}">${x.p}</span>${nr(p)}<span class="nm"><b>${esc(p.nome)} ${esc(p.sob)}</b><span>${esc(NEQ(p.eq))}${x.P ? ' · pole' : ''}${x.F ? ' · volta rápida' : ''}</span></span><span class="pt">${x.v ? `${n(x.v)}<span>${x.v === 1 ? 'pt' : 'pts'}</span>` : '<span>–</span>'}</span></a>`).join('')}</div>`;
+    return h + `<p class="mut">${a === D.ano ? 'AB: fora da classificação da prova (abandono, desclassificação ou não largou).' : 'AB: abandono. DSQ: desclassificado. NL: não largou.'} Os pontos incluem pole e volta mais rápida.${red ? ' Corrida encurtada, com pontuação reduzida (19 para o vencedor).' : ''}</p>`;
   };
 
   // ---------- início: próxima etapa, campeões, última corrida, líderes e o que vem depois, como na F1
@@ -175,7 +202,7 @@
         <a class="cp eq eq-${q.id}" href="#equipes"><p class="tit">Campeã de equipes</p><div class="n2">${esc(q.nome)}</div><img class="lge" src="simbolos/${q.id}-logo.png" alt="Logo ${esc(q.nome)}"><div class="pp"><b>${n(e.pts)}</b> pts</div></a></div></section>`;
     }
     const ult = tem ? feitas[feitas.length - 1] : null, pod = tem ? real(ult).o.slice(0, 3).map((i) => P[i]) : [1, 2, 3].map((k) => V[A.pilotos.find((p) => parseInt(((FI[p.id] || {}).r26 || [])[28], 10) === k)?.id]);
-    if (pod.every(Boolean)) h += `<section class="sec">${cab(`Última corrida: ${tem ? `${ult.k === 's' ? 'Sprint, ' : ''}${esc(ult.e.nome)}${real(ult).prov ? ' (provisório)' : ''}` : `${A.etapas[13].nome} ${A.ano}`}`)}<ol class="podio">${pod.map((p, k) => `<li>${cartao(p, k ? '&nbsp;' : 'Vencedor', '', k + 1)}</li>`).join('')}</ol></section>`;
+    if (pod.every(Boolean)) h += `<section class="sec">${cab2(`Última corrida: ${tem ? `${ult.k === 's' ? 'Sprint, ' : ''}${esc(ult.e.nome)}${real(ult).prov ? ' (provisório)' : ''}` : `${A.etapas[13].nome} ${A.ano}`}`, tem ? lnk(D.ano, ult.e.r, ult.k) : lnk(A.ano, 14, 'c'), 'Resultado')}<ol class="podio">${pod.map((p, k) => `<li>${cartao(p, k ? '&nbsp;' : 'Vencedor', '', k + 1)}</li>`).join('')}</ol></section>`;
     const lin = (k, hr, cls, ic, t, sub, pts, max) => `<${hr ? `a href="${hr}"` : 'div'} class="lin eq ${cls}"><span class="p">${k + 1}</span>${ic}<span class="nm"><b>${esc(t)}</b><span>${esc(sub)}</span><i style="--w:${pts / max * 100}%"></i></span><span class="pt">${n(pts)}<span>pts</span></span></${hr ? 'a' : 'div'}>`;
     const Lp = tem ? L27.slice(0, 6).map((x) => ({ ...P[x.id], pts: x.pts })) : A.pilotos.slice(0, 6).map((p) => V[p.id]);
     const Le = (tem ? ordena(hoje().eq).map((x) => [E[x.id], x.pts]) : A.equipes.map((x) => [D.equipes.find((q) => q.curto === x.nome), x.pts])).slice(0, 6);
@@ -188,7 +215,7 @@
   };
 
   // ---------- navegação e cliques
-  const MENU = [['inicio', 'Início'], ['calendario', 'Calendário'], ['classificacao', 'Classificação'], ['pilotos', 'Pilotos'], ['equipes', 'Equipes'], ['simulador', 'Simulador']], LOGIN = document.getElementById('entrar');
+  const MENU = [['inicio', 'Início'], ['calendario', 'Calendário'], ['resultados', 'Resultados'], ['classificacao', 'Classificação'], ['pilotos', 'Pilotos'], ['equipes', 'Equipes'], ['simulador', 'Simulador']], LOGIN = document.getElementById('entrar');
   tela.addEventListener('error', (e) => { const i = e.target; if (i.dataset && i.dataset.s) i.replaceWith(i.dataset.s); else if (i.classList && i.classList.contains('lgf')) i.remove(); }, true);   // logo que não abriu vira a sigla
   const marca = () => tela.querySelectorAll('[data-tipo]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tipo === SIM.tipo));
   function simula() {
@@ -198,15 +225,15 @@
   }
   let primeira = true;
   function desenha() {
-    const [v0, arg] = location.hash.slice(1).split('/'), v = TELAS[v0] ? v0 : 'inicio';
-    const at = v === 'piloto' ? 'pilotos' : v; tela.innerHTML = TELAS[v](arg);
+    const [v0, arg, ...mais] = location.hash.slice(1).split('/'), v = TELAS[v0] ? v0 : 'inicio';
+    const at = v === 'piloto' ? 'pilotos' : v; tela.innerHTML = TELAS[v](arg, ...mais); const anoR = +arg || (feitas.length ? D.ano : A.ano);
     const mn = document.getElementById('menu'); mn.innerHTML = MENU.map((m) => `<a href="#${m[0]}"${m[0] === at ? ' aria-current="page"' : ''}>${m[1]}</a>`).join('');
     const c = mn.querySelector('[aria-current]'); mn.scrollLeft = c.offsetLeft - (mn.clientWidth - c.offsetWidth) / 2;
-    document.getElementById('anos').innerHTML = v === 'classificacao' || v === 'pilotos' ? [D.anterior.ano, D.ano].map((a) => `<button type="button" data-ano="${a}" aria-pressed="${a === (v === 'pilotos' ? ANOP : ANO)}">${a}</button>`).join('') : '';
+    document.getElementById('anos').innerHTML = ['classificacao', 'pilotos', 'resultados'].includes(v) ? [D.anterior.ano, D.ano].map((a) => `<button type="button" data-ano="${a}" aria-pressed="${a === (v === 'pilotos' ? ANOP : v === 'resultados' ? anoR : ANO)}">${a}</button>`).join('') : '';
     document.title = `${v === 'piloto' && (P[arg] || V[arg]) ? (P[arg] || V[arg]).sob : MENU.find((m) => m[0] === at)[1]} · Fórmula 2 · Tabelas e simuladores`;
     if (!primeira) { window.scrollTo(0, 0); tela.focus({ preventScroll: true }); } primeira = false; simula();
   }
-  document.getElementById('anos').addEventListener('click', (e) => { const b = e.target.closest('[data-ano]'); if (b) { if (location.hash.startsWith('#pilotos')) ANOP = +b.dataset.ano; else ANO = +b.dataset.ano; desenha(); } });
+  document.getElementById('anos').addEventListener('click', (e) => { const b = e.target.closest('[data-ano]'); if (b) { if (location.hash.startsWith('#resultados')) { location.hash = `#resultados/${b.dataset.ano}`; return; } if (location.hash.startsWith('#pilotos')) ANOP = +b.dataset.ano; else ANO = +b.dataset.ano; desenha(); } });
   tela.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b || b.closest('#entrar')) return; const d = b.dataset;
     if (d.tipo) { SIM.tipo = d.tipo; if (document.getElementById('sim')) simula(); else desenha(); const f = tela.querySelector(`[data-tipo="${d.tipo}"]`); if (f) f.focus({ preventScroll: true }); return; }
@@ -227,6 +254,7 @@
     if (d.ir && !b.closest('.sp')) window.scrollTo(0, 0);
   });
   tela.addEventListener('change', (e) => {
+    if (e.target.id === 'etapa') { const a = document.querySelector('#anos [aria-pressed=true]').dataset.ano, k = location.hash.split('/')[3]; location.hash = `#resultados/${a}/${e.target.value}${k ? '/' + k : ''}`; return; }
     if (e.target.id === 'prova') { SIM.prova = e.target.value; simula(); }
     const k = e.target.dataset.x; if (k) { const pal = le(), p = abertas.find((q) => q.id === SIM.prova), x = de(pal, p); x[k] = e.target.value || null; pal[p.id] = x; SIM.sorteado = false; grava(pal); simula(); }
   });
