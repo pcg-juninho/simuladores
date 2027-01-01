@@ -28,3 +28,11 @@
 .etp.prx{box-shadow:inset 0 0 0 2px var(--verm)}
 .ce li .nr b{color:var(--cn)}.ce li{min-height:44px}.ce li .ban{width:24px;height:18px}
 .lin.top1 .nr b{color:#fff}
+/* aba Pilotos (01/01/2027): cartões na cor da equipe, com o logo em branco como na F1 */
+.eq-aix{--c:#5b6472;--e:#1d222b;--cn:#c3cad6;--nf:N-haas;--ne:1.02}
+.eq-invicta{--k:#a39800}.eq-ln4{--k:#7c9c00}.eq-art{--k:#6a6e7a}.eq-rodin{--k:#536c94}.eq-mp{--k:#d06a1c}.eq-hitech{--k:#a5343c}.eq-var{--k:#dd5200}
+:is(.cp,.perfil) .simb.livre img{filter:brightness(0) invert(1) drop-shadow(0 1px 3px #0006)}
+.cp .ult{font-weight:600;font-size:.84rem}.ce li a{min-width:0}.cp .ban,.perfil .ban{width:24px;height:18px}
+@media(max-width:400px){.grade .cp .n2{font-size:1.04rem}}
+.cp .n2.lng{font-size:1.1rem}@media(max-width:759px){.grade .cp .n2.lng{font-size:.86rem;padding-top:2px}}
+.cp.eq-hitech .gig,.perfil.eq-hitech .gig{--ne:.58;-webkit-text-stroke:2px #fff!important}.grade .cp.eq-hitech .gig{bottom:6px}

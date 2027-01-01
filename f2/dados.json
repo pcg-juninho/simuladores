@@ -414,142 +414,310 @@
    {
     "nome": "Alex Dunne",
     "pts": 242,
-    "eq": "Rodin"
+    "eq": "Rodin",
+    "id": "dunne",
+    "num": "15",
+    "time": "rodin",
+    "pais": "ie",
+    "n1": "Alex",
+    "sob": "Dunne"
    },
    {
     "nome": "Nikola Tsolov",
     "pts": 220,
-    "eq": "Campos"
+    "eq": "Campos",
+    "id": "tsolov",
+    "num": "6",
+    "time": "campos",
+    "pais": "bg",
+    "n1": "Nikola",
+    "sob": "Tsolov"
    },
    {
     "nome": "Rafael Câmara",
     "pts": 207,
-    "eq": "Invicta"
+    "eq": "Invicta",
+    "id": "camara",
+    "num": "1",
+    "time": "invicta",
+    "pais": "br",
+    "n1": "Rafael",
+    "sob": "Câmara"
    },
    {
     "nome": "Gabriele Minì",
     "pts": 183,
-    "eq": "MP"
+    "eq": "MP",
+    "id": "mini",
+    "num": "9",
+    "time": "mp",
+    "pais": "it",
+    "n1": "Gabriele",
+    "sob": "Minì"
    },
    {
     "nome": "Noel León",
     "pts": 168,
-    "eq": "Campos"
+    "eq": "Campos",
+    "id": "leon",
+    "num": "5",
+    "time": "campos",
+    "pais": "mx",
+    "n1": "Noel",
+    "sob": "León"
    },
    {
     "nome": "Dino Beganovic",
     "pts": 161,
-    "eq": "DAMS"
+    "eq": "DAMS",
+    "id": "beganovic",
+    "num": "7",
+    "time": "dams",
+    "pais": "se",
+    "n1": "Dino",
+    "sob": "Beganovic"
    },
    {
     "nome": "Martinius Stenshorne",
     "pts": 118,
-    "eq": "Rodin"
+    "eq": "Rodin",
+    "id": "stenshorne",
+    "num": "14",
+    "time": "rodin",
+    "pais": "no",
+    "n1": "Martinius",
+    "sob": "Stenshorne"
    },
    {
     "nome": "Laurens van Hoepen",
     "pts": 106,
-    "eq": "Trident"
+    "eq": "Trident",
+    "id": "van-hoepen",
+    "num": "24",
+    "time": "trident",
+    "pais": "nl",
+    "n1": "Laurens",
+    "sob": "van Hoepen"
    },
    {
     "nome": "Joshua Dürksen",
     "pts": 105,
-    "eq": "Invicta"
+    "eq": "Invicta",
+    "id": "durksen",
+    "num": "2",
+    "time": "invicta",
+    "pais": "py",
+    "n1": "Joshua",
+    "sob": "Dürksen"
    },
    {
     "nome": "Kush Maini",
     "pts": 94,
-    "eq": "ART"
+    "eq": "ART",
+    "id": "maini",
+    "num": "16",
+    "time": "art",
+    "pais": "in",
+    "n1": "Kush",
+    "sob": "Maini"
    },
    {
     "nome": "Ritomo Miyata",
     "pts": 86,
-    "eq": "Hitech"
+    "eq": "Hitech",
+    "id": "miyata",
+    "num": "3",
+    "time": "hitech",
+    "pais": "jp",
+    "n1": "Ritomo",
+    "sob": "Miyata"
    },
    {
     "nome": "Tasanapol Inthraphuvasak",
     "pts": 77,
-    "eq": "ART"
+    "eq": "ART",
+    "id": "inthraphuvasak",
+    "num": "17",
+    "time": "art",
+    "pais": "th",
+    "n1": "Tasanapol",
+    "sob": "Inthraphuvasak"
    },
    {
     "nome": "Oliver Goethe",
     "pts": 56,
-    "eq": "MP"
+    "eq": "MP",
+    "id": "goethe",
+    "num": "10",
+    "time": "mp",
+    "pais": "de",
+    "n1": "Oliver",
+    "sob": "Goethe"
    },
    {
     "nome": "John Bennett",
     "pts": 50,
-    "eq": "Trident"
+    "eq": "Trident",
+    "id": "bennett",
+    "num": "25",
+    "time": "trident",
+    "pais": "gb",
+    "n1": "John",
+    "sob": "Bennett"
    },
    {
     "nome": "Rafael Villagómez",
     "pts": 44,
-    "eq": "Van Amersfoort"
+    "eq": "Van Amersfoort",
+    "id": "villagomez",
+    "num": "23",
+    "time": "var",
+    "pais": "mx",
+    "n1": "Rafael",
+    "sob": "Villagómez"
    },
    {
     "nome": "Roman Bilinski",
     "pts": 36,
-    "eq": "DAMS e Hitech"
+    "eq": "DAMS e Hitech",
+    "id": "bilinski",
+    "num": "4",
+    "time": "hitech",
+    "pais": "pl",
+    "n1": "Roman",
+    "sob": "Bilinski"
    },
    {
     "nome": "Sebastián Montoya",
     "pts": 34,
-    "eq": "Prema e DAMS"
+    "eq": "Prema e DAMS",
+    "id": "montoya",
+    "num": "8",
+    "time": "dams",
+    "pais": "co",
+    "n1": "Sebastián",
+    "sob": "Montoya"
    },
    {
     "nome": "Emerson Fittipaldi Jr.",
     "pts": 28,
-    "eq": "AIX"
+    "eq": "AIX",
+    "id": "fittipaldi-jr",
+    "num": "20",
+    "time": "aix",
+    "pais": "br",
+    "n1": "Emerson",
+    "sob": "Fittipaldi Jr."
    },
    {
     "nome": "Colton Herta",
     "pts": 26,
-    "eq": "Hitech"
+    "eq": "Hitech",
+    "id": "herta",
+    "num": "4",
+    "time": "hitech",
+    "pais": "us",
+    "n1": "Colton",
+    "sob": "Herta"
    },
    {
     "nome": "Mari Boya",
     "pts": 21,
-    "eq": "Prema"
+    "eq": "Prema",
+    "id": "boya",
+    "num": "12",
+    "time": "prema",
+    "pais": "es",
+    "n1": "Mari",
+    "sob": "Boya"
    },
    {
     "nome": "Nico Varrone",
     "pts": 15,
-    "eq": "Van Amersfoort"
+    "eq": "Van Amersfoort",
+    "id": "varrone",
+    "num": "22",
+    "time": "var",
+    "pais": "ar",
+    "n1": "Nico",
+    "sob": "Varrone"
    },
    {
     "nome": "Cian Shields",
     "pts": 10,
-    "eq": "AIX"
+    "eq": "AIX",
+    "id": "shields",
+    "num": "21",
+    "time": "aix",
+    "pais": "gb",
+    "n1": "Cian",
+    "sob": "Shields"
    },
    {
     "nome": "Freddie Slater",
     "pts": 7,
-    "eq": "Invicta"
+    "eq": "Invicta",
+    "id": "slater",
+    "num": "1",
+    "time": "invicta",
+    "pais": "gb",
+    "n1": "Freddie",
+    "sob": "Slater"
    },
    {
     "nome": "Hiyu Yamakoshi",
     "pts": 2,
-    "eq": "Van Amersfoort"
+    "eq": "Van Amersfoort",
+    "id": "yamakoshi",
+    "num": "22",
+    "time": "var",
+    "pais": "jp",
+    "n1": "Hiyu",
+    "sob": "Yamakoshi"
    },
    {
     "nome": "Ugo Ugochukwu",
     "pts": 2,
-    "eq": "Van Amersfoort"
+    "eq": "Van Amersfoort",
+    "id": "ugochukwu",
+    "num": "22",
+    "time": "var",
+    "pais": "us",
+    "n1": "Ugo",
+    "sob": "Ugochukwu"
    },
    {
     "nome": "Nicola Lacorte",
     "pts": 0,
-    "eq": "Prema"
+    "eq": "Prema",
+    "id": "lacorte",
+    "num": "11",
+    "time": "prema",
+    "pais": "it",
+    "n1": "Nicola",
+    "sob": "Lacorte"
    },
    {
     "nome": "Tuukka Taponen",
     "pts": 0,
-    "eq": "ART"
+    "eq": "ART",
+    "id": "taponen",
+    "num": "16",
+    "time": "art",
+    "pais": "fi",
+    "n1": "Tuukka",
+    "sob": "Taponen"
    },
    {
     "nome": "Nico Pino",
     "pts": 0,
-    "eq": "AIX"
+    "eq": "AIX",
+    "id": "pino",
+    "num": "21",
+    "time": "aix",
+    "pais": "cl",
+    "n1": "Nico",
+    "sob": "Pino"
    }
   ],
   "equipes": [
@@ -596,6 +764,64 @@
    {
     "nome": "AIX",
     "pts": 38
+   }
+  ],
+  "etapas": [
+   {
+    "nome": "Austrália",
+    "pais": "au"
+   },
+   {
+    "nome": "Miami",
+    "pais": "us"
+   },
+   {
+    "nome": "Canadá",
+    "pais": "ca"
+   },
+   {
+    "nome": "Mônaco",
+    "pais": "mc"
+   },
+   {
+    "nome": "Barcelona",
+    "pais": "es"
+   },
+   {
+    "nome": "Áustria",
+    "pais": "at"
+   },
+   {
+    "nome": "Grã-Bretanha",
+    "pais": "gb"
+   },
+   {
+    "nome": "Bélgica",
+    "pais": "be"
+   },
+   {
+    "nome": "Hungria",
+    "pais": "hu"
+   },
+   {
+    "nome": "Itália",
+    "pais": "it"
+   },
+   {
+    "nome": "Madri",
+    "pais": "es"
+   },
+   {
+    "nome": "Azerbaijão",
+    "pais": "az"
+   },
+   {
+    "nome": "Catar",
+    "pais": "qa"
+   },
+   {
+    "nome": "Abu Dhabi",
+    "pais": "ae"
    }
   ]
  }

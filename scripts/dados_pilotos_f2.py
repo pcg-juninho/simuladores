@@ -70,7 +70,7 @@ def main():
         if c: out[i]["cidade"] = rot.get(c["id"], "")
         try:
             x = q(API, action="parse", page=t, prop="wikitext", section=0, redirects=1)["parse"]["wikitext"]
-            g = lambda campo: (re.search(r"\|\s*" + campo + r"\s*=\s*([^\n]+)", x) or [None, ""])[1]
+            g = lambda campo: (re.search(r"\|\s*" + campo + r"[ \t]*=[ \t]*([^\n]+)", x) or [None, ""])[1]
             m = re.search(r"\{\{\s*birth[ _]date[^|}]*((?:\|[^|}]*)+)\}\}", x, re.I)
             if m and "nasc" not in out[i]:
                 z = [v for v in m[1].split("|") if v.strip().isdigit()]

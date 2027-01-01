@@ -104,3 +104,5 @@ Fórmula 2 2027 (01/01/2027, `f2/`): no visual da página da F1 (usa `f1/f1.css`
 Login do @ nas duas páginas novas ligado em 01/01/2027 (`f2` e `copadobrasil` incluídos na regra `palpites_simulador_check` da tabela `palpites`). Automação da Copa do Brasil: `.github/workflows/atualiza-copadobrasil.yml`, desde 01/01/2027, com a agenda por jogo dos outros.
 
 Identidade visual da F2 (01/01/2027): logos em `f2/logos/` (TheSportsDB, `scripts/baixa_logos_f2.py`, renovados todo mês) e versões para fundo escuro em `f2/simbolos/`. A cor e a letra do número de cada equipe ficam no começo de `f2/f2.css`. Corrida principal encurtada (pontos 19-14-12-10-8-6-4-3-2-1) é marcada com `red` no resultado.
+
+Pilotos da F2 (01/01/2027): cartões e perfil em `#pilotos` e `#piloto/<id>`. Ficha, histórico na F2 e na F3 (2022 a 2026) e prova a prova de 2026 em `f2/pilotos.json`, gerado por `scripts/dados_pilotos_f2.py` (Wikipedia e Wikidata; `.github/workflows/pilotos-f2.yml`, só quando o script muda ou à mão). Equipe, número e país de 2026 em `anterior` no `f2/dados.json`.
