@@ -51,7 +51,7 @@
   // ---------- pedaços de tela
   const ban = (c) => `<img class="ban" src="bandeiras/${esc(c)}.svg" alt="" width="24" height="18" loading="lazy">`;
   const nr = (p) => `<span class="nr eq eq-${p.eq}"><b>${p.num}</b></span>`;
-  const sgq = (e) => `<span class="sgq eq eq-${e.id}">${esc(e.sig)}</span>`;
+  const sgq = (e) => `<span class="simb livre"><img src="simbolos/${e.id}.png" alt="" data-s="${esc(e.sig)}"></span>`;
   const cab = (t) => `<header><h2>${t}</h2></header>`;
   const tipos = `<div class="chips" role="group" aria-label="Campeonato">${[['pil', 'Pilotos'], ['eq', 'Equipes']].map((x) => `<button type="button" data-tipo="${x[0]}">${x[1]}</button>`).join('')}</div>`;
   function linha(x, pos, sub, dir, cls, w) {
@@ -102,17 +102,19 @@
     return `<article class="etp${e === PROX ? ' prx' : ''}"><span class="et">${e === PROX ? 'Próxima etapa' : `Etapa ${e.r}`}</span><h3>${ban(e.pais)}${esc(e.nome)}</h3><p>${esc(e.cidade)}</p><p>Sprint ${dia(e.s)}${g('s')}<br>Principal ${dia(e.c)}${g('c')}</p><div class="pista" style="--t:url(../f1/circuitos/${e.tracado}.svg)" role="img" aria-label="Traçado de ${esc(e.cidade)}"></div></article>`; }).join('')}</div>
     <p class="mut">A etapa da Turquia depende da homologação do circuito pela FIA.</p>`;
 
+  const LOGO26 = (x) => { const e = D.equipes.find((q) => (x.eq || x.nome).startsWith(q.curto) || (x.eq || '').endsWith(' ' + q.curto)); return e ? sgq(e) : '<span class="simb livre aix">AIX</span>'; };
   let ANO = feitas.length ? D.ano : D.anterior.ano;
   TELAS.classificacao = () => {
     const a = D.anterior, eq = SIM.tipo === 'eq';
     if (ANO === D.ano) { const L = ordena(hoje()[SIM.tipo]), m = L[0].pts; return `<h1>Classificação ${D.ano}</h1>${tipos}${m ? '' : `<p class="mut">A temporada começa em ${dia(ET[0].s)}/${D.ano}.</p>`}<div>${L.map((x, k) => linha(x, m ? k + 1 : '–', null, 'pts', '', m ? x.pts / m * 100 : 0)).join('')}</div>`; }
     const L = eq ? a.equipes : a.pilotos;
-    return `<h1>Classificação final ${a.ano}</h1>${tipos}<div>${L.map((x, k) => `<div class="lin g26"><span class="p">${k + 1}</span><span class="nm"><b>${esc(x.nome)}</b><span>${eq ? '' : esc(x.eq)}</span></span><span class="pt">${n(x.pts)}<span>pts</span></span></div>`).join('')}</div>`;
+    return `<h1>Classificação final ${a.ano}</h1>${tipos}<div>${L.map((x, k) => `<div class="lin g26"><span class="p">${k + 1}</span>${LOGO26(x)}<span class="nm"><b>${esc(x.nome)}</b><span>${eq ? '' : esc(x.eq)}</span></span><span class="pt">${n(x.pts)}<span>pts</span></span></div>`).join('')}</div>`;
   };
-  TELAS.equipes = () => `<h1>Equipes e pilotos ${D.ano}</h1><div class="eqs">${D.equipes.map((e) => `<article class="ce eq eq-${e.id}"><div class="cab"><div><b>${esc(e.nome)}</b></div>${ban(e.pais)}</div><ul>${GRID.filter((p) => p.eq === e.id).map((p) => `<li>${nr(p)}${esc(p.nome)} ${esc(p.sob)}<span>${ban(p.pais)}</span></li>`).join('')}</ul></article>`).join('')}</div>`;
+  TELAS.equipes = () => `<h1>Equipes e pilotos ${D.ano}</h1><div class="eqs">${D.equipes.map((e) => `<article class="ce eq eq-${e.id}"><div class="cab"><div><b>${esc(e.nome)}</b>${ban(e.pais)}</div><img class="lgf" src="simbolos/${e.id}-logo.png" alt="Logo ${esc(e.nome)}"></div><ul>${GRID.filter((p) => p.eq === e.id).map((p) => `<li>${nr(p)}${esc(p.nome)} ${esc(p.sob)}<span>${ban(p.pais)}</span></li>`).join('')}</ul></article>`).join('')}</div>`;
 
   // ---------- navegação e cliques
   const MENU = [['simulador', 'Simulador'], ['calendario', 'Calendário'], ['classificacao', 'Classificação'], ['equipes', 'Equipes']], LOGIN = document.getElementById('entrar');
+  tela.addEventListener('error', (e) => { const i = e.target; if (i.dataset && i.dataset.s) i.replaceWith(i.dataset.s); else if (i.classList && i.classList.contains('lgf')) i.remove(); }, true);   // logo que não abriu vira a sigla
   const marca = () => tela.querySelectorAll('[data-tipo]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tipo === SIM.tipo));
   function simula() {
     const cx = document.getElementById('sim'); LOGIN.hidden = true; if (LOGIN.parentNode !== document.body) document.body.appendChild(LOGIN);

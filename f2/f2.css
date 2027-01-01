@@ -1,11 +1,25 @@
 /* Fórmula 2 (01/01/2027): usa o visual da página da F1 (../f1/f1.css) com azul no lugar do vermelho e as cores das equipes da F2 */
 :root{--verm:#0a66d6;--carbono:#10151f;--fundo:#0c1018;--placa:#18202e;--placa2:#222d3f}
 .nomef2{font-weight:900;font-size:1.25rem;letter-spacing:-.01em;color:#fff;white-space:nowrap}
-.eq-campos{--c:#ffb000;--e:#4a3000;--cn:#ffb000}.eq-rodin{--c:#2fb7a5;--e:#07302b;--cn:#3fd0bd}.eq-invicta{--c:#c9a24a;--e:#3a2c0c;--cn:#dcb960}.eq-mp{--c:#ff6a13;--e:#4d1d00;--cn:#ff7d33}
-.eq-dams{--c:#1aa7e8;--e:#053049;--cn:#3bbcf7}.eq-art{--c:#a9adb8;--e:#2b2d35;--cn:#f0f1f4}.eq-trident{--c:#4b6bff;--e:#0c1a5c;--cn:#8199ff}.eq-hitech{--c:#8c7bd9;--e:#241c4d;--cn:#ab9df0}
-.eq-var{--c:#e06a9a;--e:#471229;--cn:#f08bb3}.eq-prema{--c:#e8202a;--e:#4d070b;--cn:#ff4d55}.eq-ln4{--c:#a8cf1f;--e:#2b3803;--cn:#cdf23f}
-.nr b{font-weight:900;font-style:italic}
-.sgq{flex:none;display:inline-grid;place-items:center;width:44px;height:30px;border-radius:6px;background:var(--e);box-shadow:inset 0 0 0 1px var(--c);color:var(--cn);font-weight:900;font-size:.8rem}
+/* c cor, e cor escura, cn cor do número, nf letra do número (as letras livres de ../f1/fontes), ne escala */
+.eq-campos{--c:#ff4326;--e:#45100a;--cn:#ff5a3d;--nf:N-mclaren;--ne:.98}
+.eq-rodin{--c:#8fa6c9;--e:#1d2738;--cn:#a9bddc;--nf:N-red-bull;--ne:.88}
+.eq-invicta{--c:#f2e205;--e:#3b3700;--cn:#fff04a;--nf:N-williams;--ne:.86}
+.eq-mp{--c:#f58a3a;--e:#472109;--cn:#ffad70;--nf:N-racing-bulls;--ne:.96}
+.eq-dams{--c:#1d8fe6;--e:#06294a;--cn:#45aaff;--nf:N-alpine;--ne:1.08}
+.eq-art{--c:#d8dbe2;--e:#2b2d35;--cn:#f4f5f8;--nf:N-mercedes;--ne:1}
+.eq-trident{--c:#3c5fe0;--e:#0d1b52;--cn:#8ea4ff;--nf:N-aston-martin;--ne:1.02}
+.eq-hitech{--c:#e0464f;--e:#26262b;--cn:#c9ccd4;--nf:N-audi;--ne:.84}
+.eq-var{--c:#ff5f00;--e:#4a1c00;--cn:#ff6f1a;--nf:N-haas;--ne:1.02}
+.eq-prema{--c:#c4161f;--e:#43070b;--cn:#ff3d48;--nf:N-ferrari;--ne:1.06}
+.eq-ln4{--c:#c8ff00;--e:#2c3800;--cn:#d2ff33;--nf:N-cadillac;--ne:.84}
+.eq-hitech .nr b,.eq-hitech.nr b{-webkit-text-stroke:.7px currentColor}
+.nr b{font-size:calc(26px*var(--ne))}.fp .nr b,.vagas .nr b{font-size:calc(21px*var(--ne))}
+.aix{display:grid!important;place-items:center;font-weight:900;font-size:.72rem;color:var(--mut)}
+/* cartão escuro com a cor da equipe na borda: o logo aparece nas cores dele, sem caixinha */
+.ce{background:linear-gradient(120deg,color-mix(in srgb,var(--c) 26%,#10151f),#121927 62%);box-shadow:inset 0 3px 0 var(--c)}
+.ce .cab{align-items:center;min-height:70px}.ce .cab b{font-size:1.4rem}.ce .cab .ban{width:24px;height:18px;margin-top:8px;display:block}
+.ce .lgf{width:132px;height:70px;object-fit:contain;object-position:right center;flex:none}
 .extra{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));max-width:560px}.extra label{display:grid;gap:4px;font-size:.86rem;color:var(--mut)}.extra select{max-width:none;width:100%;min-height:46px}
 .extra.um{grid-template-columns:minmax(0,1fr)}
 .cal{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
@@ -13,6 +27,5 @@
 .etp h3{font-size:1.15rem;font-weight:900;display:flex;align-items:center;gap:8px;margin:0}.etp .et{color:var(--mut);font-size:.84rem}.etp p{margin:0;font-size:.92rem}
 .etp .pista{height:84px;width:96px;grid-column:2;grid-row:1/span 4}.etp .ban{width:24px;height:18px}
 .etp.prx{box-shadow:inset 0 0 0 2px var(--verm)}
-.lin.g26{grid-template-columns:36px minmax(0,1fr) auto}
-.ce li .nr b{color:#fff}.ce li{min-height:44px}.ce li .ban{width:24px;height:18px}
+.ce li .nr b{color:var(--cn)}.ce li{min-height:44px}.ce li .ban{width:24px;height:18px}
 .lin.top1 .nr b{color:#fff}

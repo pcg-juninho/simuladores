@@ -31,7 +31,7 @@ jobs:
       - run: python3 scripts/baixa_logos_f2.py
       - name: Publicar se mudou
         run: |
-          git add f1/logos f1/numeros f1/simbolos f2/logos
+          git add f1/logos f1/numeros f1/simbolos f2/logos f2/simbolos
           if git diff --cached --quiet; then echo "Sem mudanças."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
