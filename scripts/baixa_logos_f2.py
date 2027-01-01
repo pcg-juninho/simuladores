@@ -11,7 +11,7 @@ import sys
 import time
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from baixa_logos_estudos import RAIZ, baixa  # noqa: E402
@@ -41,6 +41,13 @@ def claro(im, eq):
 
 def simbolos():
     pasta = os.path.join(RAIZ, "f2", "simbolos"); os.makedirs(pasta, exist_ok=True)
+    f2 = os.path.join(DEST, "f2-selo.png")
+    if os.path.exists(f2):                              # logo da categoria: o F azul-marinho vira branco; e o ícone da aba do navegador
+        im = Image.open(f2).convert("RGBA"); a = np.asarray(im).copy(); esc = a[..., 1] < 105; a[esc, :3] = 255
+        salva_png(Image.fromarray(a, "RGBA"), os.path.join(pasta, "f2.png"))
+        ic = Image.new("RGBA", (512, 512)); ImageDraw.Draw(ic).rounded_rectangle((0, 0, 511, 511), 110, fill="white")
+        x = im.resize((440, 440 * im.height // im.width), Image.LANCZOS); ic.paste(x, (36, (512 - x.height) // 2), x)
+        salva_png(ic.resize((128, 128), Image.LANCZOS), os.path.join(RAIZ, "logos", "icones", "f2.png"))
     for eq in EQ:
         o = os.path.join(DEST, eq + ".png")
         if not os.path.exists(o): continue

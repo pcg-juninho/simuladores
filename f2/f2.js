@@ -113,7 +113,7 @@
   TELAS.equipes = () => `<h1>Equipes e pilotos ${D.ano}</h1><div class="eqs">${D.equipes.map((e) => `<article class="ce eq eq-${e.id}"><div class="cab"><div><b>${esc(e.nome)}</b>${ban(e.pais)}</div><img class="lgf" src="simbolos/${e.id}-logo.png" alt="Logo ${esc(e.nome)}"></div><ul>${GRID.filter((p) => p.eq === e.id).map((p) => `<li>${nr(p)}${esc(p.nome)} ${esc(p.sob)}<span>${ban(p.pais)}</span></li>`).join('')}</ul></article>`).join('')}</div>`;
 
   // ---------- navegação e cliques
-  const MENU = [['simulador', 'Simulador'], ['calendario', 'Calendário'], ['classificacao', 'Classificação'], ['equipes', 'Equipes']], LOGIN = document.getElementById('entrar');
+  const MENU = [['calendario', 'Calendário'], ['classificacao', 'Classificação'], ['equipes', 'Equipes'], ['simulador', 'Simulador']], LOGIN = document.getElementById('entrar');
   tela.addEventListener('error', (e) => { const i = e.target; if (i.dataset && i.dataset.s) i.replaceWith(i.dataset.s); else if (i.classList && i.classList.contains('lgf')) i.remove(); }, true);   // logo que não abriu vira a sigla
   const marca = () => tela.querySelectorAll('[data-tipo]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tipo === SIM.tipo));
   function simula() {
@@ -123,7 +123,7 @@
   }
   let primeira = true;
   function desenha() {
-    const [v0, arg] = location.hash.slice(1).split('/'), v = TELAS[v0] ? v0 : 'simulador';
+    const [v0, arg] = location.hash.slice(1).split('/'), v = TELAS[v0] ? v0 : 'calendario';
     tela.innerHTML = TELAS[v](arg);
     const mn = document.getElementById('menu'); mn.innerHTML = MENU.map((m) => `<a href="#${m[0]}"${m[0] === v ? ' aria-current="page"' : ''}>${m[1]}</a>`).join('');
     const c = mn.querySelector('[aria-current]'); mn.scrollLeft = c.offsetLeft - (mn.clientWidth - c.offsetWidth) / 2;

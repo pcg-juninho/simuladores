@@ -44,7 +44,7 @@
   .gbt { display:grid; grid-template-columns:minmax(0,1fr) auto 20px; align-items:center; gap:12px; min-height:112px; padding:18px; border-radius:18px; background:var(--app-card); color:var(--app-fg); text-decoration:none; box-shadow:0 1px 2px rgba(16,24,40,.06) }
   .gbt:hover, .gbt:focus-visible { outline:2px solid var(--ac); outline-offset:0 } .gbt:active { transform:scale(.985) }
   .gt { font-size:1.2rem; font-weight:800; line-height:1.2; letter-spacing:-.01em } .gt small { display:block; margin-top:5px; font-size:.8rem; font-weight:500; letter-spacing:0; line-height:1.35; color:var(--app-mut) }
-  .gl { display:flex; gap:8px } .gl img { width:36px; height:36px; object-fit:contain; display:block } .gbt[href="#automobilismo"] .gl img:not(.q) { width:72px }
+  .gl { display:flex; gap:8px } .gl img { width:36px; height:36px; object-fit:contain; display:block } .gbt[href="#automobilismo"] .gl img { width:72px } .gbt[href="#automobilismo"] .q img { width:60px }
   .gbt > svg { width:20px; height:20px; color:var(--app-mut) }
   .volta { display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 16px 0 10px; border-radius:999px; background:var(--app-card); color:var(--app-fg); font-size:.9rem; font-weight:600; text-decoration:none; box-shadow:0 1px 2px rgba(16,24,40,.08) } .volta svg { width:18px; height:18px }
   @media (hover:none) { a.card:hover { box-shadow:0 1px 2px rgba(16,24,40,.05) } .gbt:hover { outline:0 } }   /* no celular, sem borda presa depois do toque */
@@ -61,7 +61,7 @@
 <nav id="grupos" aria-label="Esportes">
 <a class="gbt" href="#futebol"><span class="gt">Futebol<small>Champions, Copa do Brasil, Paulistão e Brasileirão</small></span><span class="gl"><img src="logos/champions.png" alt=""><img src="estudos/logos/competicoes/paulistao.png" alt=""><img src="estudos/logos/competicoes/brasileirao.png" alt=""></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
 <a class="gbt" href="#americanos"><span class="gt">Esportes americanos<small>NFL, College Football e NBA</small></span><span class="gl"><img src="logos/nfl.png" alt=""><img src="logos/icones/cfb.png" alt=""><img src="logos/nba.png" alt=""></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
-<a class="gbt" href="#automobilismo"><span class="gt">Automobilismo<small>Fórmula 1 e Fórmula 2</small></span><span class="gl"><img src="f1/logos/f1.png" alt=""><img class="q" src="logos/icones/f2.png" alt=""></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+<a class="gbt" href="#automobilismo"><span class="gt">Automobilismo<small>Fórmula 1 e Fórmula 2</small></span><span class="gl"><img src="f1/logos/f1.png" alt=""><picture class="q"><source srcset="f2/simbolos/f2.png" media="(prefers-color-scheme: dark)"><img src="f2/logos/f2-selo.png" alt=""></picture></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
 </nav>
 <a class="volta" id="volta" href="#" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Todos os esportes</a>
 <section aria-labelledby="g-fut" data-g="futebol" hidden>
@@ -113,7 +113,7 @@
   <span class="vai">Abrir a Fórmula 1 →</span>
 </a>
 <a class="card" href="f2/" id="c-f2">
-  <div class="top"><b class="lg"><img src="logos/icones/f2.png" alt="" onerror="this.replaceWith('🏎️')"></b><span>Fórmula 2<small>Simulador de palpites, calendário, classificação e equipes</small></span></div>
+  <div class="top"><b class="lg"><picture><source srcset="f2/simbolos/f2.png" media="(prefers-color-scheme: dark)"><img src="f2/logos/f2-selo.png" alt="" style="width:38px" onerror="this.replaceWith('🏎️')"></picture></b><span>Fórmula 2<small>Simulador de palpites, calendário, classificação e equipes</small></span></div>
   <div class="res" id="f2-res"></div>
   <span class="vai">Abrir a Fórmula 2 →</span>
 </a>

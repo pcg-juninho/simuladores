@@ -1,6 +1,5 @@
 /* Fórmula 2 (01/01/2027): usa o visual da página da F1 (../f1/f1.css) com azul no lugar do vermelho e as cores das equipes da F2 */
-:root{--verm:#0a66d6;--carbono:#10151f;--fundo:#0c1018;--placa:#18202e;--placa2:#222d3f}
-.nomef2{font-weight:900;font-size:1.25rem;letter-spacing:-.01em;color:#fff;white-space:nowrap}
+:root{--verm:#0077b6;--carbono:#10151f;--fundo:#0c1018;--placa:#18202e;--placa2:#222d3f}
 /* c cor, e cor escura, cn cor do número, nf letra do número (as letras livres de ../f1/fontes), ne escala */
 .eq-campos{--c:#ff4326;--e:#45100a;--cn:#ff5a3d;--nf:N-mclaren;--ne:.98}
 .eq-rodin{--c:#8fa6c9;--e:#1d2738;--cn:#a9bddc;--nf:N-red-bull;--ne:.88}
