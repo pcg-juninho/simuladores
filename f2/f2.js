@@ -231,7 +231,7 @@
       <div class="fg" id="flg" role="slider" tabindex="0" aria-label="Volta" aria-valuemin="1" aria-valuemax="${N}" aria-valuenow="${N}"></div>
       <div class="fp" role="group" aria-label="Escolha os pilotos">${L.map((p) => `<button type="button" class="eq eq-${esc(p.eq)}" data-p="${esc(p.id)}" title="${esc(p.p.nome)} ${esc(p.p.sob)}">${nr(p.p)}${esc(sigla(p.p))}</button>`).join('')}</div></div>
       <p class="leg"><span><i class="bol"></i>Parada nos boxes</span><span><b class="xis">×</b> Abandono</span><span><i class="trc"></i>Segundo carro da equipe</span></p>
-      <p class="mut">Toque nos pilotos para destacar e arraste no gráfico para ver cada volta. É a posição na pista ao fim da volta, então uma punição pode deixar o resultado oficial diferente da chegada. ${foraL.length ? ` ${foraL.length === 1 ? 'Não completou' : 'Não completaram'} a volta 1: ${foraL.map(esc).join(', ')}.` : ''} Dados: cronometragem da FIA.</p>`;
+      <p class="mut">Toque nos pilotos para destacar e arraste no gráfico para ver cada volta. É a posição na pista ao fim da volta, então uma punição pode deixar o resultado oficial diferente da chegada. ${foraL.length ? ` ${foraL.length === 1 ? 'Não completou' : 'Não completaram'} a volta 1: ${foraL.map(esc).join(', ').replace(/\.$/, '')}.` : ''} Dados: cronometragem da FIA.</p>`;
     const G = document.getElementById('flg'), leg = document.getElementById('fll'), flq = document.getElementById('flq'), bot = document.getElementById('flr');
     let W, H, X, Y, t = N, raf = 0;
     const passo = () => (N > 60 ? 10 : 5) * (W < 520 && N > 30 ? 2 : 1);
@@ -355,7 +355,7 @@
   }
   document.getElementById('anos').addEventListener('click', (e) => { const b = e.target.closest('[data-ano]'); if (b) { if (location.hash.startsWith('#resultados')) { location.hash = `#resultados/${b.dataset.ano}`; return; } if (location.hash.startsWith('#pilotos')) ANOP = +b.dataset.ano; else ANO = +b.dataset.ano; desenha(); } });
   tela.addEventListener('click', (e) => {
-    const b = e.target.closest('button'); if (!b || b.closest('#entrar')) return; const d = b.dataset;
+    const b = e.target.closest('button'); if (!b || b.closest('#entrar,#fluxo')) return; const d = b.dataset;
     if (d.tipo) { SIM.tipo = d.tipo; if (document.getElementById('sim')) simula(); else desenha(); const f = tela.querySelector(`[data-tipo="${d.tipo}"]`); if (f) f.focus({ preventScroll: true }); return; }
     const i = abertas.findIndex((p) => p.id === SIM.prova), p = abertas[i];
     if (d.com) SIM.com = d.com === '1';
