@@ -137,7 +137,7 @@
  "data_base": "01/01/2027",
  "rodada_base": "antes da 1ª rodada",
  "nota_base": "nenhum jogo disputado ainda: força de cada time pelos 10 jogos de referência de 2026",
- "fonte": "FPF (tabela de 22/12/2026), ESPN e TheSportsDB",
+ "fonte": "FPF (tabela), ESPN e TheSportsDB (atualização automática no GitHub)",
  "resultados": [],
  "jogos_restantes": [
   {
@@ -1289,5 +1289,6 @@
    "GP": 12.72,
    "GC": 9.94
   }
- }
+ },
+ "provisorios": []
 }
