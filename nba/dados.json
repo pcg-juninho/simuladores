@@ -5064,7 +5064,7 @@
    "visitante": "Orlando Magic",
    "pm": 110,
    "pv": 135,
-   "provisorio": "só ESPN desde 31/12 20:19"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910230",
@@ -5111,8 +5111,7 @@
    "mandante": "Phoenix Suns",
    "visitante": "New York Knicks",
    "pm": 121,
-   "pv": 102,
-   "provisorio": "só ESPN por enquanto"
+   "pv": 102
   },
   {
    "id": "401910235",
@@ -13342,7 +13341,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "29/12/2026 23:34",
-   "resultado": null
+   "resultado": 0
   },
   {
    "id": "401910230",
@@ -13407,7 +13406,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "29/12/2026 23:34",
-   "resultado": null
+   "resultado": 1
   },
   {
    "id": "401910235",
@@ -13620,14 +13619,6 @@
  ],
  "conferencia": {
   "aguardando": {
-   "NBA|401910229": {
-    "placar": [
-     110,
-     135
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-31T20:19-03:00"
-   },
    "NBA|401910230": {
     "placar": [
      114,
@@ -13643,25 +13634,10 @@
     ],
     "fonte": "ESPN",
     "desde": "2026-12-31T22:53-03:00"
-   },
-   "NBA|401910234": {
-    "placar": [
-     121,
-     102
-    ],
-    "fonte": "ESPN",
-    "desde": "2027-01-01T01:43-03:00"
    }
   }
  },
  "provisorios": [
-  {
-   "id": "401910229",
-   "mandante": "Indiana Pacers",
-   "visitante": "Orlando Magic",
-   "pm": 110,
-   "pv": 135
-  },
   {
    "id": "401910230",
    "mandante": "Minnesota Timberwolves",
@@ -13675,17 +13651,10 @@
    "visitante": "Brooklyn Nets",
    "pm": 105,
    "pv": 129
-  },
-  {
-   "id": "401910234",
-   "mandante": "Phoenix Suns",
-   "visitante": "New York Knicks",
-   "pm": 121,
-   "pv": 102
   }
  ],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 01/01/2027 01:43 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 01/01/2027 02:42 (Brasília)",
   "jogos": [
    {
     "mandante": "Washington Wizards",
@@ -13719,7 +13688,7 @@
     "mandante": "Houston Rockets",
     "visitante": "Dallas Mavericks",
     "inicio": "2027-01-01T22:30",
-    "spread_mandante": -15.5,
+    "spread_mandante": -14.5,
     "fonte": "DraftKings via ESPN, 01/01"
    },
    {
@@ -13732,6 +13701,6 @@
   ]
  },
  "data_base": "01/01/2027",
- "nota_base": "4 placar(es) provisório(s), aguardando a 2ª fonte",
- "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 501 jogos gravados"
+ "nota_base": "2 placar(es) provisório(s), aguardando a 2ª fonte",
+ "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 503 jogos gravados"
 }
