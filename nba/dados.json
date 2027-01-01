@@ -13622,49 +13622,49 @@
  },
  "provisorios": [],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 01/01/2027 04:57 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 01/01/2027 14:59 (Brasília)",
   "jogos": [
    {
     "mandante": "Washington Wizards",
     "visitante": "San Antonio Spurs",
     "inicio": "2027-01-01T19:00",
-    "spread_mandante": 12.5,
-    "fonte": "Draft Kings via ESPN, 01/01"
+    "spread_mandante": 11.5,
+    "fonte": "DraftKings via ESPN, 01/01"
    },
    {
     "mandante": "Detroit Pistons",
     "visitante": "Orlando Magic",
     "inicio": "2027-01-01T21:30",
-    "spread_mandante": -7.5,
-    "fonte": "Draft Kings via ESPN, 01/01"
+    "spread_mandante": -6.5,
+    "fonte": "DraftKings via ESPN, 01/01"
    },
    {
     "mandante": "Toronto Raptors",
     "visitante": "LA Clippers",
     "inicio": "2027-01-01T21:30",
-    "spread_mandante": -8.5,
-    "fonte": "Draft Kings via ESPN, 01/01"
+    "spread_mandante": -9.5,
+    "fonte": "DraftKings via ESPN, 01/01"
    },
    {
     "mandante": "Milwaukee Bucks",
     "visitante": "Philadelphia 76ers",
     "inicio": "2027-01-01T22:00",
-    "spread_mandante": 11.5,
-    "fonte": "Draft Kings via ESPN, 01/01"
+    "spread_mandante": 13.5,
+    "fonte": "DraftKings via ESPN, 01/01"
    },
    {
     "mandante": "Houston Rockets",
     "visitante": "Dallas Mavericks",
     "inicio": "2027-01-01T22:30",
-    "spread_mandante": -14.5,
-    "fonte": "Draft Kings via ESPN, 01/01"
+    "spread_mandante": -13.5,
+    "fonte": "DraftKings via ESPN, 01/01"
    },
    {
     "mandante": "Utah Jazz",
     "visitante": "Boston Celtics",
     "inicio": "2027-01-01T23:30",
     "spread_mandante": 8.5,
-    "fonte": "Draft Kings via ESPN, 01/01"
+    "fonte": "DraftKings via ESPN, 01/01"
    }
   ]
  },
