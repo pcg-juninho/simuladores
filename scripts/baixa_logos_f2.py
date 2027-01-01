@@ -68,6 +68,14 @@ def main():
                 print(f"  {eq}: falhou {u} ({e})")
         else: falta.append(eq)
         time.sleep(2)
+    for nome, arq in (("f2", "logo/44qim91768918129"), ("f2-selo", "badge/6pfj0e1768918080")):   # logo da categoria
+        destino = os.path.join(DEST, nome + ".png")
+        if os.path.exists(destino): continue
+        try:
+            im = Image.open(io.BytesIO(baixa(B.replace("team/badge/", "league/") + arq + ".png"))).convert("RGBA")
+            im = im.crop(im.getchannel("A").getbbox()); im.thumbnail((640, 640)); salva_png(im, destino); print(f"+ {nome}: {im.size}")
+        except Exception as e:  # noqa: BLE001
+            print(f"  {nome}: falhou ({e})"); falta.append(nome)
     simbolos()
     if falta: sys.exit("Sem logo: " + ", ".join(falta))
 
