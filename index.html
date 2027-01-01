@@ -38,17 +38,33 @@
   .res div { border:0; background:var(--app-bg); border-radius:10px }
   .res strong { color:var(--app-fg) }
   h2.grupo { font-size:1.15rem; font-weight:800; letter-spacing:-.01em; margin:30px 0 0 }
-  p.sub + section h2.grupo { margin-top:22px }
+  [hidden] { display:none !important }
+  section[data-g] h2.grupo { font-size:1.55rem; margin:10px 0 0 }
+  #grupos { display:grid; gap:14px; margin-top:22px }
+  .gbt { display:grid; grid-template-columns:minmax(0,1fr) auto 20px; align-items:center; gap:12px; min-height:112px; padding:18px; border-radius:18px; background:var(--app-card); color:var(--app-fg); text-decoration:none; box-shadow:0 1px 2px rgba(16,24,40,.06) }
+  .gbt:hover, .gbt:focus-visible { outline:2px solid var(--ac); outline-offset:0 } .gbt:active { transform:scale(.985) }
+  .gt { font-size:1.2rem; font-weight:800; line-height:1.2; letter-spacing:-.01em } .gt small { display:block; margin-top:5px; font-size:.8rem; font-weight:500; letter-spacing:0; line-height:1.35; color:var(--app-mut) }
+  .gl { display:flex; gap:8px } .gl img { width:36px; height:36px; object-fit:contain; display:block } .gbt[href="#automobilismo"] .gl img { width:72px }
+  .gbt > svg { width:20px; height:20px; color:var(--app-mut) }
+  .volta { display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 16px 0 10px; border-radius:999px; background:var(--app-card); color:var(--app-fg); font-size:.9rem; font-weight:600; text-decoration:none; box-shadow:0 1px 2px rgba(16,24,40,.08) } .volta svg { width:18px; height:18px }
+  @media (hover:none) { a.card:hover { box-shadow:0 1px 2px rgba(16,24,40,.05) } .gbt:hover { outline:0 } }   /* no celular, sem borda presa depois do toque */
+  @media (prefers-color-scheme: dark) { .gl img[src*="champions"] { filter:brightness(0) invert(1) } }
   footer a.adm { display:block; width:fit-content; margin-top:6px; padding:10px 0; font-size:.72rem; color:inherit; opacity:.75; text-decoration:none }
   footer a.adm:hover, footer a.adm:focus-visible { opacity:1; text-decoration:underline }
   .top small, p.sub, footer { color:var(--app-mut) }
 </style>
 </head>
 <body>
-<h1>Tabelas e simuladores</h1>
-<p class="sub">Tabelas da Fórmula 1 e simuladores com 50.000 simulações cada. Resumo da última atualização.</p>
+<h1 id="titulo">Tabelas e simuladores</h1>
+<p class="sub" id="intro">Escolha um esporte para ver as tabelas e os simuladores.</p>
 
-<section aria-labelledby="g-fut">
+<nav id="grupos" aria-label="Esportes">
+<a class="gbt" href="#futebol"><span class="gt">Futebol<small>Champions, Paulistão e Brasileirão</small></span><span class="gl"><img src="logos/champions.png" alt=""><img src="estudos/logos/competicoes/paulistao.png" alt=""><img src="estudos/logos/competicoes/brasileirao.png" alt=""></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+<a class="gbt" href="#americanos"><span class="gt">Esportes americanos<small>NFL e NBA</small></span><span class="gl"><img src="logos/nfl.png" alt=""><img src="logos/nba.png" alt=""></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+<a class="gbt" href="#automobilismo"><span class="gt">Automobilismo<small>Fórmula 1</small></span><span class="gl"><img src="f1/logos/f1.png" alt=""></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+</nav>
+<a class="volta" id="volta" href="#" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Todos os esportes</a>
+<section aria-labelledby="g-fut" data-g="futebol" hidden>
 <h2 class="grupo" id="g-fut">Futebol</h2>
 <a class="card" href="champions/" id="c-ucl">
   <div class="top"><b class="lg"><img src="logos/champions.png" alt="" onerror="this.replaceWith('🏆')"></b><span>Champions League 2026/27<small id="ucl-at">Fase de liga e mata-mata</small></span></div>
@@ -66,7 +82,7 @@
   <span class="vai" id="bra-vai">Abrir o simulador do Brasileirão →</span>
 </a>
 </section>
-<section aria-labelledby="g-eua">
+<section aria-labelledby="g-eua" data-g="americanos" hidden>
 <h2 class="grupo" id="g-eua">Esportes americanos</h2>
 <a class="card" href="nfl/" id="c-nfl">
   <div class="top"><b class="lg"><img src="logos/nfl.png" alt="" onerror="this.replaceWith('🏈')"></b><span>NFL 2026<small id="nfl-at">Classificação, projeção e playoffs</small></span></div>
@@ -79,7 +95,7 @@
   <span class="vai">Abrir o simulador da NBA →</span>
 </a>
 </section>
-<section aria-labelledby="g-aut">
+<section aria-labelledby="g-aut" data-g="automobilismo" hidden>
 <h2 class="grupo" id="g-aut">Automobilismo</h2>
 <a class="card" href="f1/" id="c-f1">
   <div class="top"><b class="lg"><img src="f1/logos/f1.png" alt="" style="width:38px" onerror="this.replaceWith('🏎️')"></b><span>Fórmula 1<small id="f1-at">Calendário, resultados, classificação e simulador de palpites</small></span></div>
@@ -87,8 +103,21 @@
   <span class="vai">Abrir a Fórmula 1 →</span>
 </a>
 </section>
-<footer>Nos simuladores, os números são estimativas, não previsões. Resumo lido das páginas de cada campeonato.<a class="adm" href="admin/" rel="nofollow">Gerenciar logins</a></footer>
+<footer>Nos simuladores, os números são estimativas, não previsões. Resumo lido das páginas de cada campeonato.<a class="adm" id="adm" href="admin/" rel="nofollow">Gerenciar logins</a></footer>
 <script>
+(function () { /* início: 3 botões; tocar num esporte mostra só os campeonatos dele (#futebol, #americanos, #automobilismo) */
+  const secs = [...document.querySelectorAll('section[data-g]')], el = (id) => document.getElementById(id);
+  function mostra() {
+    const g = location.hash.slice(1), s = secs.find((x) => x.dataset.g === g);
+    for (const x of secs) x.hidden = x !== s;
+    el('grupos').hidden = el('intro').hidden = el('titulo').hidden = !!s; el('volta').hidden = !s; el('adm').hidden = !!s;
+    document.title = s ? s.querySelector('h2').textContent + ' · Tabelas e simuladores' : 'Tabelas e simuladores';
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', mostra); mostra();
+  el('volta').addEventListener('click', (e) => { e.preventDefault(); history.pushState(null, '', location.pathname + location.search); mostra(); });
+  window.addEventListener('popstate', mostra);
+})();
 (function () {
   const pct = (p) => (p >= 99.95 ? '>99,9' : p < 0.1 ? '<0,1' : p.toLocaleString('pt-BR', { maximumFractionDigits: 1 })) + '%';
   const ler = (url) => fetch(url, { cache: 'no-cache' }).then((r) => r.text()).then((h) => {
