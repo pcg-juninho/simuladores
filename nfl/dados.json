@@ -835,7 +835,7 @@
  ],
  "linhas_mercado": {
   "descricao": "spread do mandante (negativo = mandante favorito); margem esperada = mistura modelo + (−spread), com peso ajustado pelo acerto de cada um",
-  "fonte": "DraftKings via ESPN, consultado em 01/01/2027 02:24 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 01/01/2027 14:59 (Brasília)",
   "data": "01/01/2027",
   "jogos": [
    {
@@ -843,105 +843,105 @@
     "visitante": "Washington Commanders",
     "mandante": "Jacksonville Jaguars",
     "spread_mandante": -6.5,
-    "fonte": "Draft Kings via ESPN, 01/01"
+    "fonte": "DraftKings via ESPN, 01/01"
    },
    {
     "semana": 17,
     "visitante": "Kansas City Chiefs",
     "mandante": "Los Angeles Chargers",
     "spread_mandante": 7.5,
-    "fonte": "Draft Kings via ESPN, 01/01"
+    "fonte": "DraftKings via ESPN, 01/01"
    },
    {
     "semana": 17,
     "visitante": "New Orleans Saints",
     "mandante": "Atlanta Falcons",
     "spread_mandante": 2.5,
-    "fonte": "Draft Kings via ESPN, 01/01"
+    "fonte": "DraftKings via ESPN, 01/01"
    },
    {
     "semana": 17,
     "visitante": "Indianapolis Colts",
     "mandante": "Cleveland Browns",
     "spread_mandante": -6.5,
-    "fonte": "Draft Kings via ESPN, 01/01"
+    "fonte": "DraftKings via ESPN, 01/01"
    },
    {
     "semana": 17,
     "visitante": "New York Giants",
     "mandante": "Dallas Cowboys",
     "spread_mandante": -3.0,
-    "fonte": "Draft Kings via ESPN, 01/01"
+    "fonte": "DraftKings via ESPN, 01/01"
    },
    {
     "semana": 17,
     "visitante": "Pittsburgh Steelers",
     "mandante": "Tennessee Titans",
-    "spread_mandante": 3.0,
-    "fonte": "Draft Kings via ESPN, 01/01"
+    "spread_mandante": 2.5,
+    "fonte": "DraftKings via ESPN, 01/01"
    },
    {
     "semana": 17,
     "visitante": "Buffalo Bills",
     "mandante": "Miami Dolphins",
     "spread_mandante": 16.5,
-    "fonte": "Draft Kings via ESPN, 01/01"
+    "fonte": "DraftKings via ESPN, 01/01"
    },
    {
     "semana": 17,
     "visitante": "Minnesota Vikings",
     "mandante": "New York Jets",
     "spread_mandante": 3.5,
-    "fonte": "Draft Kings via ESPN, 01/01"
+    "fonte": "DraftKings via ESPN, 01/01"
    },
    {
     "semana": 17,
     "visitante": "Los Angeles Rams",
     "mandante": "Tampa Bay Buccaneers",
     "spread_mandante": 3.5,
-    "fonte": "Draft Kings via ESPN, 01/01"
+    "fonte": "DraftKings via ESPN, 01/01"
    },
    {
     "semana": 17,
     "visitante": "Seattle Seahawks",
     "mandante": "Carolina Panthers",
     "spread_mandante": 3.5,
-    "fonte": "Draft Kings via ESPN, 01/01"
+    "fonte": "DraftKings via ESPN, 01/01"
    },
    {
     "semana": 17,
     "visitante": "Las Vegas Raiders",
     "mandante": "Arizona Cardinals",
     "spread_mandante": 4.5,
-    "fonte": "Draft Kings via ESPN, 01/01"
+    "fonte": "DraftKings via ESPN, 01/01"
    },
    {
     "semana": 17,
     "visitante": "Detroit Lions",
     "mandante": "Chicago Bears",
     "spread_mandante": -6.0,
-    "fonte": "Draft Kings via ESPN, 01/01"
+    "fonte": "DraftKings via ESPN, 01/01"
    },
    {
     "semana": 17,
     "visitante": "Philadelphia Eagles",
     "mandante": "San Francisco 49ers",
     "spread_mandante": -15.5,
-    "fonte": "Draft Kings via ESPN, 01/01"
+    "fonte": "DraftKings via ESPN, 01/01"
    },
    {
     "semana": 17,
     "visitante": "Denver Broncos",
     "mandante": "New England Patriots",
     "spread_mandante": 2.5,
-    "fonte": "Draft Kings via ESPN, 01/01"
+    "fonte": "DraftKings via ESPN, 01/01"
    },
    {
     "semana": 17,
     "visitante": "Houston Texans",
     "mandante": "Green Bay Packers",
     "spread_mandante": -3.5,
-    "fonte": "Draft Kings via ESPN, 01/01"
+    "fonte": "DraftKings via ESPN, 01/01"
    }
   ]
  },
@@ -3036,7 +3036,7 @@
     "Houston Texans": 0.0,
     "Indianapolis Colts": 0.0,
     "Jacksonville Jaguars": 100.0,
-    "Kansas City Chiefs": 99.7,
+    "Kansas City Chiefs": 99.8,
     "Las Vegas Raiders": 0.0,
     "Los Angeles Chargers": 0.0,
     "Los Angeles Rams": 3.6,
@@ -3044,15 +3044,15 @@
     "Minnesota Vikings": 96.4,
     "New England Patriots": 80.0,
     "New Orleans Saints": 0.0,
-    "New York Giants": 79.7,
+    "New York Giants": 79.8,
     "New York Jets": 0.0,
     "Philadelphia Eagles": 0.0,
-    "Pittsburgh Steelers": 83.5,
+    "Pittsburgh Steelers": 83.4,
     "San Francisco 49ers": 100.0,
     "Seattle Seahawks": 94.4,
     "Tampa Bay Buccaneers": 0.0,
     "Tennessee Titans": 0.0,
-    "Washington Commanders": 20.3
+    "Washington Commanders": 20.2
    }
   }
  ],
