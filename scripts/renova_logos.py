@@ -21,8 +21,8 @@ import tempfile
 from PIL import Image
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PASTAS = ["champions/escudos", "nfl/escudos", "cfb/escudos", "logos", "estudos/logos", "f1/logos"]
-SCRIPTS = ["baixa_escudos.py", "baixa_logos_nfl.py", "baixa_logos_cfb.py", "baixa_logos_ligas.py", "baixa_logos_estudos.py", "baixa_logos_f1.py"]
+PASTAS = ["champions/escudos", "nfl/escudos", "cfb/escudos", "logos", "estudos/logos", "f1/logos", "f2/logos"]
+SCRIPTS = ["baixa_escudos.py", "baixa_logos_nfl.py", "baixa_logos_cfb.py", "baixa_logos_ligas.py", "baixa_logos_estudos.py", "baixa_logos_f1.py", "baixa_logos_f2.py"]
 
 
 def mesma_imagem(a, b):

@@ -8,7 +8,7 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const n = (v) => Number(v || 0).toLocaleString('pt-BR');
   const P = Object.fromEntries(D.pilotos.map((p) => [p.id, p])), E = Object.fromEntries(D.equipes.map((e) => [e.id, e])), ET = D.etapas, GRID = D.pilotos.filter((p) => !p.reserva);
-  const PTS = { s: [10, 8, 6, 5, 4, 3, 2, 1], c: [25, 18, 15, 12, 10, 8, 6, 4, 2, 1] }, POLE = 2, VMR = 1;
+  const PTS = { s: [10, 8, 6, 5, 4, 3, 2, 1], c: [25, 18, 15, 12, 10, 8, 6, 4, 2, 1] }, RED = [19, 14, 12, 10, 8, 6, 4, 3, 2, 1], POLE = 2, VMR = 1;   // RED: principal encurtada
   const MAX = { pil: { s: 11, c: 28 }, eq: { s: 19, c: 46 } };   // vitória + volta mais rápida (+ pole); equipe: dobradinha
   const NP = { s: 'Sprint', c: 'Corrida principal' };
   const dia = (s) => `${s.slice(8)}/${s.slice(5, 7)}`;
@@ -23,7 +23,7 @@
   const zero = () => ({ pil: Object.fromEntries(D.pilotos.map((p) => [p.id, { id: p.id, eq: p.eq, pts: 0, c: [] }])), eq: Object.fromEntries(D.equipes.map((e) => [e.id, { id: e.id, pts: 0, c: [] }])) });
   function soma(X, k, r) {
     const da = (id, v) => { if (P[id]) { X.pil[id].pts += v; X.eq[P[id].eq].pts += v; } };
-    r.o.forEach((id, i) => { if (!P[id]) return; da(id, PTS[k][i] || 0); for (const x of [X.pil[id], X.eq[P[id].eq]]) x.c[i] = (x.c[i] || 0) + 1; });
+    r.o.forEach((id, i) => { if (!P[id]) return; da(id, (r.red ? RED : PTS[k])[i] || 0); for (const x of [X.pil[id], X.eq[P[id].eq]]) x.c[i] = (x.c[i] || 0) + 1; });
     if (k === 'c' && r.p) da(r.p, POLE);
     if (r.v && r.o.slice(0, 10).includes(r.v)) da(r.v, VMR);
     return X;

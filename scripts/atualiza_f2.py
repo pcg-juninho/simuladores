@@ -41,6 +41,7 @@ WIKI = "https://en.wikipedia.org/w/api.php?action=parse&page={ano}_Formula_2_Cha
 COD = {"bh": ["brn", "bhr"], "sa": ["ksa", "sau"], "au": ["aus"], "ca": ["can"], "mc": ["mon", "mco"], "gb": ["gbr"], "at": ["aut"], "it": ["ita"], "es": ["esp", "mad"],
        "az": ["aze"], "tr": ["tur"], "mx": ["mex"], "qa": ["qat"], "ae": ["uae", "are"], "be": ["bel"]}
 PTS = {"s": [10, 8, 6, 5, 4, 3, 2, 1], "c": [25, 18, 15, 12, 10, 8, 6, 4, 2, 1]}
+RED = [19, 14, 12, 10, 8, 6, 4, 3, 2, 1]          # corrida principal encurtada (50% a 75% da distância), como Abu Dhabi 2026
 NP = {"s": "Sprint", "c": "Corrida principal"}
 
 
@@ -192,15 +193,22 @@ def iguais(a, b, k):
     return ""
 
 
-def coerente(prov, pts, so=None):
+def coerente(prov, pts, curtas=()):
     """{piloto: (soma das posições, total da tabela)} onde a própria Wikipedia não fecha; vazio = tabela em dia."""
     tot = {i: 0 for i in pts}
     for c, r in prov.items():
         k = "c" if c % 2 else "s"
-        for i, v in zip(r["o"], PTS[k]): tot[i] = tot.get(i, 0) + v
+        for i, v in zip(r["o"], RED if c in curtas else PTS[k]): tot[i] = tot.get(i, 0) + v
         if k == "c" and r["p"]: tot[r["p"]] += 2
         if r["v"] in r["o"][:10]: tot[r["v"]] += 1
     return {i: (v, pts[i]) for i, v in tot.items() if i in pts and v != pts[i]}
+
+
+def acha_curtas(prov, pts, ja=()):
+    """Corridas principais com pontuação reduzida: as que fazem a soma fechar. None se nem assim fecha."""
+    ja = tuple(ja)
+    if not coerente(prov, pts, ja): return ja
+    return next((ja + (c,) for c in sorted(prov, reverse=True) if c % 2 and c not in ja and not coerente(prov, pts, ja + (c,))), None)
 
 
 def junta(f, w, k, reg, agora, wok=False):
@@ -226,7 +234,7 @@ def soma(d):
     pts = {p["id"]: 0 for p in d["pilotos"]}
     for e in d["etapas"]:
         for k, r in (e.get("res") or {}).items():
-            for i, v in zip(r["o"], PTS[k]): pts[i] = pts.get(i, 0) + v
+            for i, v in zip(r["o"], RED if r.get("red") else PTS[k]): pts[i] = pts.get(i, 0) + v
             if k == "c" and r.get("p"): pts[r["p"]] += 2
             if r.get("v") in r["o"][:10]: pts[r["v"]] += 1
     return pts
@@ -263,7 +271,7 @@ def teste_2026():
     of = {norma(p["nome"].split(" ", 1)[1]).replace(" ", "-"): p["pts"] for p in ant["pilotos"]}
     print("Pontos diferentes da classificação final guardada:", {i: (pts.get(i), v) for i, v in of.items() if pts.get(i) != v} or "nenhum")
     q = {(c if c <= 23 else 25 if c == 24 else c + 1): r for c, r in prov.items()}          # Baku teve duas corridas principais: a 2ª ganha coluna própria
-    print("Soma das posições x total da Wikipedia (provas encurtadas dão diferença):", coerente(q, pts) or "fecha para todos")
+    print("Soma das posições x total da Wikipedia (provas encurtadas dão diferença):", coerente(q, pts) or "fecha para todos"); print("Corridas encurtadas achadas (coluna; 29 = Abu Dhabi):", acha_curtas(q, pts))
     for nome, r, pais, etapa in (("Mônaco", 6, "mc", 4), ("Áustria", 8, "at", 6), ("Grã-Bretanha", 9, "gb", 7), ("Bélgica", 10, "be", 8)):
         print(nome)
         try: f = fia(2026, [r], pais, P)
@@ -308,15 +316,17 @@ def main():
             if n and n != 2 * len(d["etapas"]): print(f"  AVISO: Wikipedia com {n} colunas, esperava {2 * len(d['etapas'])}; não usei."); prov, pts = {}, {}
         except Exception as x:  # noqa: BLE001
             print(f"  AVISO: Wikipedia indisponível ({x})."); prov, pts = {}, {}
+        curtas = acha_curtas(prov, pts, [2 * (x["r"] - 1) + 1 for x in d["etapas"] if ((x.get("res") or {}).get("c") or {}).get("red")]) if prov else None
         for k in "sc":
             w = prov.get(2 * (e["r"] - 1) + (k == "c")); ch = f"{e['r']}:{k}"; fk = f.get(k)
             if fk and any(str(i).startswith("?") for i in fk["o"]): print("  piloto sem equipe reconhecida no PDF da FIA"); fk = None
             if w and any(str(i).startswith("?") for i in w["o"][:len(PTS[k])]): w = None
-            res, reg, frase = junta(fk, w, k, esp.get(ch), agora, bool(prov) and not coerente(prov, pts))
+            res, reg, frase = junta(fk, w, k, esp.get(ch), agora, curtas is not None)
             if not res: continue
             if reg: esp[ch] = reg
             else: esp.pop(ch, None)
             e.setdefault("res", {})[k] = {x: y for x, y in res.items() if y}
+            if k == "c" and curtas and 2 * (e["r"] - 1) + 1 in curtas: e["res"][k]["red"] = True
             print(f"  {NP[k]}: {res['o'][0]} venceu; {frase}")
             if reg and reg.get("alerta"): alerta(f"F2: FIA e Wikipedia não batem há mais de um dia na {NP[k]} da etapa {e['r']} ({e['nome']}): {reg['tipo'][5:]}. Está valendo o da FIA, como provisório.")
     feitas = [r for e in d["etapas"] for r in (e.get("res") or {}).values()]
