@@ -6,8 +6,10 @@ classificação, a pole); 2) a tabela de pilotos da Wikipedia em inglês (posiç
 Regras:
 - as duas concordam -> resultado definitivo;
 - só uma publicou -> provisório ("prov" no resultado); depois de 6 horas vale como "uma fonte só";
-- discordam -> fica o da FIA como provisório (punição depois da prova costuma demorar a aparecer numa delas); se passar de
-  24 horas assim, abre alerta. Até 10 dias depois da etapa tudo é conferido de novo, então uma punição tardia entra sozinha.
+- discordam -> fica o da FIA como provisório. O PDF é a classificação provisória, e punições dadas depois só aparecem na
+  Wikipedia (em 2026 foi assim em 3 de 8 provas testadas): passadas 12 horas, vale a Wikipedia, desde que a tabela dela feche
+  (posições somadas = total de pontos de todos). Se não fechar em 24 horas, abre alerta. Até 10 dias depois da etapa tudo é
+  conferido de novo, então uma punição tardia entra sozinha.
 - com todas as provas definitivas, a soma dos pontos de cada piloto é comparada com a da Wikipedia; diferença abre alerta.
 Piloto novo no meio do ano entra como reserva, na equipe que aparece no PDF da FIA.
 
@@ -190,7 +192,18 @@ def iguais(a, b, k):
     return ""
 
 
-def junta(f, w, k, reg, agora):
+def coerente(prov, pts, so=None):
+    """{piloto: (soma das posições, total da tabela)} onde a própria Wikipedia não fecha; vazio = tabela em dia."""
+    tot = {i: 0 for i in pts}
+    for c, r in prov.items():
+        k = "c" if c % 2 else "s"
+        for i, v in zip(r["o"], PTS[k]): tot[i] = tot.get(i, 0) + v
+        if k == "c" and r["p"]: tot[r["p"]] += 2
+        if r["v"] in r["o"][:10]: tot[r["v"]] += 1
+    return {i: (v, pts[i]) for i, v in tot.items() if i in pts and v != pts[i]}
+
+
+def junta(f, w, k, reg, agora, wok=False):
     """Devolve (resultado para gravar ou None, registro de espera ou None, frase)."""
     if not f and not w: return None, None, ""
     base = f or w; r = dict(o=base["o"], v=(f or {}).get("v") or (w or {}).get("v"))
@@ -201,6 +214,8 @@ def junta(f, w, k, reg, agora):
     if not reg or reg["tipo"] != tipo: reg = dict(tipo=tipo, desde=agora.isoformat(timespec="minutes"))
     horas = (agora - datetime.fromisoformat(reg["desde"])).total_seconds() / 3600
     if dif:
+        if wok and horas >= 12:                          # o PDF é o provisório da FIA: punição dada depois só aparece na Wikipedia
+            return {x: w.get(x) for x in ("o", "v", "p")}, reg, f"Wikipedia, com a punição dada depois da prova ({dif})"
         r["prov"] = f"as fontes não batem ({dif})"; reg["alerta"] = horas >= 24
     elif horas >= 6: r["uma"] = tipo
     else: r["prov"] = "aguardando a 2ª fonte"
@@ -247,6 +262,8 @@ def teste_2026():
     prov, pts, n = wiki(2026, P); print(f"Wikipedia 2026: {n} colunas, {len(prov)} provas lidas, {len(pts)} pilotos")
     of = {norma(p["nome"].split(" ", 1)[1]).replace(" ", "-"): p["pts"] for p in ant["pilotos"]}
     print("Pontos diferentes da classificação final guardada:", {i: (pts.get(i), v) for i, v in of.items() if pts.get(i) != v} or "nenhum")
+    q = {(c if c <= 23 else 25 if c == 24 else c + 1): r for c, r in prov.items()}          # Baku teve duas corridas principais: a 2ª ganha coluna própria
+    print("Soma das posições x total da Wikipedia (provas encurtadas dão diferença):", coerente(q, pts) or "fecha para todos")
     for nome, r, pais, etapa in (("Mônaco", 6, "mc", 4), ("Áustria", 8, "at", 6), ("Grã-Bretanha", 9, "gb", 7), ("Bélgica", 10, "be", 8)):
         print(nome)
         try: f = fia(2026, [r], pais, P)
@@ -256,6 +273,8 @@ def teste_2026():
             w = prov.get(2 * (etapa - 1) + (k == "c"))
             if not f.get(k) or not w: print(f"  {NP[k]}: FIA {'ok' if f.get(k) else 'sem dados'}, Wikipedia {'ok' if w else 'sem dados'}"); continue
             print(f"  {NP[k]}: {iguais(f[k], w, k) or 'IGUAIS'} | FIA {f[k]['o'][:3]} p={f[k].get('p')} v={f[k]['v']} ({len(f[k]['o'])}) fora={[x[0] for x in f[k]['fora']]} | Wiki {w['o'][:3]} p={w['p']} v={w['v']} ({len(w['o'])})")
+            if iguais(f[k], w, k) == "ordem":
+                print("     FIA :", " ".join(f[k]["o"][:14])); print("     Wiki:", " ".join(w["o"][:14]))
 
 
 def main():
@@ -293,7 +312,7 @@ def main():
             w = prov.get(2 * (e["r"] - 1) + (k == "c")); ch = f"{e['r']}:{k}"; fk = f.get(k)
             if fk and any(str(i).startswith("?") for i in fk["o"]): print("  piloto sem equipe reconhecida no PDF da FIA"); fk = None
             if w and any(str(i).startswith("?") for i in w["o"][:len(PTS[k])]): w = None
-            res, reg, frase = junta(fk, w, k, esp.get(ch), agora)
+            res, reg, frase = junta(fk, w, k, esp.get(ch), agora, bool(prov) and not coerente(prov, pts))
             if not res: continue
             if reg: esp[ch] = reg
             else: esp.pop(ch, None)
