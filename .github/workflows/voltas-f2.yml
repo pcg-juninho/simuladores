@@ -1,0 +1,22 @@
+name: Classificação e voltas da F2
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: [scripts/atualiza_f2_voltas.py]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voltas-f2
+  cancel-in-progress: false
+
+jobs:
+  voltas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
+      - run: python3 scripts/atualiza_f2_voltas.py
