@@ -10,7 +10,7 @@ As automações acordam de hora em hora, mas só buscam dados e rodam a simulaç
 6. toda segunda às 09h -> roda de qualquer jeito (conferência geral).
 Fora disso, não roda (sem gasto e sem commit à toa).
 
-    python3 scripts/agenda.py champions|nfl|brasileirao|nba|paulistao|cfb
+    python3 scripts/agenda.py champions|nfl|brasileirao|nba|paulistao|cfb|copadobrasil
 Escreve rodar=true/false em $GITHUB_OUTPUT (no GitHub Actions) e explica o motivo.
 """
 import json
@@ -73,8 +73,14 @@ def inicios_cfb(d):
     return [(datetime.fromisoformat(j["inicio"]).replace(tzinfo=BRT), j.get("pm") is not None) for j in d["chave"] + d["bowls"]]
 
 
+def inicios_copadobrasil(d):
+    return [(datetime.fromisoformat(j["inicio"]).replace(tzinfo=BRT), j.get("gm") is not None and not j.get("provisorio")) for j in d["jogos"] if j.get("inicio")]
+
+
 def esperando_rodada(sim, d):
     """Mata-mata/playoffs: fase de liga/temporada encerrada e nenhum jogo futuro marcado ainda."""
+    if sim == "copadobrasil":                             # fase encerrada, esperando o sorteio da próxima
+        return all(j.get("gm") is not None for j in d["jogos"])
     if sim == "cfb":                                      # datas de todas as rodadas já conhecidas
         return False
     if sim == "nba":                                      # sem jogos ou playoffs esperando a próxima rodada ser marcada
@@ -116,7 +122,7 @@ def decide(sim, agora, evento):
     if d.get("encerrado"):
         return False, "campeonato encerrado"
     ini = {"champions": inicios_champions, "nfl": inicios_nfl, "brasileirao": inicios_brasileirao, "nba": inicios_nba,
-           "paulistao": inicios_paulistao, "cfb": inicios_cfb}[sim](d)
+           "paulistao": inicios_paulistao, "cfb": inicios_cfb, "copadobrasil": inicios_copadobrasil}[sim](d)
     for t, feito in ini:
         if not feito and t + timedelta(hours=2, minutes=30) <= agora <= t + timedelta(hours=72):
             return True, f"jogo de {t:%d/%m %H:%M} provavelmente encerrado e ainda sem placar"

@@ -1,0 +1,602 @@
+{
+ "gerado": "01/01/2027",
+ "ano": 2027,
+ "equipes": [
+  {
+   "id": "campos",
+   "nome": "Campos Racing",
+   "curto": "Campos",
+   "sig": "CAM",
+   "pais": "es"
+  },
+  {
+   "id": "rodin",
+   "nome": "Rodin Motorsport",
+   "curto": "Rodin",
+   "sig": "ROD",
+   "pais": "nz"
+  },
+  {
+   "id": "invicta",
+   "nome": "Invicta Racing",
+   "curto": "Invicta",
+   "sig": "INV",
+   "pais": "gb"
+  },
+  {
+   "id": "mp",
+   "nome": "MP Motorsport",
+   "curto": "MP",
+   "sig": "MP",
+   "pais": "nl"
+  },
+  {
+   "id": "dams",
+   "nome": "DAMS Lucas Oil",
+   "curto": "DAMS",
+   "sig": "DAM",
+   "pais": "fr"
+  },
+  {
+   "id": "art",
+   "nome": "ART Grand Prix",
+   "curto": "ART",
+   "sig": "ART",
+   "pais": "fr"
+  },
+  {
+   "id": "trident",
+   "nome": "Trident",
+   "curto": "Trident",
+   "sig": "TRI",
+   "pais": "it"
+  },
+  {
+   "id": "hitech",
+   "nome": "Hitech",
+   "curto": "Hitech",
+   "sig": "HIT",
+   "pais": "gb"
+  },
+  {
+   "id": "var",
+   "nome": "Van Amersfoort Racing",
+   "curto": "Van Amersfoort",
+   "sig": "VAR",
+   "pais": "nl"
+  },
+  {
+   "id": "prema",
+   "nome": "Prema Racing",
+   "curto": "Prema",
+   "sig": "PRE",
+   "pais": "it"
+  },
+  {
+   "id": "ln4",
+   "nome": "LN4 Fusion",
+   "curto": "LN4 Fusion",
+   "sig": "LN4",
+   "pais": "it"
+  }
+ ],
+ "pilotos": [
+  {
+   "id": "ugochukwu",
+   "num": "1",
+   "nome": "Ugo",
+   "sob": "Ugochukwu",
+   "sig": "UGO",
+   "pais": "us",
+   "eq": "campos"
+  },
+  {
+   "id": "nael",
+   "num": "2",
+   "nome": "Théophile",
+   "sob": "Naël",
+   "sig": "NAE",
+   "pais": "fr",
+   "eq": "campos"
+  },
+  {
+   "id": "badoer",
+   "num": "3",
+   "nome": "Brando",
+   "sob": "Badoer",
+   "sig": "BAD",
+   "pais": "it",
+   "eq": "rodin"
+  },
+  {
+   "id": "leon",
+   "num": "4",
+   "nome": "Noel",
+   "sob": "León",
+   "sig": "LEO",
+   "pais": "mx",
+   "eq": "rodin"
+  },
+  {
+   "id": "slater",
+   "num": "5",
+   "nome": "Freddie",
+   "sob": "Slater",
+   "sig": "SLA",
+   "pais": "gb",
+   "eq": "invicta"
+  },
+  {
+   "id": "stromsted",
+   "num": "6",
+   "nome": "Noah",
+   "sob": "Strømsted",
+   "sig": "STR",
+   "pais": "dk",
+   "eq": "invicta"
+  },
+  {
+   "id": "van-hoepen",
+   "num": "7",
+   "nome": "Laurens",
+   "sob": "van Hoepen",
+   "sig": "VAN",
+   "pais": "nl",
+   "eq": "mp"
+  },
+  {
+   "id": "stenshorne",
+   "num": "8",
+   "nome": "Martinius",
+   "sob": "Stenshorne",
+   "sig": "STE",
+   "pais": "no",
+   "eq": "mp"
+  },
+  {
+   "id": "montoya",
+   "num": "9",
+   "nome": "Sebastián",
+   "sob": "Montoya",
+   "sig": "MON",
+   "pais": "co",
+   "eq": "dams"
+  },
+  {
+   "id": "yamakoshi",
+   "num": "10",
+   "nome": "Hiyu",
+   "sob": "Yamakoshi",
+   "sig": "YAM",
+   "pais": "jp",
+   "eq": "dams"
+  },
+  {
+   "id": "taponen",
+   "num": "11",
+   "nome": "Tuukka",
+   "sob": "Taponen",
+   "sig": "TAP",
+   "pais": "fi",
+   "eq": "art"
+  },
+  {
+   "id": "inthraphuvasak",
+   "num": "12",
+   "nome": "Tasanapol",
+   "sob": "Inthraphuvasak",
+   "sig": "INT",
+   "pais": "th",
+   "eq": "art"
+  },
+  {
+   "id": "wharton",
+   "num": "14",
+   "nome": "James",
+   "sob": "Wharton",
+   "sig": "WHA",
+   "pais": "au",
+   "eq": "trident"
+  },
+  {
+   "id": "bennett",
+   "num": "15",
+   "nome": "John",
+   "sob": "Bennett",
+   "sig": "BEN",
+   "pais": "gb",
+   "eq": "trident"
+  },
+  {
+   "id": "durksen",
+   "num": "16",
+   "nome": "Joshua",
+   "sob": "Dürksen",
+   "sig": "DUR",
+   "pais": "py",
+   "eq": "hitech"
+  },
+  {
+   "id": "bilinski",
+   "num": "17",
+   "nome": "Roman",
+   "sob": "Bilinski",
+   "sig": "BIL",
+   "pais": "pl",
+   "eq": "hitech"
+  },
+  {
+   "id": "boya",
+   "num": "20",
+   "nome": "Mari",
+   "sob": "Boya",
+   "sig": "BOY",
+   "pais": "es",
+   "eq": "var"
+  },
+  {
+   "id": "villagomez",
+   "num": "21",
+   "nome": "Rafael",
+   "sob": "Villagómez",
+   "sig": "VIL",
+   "pais": "mx",
+   "eq": "var"
+  },
+  {
+   "id": "tsuboi",
+   "num": "22",
+   "nome": "Sho",
+   "sob": "Tsuboi",
+   "sig": "TSU",
+   "pais": "jp",
+   "eq": "prema"
+  },
+  {
+   "id": "lacorte",
+   "num": "23",
+   "nome": "Nicola",
+   "sob": "Lacorte",
+   "sig": "LAC",
+   "pais": "it",
+   "eq": "prema"
+  },
+  {
+   "id": "fittipaldi-jr",
+   "num": "24",
+   "nome": "Emerson",
+   "sob": "Fittipaldi Jr.",
+   "sig": "FIT",
+   "pais": "br",
+   "eq": "ln4"
+  },
+  {
+   "id": "goethe",
+   "num": "25",
+   "nome": "Oliver",
+   "sob": "Goethe",
+   "sig": "GOE",
+   "pais": "de",
+   "eq": "ln4"
+  }
+ ],
+ "etapas": [
+  {
+   "r": 1,
+   "nome": "Bahrein",
+   "cidade": "Sakhir",
+   "pais": "bh",
+   "tracado": "bahrain-1",
+   "s": "2027-03-13",
+   "c": "2027-03-14"
+  },
+  {
+   "r": 2,
+   "nome": "Arábia Saudita",
+   "cidade": "Jedá",
+   "pais": "sa",
+   "tracado": "jeddah-1",
+   "s": "2027-03-20",
+   "c": "2027-03-21"
+  },
+  {
+   "r": 3,
+   "nome": "Austrália",
+   "cidade": "Melbourne",
+   "pais": "au",
+   "tracado": "melbourne-2",
+   "s": "2027-04-03",
+   "c": "2027-04-04"
+  },
+  {
+   "r": 4,
+   "nome": "Canadá",
+   "cidade": "Montreal",
+   "pais": "ca",
+   "tracado": "montreal-6",
+   "s": "2027-05-22",
+   "c": "2027-05-23"
+  },
+  {
+   "r": 5,
+   "nome": "Mônaco",
+   "cidade": "Monte Carlo",
+   "pais": "mc",
+   "tracado": "monaco-6",
+   "s": "2027-06-05",
+   "c": "2027-06-06"
+  },
+  {
+   "r": 6,
+   "nome": "Grã-Bretanha",
+   "cidade": "Silverstone",
+   "pais": "gb",
+   "tracado": "silverstone-8",
+   "s": "2027-07-03",
+   "c": "2027-07-04"
+  },
+  {
+   "r": 7,
+   "nome": "Áustria",
+   "cidade": "Spielberg",
+   "pais": "at",
+   "tracado": "spielberg-3",
+   "s": "2027-07-10",
+   "c": "2027-07-11"
+  },
+  {
+   "r": 8,
+   "nome": "Itália",
+   "cidade": "Monza",
+   "pais": "it",
+   "tracado": "monza-7",
+   "s": "2027-09-04",
+   "c": "2027-09-05"
+  },
+  {
+   "r": 9,
+   "nome": "Espanha",
+   "cidade": "Madri",
+   "pais": "es",
+   "tracado": "madring-1",
+   "s": "2027-09-11",
+   "c": "2027-09-12"
+  },
+  {
+   "r": 10,
+   "nome": "Azerbaijão",
+   "cidade": "Baku",
+   "pais": "az",
+   "tracado": "baku-1",
+   "s": "2027-09-25",
+   "c": "2027-09-26"
+  },
+  {
+   "r": 11,
+   "nome": "Turquia",
+   "cidade": "Istambul",
+   "pais": "tr",
+   "tracado": "istanbul-1",
+   "s": "2027-10-02",
+   "c": "2027-10-03"
+  },
+  {
+   "r": 12,
+   "nome": "México",
+   "cidade": "Cidade do México",
+   "pais": "mx",
+   "tracado": "mexico-city-3",
+   "s": "2027-10-30",
+   "c": "2027-10-31"
+  },
+  {
+   "r": 13,
+   "nome": "Catar",
+   "cidade": "Lusail",
+   "pais": "qa",
+   "tracado": "lusail-1",
+   "s": "2027-12-04",
+   "c": "2027-12-05"
+  },
+  {
+   "r": 14,
+   "nome": "Abu Dhabi",
+   "cidade": "Yas Marina",
+   "pais": "ae",
+   "tracado": "yas-marina-2",
+   "s": "2027-12-11",
+   "c": "2027-12-12"
+  }
+ ],
+ "anterior": {
+  "ano": 2026,
+  "pilotos": [
+   {
+    "nome": "Alex Dunne",
+    "pts": 242,
+    "eq": "Rodin"
+   },
+   {
+    "nome": "Nikola Tsolov",
+    "pts": 220,
+    "eq": "Campos"
+   },
+   {
+    "nome": "Rafael Câmara",
+    "pts": 207,
+    "eq": "Invicta"
+   },
+   {
+    "nome": "Gabriele Minì",
+    "pts": 183,
+    "eq": "MP"
+   },
+   {
+    "nome": "Noel León",
+    "pts": 168,
+    "eq": "Campos"
+   },
+   {
+    "nome": "Dino Beganovic",
+    "pts": 161,
+    "eq": "DAMS"
+   },
+   {
+    "nome": "Martinius Stenshorne",
+    "pts": 118,
+    "eq": "Rodin"
+   },
+   {
+    "nome": "Laurens van Hoepen",
+    "pts": 106,
+    "eq": "Trident"
+   },
+   {
+    "nome": "Joshua Dürksen",
+    "pts": 105,
+    "eq": "Invicta"
+   },
+   {
+    "nome": "Kush Maini",
+    "pts": 94,
+    "eq": "ART"
+   },
+   {
+    "nome": "Ritomo Miyata",
+    "pts": 86,
+    "eq": "Hitech"
+   },
+   {
+    "nome": "Tasanapol Inthraphuvasak",
+    "pts": 77,
+    "eq": "ART"
+   },
+   {
+    "nome": "Oliver Goethe",
+    "pts": 56,
+    "eq": "MP"
+   },
+   {
+    "nome": "John Bennett",
+    "pts": 50,
+    "eq": "Trident"
+   },
+   {
+    "nome": "Rafael Villagómez",
+    "pts": 44,
+    "eq": "Van Amersfoort"
+   },
+   {
+    "nome": "Roman Bilinski",
+    "pts": 36,
+    "eq": "DAMS e Hitech"
+   },
+   {
+    "nome": "Sebastián Montoya",
+    "pts": 34,
+    "eq": "Prema e DAMS"
+   },
+   {
+    "nome": "Emerson Fittipaldi Jr.",
+    "pts": 28,
+    "eq": "AIX"
+   },
+   {
+    "nome": "Colton Herta",
+    "pts": 26,
+    "eq": "Hitech"
+   },
+   {
+    "nome": "Mari Boya",
+    "pts": 21,
+    "eq": "Prema"
+   },
+   {
+    "nome": "Nico Varrone",
+    "pts": 15,
+    "eq": "Van Amersfoort"
+   },
+   {
+    "nome": "Cian Shields",
+    "pts": 10,
+    "eq": "AIX"
+   },
+   {
+    "nome": "Freddie Slater",
+    "pts": 7,
+    "eq": "Invicta"
+   },
+   {
+    "nome": "Hiyu Yamakoshi",
+    "pts": 2,
+    "eq": "Van Amersfoort"
+   },
+   {
+    "nome": "Ugo Ugochukwu",
+    "pts": 2,
+    "eq": "Van Amersfoort"
+   },
+   {
+    "nome": "Nicola Lacorte",
+    "pts": 0,
+    "eq": "Prema"
+   },
+   {
+    "nome": "Tuukka Taponen",
+    "pts": 0,
+    "eq": "ART"
+   },
+   {
+    "nome": "Nico Pino",
+    "pts": 0,
+    "eq": "AIX"
+   }
+  ],
+  "equipes": [
+   {
+    "nome": "Campos",
+    "pts": 388
+   },
+   {
+    "nome": "Rodin",
+    "pts": 360
+   },
+   {
+    "nome": "Invicta",
+    "pts": 319
+   },
+   {
+    "nome": "MP",
+    "pts": 239
+   },
+   {
+    "nome": "DAMS",
+    "pts": 201
+   },
+   {
+    "nome": "ART",
+    "pts": 171
+   },
+   {
+    "nome": "Trident",
+    "pts": 156
+   },
+   {
+    "nome": "Hitech",
+    "pts": 112
+   },
+   {
+    "nome": "Van Amersfoort",
+    "pts": 63
+   },
+   {
+    "nome": "Prema",
+    "pts": 51
+   },
+   {
+    "nome": "AIX",
+    "pts": 38
+   }
+  ]
+ }
+}

@@ -10,6 +10,8 @@ Simulações Monte Carlo (50.000 sorteios desde 14/12/2026; antes 10.000) com p�
 | Champions League 2026/27 (fase de liga e mata-mata) | [`champions/`](champions/) | https://pcg-juninho.github.io/simuladores/champions/ |
 | NBA 2026-27 (temporada regular, play-in e playoffs) | [`nba/`](nba/) | https://pcg-juninho.github.io/simuladores/nba/ |
 | Paulistão Série A1 2027 (1ª fase e mata-mata) | [`paulistao/`](paulistao/) | https://pcg-juninho.github.io/simuladores/paulistao/ |
+| Copa do Brasil 2027 (sorteio fase a fase, 128 clubes) | [`copadobrasil/`](copadobrasil/) | https://pcg-juninho.github.io/simuladores/copadobrasil/ |
+| Fórmula 2 2027 (palpites, calendário e equipes) | [`f2/`](f2/) | https://pcg-juninho.github.io/simuladores/f2/ |
 | Brasileirão Série A 2027 (começa em 27/01/2027) | [`brasileirao/`](brasileirao/) | https://pcg-juninho.github.io/simuladores/brasileirao/ (aparece quando a tabela sair) |
 
 Desde 09/12/2026 os simuladores ficam só aqui (as páginas no Claude foram excluídas).
@@ -94,3 +96,9 @@ Paulistão 2027 (01/01/2027, `paulistao/`, `scripts/atualiza_paulistao.py`, `.gi
 Versão nova sozinha (01/01/2027, `comum/versao.js`): todas as páginas, inclusive a inicial e a da F1, conferem o servidor ao abrir e ao voltar para a tela e recarregam se os dados ou o código mudaram (importante no app da tela inicial do iPhone). Espera se houver campo em uso ou palpite não salvo. Ao mudar um arquivo de `f1/` ou `comum/`, troque o `?v=` na página para a mudança ser percebida.
 
 College Football (01/01/2027, `cfb/`): playoff de 12 times com chave fixa, 50.000 sorteios, no padrão do simulador da NFL. Força = média de SP+, SRS e FPI (semana 16); jogos com linha de aposta usam 50% modelo + 50% linha; desvio de 16 pontos; mando de 2,5 só na 1ª rodada. Automação em `.github/workflows/atualiza-cfb.yml` (`scripts/atualiza_cfb.py`): placar, horário, campanha e linha na ESPN, placar conferido no TheSportsDB, agenda por jogo como nos outros. Logos em `cfb/escudos/` (`scripts/baixa_logos_cfb.py`), renovados todo mês. A força dos times é fixa (não é atualizada sozinha) e a temporada regular de 2027 não é simulada.
+
+Copa do Brasil 2027 (01/01/2027, `copadobrasil/`): 128 clubes, 9 fases, 50.000 torneios com o sorteio de cada fase refeito em cada um, pelas regras do regulamento da CBF (proximidade até a 4ª fase, ranking na 5ª, livre depois). `simula.py` faz as contas e monta o `index.html` a partir de `modelo.html`; a tela e o simulador ficam em `copa.js` e `copa.css`. Força pelo Ranking Nacional de Clubes 2027 (estimativa, sem teste de volta). Resultados reais entram em `jogos` no `dados.json` e ficam travados; confrontos reais de cada fase substituem o sorteio. `scripts/atualiza_copadobrasil.py` busca horários, confrontos e placares (ESPN `bra.copa_do_brazil` e TheSportsDB). Clubes sem escudo no repositório aparecem com a sigla.
+
+Fórmula 2 2027 (01/01/2027, `f2/`): no visual da página da F1 (usa `f1/f1.css`), com palpites de Sprint e corrida principal (pole e volta mais rápida incluídas), quem ainda pode ser campeão, calendário, equipes e a classificação final de 2026. Sem projeção por sorteio, como na F1. Resultados reais entram em `res` de cada etapa no `f2/dados.json` (formato no começo de `f2/f2.js`); ainda não há automação.
+
+Login do @ nas duas páginas novas: `window.LOGIN` no `f2/index.html` e no `copadobrasil/modelo.html`. Só ligar depois de incluir `f2` e `copadobrasil` na regra `palpites_simulador_check` da tabela `palpites` no Supabase.

@@ -28,7 +28,7 @@
     const DIAS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
     const fmtDia = (d) => d ? `${DIAS[d.getDay()]} ${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}` : 'Data a definir';
     const fmtHora = (d, j) => (d && j.inicio) ? `${d.getHours()}h${d.getMinutes() ? String(d.getMinutes()).padStart(2, '0') : ''}` : '';
-    const sigla = (c) => c.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean).map((w) => w[0]).join('').slice(0, 3).toUpperCase();
+    const sigla = (c) => { const p = c.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/-[A-Z]{2}$/, '').replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean); return (p.length > 1 ? p.map((w) => w[0]).join('') : p[0] || '').slice(0, 3).toUpperCase(); };
     // NFL: campanha atual (V-D ou V-D-E) embaixo do nome (26/12/2026)
     const camp = {};
     for (const r of D.tabela || []) if (r.W != null) camp[r.time] = `${r.W}-${r.L}${r.T ? '-' + r.T : ''}`;

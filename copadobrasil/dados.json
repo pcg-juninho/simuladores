@@ -1,0 +1,1382 @@
+{
+ "competicao": "Copa do Brasil 2027",
+ "data_base": "01/01/2027",
+ "nota_base": "nenhum jogo disputado ainda",
+ "fonte": "Regulamento, tabela e sorteio da 1ª fase: CBF (dez/2026). Ranking Nacional de Clubes 2027 (07/12/2026).",
+ "clubes": [
+  {
+   "clube": "Flamengo",
+   "uf": "RJ",
+   "fase": 5,
+   "rnc": 15832,
+   "serie": "A",
+   "lat": -22.9,
+   "lon": -43.2,
+   "base": 18.94
+  },
+  {
+   "clube": "Palmeiras",
+   "uf": "SP",
+   "fase": 5,
+   "rnc": 15480,
+   "serie": "A",
+   "lat": -23.5,
+   "lon": -46.7,
+   "base": 17.71
+  },
+  {
+   "clube": "Corinthians",
+   "uf": "SP",
+   "fase": 5,
+   "rnc": 14206,
+   "serie": "A",
+   "lat": -23.5,
+   "lon": -46.5,
+   "base": 12.8
+  },
+  {
+   "clube": "Atlético-MG",
+   "uf": "MG",
+   "fase": 5,
+   "rnc": 13690,
+   "serie": "A",
+   "lat": -19.9,
+   "lon": -43.9,
+   "base": 13.85
+  },
+  {
+   "clube": "Vasco",
+   "uf": "RJ",
+   "fase": 5,
+   "rnc": 12950,
+   "serie": "A",
+   "lat": -22.9,
+   "lon": -43.2,
+   "base": 13.85
+  },
+  {
+   "clube": "Fluminense",
+   "uf": "RJ",
+   "fase": 5,
+   "rnc": 12894,
+   "serie": "A",
+   "lat": -22.9,
+   "lon": -43.2,
+   "base": 15.91
+  },
+  {
+   "clube": "Cruzeiro",
+   "uf": "MG",
+   "fase": 5,
+   "rnc": 12795,
+   "serie": "A",
+   "lat": -19.9,
+   "lon": -43.9,
+   "base": 17.19
+  },
+  {
+   "clube": "Bahia",
+   "uf": "BA",
+   "fase": 5,
+   "rnc": 12516,
+   "serie": "A",
+   "lat": -13.0,
+   "lon": -38.5,
+   "base": 14.73
+  },
+  {
+   "clube": "Athletico-PR",
+   "uf": "PR",
+   "fase": 5,
+   "rnc": 12468,
+   "serie": "A",
+   "lat": -25.4,
+   "lon": -49.3,
+   "base": 14.73
+  },
+  {
+   "clube": "São Paulo",
+   "uf": "SP",
+   "fase": 5,
+   "rnc": 12442,
+   "serie": "A",
+   "lat": -23.6,
+   "lon": -46.7,
+   "base": 13.15
+  },
+  {
+   "clube": "Grêmio",
+   "uf": "RS",
+   "fase": 5,
+   "rnc": 11765,
+   "serie": "A",
+   "lat": -30.0,
+   "lon": -51.2,
+   "base": 12.28
+  },
+  {
+   "clube": "Santos",
+   "uf": "SP",
+   "fase": 5,
+   "rnc": 10272,
+   "serie": "A",
+   "lat": -24.0,
+   "lon": -46.3,
+   "base": 14.38
+  },
+  {
+   "clube": "Bragantino",
+   "uf": "SP",
+   "fase": 5,
+   "rnc": 10248,
+   "serie": "A",
+   "lat": -23.0,
+   "lon": -46.5,
+   "base": 13.56
+  },
+  {
+   "clube": "Fortaleza",
+   "uf": "CE",
+   "fase": 5,
+   "rnc": 9424,
+   "serie": "A",
+   "lat": -3.8,
+   "lon": -38.5,
+   "base": 10.5
+  },
+  {
+   "clube": "Vitória",
+   "uf": "BA",
+   "fase": 5,
+   "rnc": 9390,
+   "serie": "A",
+   "lat": -13.0,
+   "lon": -38.5,
+   "base": 12.28
+  },
+  {
+   "clube": "Juventude",
+   "uf": "RS",
+   "fase": 5,
+   "rnc": 8798,
+   "serie": "A",
+   "lat": -29.2,
+   "lon": -51.2,
+   "base": 10.5
+  },
+  {
+   "clube": "Mirassol",
+   "uf": "SP",
+   "fase": 5,
+   "rnc": 7854,
+   "serie": "A",
+   "lat": -20.8,
+   "lon": -49.5,
+   "base": 12.28
+  },
+  {
+   "clube": "Coritiba",
+   "uf": "PR",
+   "fase": 5,
+   "rnc": 7611,
+   "serie": "A",
+   "lat": -25.4,
+   "lon": -49.3,
+   "base": 12.8
+  },
+  {
+   "clube": "Novorizontino",
+   "uf": "SP",
+   "fase": 5,
+   "rnc": 5609,
+   "serie": "A",
+   "lat": -21.5,
+   "lon": -49.2,
+   "base": 10.5
+  },
+  {
+   "clube": "Vila Nova",
+   "uf": "GO",
+   "fase": 5,
+   "rnc": 5128,
+   "serie": "A",
+   "lat": -16.7,
+   "lon": -49.3,
+   "base": 10.5
+  },
+  {
+   "clube": "Atlético-GO",
+   "uf": "GO",
+   "fase": 3,
+   "rnc": 6996,
+   "serie": "B",
+   "lat": -16.7,
+   "lon": -49.3
+  },
+  {
+   "clube": "Sport",
+   "uf": "PE",
+   "fase": 3,
+   "rnc": 6057,
+   "serie": "B",
+   "lat": -8.1,
+   "lon": -34.9
+  },
+  {
+   "clube": "Criciúma",
+   "uf": "SC",
+   "fase": 3,
+   "rnc": 5542,
+   "serie": "B",
+   "lat": -28.7,
+   "lon": -49.4
+  },
+  {
+   "clube": "Paysandu",
+   "uf": "PA",
+   "fase": 3,
+   "rnc": 4472,
+   "serie": null,
+   "lat": -1.5,
+   "lon": -48.5
+  },
+  {
+   "clube": "Avaí",
+   "uf": "SC",
+   "fase": 3,
+   "rnc": 4226,
+   "serie": null,
+   "lat": -27.6,
+   "lon": -48.5
+  },
+  {
+   "clube": "Maringá",
+   "uf": "PR",
+   "fase": 3,
+   "rnc": 3083,
+   "serie": "B",
+   "lat": -23.4,
+   "lon": -51.9
+  },
+  {
+   "clube": "Anápolis",
+   "uf": "GO",
+   "fase": 3,
+   "rnc": 1850,
+   "serie": null,
+   "lat": -16.3,
+   "lon": -49.0
+  },
+  {
+   "clube": "Uberlândia",
+   "uf": "MG",
+   "fase": 3,
+   "rnc": 954,
+   "serie": null,
+   "lat": -18.9,
+   "lon": -48.3
+  },
+  {
+   "clube": "Botafogo",
+   "uf": "RJ",
+   "fase": 2,
+   "rnc": 12264,
+   "serie": "B",
+   "lat": -22.9,
+   "lon": -43.2
+  },
+  {
+   "clube": "Internacional",
+   "uf": "RS",
+   "fase": 2,
+   "rnc": 10957,
+   "serie": "B",
+   "lat": -30.0,
+   "lon": -51.2
+  },
+  {
+   "clube": "Ceará",
+   "uf": "CE",
+   "fase": 2,
+   "rnc": 6784,
+   "serie": "B",
+   "lat": -3.8,
+   "lon": -38.5
+  },
+  {
+   "clube": "Goiás",
+   "uf": "GO",
+   "fase": 2,
+   "rnc": 6508,
+   "serie": "B",
+   "lat": -16.7,
+   "lon": -49.3
+  },
+  {
+   "clube": "CRB",
+   "uf": "AL",
+   "fase": 2,
+   "rnc": 6489,
+   "serie": "B",
+   "lat": -9.7,
+   "lon": -35.7
+  },
+  {
+   "clube": "Chapecoense",
+   "uf": "SC",
+   "fase": 2,
+   "rnc": 6347,
+   "serie": "B",
+   "lat": -27.1,
+   "lon": -52.6
+  },
+  {
+   "clube": "Remo",
+   "uf": "PA",
+   "fase": 2,
+   "rnc": 6191,
+   "serie": "B",
+   "lat": -1.5,
+   "lon": -48.5
+  },
+  {
+   "clube": "América-MG",
+   "uf": "MG",
+   "fase": 2,
+   "rnc": 5853,
+   "serie": null,
+   "lat": -19.9,
+   "lon": -43.9
+  },
+  {
+   "clube": "Cuiabá",
+   "uf": "MT",
+   "fase": 2,
+   "rnc": 5651,
+   "serie": "B",
+   "lat": -15.6,
+   "lon": -56.1
+  },
+  {
+   "clube": "Operário-PR",
+   "uf": "PR",
+   "fase": 2,
+   "rnc": 5371,
+   "serie": "B",
+   "lat": -25.1,
+   "lon": -50.2
+  },
+  {
+   "clube": "Botafogo-SP",
+   "uf": "SP",
+   "fase": 2,
+   "rnc": 4059,
+   "serie": "B",
+   "lat": -21.2,
+   "lon": -47.8
+  },
+  {
+   "clube": "Londrina",
+   "uf": "PR",
+   "fase": 2,
+   "rnc": 3431,
+   "serie": null,
+   "lat": -23.3,
+   "lon": -51.2
+  },
+  {
+   "clube": "Amazonas",
+   "uf": "AM",
+   "fase": 2,
+   "rnc": 3387,
+   "serie": null,
+   "lat": -3.1,
+   "lon": -60.0
+  },
+  {
+   "clube": "Volta Redonda",
+   "uf": "RJ",
+   "fase": 2,
+   "rnc": 3270,
+   "serie": null,
+   "lat": -22.5,
+   "lon": -44.1
+  },
+  {
+   "clube": "Náutico",
+   "uf": "PE",
+   "fase": 2,
+   "rnc": 3267,
+   "serie": "B",
+   "lat": -8.1,
+   "lon": -34.9
+  },
+  {
+   "clube": "Confiança",
+   "uf": "SE",
+   "fase": 2,
+   "rnc": 3081,
+   "serie": null,
+   "lat": -10.9,
+   "lon": -37.1
+  },
+  {
+   "clube": "CSA",
+   "uf": "AL",
+   "fase": 2,
+   "rnc": 2876,
+   "serie": null,
+   "lat": -9.7,
+   "lon": -35.7
+  },
+  {
+   "clube": "Guarani",
+   "uf": "SP",
+   "fase": 2,
+   "rnc": 2767,
+   "serie": null,
+   "lat": -22.9,
+   "lon": -47.1
+  },
+  {
+   "clube": "Ypiranga",
+   "uf": "RS",
+   "fase": 2,
+   "rnc": 2686,
+   "serie": null,
+   "lat": -27.6,
+   "lon": -52.3
+  },
+  {
+   "clube": "Tombense",
+   "uf": "MG",
+   "fase": 2,
+   "rnc": 2568,
+   "serie": null,
+   "lat": -20.9,
+   "lon": -42.0
+  },
+  {
+   "clube": "Botafogo-PB",
+   "uf": "PB",
+   "fase": 2,
+   "rnc": 2551,
+   "serie": null,
+   "lat": -7.1,
+   "lon": -34.9
+  },
+  {
+   "clube": "ABC",
+   "uf": "RN",
+   "fase": 2,
+   "rnc": 2375,
+   "serie": null,
+   "lat": -5.8,
+   "lon": -35.2
+  },
+  {
+   "clube": "Retrô",
+   "uf": "PE",
+   "fase": 2,
+   "rnc": 2355,
+   "serie": null,
+   "lat": -8.0,
+   "lon": -35.0
+  },
+  {
+   "clube": "Caxias",
+   "uf": "RS",
+   "fase": 2,
+   "rnc": 2190,
+   "serie": null,
+   "lat": -29.2,
+   "lon": -51.2
+  },
+  {
+   "clube": "Barra-SC",
+   "uf": "SC",
+   "fase": 2,
+   "rnc": 2123,
+   "serie": null,
+   "lat": -27.0,
+   "lon": -48.6
+  },
+  {
+   "clube": "Sampaio Corrêa",
+   "uf": "MA",
+   "fase": 2,
+   "rnc": 2033,
+   "serie": null,
+   "lat": -2.5,
+   "lon": -44.3
+  },
+  {
+   "clube": "Floresta",
+   "uf": "CE",
+   "fase": 2,
+   "rnc": 1904,
+   "serie": null,
+   "lat": -3.8,
+   "lon": -38.5
+  },
+  {
+   "clube": "Nova Iguaçu",
+   "uf": "RJ",
+   "fase": 2,
+   "rnc": 1879,
+   "serie": null,
+   "lat": -22.8,
+   "lon": -43.5
+  },
+  {
+   "clube": "América-RN",
+   "uf": "RN",
+   "fase": 2,
+   "rnc": 1789,
+   "serie": null,
+   "lat": -5.8,
+   "lon": -35.2
+  },
+  {
+   "clube": "Jacuipense",
+   "uf": "BA",
+   "fase": 2,
+   "rnc": 1692,
+   "serie": null,
+   "lat": -11.6,
+   "lon": -39.1
+  },
+  {
+   "clube": "Maranhão",
+   "uf": "MA",
+   "fase": 2,
+   "rnc": 1628,
+   "serie": null,
+   "lat": -2.5,
+   "lon": -44.3
+  },
+  {
+   "clube": "Manaus",
+   "uf": "AM",
+   "fase": 2,
+   "rnc": 1545,
+   "serie": null,
+   "lat": -3.1,
+   "lon": -60.0
+  },
+  {
+   "clube": "Ferroviário",
+   "uf": "CE",
+   "fase": 2,
+   "rnc": 1529,
+   "serie": null,
+   "lat": -3.8,
+   "lon": -38.5
+  },
+  {
+   "clube": "Sousa",
+   "uf": "PB",
+   "fase": 2,
+   "rnc": 1476,
+   "serie": null,
+   "lat": -6.8,
+   "lon": -38.2
+  },
+  {
+   "clube": "Santa Cruz",
+   "uf": "PE",
+   "fase": 2,
+   "rnc": 1455,
+   "serie": "B",
+   "lat": -8.1,
+   "lon": -34.9
+  },
+  {
+   "clube": "Itabaiana",
+   "uf": "SE",
+   "fase": 2,
+   "rnc": 1424,
+   "serie": null,
+   "lat": -10.7,
+   "lon": -37.4
+  },
+  {
+   "clube": "ASA",
+   "uf": "AL",
+   "fase": 2,
+   "rnc": 1374,
+   "serie": null,
+   "lat": -9.8,
+   "lon": -36.7
+  },
+  {
+   "clube": "Tocantinópolis",
+   "uf": "TO",
+   "fase": 2,
+   "rnc": 1231,
+   "serie": null,
+   "lat": -6.3,
+   "lon": -47.4
+  },
+  {
+   "clube": "Ceilândia",
+   "uf": "DF",
+   "fase": 2,
+   "rnc": 1159,
+   "serie": null,
+   "lat": -15.8,
+   "lon": -48.1
+  },
+  {
+   "clube": "Portuguesa",
+   "uf": "SP",
+   "fase": 2,
+   "rnc": 1148,
+   "serie": null,
+   "lat": -23.5,
+   "lon": -46.6
+  },
+  {
+   "clube": "Operário-MS",
+   "uf": "MS",
+   "fase": 2,
+   "rnc": 1086,
+   "serie": null,
+   "lat": -20.5,
+   "lon": -54.6
+  },
+  {
+   "clube": "Pouso Alegre",
+   "uf": "MG",
+   "fase": 2,
+   "rnc": 1058,
+   "serie": null,
+   "lat": -22.2,
+   "lon": -45.9
+  },
+  {
+   "clube": "Manauara",
+   "uf": "AM",
+   "fase": 2,
+   "rnc": 1044,
+   "serie": null,
+   "lat": -3.1,
+   "lon": -60.0
+  },
+  {
+   "clube": "Fluminense-PI",
+   "uf": "PI",
+   "fase": 2,
+   "rnc": 986,
+   "serie": null,
+   "lat": -5.1,
+   "lon": -42.8
+  },
+  {
+   "clube": "Sergipe",
+   "uf": "SE",
+   "fase": 2,
+   "rnc": 944,
+   "serie": null,
+   "lat": -10.9,
+   "lon": -37.1
+  },
+  {
+   "clube": "São Luiz",
+   "uf": "RS",
+   "fase": 2,
+   "rnc": 920,
+   "serie": null,
+   "lat": -28.4,
+   "lon": -53.9
+  },
+  {
+   "clube": "Mixto",
+   "uf": "MT",
+   "fase": 2,
+   "rnc": 890,
+   "serie": null,
+   "lat": -15.6,
+   "lon": -56.1
+  },
+  {
+   "clube": "Juazeirense",
+   "uf": "BA",
+   "fase": 2,
+   "rnc": 888,
+   "serie": null,
+   "lat": -9.4,
+   "lon": -40.5
+  },
+  {
+   "clube": "São Raimundo-RR",
+   "uf": "RR",
+   "fase": 2,
+   "rnc": 861,
+   "serie": null,
+   "lat": 2.8,
+   "lon": -60.7
+  },
+  {
+   "clube": "Treze",
+   "uf": "PB",
+   "fase": 2,
+   "rnc": 788,
+   "serie": null,
+   "lat": -7.2,
+   "lon": -35.9
+  },
+  {
+   "clube": "GAS",
+   "uf": "RR",
+   "fase": 2,
+   "rnc": 759,
+   "serie": null,
+   "lat": 2.8,
+   "lon": -60.7
+  },
+  {
+   "clube": "Azuriz",
+   "uf": "PR",
+   "fase": 2,
+   "rnc": 736,
+   "serie": null,
+   "lat": -26.2,
+   "lon": -52.7
+  },
+  {
+   "clube": "Nacional-AM",
+   "uf": "AM",
+   "fase": 2,
+   "rnc": 595,
+   "serie": null,
+   "lat": -3.1,
+   "lon": -60.0
+  },
+  {
+   "clube": "Gama",
+   "uf": "DF",
+   "fase": 2,
+   "rnc": 500,
+   "serie": null,
+   "lat": -16.0,
+   "lon": -48.1
+  },
+  {
+   "clube": "Guaporé",
+   "uf": "RO",
+   "fase": 2,
+   "rnc": 400,
+   "serie": null,
+   "lat": -11.7,
+   "lon": -61.8
+  },
+  {
+   "clube": "Porto Vitória",
+   "uf": "ES",
+   "fase": 2,
+   "rnc": 329,
+   "serie": null,
+   "lat": -20.3,
+   "lon": -40.3
+  },
+  {
+   "clube": "IAPE",
+   "uf": "MA",
+   "fase": 2,
+   "rnc": 305,
+   "serie": null,
+   "lat": -2.5,
+   "lon": -44.3
+  },
+  {
+   "clube": "Piauí",
+   "uf": "PI",
+   "fase": 2,
+   "rnc": 305,
+   "serie": null,
+   "lat": -5.1,
+   "lon": -42.8
+  },
+  {
+   "clube": "Santa Cruz-AC",
+   "uf": "AC",
+   "fase": 2,
+   "rnc": null,
+   "serie": null,
+   "lat": -10.0,
+   "lon": -67.8
+  },
+  {
+   "clube": "Santos-AP",
+   "uf": "AP",
+   "fase": 2,
+   "rnc": null,
+   "serie": null,
+   "lat": 0.0,
+   "lon": -51.1
+  },
+  {
+   "clube": "Marcílio Dias",
+   "uf": "SC",
+   "fase": 1,
+   "rnc": 685,
+   "serie": null,
+   "lat": -26.9,
+   "lon": -48.7
+  },
+  {
+   "clube": "CSE",
+   "uf": "AL",
+   "fase": 1,
+   "rnc": 559,
+   "serie": null,
+   "lat": -9.4,
+   "lon": -36.6
+  },
+  {
+   "clube": "Luverdense",
+   "uf": "MT",
+   "fase": 1,
+   "rnc": 512,
+   "serie": null,
+   "lat": -13.1,
+   "lon": -55.9
+  },
+  {
+   "clube": "Madureira",
+   "uf": "RJ",
+   "fase": 1,
+   "rnc": 505,
+   "serie": null,
+   "lat": -22.9,
+   "lon": -43.3
+  },
+  {
+   "clube": "Oratório",
+   "uf": "AP",
+   "fase": 1,
+   "rnc": 480,
+   "serie": null,
+   "lat": 0.0,
+   "lon": -51.1
+  },
+  {
+   "clube": "Boavista",
+   "uf": "RJ",
+   "fase": 1,
+   "rnc": 429,
+   "serie": null,
+   "lat": -22.9,
+   "lon": -42.5
+  },
+  {
+   "clube": "Vitória-ES",
+   "uf": "ES",
+   "fase": 1,
+   "rnc": 407,
+   "serie": null,
+   "lat": -20.3,
+   "lon": -40.3
+  },
+  {
+   "clube": "União-TO",
+   "uf": "TO",
+   "fase": 1,
+   "rnc": 404,
+   "serie": null,
+   "lat": -7.2,
+   "lon": -48.2
+  },
+  {
+   "clube": "Porto-BA",
+   "uf": "BA",
+   "fase": 1,
+   "rnc": 380,
+   "serie": null,
+   "lat": -16.4,
+   "lon": -39.1
+  },
+  {
+   "clube": "São Joseense",
+   "uf": "PR",
+   "fase": 1,
+   "rnc": 357,
+   "serie": null,
+   "lat": -25.5,
+   "lon": -49.2
+  },
+  {
+   "clube": "Castanhal",
+   "uf": "PA",
+   "fase": 1,
+   "rnc": 326,
+   "serie": null,
+   "lat": -1.3,
+   "lon": -47.9
+  },
+  {
+   "clube": "Rio Branco-AC",
+   "uf": "AC",
+   "fase": 1,
+   "rnc": 317,
+   "serie": null,
+   "lat": -10.0,
+   "lon": -67.8
+  },
+  {
+   "clube": "Galvez",
+   "uf": "AC",
+   "fase": 1,
+   "rnc": 305,
+   "serie": null,
+   "lat": -10.0,
+   "lon": -67.8
+  },
+  {
+   "clube": "Jequié",
+   "uf": "BA",
+   "fase": 1,
+   "rnc": 304,
+   "serie": null,
+   "lat": -13.9,
+   "lon": -40.1
+  },
+  {
+   "clube": "Novo Hamburgo",
+   "uf": "RS",
+   "fase": 1,
+   "rnc": 255,
+   "serie": null,
+   "lat": -29.7,
+   "lon": -51.1
+  },
+  {
+   "clube": "Decisão",
+   "uf": "PE",
+   "fase": 1,
+   "rnc": 255,
+   "serie": null,
+   "lat": -7.6,
+   "lon": -35.0
+  },
+  {
+   "clube": "Agro",
+   "uf": "GO",
+   "fase": 1,
+   "rnc": 255,
+   "serie": null,
+   "lat": -16.7,
+   "lon": -49.3
+  },
+  {
+   "clube": "Ji-Paraná",
+   "uf": "RO",
+   "fase": 1,
+   "rnc": 200,
+   "serie": null,
+   "lat": -10.9,
+   "lon": -61.9
+  },
+  {
+   "clube": "Serra",
+   "uf": "ES",
+   "fase": 1,
+   "rnc": 153,
+   "serie": null,
+   "lat": -20.1,
+   "lon": -40.3
+  },
+  {
+   "clube": "Cametá",
+   "uf": "PA",
+   "fase": 1,
+   "rnc": 153,
+   "serie": null,
+   "lat": -2.2,
+   "lon": -49.5
+  },
+  {
+   "clube": "Primavera",
+   "uf": "SP",
+   "fase": 1,
+   "rnc": 125,
+   "serie": null,
+   "lat": -23.1,
+   "lon": -47.2
+  },
+  {
+   "clube": "Paraná",
+   "uf": "PR",
+   "fase": 1,
+   "rnc": 84,
+   "serie": null,
+   "lat": -25.4,
+   "lon": -49.3
+  },
+  {
+   "clube": "Icasa",
+   "uf": "CE",
+   "fase": 1,
+   "rnc": 76,
+   "serie": null,
+   "lat": -7.2,
+   "lon": -39.3
+  },
+  {
+   "clube": "URT",
+   "uf": "MG",
+   "fase": 1,
+   "rnc": 76,
+   "serie": null,
+   "lat": -18.6,
+   "lon": -46.5
+  },
+  {
+   "clube": "Baré",
+   "uf": "RR",
+   "fase": 1,
+   "rnc": 50,
+   "serie": null,
+   "lat": 2.8,
+   "lon": -60.7
+  },
+  {
+   "clube": "Capivariano",
+   "uf": "SP",
+   "fase": 1,
+   "rnc": null,
+   "serie": null,
+   "lat": -23.0,
+   "lon": -47.5
+  },
+  {
+   "clube": "Bataguassu",
+   "uf": "MS",
+   "fase": 1,
+   "rnc": null,
+   "serie": null,
+   "lat": -21.7,
+   "lon": -52.4
+  },
+  {
+   "clube": "Naviraiense",
+   "uf": "MS",
+   "fase": 1,
+   "rnc": null,
+   "serie": null,
+   "lat": -23.1,
+   "lon": -54.2
+  },
+  {
+   "clube": "North",
+   "uf": "MG",
+   "fase": 1,
+   "rnc": null,
+   "serie": null,
+   "lat": -16.7,
+   "lon": -43.9
+  },
+  {
+   "clube": "Rondoniense",
+   "uf": "RO",
+   "fase": 1,
+   "rnc": null,
+   "serie": null,
+   "lat": -8.8,
+   "lon": -63.9
+  },
+  {
+   "clube": "São José-AP",
+   "uf": "AP",
+   "fase": 1,
+   "rnc": null,
+   "serie": null,
+   "lat": 0.0,
+   "lon": -51.1
+  },
+  {
+   "clube": "Potiguar",
+   "uf": "RN",
+   "fase": 1,
+   "rnc": null,
+   "serie": null,
+   "lat": -5.2,
+   "lon": -37.3
+  },
+  {
+   "clube": "Bangu",
+   "uf": "RJ",
+   "fase": 1,
+   "rnc": null,
+   "serie": null,
+   "lat": -22.9,
+   "lon": -43.5
+  },
+  {
+   "clube": "União São João",
+   "uf": "SP",
+   "fase": 1,
+   "rnc": null,
+   "serie": null,
+   "lat": -22.4,
+   "lon": -47.4
+  },
+  {
+   "clube": "Sobradinho",
+   "uf": "DF",
+   "fase": 1,
+   "rnc": null,
+   "serie": null,
+   "lat": -15.7,
+   "lon": -47.8
+  },
+  {
+   "clube": "Anapolina",
+   "uf": "GO",
+   "fase": 1,
+   "rnc": null,
+   "serie": null,
+   "lat": -16.3,
+   "lon": -49.0
+  },
+  {
+   "clube": "Gurupi",
+   "uf": "TO",
+   "fase": 1,
+   "rnc": null,
+   "serie": null,
+   "lat": -11.7,
+   "lon": -49.1
+  },
+  {
+   "clube": "Atlético-PI",
+   "uf": "PI",
+   "fase": 1,
+   "rnc": null,
+   "serie": null,
+   "lat": -5.1,
+   "lon": -42.8
+  },
+  {
+   "clube": "Capitão Poço",
+   "uf": "PA",
+   "fase": 1,
+   "rnc": null,
+   "serie": null,
+   "lat": -1.7,
+   "lon": -47.1
+  },
+  {
+   "clube": "Sport Sinop",
+   "uf": "MT",
+   "fase": 1,
+   "rnc": null,
+   "serie": null,
+   "lat": -11.9,
+   "lon": -55.5
+  }
+ ],
+ "jogos": [
+  {
+   "fase": 1,
+   "perna": 1,
+   "data": "05/01/2027",
+   "inicio": "2027-01-05T19:30",
+   "mandante": "União-TO",
+   "visitante": "Sport Sinop",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "fase": 1,
+   "perna": 1,
+   "data": "05/01/2027",
+   "inicio": "2027-01-05T19:30",
+   "mandante": "Capitão Poço",
+   "visitante": "Atlético-PI",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "fase": 1,
+   "perna": 1,
+   "data": "05/01/2027",
+   "inicio": "2027-01-05T19:30",
+   "mandante": "Madureira",
+   "visitante": "Serra",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "fase": 1,
+   "perna": 1,
+   "data": "05/01/2027",
+   "inicio": "2027-01-05T19:30",
+   "mandante": "Marcílio Dias",
+   "visitante": "Primavera",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "fase": 1,
+   "perna": 1,
+   "data": "05/01/2027",
+   "inicio": "2027-01-05T21:30",
+   "mandante": "Capivariano",
+   "visitante": "Bataguassu",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "fase": 1,
+   "perna": 1,
+   "data": "06/01/2027",
+   "inicio": "2027-01-06T19:30",
+   "mandante": "Vitória-ES",
+   "visitante": "Porto-BA",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "fase": 1,
+   "perna": 1,
+   "data": "06/01/2027",
+   "inicio": "2027-01-06T19:30",
+   "mandante": "Rondoniense",
+   "visitante": "Rio Branco-AC",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "fase": 1,
+   "perna": 1,
+   "data": "06/01/2027",
+   "inicio": "2027-01-06T19:30",
+   "mandante": "Castanhal",
+   "visitante": "São José-AP",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "fase": 1,
+   "perna": 1,
+   "data": "06/01/2027",
+   "inicio": "2027-01-06T19:30",
+   "mandante": "Icasa",
+   "visitante": "Decisão",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "fase": 1,
+   "perna": 1,
+   "data": "06/01/2027",
+   "inicio": "2027-01-06T19:30",
+   "mandante": "CSE",
+   "visitante": "Potiguar",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "fase": 1,
+   "perna": 1,
+   "data": "06/01/2027",
+   "inicio": "2027-01-06T19:30",
+   "mandante": "Agro",
+   "visitante": "Baré",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "fase": 1,
+   "perna": 1,
+   "data": "06/01/2027",
+   "inicio": "2027-01-06T19:30",
+   "mandante": "Paraná",
+   "visitante": "Novo Hamburgo",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "fase": 1,
+   "perna": 1,
+   "data": "06/01/2027",
+   "inicio": "2027-01-06T19:30",
+   "mandante": "Jequié",
+   "visitante": "North",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "fase": 1,
+   "perna": 1,
+   "data": "06/01/2027",
+   "inicio": "2027-01-06T19:30",
+   "mandante": "Naviraiense",
+   "visitante": "São Joseense",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "fase": 1,
+   "perna": 1,
+   "data": "06/01/2027",
+   "inicio": "2027-01-06T21:30",
+   "mandante": "Bangu",
+   "visitante": "União São João",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "fase": 1,
+   "perna": 1,
+   "data": "07/01/2027",
+   "inicio": "2027-01-07T19:30",
+   "mandante": "Cametá",
+   "visitante": "Oratório",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "fase": 1,
+   "perna": 1,
+   "data": "07/01/2027",
+   "inicio": "2027-01-07T19:30",
+   "mandante": "Sobradinho",
+   "visitante": "Anapolina",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "fase": 1,
+   "perna": 1,
+   "data": "07/01/2027",
+   "inicio": "2027-01-07T19:30",
+   "mandante": "URT",
+   "visitante": "Boavista",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "fase": 1,
+   "perna": 1,
+   "data": "07/01/2027",
+   "inicio": "2027-01-07T21:30",
+   "mandante": "Ji-Paraná",
+   "visitante": "Galvez",
+   "gm": null,
+   "gv": null
+  },
+  {
+   "fase": 1,
+   "perna": 1,
+   "data": "07/01/2027",
+   "inicio": "2027-01-07T21:30",
+   "mandante": "Luverdense",
+   "visitante": "Gurupi",
+   "gm": null,
+   "gv": null
+  }
+ ]
+}

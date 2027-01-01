@@ -1,13 +1,14 @@
 /* Cabeçalho no estilo do site de cada liga (25/12/2026): faixa, logo, abas e próximos jogos.
    Só monta o visual: as abas são as mesmas da página (movidas para a barra), com todas as funções de antes.
-   Usa <html data-liga="nfl|champions|nba|brasileirao|paulistao|cfb">. Cores e fontes em liga.css. */
+   Usa <html data-liga="nfl|champions|nba|brasileirao|paulistao|cfb|copadobrasil">. Cores e fontes em liga.css. */
 (function () {
   const liga = document.documentElement.dataset.liga; const wrap = document.querySelector('.wrap');
   const abas = document.querySelector('.app-tabs'); if (!liga || !wrap || !abas) return;
   const L = { nfl: { nome: 'NFL', logo: '../logos/nfl.png', dono: 'a NFL' }, champions: { nome: 'Champions League', logo: '../logos/champions.png', dono: 'a UEFA' },
     nba: { nome: 'NBA', logo: '../logos/nba.png', dono: 'a NBA' }, brasileirao: { nome: 'Brasileirão', logo: '../estudos/logos/competicoes/brasileirao.png', dono: 'a CBF' },
     paulistao: { nome: 'Paulistão', logo: '../estudos/logos/competicoes/paulistao.png', dono: 'a FPF' },
-    cfb: { nome: 'College Football', logo: '../logos/cfb.svg', dono: 'a NCAA, o College Football Playoff' } }[liga];
+    cfb: { nome: 'College Football', logo: '../logos/cfb.svg', dono: 'a NCAA, o College Football Playoff' },
+    copadobrasil: { nome: 'Copa do Brasil', logo: '../estudos/logos/competicoes/copa-do-brasil.png', dono: 'a CBF' } }[liga];
   const mk = (tag, cls, txt, pai) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; if (pai) pai.appendChild(e); return e; };
   let D = {}; try { D = JSON.parse(document.getElementById('br-data').textContent); } catch (e) {}
 
@@ -20,7 +21,7 @@
     const g = liga === 'nfl' || liga === 'nba' || liga === 'cfb' ? ['americanos', 'Esportes americanos'] : ['futebol', 'Futebol'];
     const a = mk('a', 'lg-grupo', g[1], cam); a.href = '../#' + g[0];
   }
-  mk('span', 'lg-temp', liga === 'nfl' || liga === 'cfb' ? 'Temporada 2026' : liga === 'brasileirao' ? 'Série A 2027' : liga === 'paulistao' ? 'Série A1 2027' : 'Temporada 2026/27', topo);
+  mk('span', 'lg-temp', liga === 'nfl' || liga === 'cfb' ? 'Temporada 2026' : liga === 'brasileirao' ? 'Série A 2027' : liga === 'paulistao' ? 'Série A1 2027' : liga === 'copadobrasil' ? 'Temporada 2027' : 'Temporada 2026/27', topo);
 
   // barra com o logo e as abas (fica presa no topo)
   const barra = mk('div', 'lg-barra'); const marca = mk('span', 'lg-marca', null, barra);
@@ -45,7 +46,7 @@
   const hora = (j) => j.inicio ? j.d.toLocaleTimeString('pt-BR', { ...fuso, hour: '2-digit', minute: '2-digit' }).replace(/^0/, '').replace(':', 'h').replace('h00', 'h') : '';
   const imgs = [];
   if (js.length) {
-    const rot = rod(js[0]) != null ? (liga === 'nfl' ? `Semana ${rod(js[0])}` : `Rodada ${rod(js[0])}`) : null;
+    const rot = rod(js[0]) != null ? (liga === 'nfl' ? `Semana ${rod(js[0])}` : (D.meta || {}).rotulo_fase ? D.meta.rotulo_fase : `Rodada ${rod(js[0])}`) : null;
     if (rot) mk('div', 'lg-rot', rot, placar);
     let ult = null;
     for (const j of js) {
@@ -59,11 +60,11 @@
       b.addEventListener('click', () => { const a = [...abas.querySelectorAll('button')].find((x) => x.textContent.trim() === 'Jogos'); if (a) { a.click(); window.scrollTo({ top: 0 }); } });
     }
     fetch('escudos/escudos.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).then((E) => {
-      for (const [i, t] of imgs) if (E[t]) { const g = mk('img', null, null, i); g.src = E[t]; g.alt = ''; g.loading = 'lazy'; g.onerror = () => g.remove(); }
+      for (const [i, t] of imgs) if (E[t]) { const g = mk('img', null, null, i); g.src = E[t]; g.alt = ''; g.loading = 'lazy'; g.onerror = () => g.remove(); } else if (liga === 'copadobrasil') { i.className = 'sig'; i.textContent = t.replace(/-[A-Z]{2}$/, '').slice(0, 3).toUpperCase(); }
     }).catch(() => {});
   }
 
-  const ordem = { nfl: [topo, placar, barra], champions: [topo, barra, placar], nba: [topo, barra, placar], brasileirao: [topo, barra, placar], paulistao: [topo, barra, placar], cfb: [topo, barra, placar] }[liga];
+  const ordem = { nfl: [topo, placar, barra], champions: [topo, barra, placar], nba: [topo, barra, placar], brasileirao: [topo, barra, placar], paulistao: [topo, barra, placar], cfb: [topo, barra, placar], copadobrasil: [topo, barra, placar] }[liga];
   for (const e of ordem) if (e !== placar || js.length) document.body.insertBefore(e, wrap);
   const mede = () => document.documentElement.style.setProperty('--lg-barra', barra.offsetHeight + 'px'); mede(); window.addEventListener('resize', mede);
   setTimeout(centra, 0);

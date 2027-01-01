@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simulador da Copa do Brasil 2027</title>
+<meta name="description" content="Simulador da Copa do Brasil 2027: sorteie os confrontos de cada fase, escolha quem passa e veja as chances dos 128 clubes.">
+<link rel="stylesheet" href="copa.css">
+<script>(function () { /* claro ou escuro conforme o sistema */
+  var r = document.documentElement, m = window.matchMedia('(prefers-color-scheme: dark)');
+  function tema() { r.dataset.theme = m.matches ? 'dark' : 'light'; }
+  r.dataset.liga = "copadobrasil"; tema(); if (m.addEventListener) m.addEventListener('change', tema); else m.addListener(tema); })();</script>
+<link rel="stylesheet" href="../comum/app.css">
+<link rel="stylesheet" href="../comum/liga.css">
+<link rel="icon" type="image/png" href="../logos/icones/copadobrasil.png">
+<script>/* login do @ (Supabase): false até a tabela "palpites" aceitar o simulador "copadobrasil" */
+window.LOGIN = false;
+/* sem @ com PIN, o palpite não fica guardado: a página recarregada começa em branco */
+try { if (!window.LOGIN || !localStorage.getItem('palpites-usuario') || !/^[0-9]{4}$/.test(localStorage.getItem('palpites-pin') || '')) localStorage.removeItem('cdb-sim:2027'); } catch (e) {}</script>
+<script type="application/json" id="br-data">__DATA__</script>
+<div class="wrap">
+  <header>
+    <a class="app-home" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Tabelas e simuladores</a>
+    <h1 id="titulo">Copa do Brasil 2027</h1>
+    <p class="sub" id="base-txt"></p>
+  </header>
+  <div class="filters" role="search">
+    <label for="f-time">Time<select id="f-time"><option value="">Todos os times</option></select></label>
+    <button type="button" id="f-reset">Limpar filtro</button>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Seções">
+    <button type="button" class="tab" role="tab" id="tab-proj" aria-controls="v-proj" aria-selected="true">Jogos e chances</button>
+    <button type="button" class="tab" role="tab" id="tab-sim" aria-controls="v-sim" aria-selected="false">Simulador</button>
+  </div>
+
+  <div class="view" id="v-proj" role="tabpanel" aria-labelledby="tab-proj">
+    <section class="panel" id="p-reais" hidden><h2>Resultados</h2><div class="bracket ko" id="reais"></div></section>
+    <section class="panel" id="p-chances">
+      <h2 id="t-chances">Quem pode ser campeão</h2>
+      <div id="ch-todos">
+        <div class="dz-leg"><span class="zc1">Campeão</span><span class="zc2">Semifinal ou vice</span><span class="zc3">Oitavas ou quartas</span><span class="zc4">Sai antes das oitavas</span></div>
+        <div id="dz"></div>
+        <button type="button" class="btn dz-todos" id="ch-mais"></button>
+      </div>
+      <div id="ch-um" class="fx" hidden></div>
+      <p class="sub">A barra inteira são 100% dos __NSIM__ torneios sorteados, do ponto em que a Copa está até a final. Cada cor mostra em quantos deles o clube para naquele ponto. O número à direita é a chance de título. Toque num clube para ver a chance de chegar a cada fase.</p>
+    </section>
+    <section class="panel" id="p-fases"><h2>Fases e datas de 2027</h2><ul class="fl" id="fases"></ul>
+      <p class="sub">Até a 4ª fase e na final, jogo único. Da 5ª fase à semifinal, ida e volta. Empate vai para os pênaltis, sem gol fora de casa. Cada fase é sorteada depois que a anterior acaba. As datas-base podem mudar (calendário da CBF para 2027, consultado em 01/01/2027).</p></section>
+  </div>
+
+  <div class="view" id="v-sim" role="tabpanel" aria-labelledby="tab-sim" hidden>
+    <div id="s-camp" hidden></div>
+    <section class="panel" id="p-sim">
+      <div class="sim-tools">
+        <button type="button" class="btn pri" id="s-tudo">Simular até a final</button>
+        <button type="button" class="btn" id="s-limpa">Limpar tudo</button>
+        <span id="s-login"></span>
+      </div>
+      <p class="aviso" id="s-aviso">O que você preenche some ao recarregar a página.</p>
+      <div class="fs" id="s-fases" role="group" aria-label="Fase"></div>
+      <div class="cabf"><h2 id="s-nome"></h2><p class="aviso" id="s-info"></p></div>
+      <div class="sim-tools" id="s-acoes"></div>
+      <div class="bracket ko" id="s-jogos"></div>
+      <div class="sim-tools" id="s-prox"></div>
+      <p class="sub">Toque em quem passa. A porcentagem é a chance de avançar. Os confrontos que a CBF já sorteou são os de verdade; os das fases seguintes são sorteados aqui com as regras do regulamento: até a 4ª fase por proximidade, na 5ª os 16 melhores do ranking contra os outros 16 e, das oitavas em diante, sorteio livre. "Sortear resultados" usa as chances de cada jogo; "Completar com os favoritos" passa quem tem mais chance. Resultado real não pode ser mudado.</p>
+    </section>
+    <section class="panel" id="s-time" hidden></section>
+  </div>
+
+  <details class="method" id="metodo"><summary>Como a simulação funciona</summary>
+    <p>São __NSIM__ torneios completos. Em cada um, o computador sorteia os confrontos de cada fase com as regras da CBF, sorteia o placar de cada jogo e leva os vencedores adiante até sair um campeão.</p>
+    <p>A força de cada clube vem do Ranking Nacional de Clubes 2027 da CBF, que soma cinco anos. Nas Séries A e B, o ranking pesa metade e a média da divisão pesa a outra metade. Na Série A entra também a campanha de 2026. Clubes fora do ranking começam do mesmo ponto, por isso jogos entre eles aparecem quase iguais.</p>
+    <p>Mandar o jogo vale 0,35 gol. Pênaltis são 50% para cada lado. A final é tratada como campo neutro, porque a CBF ainda não escolheu o estádio.</p>
+    <p>No sorteio real a CBF usa uma lista de adversários possíveis por distância. Aqui, quanto mais longe, menor a chance do confronto, e por isso os adversários prováveis são aproximados.</p>
+    <p>Os pesos são estimativas e ainda não foram testados com copas passadas. São estimativas, não previsões.</p>
+    <p id="m-fonte"></p>
+  </details>
+</div>
+<script src="copa.js"></script>
+<script>window.APP_TABS = {"chave": "cdb-app-aba", "proximos": true, "tabs": [{"id": "jogos", "rotulo": "Jogos", "aba": "proj", "paineis": ["#p-proximos", "#p-reais"]}, {"id": "chances", "rotulo": "Chances", "aba": "proj", "paineis": ["#p-chances"]}, {"id": "simulador", "rotulo": "Simulador", "aba": "sim"}, {"id": "fases", "rotulo": "Fases", "aba": "proj", "paineis": ["#p-fases"], "semFiltros": true}]};</script>
+<script src="../comum/app.js"></script>
+<script>if (window.LOGIN) { window.PALPITES = { simulador: 'copadobrasil', chaves: ['cdb-sim:2027'], ancora: '#s-login' }; document.getElementById('s-aviso').hidden = true; }
+else window.palpiteSemSalvar = function () { return !!localStorage.getItem('cdb-sim:2027'); };</script>
+<script src="../comum/palpites.js"></script>
+<script src="../comum/liga.js"></script>
+</html>

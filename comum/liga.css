@@ -1,5 +1,5 @@
 /* Visual inspirado no site de cada liga (25/12/2026). Carregado por último, por cima de app.css.
-   Bloco 1: estrutura do cabeçalho; bloco 2: NFL; 3: Champions; 4: NBA; 5: Brasileirão; 6: Paulistão; 7: College football. */
+   Bloco 1: estrutura do cabeçalho; bloco 2: NFL; 3: Champions; 4: NBA; 5: Brasileirão; 6: Paulistão; 7: College football; 8: Copa do Brasil. */
 @font-face{font-family:LBar;font-weight:800;font-style:italic;font-display:swap;src:url(fontes/barlow-800i.woff2)}
 @font-face{font-family:LBar;font-weight:900;font-style:italic;font-display:swap;src:url(fontes/barlow-900i.woff2)}
 @font-face{font-family:LArc;font-weight:400;font-display:swap;src:url(fontes/archivo-400.woff2)}
@@ -251,3 +251,34 @@ html[data-liga=cfb][data-theme=dark] .jg .pb b{background:#55524a}
 html[data-liga=cfb][data-theme=dark] :is(.jg.fav-a .pb .a,.jg.fav-c .pb .c){background:var(--accent)}
 html[data-liga=cfb][data-theme=dark] .badge.esc img,html[data-liga=cfb][data-theme=dark] :is(.lg-jogo,.jg) img{filter:drop-shadow(0 0 .6px #ffffffd9) drop-shadow(0 0 .6px #ffffff80)}
 @media(max-width:620px){html[data-liga=cfb] .lg-barra{gap:4px;padding-left:10px}html[data-liga=cfb] .lg-barra .app-tabs{padding-right:4px}html[data-liga=cfb] .lg-barra .app-tabs button{padding-inline:8px;font-size:1.02rem}}
+
+/* ---------- 8. Copa do Brasil: azul da taça, com verde e amarelo */
+:root[data-liga=copadobrasil][data-theme]{--app-bg:#f3f5fa;--app-card:#fff;--app-line:#dfe4ee;--app-mut:#586179;--app-fg:#0d1b3e;--accent:#1746a8;--g6:#12823b;--gold:#f2b51d;--z4:#c62f3b;--heat:23,70,168;--sel:#e6edfb;--bg:#f3f5fa;--surface:#fff;--fg:#0d1b3e;--muted:#586179;--line:#dfe4ee;--faint:#c3cad9;--fc:LPop;--ft:LPop;--fn:LPop;--display:LPop}
+html[data-liga=copadobrasil] .lg-topo{background:#12823b;color:#fff}
+html[data-liga=copadobrasil] .lg-barra{background:#0d2a6e;color:#fff;padding-left:0;box-shadow:inset 0 -3px 0 #f2b51d}
+html[data-liga=copadobrasil] .lg-marca{background:#fff;padding:4px 30px 4px var(--m);margin-bottom:3px;clip-path:polygon(0 0,100% 0,calc(100% - 20px) 100%,0 100%)}
+html[data-liga=copadobrasil] .lg-barra .app-tabs button{font-weight:600}
+html[data-liga=copadobrasil] .lg-barra .app-tabs button[aria-selected=true]{border-color:#f2b51d;color:#ffd35c}
+html[data-liga=copadobrasil] .lg-jogos{background:#fff;padding-block:10px;border-bottom:1px solid var(--app-line)}
+html[data-liga=copadobrasil] .lg-rot{background:#f2b51d;color:#0d1b3e;border-radius:10px;font-weight:600;font-size:.9rem}
+html[data-liga=copadobrasil] .lg-jogo{background:#fff;border:1px solid var(--app-line);border-radius:10px}
+html[data-liga=copadobrasil] .lg-jogo:hover{border-color:var(--accent)}
+html[data-liga=copadobrasil] .lg-jogo .q{color:#12823b;font-weight:600}
+html[data-liga=copadobrasil] .lg-jogo .l i.sig{display:grid;place-items:center;border-radius:50%;background:var(--app-line);color:var(--app-mut);font:700 7px/1 LPop;font-style:normal}
+html[data-liga=copadobrasil] :is(h1,#titulo){font-weight:600 !important;color:var(--accent)}
+html[data-liga=copadobrasil] .panel h2{font-weight:600 !important;font-size:1.2rem !important}
+html[data-liga=copadobrasil] :is(.btn,.sim-tools button){border-radius:10px !important;font-weight:600;min-height:44px}
+html[data-liga=copadobrasil] .btn[aria-pressed=true]{background:var(--sel) !important;border-color:var(--accent) !important}
+html[data-liga=copadobrasil] .ser .lado.ven{color:#fff}
+html[data-liga=copadobrasil] .ser .lado{min-height:44px}
+html[data-liga=copadobrasil] .jg .t span{white-space:normal;line-height:1.15}
+html[data-liga=copadobrasil] .badge:has(img){border:0 !important;background:none !important;box-shadow:none !important;outline:0 !important;padding:0 !important}
+html[data-liga=copadobrasil] :is(.camp,.ser .lado.ven) img{filter:drop-shadow(0 0 .8px #fff) drop-shadow(0 0 .8px #ffffffb0)}
+@media(max-width:520px){html[data-liga=copadobrasil] .jg{grid-template-columns:minmax(0,1fr) 78px minmax(0,1fr)}html[data-liga=copadobrasil] .jg .t{font-size:.8rem;gap:5px}html[data-liga=copadobrasil] .lg-barra .app-tabs button{padding-inline:8px}html[data-liga=copadobrasil] .lg-marca{padding-right:24px}}
+/* Copa do Brasil, modo noturno */
+:root[data-liga=copadobrasil][data-theme=dark]{--app-bg:#0a1024;--app-card:#141c38;--app-line:#2a3557;--app-mut:#a9b3cf;--app-fg:#f1f4fc;--accent:#8fb2ff;--no-accent:#0a1024;--g6:#4fce82;--gold:#f2b51d;--z4:#ff8089;--heat:120,160,255;--sel:#22305c;--bg:#0a1024;--surface:#141c38;--fg:#f1f4fc;--muted:#a9b3cf;--line:#2a3557;--faint:#435078;color-scheme:dark}
+html[data-liga=copadobrasil][data-theme=dark] .lg-jogos{background:#0e1530}
+html[data-liga=copadobrasil][data-theme=dark] .lg-jogo{background:#141c38}
+html[data-liga=copadobrasil][data-theme=dark] .lg-jogo .q{color:#4fce82}
+html[data-liga=copadobrasil][data-theme=dark] :is(.btn.pri,.ser .lado.ven){color:#0a1024 !important}
+html[data-liga=copadobrasil][data-theme=dark] img[src*="escudos/"]{filter:drop-shadow(0 0 .6px #ffffffd9) drop-shadow(0 0 .6px #ffffff80)}
