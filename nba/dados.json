@@ -5084,7 +5084,7 @@
    "visitante": "Brooklyn Nets",
    "pm": 105,
    "pv": 129,
-   "provisorio": "só ESPN desde 31/12 22:53"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910232",
@@ -13367,7 +13367,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "29/12/2026 23:34",
-   "resultado": null
+   "resultado": 0
   },
   {
    "id": "401910232",
@@ -13618,74 +13618,57 @@
   }
  ],
  "conferencia": {
-  "aguardando": {
-   "NBA|401910231": {
-    "placar": [
-     105,
-     129
-    ],
-    "fonte": "ESPN",
-    "desde": "2026-12-31T22:53-03:00"
-   }
-  }
+  "aguardando": {}
  },
- "provisorios": [
-  {
-   "id": "401910231",
-   "mandante": "Sacramento Kings",
-   "visitante": "Brooklyn Nets",
-   "pm": 105,
-   "pv": 129
-  }
- ],
+ "provisorios": [],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 01/01/2027 02:42 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 01/01/2027 04:57 (Brasília)",
   "jogos": [
    {
     "mandante": "Washington Wizards",
     "visitante": "San Antonio Spurs",
     "inicio": "2027-01-01T19:00",
     "spread_mandante": 12.5,
-    "fonte": "DraftKings via ESPN, 01/01"
+    "fonte": "Draft Kings via ESPN, 01/01"
    },
    {
     "mandante": "Detroit Pistons",
     "visitante": "Orlando Magic",
     "inicio": "2027-01-01T21:30",
     "spread_mandante": -7.5,
-    "fonte": "DraftKings via ESPN, 01/01"
+    "fonte": "Draft Kings via ESPN, 01/01"
    },
    {
     "mandante": "Toronto Raptors",
     "visitante": "LA Clippers",
     "inicio": "2027-01-01T21:30",
     "spread_mandante": -8.5,
-    "fonte": "DraftKings via ESPN, 01/01"
+    "fonte": "Draft Kings via ESPN, 01/01"
    },
    {
     "mandante": "Milwaukee Bucks",
     "visitante": "Philadelphia 76ers",
     "inicio": "2027-01-01T22:00",
     "spread_mandante": 11.5,
-    "fonte": "DraftKings via ESPN, 01/01"
+    "fonte": "Draft Kings via ESPN, 01/01"
    },
    {
     "mandante": "Houston Rockets",
     "visitante": "Dallas Mavericks",
     "inicio": "2027-01-01T22:30",
     "spread_mandante": -14.5,
-    "fonte": "DraftKings via ESPN, 01/01"
+    "fonte": "Draft Kings via ESPN, 01/01"
    },
    {
     "mandante": "Utah Jazz",
     "visitante": "Boston Celtics",
     "inicio": "2027-01-01T23:30",
-    "spread_mandante": 7.5,
-    "fonte": "DraftKings via ESPN, 01/01"
+    "spread_mandante": 8.5,
+    "fonte": "Draft Kings via ESPN, 01/01"
    }
   ]
  },
  "data_base": "01/01/2027",
- "nota_base": "1 placar(es) provisório(s), aguardando a 2ª fonte",
- "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 504 jogos gravados"
+ "nota_base": "",
+ "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 505 jogos gravados"
 }
