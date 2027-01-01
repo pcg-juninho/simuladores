@@ -1,0 +1,832 @@
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<title>Simulador do Paulistão 2027</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: painel de placar — barra de filtros fixa no topo, cartões de resumo, gráficos em grade, tabela e jogos abaixo */
+:root {
+  --bg:#f3f5f2; --surface:#ffffff; --fg:#14211b; --muted:#5d6b64; --line:#dbe2dd; --faint:#c9d3cd;
+  --accent:#0f7a4a; --gold:#b8860b; --g6:#1f63c6; --z4:#c2362b; --heat:15,122,74; --sel:#e8f3ec;
+  --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif; --body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg:#0e1612; --surface:#15201a; --fg:#e6eee9; --muted:#93a39a; --line:#26342c; --faint:#33443a;
+  --accent:#3fbf7f; --gold:#e0b53e; --g6:#6aa2f0; --z4:#f0756a; --heat:63,191,127; --sel:#1d3326; color-scheme:dark } }
+:root[data-theme="dark"] { --bg:#0e1612; --surface:#15201a; --fg:#e6eee9; --muted:#93a39a; --line:#26342c; --faint:#33443a;
+  --accent:#3fbf7f; --gold:#e0b53e; --g6:#6aa2f0; --z4:#f0756a; --heat:63,191,127; --sel:#1d3326; color-scheme:dark }
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { background:var(--bg); color:var(--fg); font-family:var(--body); line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); padding-block:24px 48px }
+body::before { content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--bg) }
+.wrap { max-width:1120px; margin:0 auto; display:grid; gap:24px }
+h1,h2,h3 { font-family:var(--display); font-weight:700; letter-spacing:.01em; text-wrap:balance; margin:0 }
+h1 { font-size:clamp(2rem,6vw,3.2rem); line-height:1 }
+h2 { font-size:1.4rem; text-transform:uppercase }
+h3 { font-size:1.1rem; text-transform:uppercase; color:var(--muted) }
+.eyebrow { font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); font-weight:600 }
+header { display:grid; gap:8px }
+.sub { color:var(--muted); margin:0; max-width:75ch; font-size:.9rem }
+.filters { position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--bg); padding-block:10px;
+  display:flex; flex-wrap:wrap; gap:12px; align-items:end; border-bottom:1px solid var(--line) }
+.filters label { display:grid; gap:4px; font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600 }
+.filters select, .filters button { font:inherit; font-size:.95rem; text-transform:none; letter-spacing:0; color:var(--fg); background:var(--surface);
+  border:1px solid var(--line); border-radius:8px; padding:8px 10px; min-width:0 }
+.filters label { flex:1 1 150px; max-width:260px }
+.filters select { width:100% }
+@media (max-width:520px) { .state { display:none } .filters { gap:8px } }
+.filters button { cursor:pointer }
+.filters button:hover { border-color:var(--accent) }
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+.state { font-size:.85rem; color:var(--muted); margin-left:auto }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr)); gap:12px }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 16px; display:grid; gap:4px; min-width:0; align-content:start }
+.card .lbl { font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:600 }
+.card .big { font-family:var(--display); font-size:2rem; line-height:1.05; font-weight:700 }
+.card .small { font-size:.85rem; color:var(--muted) }
+.card.gold .big { color:var(--gold) } .card.blue .lbl { color:var(--g6) } .card.red .lbl { color:var(--z4) }
+.grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr)); gap:16px }
+.panel { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 16px; display:grid; gap:10px; min-width:0; align-content:start }
+.chart { position:relative; min-height:200px; min-width:0 }
+.chart svg { display:block; width:100%; height:auto; overflow:visible }
+.chart text { fill:var(--muted); font-size:11px; font-family:var(--body) }
+.tip { position:absolute; pointer-events:none; background:var(--surface); border:1px solid var(--line); box-shadow:0 4px 16px rgba(0,0,0,.15);
+  border-radius:8px; padding:6px 10px; font-size:.78rem; white-space:nowrap; z-index:3 }
+.legend { display:flex; flex-wrap:wrap; gap:14px; font-size:.78rem; color:var(--muted) }
+.legend span::before { content:""; display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; vertical-align:-1px; background:var(--c) }
+.tbl-wrap { overflow-x:auto; background:var(--surface); border:1px solid var(--line); border-radius:10px }
+table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums }
+th { font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600; text-align:right; padding:10px; border-bottom:1px solid var(--line); white-space:nowrap }
+th.l { text-align:left }
+td { padding:7px 10px; border-bottom:1px solid var(--line); white-space:nowrap; text-align:right }
+td.l { text-align:left }
+tr:last-child td { border-bottom:0 }
+tbody tr { cursor:pointer }
+tbody tr:hover { background:var(--sel) }
+tr.sel { background:var(--sel) } tr.sel td.club { color:var(--accent) }
+td.pos { font-family:var(--display); font-size:1.1rem; font-weight:700; width:3ch; text-align:center; border-left:4px solid transparent }
+td.club { font-weight:600; text-align:left }
+td.strong { font-weight:700 }
+td.muted { color:var(--muted) }
+tr.z-tit td.pos { border-left-color:var(--gold); color:var(--gold) }
+tr.z-g6 td.pos { border-left-color:var(--g6) }
+tr.z-z4 td.pos { border-left-color:var(--z4); color:var(--z4) }
+.up { color:var(--accent) } .down { color:var(--z4) }
+table.heat td, table.heat th { padding:5px 3px; text-align:center; font-size:.72rem }
+table.heat td.club { text-align:left; padding-left:10px; position:sticky; left:0; background:var(--surface) }
+td.hm { background:rgba(var(--heat),var(--a)); min-width:28px }
+td.hm.cur { box-shadow:inset 0 0 0 2px var(--fg) }
+table.heat td.pos { font-size:.95rem }
+table.heat td.club { padding-right:10px }
+.rods { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; align-items:start }
+.rod { display:grid; gap:8px; min-width:0; align-content:start }
+.rod ul { list-style:none; margin:0; padding:0; display:grid; gap:8px }
+.rod li { background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:10px 12px; display:grid; gap:6px }
+.rod li.hl { border-color:var(--accent) }
+.teams { display:grid; grid-template-columns:1fr auto 1fr; gap:8px; font-weight:600; font-size:.9rem; align-items:center }
+.teams span:last-child { text-align:right }
+.teams .w { color:var(--accent) }
+.teams .me { text-decoration:underline; text-underline-offset:3px }
+.sc { font-family:var(--display); font-size:1.1rem }
+.bar { display:flex; height:18px; border-radius:4px; overflow:hidden; font-size:.68rem; font-weight:600 }
+.bar i { font-style:normal; display:flex; align-items:center; justify-content:center; color:#fff; overflow:hidden }
+.bm { background:var(--accent) } .be { background:var(--muted) } .bv { background:var(--g6) }
+.cnt { font-size:.72rem; color:var(--muted); font-variant-numeric:tabular-nums }
+.empty { color:var(--muted); font-size:.9rem; margin:0 }
+.method { color:var(--muted); font-size:.85rem; max-width:78ch; display:grid; gap:6px }
+.method p { margin:0 }
+
+.tabs { display:flex; gap:4px; flex-wrap:wrap }
+.tab { font:inherit; font-family:var(--display); font-size:1.05rem; font-weight:700; text-transform:uppercase; letter-spacing:.03em; cursor:pointer;
+  background:transparent; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:6px 16px }
+.tab[aria-selected="true"] { background:var(--accent); border-color:var(--accent); color:var(--surface) }
+.view { display:grid; gap:24px }
+.sim-grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:16px; align-items:start }
+@media (max-width:880px) { .sim-grid { grid-template-columns:minmax(0,1fr) } }
+.sim-side { display:grid; gap:12px }
+.sim-tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center }
+.btn { font:inherit; font-size:.85rem; cursor:pointer; color:var(--fg); background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:6px 10px }
+.btn:hover { border-color:var(--accent) }
+.btn.pri { background:var(--accent); border-color:var(--accent); color:var(--surface) }
+.sim-games { display:grid; gap:14px }
+.sim-games h3 { margin-top:4px }
+.game { background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:10px 12px; display:grid; gap:8px }
+.game.done { border-color:var(--accent) }
+.game.me { box-shadow:inset 3px 0 0 var(--accent) }
+.game .row { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:8px; align-items:center; font-weight:600; font-size:.9rem }
+.game .row > span:last-child { text-align:right }
+.score { display:flex; align-items:center; gap:6px }
+.score input { width:2.8em; font:inherit; font-family:var(--display); font-size:1.2rem; text-align:center; padding:4px 0; color:var(--fg);
+  background:var(--bg); border:1px solid var(--line); border-radius:6px; -moz-appearance:textfield }
+.score input::-webkit-outer-spin-button, .score input::-webkit-inner-spin-button { -webkit-appearance:none; margin:0 }
+.quick { display:flex; gap:6px; flex-wrap:wrap; align-items:center }
+.quick .btn { padding:3px 8px; font-size:.75rem }
+.quick .hint { font-size:.72rem; color:var(--muted); margin-left:auto }
+.mini-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px }
+.mini-cards .card { padding:10px 12px }
+.mini-cards .card .big { font-size:1.3rem }
+@media (max-width:520px) { .mini-cards { grid-template-columns:minmax(0,1fr) } }
+
+.quick .opt { font:inherit; cursor:pointer; display:grid; gap:1px; justify-items:center; flex:1 1 0; min-width:0;
+  background:var(--bg); color:var(--fg); border:1px solid var(--line); border-radius:8px; padding:5px 8px; font-size:.78rem }
+.quick .opt .on { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:.72rem }
+.quick .opt .pc { font-size:.9rem }
+.quick .opt .pc { font-weight:700; font-variant-numeric:tabular-nums }
+.quick .opt:hover { border-color:var(--accent) }
+.quick .opt[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:var(--surface) }
+.quick .hint { flex-basis:100%; margin-left:0 }
+
+.cl { display:inline-flex; align-items:center; gap:7px; min-width:0; max-width:100% }
+.cl .nm { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.game .cl .nm { white-space:normal; line-height:1.2 }
+@media (max-width:520px) { .score input { width:2.3em } .game .row { gap:6px }
+  .game .cl { flex-direction:column; align-items:flex-start; gap:3px } .game .cl .badge { order:-1 }
+  .game .row > span:last-child .cl { align-items:flex-end } }
+.badge.esc { background:none !important; box-shadow:none !important; border-radius:0; padding-top:0 !important }
+.badge.esc img { width:100%; height:100%; object-fit:contain; display:block }
+.badge { display:inline-grid; place-items:center; flex:none; width:26px; height:26px; border-radius:50%; font:800 8.5px/1 var(--body);
+  letter-spacing:.02em; border:1px solid rgba(0,0,0,.3); box-shadow:0 0 0 1px var(--line);
+  text-shadow:0 0 2px var(--sh),0 0 2px var(--sh),0 0 3px var(--sh) }
+
+.chip { display:inline-block; font-size:.7rem; font-weight:600; padding:2px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); white-space:nowrap }
+.chip.tit { color:var(--gold); border-color:var(--gold) } .chip.z4 { color:var(--z4); border-color:var(--z4) }
+.chip.g6 { color:var(--g6); border-color:var(--g6) } .chip.camp { background:var(--gold); border-color:var(--gold); color:var(--surface) }
+.chip.reb { background:var(--z4); border-color:var(--z4); color:var(--surface) }
+.jlist { display:grid; gap:6px }
+.jlist h3 { margin-top:8px }
+.jrow { display:grid; grid-template-columns:minmax(0,1fr) minmax(120px,1.1fr) minmax(0,1fr); gap:10px; align-items:center; padding:8px 0; border-bottom:1px solid var(--line) }
+.jrow:last-child { border-bottom:0 }
+.jrow .side { display:grid; gap:3px; min-width:0; justify-items:start } .jrow .side.r { justify-items:end; text-align:right }
+.jrow .mid { display:grid; gap:4px; justify-items:center }
+.jrow .sc { font-family:var(--display); font-size:1.15rem; font-weight:700 }
+.jrow .bar { width:100% }
+.jrow .w .nm { color:var(--accent) }
+.jrow.me { background:var(--sel); border-radius:6px; padding-inline:8px }
+@media (max-width:560px) { .jrow { grid-template-columns:minmax(0,1fr) minmax(96px,.9fr) minmax(0,1fr); gap:6px } .jrow .chip { font-size:.62rem; padding:1px 6px }
+  .jrow .cl { flex-direction:column; align-items:flex-start; gap:3px } .jrow .cl .badge { order:-1 } .jrow .side.r .cl { align-items:flex-end }
+  .jrow .cl .nm { white-space:normal; font-size:.82rem; line-height:1.15 } .jrow .bar { font-size:.58rem } }
+details.method summary { cursor:pointer; font-family:var(--display); font-weight:700; text-transform:uppercase; font-size:1.05rem; color:var(--muted) }
+details.method[open] summary { margin-bottom:6px }
+.clist { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center }
+.card .big .cl { gap:10px } .card .big .badge { width:34px; height:34px; font-size:11px }
+.quick .opt .on { display:inline-flex; align-items:center; gap:5px; justify-content:center }
+.quick .opt .on .badge { width:18px; height:18px; font-size:6.5px; box-shadow:none }
+.quick .opt .on > span:last-child { min-width:0; overflow:hidden; text-overflow:ellipsis }
+.h2h { grid-column:1 / -1; font-size:.72rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:center; text-align:center }
+.chip.riv { color:var(--accent); border-color:var(--accent) }
+/* mata-mata: mesma chave da Champions e da NBA */
+@media (max-width:560px) { #ko-cards { grid-template-columns:minmax(0,1fr) } }
+.scores { display:flex; gap:6px; align-items:center; justify-content:center; padding:6px 8px; font-size:.8rem; color:var(--muted); flex-wrap:wrap }
+.scores .scl { min-width:2.8em; font-weight:600 }
+.scores input { width:56px; padding:4px 6px; border:1px solid var(--line); border-radius:6px; background:var(--surface); color:inherit; font:inherit; text-align:center; font-variant-numeric:tabular-nums }
+.bracket.ko { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr)); gap:4px 28px; align-items:start }
+.bracket.ko.um { grid-template-columns:minmax(0,1fr) }
+.bracket.ko .bcol { display:block; min-width:0 }
+.bracket.ko .bcol h3 { margin:12px 0 2px }
+.bracket.ko .bcol .campeao { margin-top:10px }
+.ser { display:grid; grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr); align-items:center; gap:8px; padding:10px 0; border-top:1px solid var(--app-line) }
+.bcol h3 + .ser, .bcol > .ser:first-child { border-top:0 }
+.ser > .tag, .ser > .scores, .ser > .legs { grid-column:1 / -1 }
+.ser > .tag { display:block; font-size:.62rem; letter-spacing:.06em; text-transform:uppercase; color:var(--app-mut); font-weight:700; padding:0; margin:0; background:none; border-radius:0 }
+.ser .lado { all:unset; box-sizing:border-box; cursor:pointer; display:flex; align-items:center; gap:6px; min-width:0; padding:6px 8px; border-radius:10px; font-weight:600; font-size:.84rem }
+.ser .lado.r { justify-content:flex-end; text-align:right }
+.ser .lado:not([disabled]):not(.ven):hover { background:var(--app-bg) }
+.ser .lado[disabled] { cursor:default }
+.ser .lado.ven { background:var(--accent); color:var(--app-bg) } .ser .lado.ven .sd { color:inherit; opacity:.85 }
+.ser .lado:focus-visible { outline:2px solid var(--accent); outline-offset:1px }
+.ser .lado > span { min-width:0 } .ser .lado .cl { min-width:0 }
+.ser .lado .cl .nm { white-space:normal; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; line-height:1.15; overflow-wrap:break-word }
+.ser .lado .cl .nm .cid { display:none }
+.ser .sd { color:var(--app-mut); font-size:.72rem; flex:none; margin:0 }
+.ser .vaz { color:var(--app-mut); font-weight:600 }
+.ser .p { text-align:center; font-weight:700; font-variant-numeric:tabular-nums; font-size:.85rem }
+.ser.sel { outline:2px solid var(--accent); outline-offset:2px; border-radius:12px }
+.ser .scores { padding:2px 8px 0 }
+.ser .legs { font-size:.7rem; color:var(--app-mut); text-align:center; font-variant-numeric:tabular-nums; padding:0; border:0 }
+#p-ko-prox .rod, #ko-prox, #ko-prox li { min-width:0 } #ko-prox li { overflow:hidden } #ko-prox .teams { grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) }
+@media (max-width:520px) { .ser { grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr); gap:4px } .ser .p { font-size:.78rem }
+  .ser .lado { padding:6px 5px; gap:4px; font-size:.78rem } .ser .lado .cl { gap:4px } .ser .sd { font-size:.66rem }
+  .ser .lado .badge, .ser .lado .cl img { width:20px !important; height:20px !important; flex:none } }
+.bracket.ko .campeao { border-radius:14px; padding:12px 14px } .campeao .lbl { font-size:.7rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600 }
+.campeao .big { font-size:1.35rem; font-weight:800 } .campeao .small { color:var(--muted) }
+@media (prefers-reduced-motion: no-preference) { .chart rect, .chart path { transition:opacity .2s } }
+</style>
+<script>(function () { /* claro ou escuro conforme o sistema, e troca na hora se o sistema mudar (25/12/2026) */
+  var r = document.documentElement, m = window.matchMedia('(prefers-color-scheme: dark)');
+  function tema() { r.dataset.theme = m.matches ? 'dark' : 'light'; }
+  r.dataset.liga = "paulistao"; tema(); if (m.addEventListener) m.addEventListener('change', tema); else m.addListener(tema); })();</script>
+<link rel="stylesheet" href="../comum/app.css?v=ffb6be15">
+<link rel="stylesheet" href="../comum/liga.css?v=ecb13c13">
+<link rel="icon" type="image/png" href="../logos/icones/paulistao.png">
+<script>/* sem @ com PIN, o palpite não fica guardado: a página recarregada começa em branco (01/01/2027) */
+try { if (!localStorage.getItem('palpites-usuario') || !/^[0-9]{4}$/.test(localStorage.getItem('palpites-pin') || '')) for (const k of ["pau-sim:2027", "pau-ko:2027"]) localStorage.removeItem(k); } catch (e) {}</script>
+<script type="application/json" id="br-data">{"meta":{"data_base":"01/01/2027","rodada_base":"antes da 1ª rodada","nota":"nenhum jogo disputado ainda: força de cada time pelos 10 jogos de referência de 2026","fonte":"FPF (tabela de 22/12/2026), ESPN e TheSportsDB","N":50000,"fase_encerrada":false,"gerado":"01/01/2027 15:03","mu":1.19,"muH":1.4,"muA":1.0},"tabela":[{"pos":1,"clube":"Palmeiras","P_atual":0,"P_final":14,"ganhos":14,"J":8,"V":4,"E":2,"D":2,"GP":12,"GC":7,"SG":5,"P_jogo_a_jogo":22,"u10_P":19,"briga":"Vaga nas quartas","pts_medio":14.5,"pos_media":5.3,"prob_titulo":17.8,"ko_final":29.6,"ko_semi":49.9,"prob_lider":17.4,"prob_g4":51.8,"prob_g8":79.2,"prob_z2":1.8,"probs_pos":[17.4,13.1,11.5,9.7,8.2,7.2,6.5,5.5,4.8,3.9,3.5,2.9,2.3,1.6,1.1,0.7]},{"pos":2,"clube":"Bragantino","P_atual":0,"P_final":14,"ganhos":14,"J":8,"V":4,"E":2,"D":2,"GP":12,"GC":7,"SG":5,"P_jogo_a_jogo":18,"u10_P":18,"briga":"Vaga nas quartas","pts_medio":14.3,"pos_media":5.4,"prob_titulo":15.4,"ko_final":27.1,"ko_semi":47.3,"prob_lider":15.3,"prob_g4":48.8,"prob_g8":78.2,"prob_z2":1.7,"probs_pos":[15.3,12.8,11.1,9.7,8.7,7.8,6.8,6.1,5.2,4.4,3.6,2.9,2.3,1.7,1.1,0.6]},{"pos":3,"clube":"Novorizontino","P_atual":0,"P_final":14,"ganhos":14,"J":8,"V":4,"E":2,"D":2,"GP":12,"GC":8,"SG":4,"P_jogo_a_jogo":15,"u10_P":17,"briga":"Vaga nas quartas","pts_medio":13.3,"pos_media":6.3,"prob_titulo":11.4,"ko_final":21.3,"ko_semi":39.5,"prob_lider":11.0,"prob_g4":40.0,"prob_g8":70.3,"prob_z2":3.3,"probs_pos":[11.0,10.4,9.7,9.0,8.4,7.9,7.4,6.6,6.0,5.4,4.8,4.1,3.4,2.7,2.0,1.2]},{"pos":4,"clube":"São Bernardo","P_atual":0,"P_final":13,"ganhos":13,"J":8,"V":4,"E":1,"D":3,"GP":12,"GC":9,"SG":3,"P_jogo_a_jogo":22,"u10_P":13,"briga":"Vaga nas quartas","pts_medio":13.1,"pos_media":6.6,"prob_titulo":7.5,"ko_final":16.9,"ko_semi":34.3,"prob_lider":10.6,"prob_g4":38.6,"prob_g8":67.5,"prob_z2":4.7,"probs_pos":[10.6,10.0,9.4,8.7,8.2,7.5,6.7,6.5,5.9,5.5,4.9,4.4,3.8,3.3,2.7,2.0]},{"pos":5,"clube":"Corinthians","P_atual":0,"P_final":13,"ganhos":13,"J":8,"V":4,"E":1,"D":3,"GP":11,"GC":8,"SG":3,"P_jogo_a_jogo":16,"u10_P":16,"briga":"Vaga nas quartas","pts_medio":13.1,"pos_media":6.5,"prob_titulo":10.3,"ko_final":19.8,"ko_semi":37.6,"prob_lider":9.6,"prob_g4":37.6,"prob_g8":69.0,"prob_z2":3.2,"probs_pos":[9.6,9.7,9.3,9.0,8.7,8.0,7.6,6.9,6.2,5.7,5.1,4.3,3.6,2.9,2.0,1.1]},{"pos":6,"clube":"Mirassol","P_atual":0,"P_final":12,"ganhos":12,"J":8,"V":3,"E":3,"D":2,"GP":11,"GC":8,"SG":3,"P_jogo_a_jogo":21,"u10_P":15,"briga":"Vaga nas quartas","pts_medio":12.8,"pos_media":6.8,"prob_titulo":8.2,"ko_final":17.3,"ko_semi":34.8,"prob_lider":8.5,"prob_g4":36.0,"prob_g8":66.0,"prob_z2":4.6,"probs_pos":[8.5,9.3,9.1,9.0,8.3,7.8,7.2,6.7,6.3,5.7,5.2,4.6,4.1,3.5,2.9,1.7]},{"pos":7,"clube":"Santos","P_atual":0,"P_final":12,"ganhos":12,"J":8,"V":3,"E":3,"D":2,"GP":12,"GC":9,"SG":3,"P_jogo_a_jogo":12,"u10_P":17,"briga":"Vaga nas quartas","pts_medio":12.5,"pos_media":7.0,"prob_titulo":9.2,"ko_final":17.7,"ko_semi":34.1,"prob_lider":7.5,"prob_g4":32.3,"prob_g8":64.8,"prob_z2":3.5,"probs_pos":[7.5,8.0,8.4,8.4,8.6,8.3,7.9,7.6,6.9,6.5,5.7,4.9,4.3,3.4,2.3,1.2]},{"pos":8,"clube":"Botafogo-SP","P_atual":0,"P_final":11,"ganhos":11,"J":8,"V":3,"E":2,"D":3,"GP":10,"GC":10,"SG":0,"P_jogo_a_jogo":13,"u10_P":12,"briga":"Vaga nas quartas","pts_medio":10.9,"pos_media":8.6,"prob_titulo":3.8,"ko_final":9.3,"ko_semi":21.3,"prob_lider":4.3,"prob_g4":21.5,"prob_g8":49.0,"prob_z2":9.8,"probs_pos":[4.3,5.1,5.9,6.2,6.7,6.8,6.9,7.1,7.4,7.2,7.2,6.8,6.5,6.1,5.6,4.2]},{"pos":9,"clube":"São Paulo","P_atual":0,"P_final":11,"ganhos":11,"J":8,"V":3,"E":2,"D":3,"GP":9,"GC":9,"SG":0,"P_jogo_a_jogo":13,"u10_P":16,"briga":"Vaga nas quartas","pts_medio":10.6,"pos_media":8.8,"prob_titulo":4.8,"ko_final":10.2,"ko_semi":21.6,"prob_lider":3.9,"prob_g4":19.4,"prob_g8":45.7,"prob_z2":9.4,"probs_pos":[3.9,4.6,5.2,5.7,6.0,6.4,6.8,7.1,7.2,7.4,7.9,7.7,7.6,7.0,5.8,3.6]},{"pos":10,"clube":"Ferroviária","P_atual":0,"P_final":11,"ganhos":11,"J":8,"V":3,"E":2,"D":3,"GP":9,"GC":10,"SG":-1,"P_jogo_a_jogo":13,"u10_P":12,"briga":"Vaga nas quartas","pts_medio":10.4,"pos_media":9.0,"prob_titulo":3.0,"ko_final":7.5,"ko_semi":18.4,"prob_lider":3.2,"prob_g4":17.7,"prob_g8":44.4,"prob_z2":10.8,"probs_pos":[3.2,4.2,4.8,5.5,6.0,6.6,7.0,7.1,7.5,7.6,7.7,7.9,7.3,6.9,5.9,4.8]},{"pos":11,"clube":"Portuguesa","P_atual":0,"P_final":11,"ganhos":11,"J":8,"V":3,"E":2,"D":3,"GP":9,"GC":10,"SG":-1,"P_jogo_a_jogo":6,"u10_P":13,"briga":"Vaga nas quartas","pts_medio":10.4,"pos_media":9.1,"prob_titulo":3.4,"ko_final":7.7,"ko_semi":18.5,"prob_lider":2.9,"prob_g4":17.1,"prob_g8":43.9,"prob_z2":10.4,"probs_pos":[2.9,4.1,4.7,5.4,6.0,6.5,7.0,7.4,7.6,7.9,7.8,8.0,7.5,6.9,5.9,4.5]},{"pos":12,"clube":"Noroeste","P_atual":0,"P_final":9,"ganhos":9,"J":8,"V":2,"E":3,"D":3,"GP":9,"GC":12,"SG":-3,"P_jogo_a_jogo":7,"u10_P":10,"briga":"Vaga nas quartas","pts_medio":9.0,"pos_media":10.5,"prob_titulo":1.4,"ko_final":4.0,"ko_semi":11.0,"prob_lider":1.5,"prob_g4":10.5,"prob_g8":31.4,"prob_z2":20.1,"probs_pos":[1.5,2.4,2.9,3.7,4.2,5.1,5.5,6.2,6.8,7.4,7.8,8.5,8.8,9.2,9.2,10.9]},{"pos":13,"clube":"Guarani","P_atual":0,"P_final":9,"ganhos":9,"J":8,"V":2,"E":3,"D":3,"GP":8,"GC":11,"SG":-3,"P_jogo_a_jogo":3,"u10_P":12,"briga":"Vaga nas quartas","pts_medio":9.0,"pos_media":10.4,"prob_titulo":1.9,"ko_final":4.9,"ko_semi":12.3,"prob_lider":1.8,"prob_g4":11.0,"prob_g8":31.4,"prob_z2":18.8,"probs_pos":[1.8,2.5,3.1,3.6,4.2,4.8,5.4,6.0,6.7,7.2,7.8,8.6,9.5,10.0,10.0,8.9]},{"pos":14,"clube":"Primavera","P_atual":0,"P_final":8,"ganhos":8,"J":8,"V":2,"E":2,"D":4,"GP":8,"GC":12,"SG":-4,"P_jogo_a_jogo":6,"u10_P":10,"briga":"Vaga nas quartas","pts_medio":8.4,"pos_media":11.0,"prob_titulo":1.0,"ko_final":3.2,"ko_semi":9.0,"prob_lider":1.2,"prob_g4":8.4,"prob_g8":26.5,"prob_z2":23.2,"probs_pos":[1.2,1.9,2.4,3.0,3.5,4.2,4.9,5.5,6.3,7.1,8.0,8.8,9.8,10.3,11.0,12.2]},{"pos":15,"clube":"Capivariano","P_atual":0,"P_final":7,"ganhos":7,"J":8,"V":2,"E":1,"D":5,"GP":7,"GC":14,"SG":-7,"P_jogo_a_jogo":1,"u10_P":9,"briga":"Vaga nas quartas","pts_medio":6.9,"pos_media":12.3,"prob_titulo":0.6,"ko_final":1.8,"ko_semi":5.3,"prob_lider":0.6,"prob_g4":4.6,"prob_g8":16.3,"prob_z2":36.7,"probs_pos":[0.6,0.9,1.3,1.7,2.1,2.5,3.3,3.8,4.6,5.6,6.5,7.9,9.9,12.6,16.2,20.5]},{"pos":16,"clube":"Juventus","P_atual":0,"P_final":7,"ganhos":7,"J":8,"V":2,"E":1,"D":5,"GP":7,"GC":14,"SG":-7,"P_jogo_a_jogo":0,"u10_P":8,"briga":"Vaga nas quartas","pts_medio":6.8,"pos_media":12.3,"prob_titulo":0.4,"ko_final":1.6,"ko_semi":5.1,"prob_lider":0.6,"prob_g4":4.7,"prob_g8":16.3,"prob_z2":38.1,"probs_pos":[0.6,1.0,1.4,1.8,2.2,2.6,3.1,3.7,4.7,5.5,6.4,7.9,9.2,11.9,16.4,21.7]}],"jogos":[{"rodada":1,"mandante":"Corinthians","visitante":"Novorizontino","xg_mandante":1.37,"xg_visitante":1.01,"sim_vit_mandante":22567,"sim_empates":13555,"sim_vit_visitante":13878,"p_mandante":45.1,"p_empate":27.1,"p_visitante":27.8,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":6331,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"09/01/2027","inicio":"2027-01-09T16:00","p_modelo":[44.9,27.3,27.9],"mercado":null},{"rodada":1,"mandante":"Ferroviária","visitante":"Portuguesa","xg_mandante":1.17,"xg_visitante":0.92,"sim_vit_mandante":20865,"sim_empates":14767,"sim_vit_visitante":14368,"p_mandante":41.7,"p_empate":29.5,"p_visitante":28.7,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":7265,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"09/01/2027","inicio":"2027-01-09T17:00","p_modelo":[41.6,29.7,28.7],"mercado":null},{"rodada":1,"mandante":"Bragantino","visitante":"Noroeste","xg_mandante":2.11,"xg_visitante":0.58,"sim_vit_mandante":36470,"sim_empates":9104,"sim_vit_visitante":4426,"p_mandante":72.9,"p_empate":18.2,"p_visitante":8.9,"resultado":"Mandante","placar_projetado":"2x0","vezes_placar":7538,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"09/01/2027","inicio":"2027-01-09T18:45","p_modelo":[73.0,18.0,9.0],"mercado":null},{"rodada":1,"mandante":"Capivariano","visitante":"Palmeiras","xg_mandante":0.75,"xg_visitante":1.64,"sim_vit_mandante":8497,"sim_empates":12210,"sim_vit_visitante":29293,"p_mandante":17.0,"p_empate":24.4,"p_visitante":58.6,"resultado":"Visitante","placar_projetado":"0x1","vezes_placar":7526,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"09/01/2027","inicio":"2027-01-09T20:30","p_modelo":[17.0,24.4,58.6],"mercado":null},{"rodada":1,"mandante":"Juventus","visitante":"São Bernardo","xg_mandante":1.13,"xg_visitante":1.49,"sim_vit_mandante":14455,"sim_empates":12805,"sim_vit_visitante":22740,"p_mandante":28.9,"p_empate":25.6,"p_visitante":45.5,"resultado":"Visitante","placar_projetado":"0x1","vezes_placar":5384,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"10/01/2027","inicio":"2027-01-10T15:00","p_modelo":[28.8,25.8,45.5],"mercado":null},{"rodada":1,"mandante":"Santos","visitante":"Guarani","xg_mandante":1.94,"xg_visitante":0.84,"sim_vit_mandante":31409,"sim_empates":10654,"sim_vit_visitante":7937,"p_mandante":62.8,"p_empate":21.3,"p_visitante":15.9,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":6017,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"10/01/2027","inicio":"2027-01-10T16:00","p_modelo":[63.2,21.2,15.6],"mercado":null},{"rodada":1,"mandante":"Primavera","visitante":"Botafogo-SP","xg_mandante":1.17,"xg_visitante":1.2,"sim_vit_mandante":17811,"sim_empates":13743,"sim_vit_visitante":18446,"p_mandante":35.6,"p_empate":27.5,"p_visitante":36.9,"resultado":"Visitante","placar_projetado":"0x1","vezes_placar":5632,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"10/01/2027","inicio":"2027-01-10T17:00","p_modelo":[35.4,27.8,36.8],"mercado":null},{"rodada":1,"mandante":"São Paulo","visitante":"Mirassol","xg_mandante":1.34,"xg_visitante":0.9,"sim_vit_mandante":23559,"sim_empates":13901,"sim_vit_visitante":12540,"p_mandante":47.1,"p_empate":27.8,"p_visitante":25.1,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":7221,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"10/01/2027","inicio":"2027-01-10T20:30","p_modelo":[46.9,27.9,25.1],"mercado":null},{"rodada":2,"mandante":"Novorizontino","visitante":"Capivariano","xg_mandante":2.05,"xg_visitante":0.64,"sim_vit_mandante":35347,"sim_empates":9456,"sim_vit_visitante":5197,"p_mandante":70.7,"p_empate":18.9,"p_visitante":10.4,"resultado":"Mandante","placar_projetado":"2x0","vezes_placar":7155,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"12/01/2027","inicio":"2027-01-12T19:00","p_modelo":[70.5,19.1,10.4],"mercado":null},{"rodada":2,"mandante":"Guarani","visitante":"Bragantino","xg_mandante":0.83,"xg_visitante":1.37,"sim_vit_mandante":11297,"sim_empates":13753,"sim_vit_visitante":24950,"p_mandante":22.6,"p_empate":27.5,"p_visitante":49.9,"resultado":"Visitante","placar_projetado":"0x1","vezes_placar":7526,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"13/01/2027","inicio":"2027-01-13T19:00","p_modelo":[22.6,27.7,49.7],"mercado":null},{"rodada":2,"mandante":"Palmeiras","visitante":"Santos","xg_mandante":1.35,"xg_visitante":0.84,"sim_vit_mandante":24368,"sim_empates":14051,"sim_vit_visitante":11581,"p_mandante":48.7,"p_empate":28.1,"p_visitante":23.2,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":7535,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"classico_local","vantagem":0.0},"data":"13/01/2027","inicio":"2027-01-13T19:30","p_modelo":[48.8,28.0,23.2],"mercado":null},{"rodada":2,"mandante":"Botafogo-SP","visitante":"Juventus","xg_mandante":1.86,"xg_visitante":0.66,"sim_vit_mandante":33145,"sim_empates":10593,"sim_vit_visitante":6262,"p_mandante":66.3,"p_empate":21.2,"p_visitante":12.5,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":7468,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"13/01/2027","inicio":"2027-01-13T20:00","p_modelo":[66.0,21.5,12.6],"mercado":null},{"rodada":2,"mandante":"São Bernardo","visitante":"Primavera","xg_mandante":1.92,"xg_visitante":0.72,"sim_vit_mandante":33083,"sim_empates":10509,"sim_vit_visitante":6408,"p_mandante":66.2,"p_empate":21.0,"p_visitante":12.8,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":6972,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"13/01/2027","inicio":"2027-01-13T21:00","p_modelo":[65.8,21.0,13.2],"mercado":null},{"rodada":2,"mandante":"Mirassol","visitante":"Ferroviária","xg_mandante":1.19,"xg_visitante":0.78,"sim_vit_mandante":22733,"sim_empates":15163,"sim_vit_visitante":12104,"p_mandante":45.5,"p_empate":30.3,"p_visitante":24.2,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":8277,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"14/01/2027","inicio":"2027-01-14T19:00","p_modelo":[45.8,30.2,24.1],"mercado":null},{"rodada":2,"mandante":"Noroeste","visitante":"Corinthians","xg_mandante":0.78,"xg_visitante":1.49,"sim_vit_mandante":9743,"sim_empates":12931,"sim_vit_visitante":27326,"p_mandante":19.5,"p_empate":25.9,"p_visitante":54.7,"resultado":"Visitante","placar_projetado":"0x1","vezes_placar":7887,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"14/01/2027","inicio":"2027-01-14T19:30","p_modelo":[19.6,26.3,54.1],"mercado":null},{"rodada":2,"mandante":"Portuguesa","visitante":"São Paulo","xg_mandante":0.95,"xg_visitante":1.09,"sim_vit_mandante":15544,"sim_empates":15300,"sim_vit_visitante":19156,"p_mandante":31.1,"p_empate":30.6,"p_visitante":38.3,"resultado":"Visitante","placar_projetado":"0x1","vezes_placar":6990,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"14/01/2027","inicio":"2027-01-14T21:30","p_modelo":[31.3,30.3,38.4],"mercado":null},{"rodada":3,"mandante":"Santos","visitante":"Juventus","xg_mandante":2.24,"xg_visitante":0.54,"sim_vit_mandante":38097,"sim_empates":8156,"sim_vit_visitante":3747,"p_mandante":76.2,"p_empate":16.3,"p_visitante":7.5,"resultado":"Mandante","placar_projetado":"2x0","vezes_placar":7685,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"16/01/2027","inicio":"2027-01-16T16:00","p_modelo":[76.1,16.4,7.5],"mercado":null},{"rodada":3,"mandante":"Novorizontino","visitante":"Bragantino","xg_mandante":1.05,"xg_visitante":1.0,"sim_vit_mandante":18069,"sim_empates":15154,"sim_vit_visitante":16777,"p_mandante":36.1,"p_empate":30.3,"p_visitante":33.6,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":6809,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"16/01/2027","inicio":"2027-01-16T17:00","p_modelo":[36.2,30.4,33.5],"mercado":null},{"rodada":3,"mandante":"Capivariano","visitante":"São Bernardo","xg_mandante":0.81,"xg_visitante":1.39,"sim_vit_mandante":11007,"sim_empates":13761,"sim_vit_visitante":25232,"p_mandante":22.0,"p_empate":27.5,"p_visitante":50.5,"resultado":"Visitante","placar_projetado":"0x1","vezes_placar":7712,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"16/01/2027","inicio":"2027-01-16T18:30","p_modelo":[21.7,27.5,50.8],"mercado":null},{"rodada":3,"mandante":"Primavera","visitante":"Palmeiras","xg_mandante":0.6,"xg_visitante":1.64,"sim_vit_mandante":6559,"sim_empates":11917,"sim_vit_visitante":31524,"p_mandante":13.1,"p_empate":23.8,"p_visitante":63.0,"resultado":"Visitante","placar_projetado":"0x1","vezes_placar":8773,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"16/01/2027","inicio":"2027-01-16T20:30","p_modelo":[13.3,24.0,62.7],"mercado":null},{"rodada":3,"mandante":"Portuguesa","visitante":"Mirassol","xg_mandante":0.92,"xg_visitante":0.99,"sim_vit_mandante":16166,"sim_empates":15929,"sim_vit_visitante":17905,"p_mandante":32.3,"p_empate":31.9,"p_visitante":35.8,"resultado":"Visitante","placar_projetado":"0x1","vezes_placar":7279,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"17/01/2027","inicio":"2027-01-17T15:00","p_modelo":[32.3,31.7,35.9],"mercado":null},{"rodada":3,"mandante":"Ferroviária","visitante":"Noroeste","xg_mandante":1.49,"xg_visitante":0.63,"sim_vit_mandante":29209,"sim_empates":13104,"sim_vit_visitante":7687,"p_mandante":58.4,"p_empate":26.2,"p_visitante":15.4,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":9043,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"17/01/2027","inicio":"2027-01-17T17:00","p_modelo":[58.2,26.2,15.6],"mercado":null},{"rodada":3,"mandante":"Botafogo-SP","visitante":"Guarani","xg_mandante":1.48,"xg_visitante":0.69,"sim_vit_mandante":28095,"sim_empates":13275,"sim_vit_visitante":8630,"p_mandante":56.2,"p_empate":26.6,"p_visitante":17.3,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":8497,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"17/01/2027","inicio":"2027-01-17T18:30","p_modelo":[56.1,26.4,17.5],"mercado":null},{"rodada":3,"mandante":"São Paulo","visitante":"Corinthians","xg_mandante":1.02,"xg_visitante":0.84,"sim_vit_mandante":19521,"sim_empates":15971,"sim_vit_visitante":14508,"p_mandante":39.0,"p_empate":31.9,"p_visitante":29.0,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":7908,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"classico_local","vantagem":0.0},"data":"17/01/2027","inicio":"2027-01-17T20:30","p_modelo":[38.9,32.0,29.1],"mercado":null},{"rodada":4,"mandante":"São Bernardo","visitante":"Novorizontino","xg_mandante":1.12,"xg_visitante":0.96,"sim_vit_mandante":19651,"sim_empates":14708,"sim_vit_visitante":15641,"p_mandante":39.3,"p_empate":29.4,"p_visitante":31.3,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":7064,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"20/01/2027","inicio":"2027-01-20T19:00","p_modelo":[39.2,29.9,30.9],"mercado":null},{"rodada":4,"mandante":"Santos","visitante":"São Paulo","xg_mandante":1.09,"xg_visitante":0.86,"sim_vit_mandante":20136,"sim_empates":15586,"sim_vit_visitante":14278,"p_mandante":40.3,"p_empate":31.2,"p_visitante":28.6,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":7677,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"classico_local","vantagem":0.0},"data":"20/01/2027","inicio":"2027-01-20T19:45","p_modelo":[40.5,31.0,28.5],"mercado":null},{"rodada":4,"mandante":"Noroeste","visitante":"Primavera","xg_mandante":1.18,"xg_visitante":0.86,"sim_vit_mandante":21719,"sim_empates":14790,"sim_vit_visitante":13491,"p_mandante":43.4,"p_empate":29.6,"p_visitante":27.0,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":7633,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"20/01/2027","inicio":"2027-01-20T20:00","p_modelo":[43.1,30.0,27.0],"mercado":null},{"rodada":4,"mandante":"Mirassol","visitante":"Botafogo-SP","xg_mandante":1.09,"xg_visitante":0.73,"sim_vit_mandante":21799,"sim_empates":16084,"sim_vit_visitante":12117,"p_mandante":43.6,"p_empate":32.2,"p_visitante":24.2,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":8930,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"20/01/2027","inicio":"2027-01-20T21:00","p_modelo":[43.6,32.0,24.4],"mercado":null},{"rodada":4,"mandante":"Bragantino","visitante":"Portuguesa","xg_mandante":1.6,"xg_visitante":0.48,"sim_vit_mandante":32591,"sim_empates":11968,"sim_vit_visitante":5441,"p_mandante":65.2,"p_empate":23.9,"p_visitante":10.9,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":9822,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"21/01/2027","inicio":"2027-01-21T19:00","p_modelo":[65.2,24.0,10.8],"mercado":null},{"rodada":4,"mandante":"Guarani","visitante":"Palmeiras","xg_mandante":0.61,"xg_visitante":1.39,"sim_vit_mandante":8289,"sim_empates":13668,"sim_vit_visitante":28043,"p_mandante":16.6,"p_empate":27.3,"p_visitante":56.1,"resultado":"Visitante","placar_projetado":"0x1","vezes_placar":9407,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"21/01/2027","inicio":"2027-01-21T19:30","p_modelo":[16.3,27.7,56.1],"mercado":null},{"rodada":4,"mandante":"Juventus","visitante":"Ferroviária","xg_mandante":0.72,"xg_visitante":1.21,"sim_vit_mandante":11097,"sim_empates":14938,"sim_vit_visitante":23965,"p_mandante":22.2,"p_empate":29.9,"p_visitante":47.9,"resultado":"Visitante","placar_projetado":"0x1","vezes_placar":8712,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"21/01/2027","inicio":"2027-01-21T20:30","p_modelo":[22.0,30.1,47.9],"mercado":null},{"rodada":4,"mandante":"Corinthians","visitante":"Capivariano","xg_mandante":1.9,"xg_visitante":0.44,"sim_vit_mandante":36181,"sim_empates":9839,"sim_vit_visitante":3980,"p_mandante":72.4,"p_empate":19.7,"p_visitante":8.0,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":9034,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"21/01/2027","inicio":"2027-01-21T21:30","p_modelo":[72.7,19.5,7.7],"mercado":null},{"rodada":5,"mandante":"Botafogo-SP","visitante":"Novorizontino","xg_mandante":0.97,"xg_visitante":0.89,"sim_vit_mandante":18005,"sim_empates":16080,"sim_vit_visitante":15915,"p_mandante":36.0,"p_empate":32.2,"p_visitante":31.8,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":7644,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"23/01/2027","inicio":"2027-01-23T18:30","p_modelo":[36.2,32.2,31.6],"mercado":null},{"rodada":5,"mandante":"São Bernardo","visitante":"São Paulo","xg_mandante":1.05,"xg_visitante":0.76,"sim_vit_mandante":20828,"sim_empates":16204,"sim_vit_visitante":12968,"p_mandante":41.7,"p_empate":32.4,"p_visitante":25.9,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":8736,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"23/01/2027","inicio":"2027-01-23T20:30","p_modelo":[41.7,32.3,26.0],"mercado":null},{"rodada":5,"mandante":"Portuguesa","visitante":"Juventus","xg_mandante":1.4,"xg_visitante":0.6,"sim_vit_mandante":28431,"sim_empates":13622,"sim_vit_visitante":7947,"p_mandante":56.9,"p_empate":27.2,"p_visitante":15.9,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":9532,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"24/01/2027","inicio":"2027-01-24T11:00","p_modelo":[56.7,27.5,15.9],"mercado":null},{"rodada":5,"mandante":"Mirassol","visitante":"Primavera","xg_mandante":1.82,"xg_visitante":0.44,"sim_vit_mandante":35638,"sim_empates":10396,"sim_vit_visitante":3966,"p_mandante":71.3,"p_empate":20.8,"p_visitante":7.9,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":9565,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"24/01/2027","inicio":"2027-01-24T16:00","p_modelo":[71.2,20.7,8.2],"mercado":null},{"rodada":5,"mandante":"Guarani","visitante":"Noroeste","xg_mandante":1.17,"xg_visitante":0.78,"sim_vit_mandante":22474,"sim_empates":15399,"sim_vit_visitante":12127,"p_mandante":44.9,"p_empate":30.8,"p_visitante":24.3,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":8373,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"24/01/2027","inicio":"2027-01-24T17:00","p_modelo":[44.9,30.6,24.5],"mercado":null},{"rodada":5,"mandante":"Capivariano","visitante":"Bragantino","xg_mandante":0.5,"xg_visitante":1.48,"sim_vit_mandante":6241,"sim_empates":13023,"sim_vit_visitante":30736,"p_mandante":12.5,"p_empate":26.0,"p_visitante":61.5,"resultado":"Visitante","placar_projetado":"0x1","vezes_placar":10260,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"24/01/2027","inicio":"2027-01-24T18:30","p_modelo":[12.4,26.1,61.5],"mercado":null},{"rodada":5,"mandante":"Corinthians","visitante":"Santos","xg_mandante":1.0,"xg_visitante":0.82,"sim_vit_mandante":19401,"sim_empates":16193,"sim_vit_visitante":14406,"p_mandante":38.8,"p_empate":32.4,"p_visitante":28.8,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":8078,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"classico_local","vantagem":0.0},"data":"24/01/2027","inicio":"2027-01-24T20:30","p_modelo":[38.6,32.5,28.9],"mercado":null},{"rodada":5,"mandante":"Palmeiras","visitante":"Ferroviária","xg_mandante":1.32,"xg_visitante":0.46,"sim_vit_mandante":29316,"sim_empates":14243,"sim_vit_visitante":6441,"p_mandante":58.6,"p_empate":28.5,"p_visitante":12.9,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":11185,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"24/01/2027","inicio":"","p_modelo":[58.4,28.7,12.9],"mercado":null},{"rodada":6,"mandante":"Novorizontino","visitante":"Portuguesa","xg_mandante":1.35,"xg_visitante":0.58,"sim_vit_mandante":27661,"sim_empates":14237,"sim_vit_visitante":8102,"p_mandante":55.3,"p_empate":28.5,"p_visitante":16.2,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":9831,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"30/01/2027","inicio":"2027-01-30T16:00","p_modelo":[55.5,28.4,16.1],"mercado":null},{"rodada":6,"mandante":"Noroeste","visitante":"São Bernardo","xg_mandante":0.64,"xg_visitante":1.25,"sim_vit_mandante":9492,"sim_empates":15040,"sim_vit_visitante":25468,"p_mandante":19.0,"p_empate":30.1,"p_visitante":50.9,"resultado":"Visitante","placar_projetado":"0x1","vezes_placar":9280,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"30/01/2027","inicio":"2027-01-30T17:00","p_modelo":[19.0,29.8,51.2],"mercado":null},{"rodada":6,"mandante":"Primavera","visitante":"Capivariano","xg_mandante":1.06,"xg_visitante":0.71,"sim_vit_mandante":21676,"sim_empates":16196,"sim_vit_visitante":12128,"p_mandante":43.4,"p_empate":32.4,"p_visitante":24.3,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":9062,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"30/01/2027","inicio":"2027-01-30T18:30","p_modelo":[43.3,32.5,24.1],"mercado":null},{"rodada":6,"mandante":"São Paulo","visitante":"Botafogo-SP","xg_mandante":0.99,"xg_visitante":0.66,"sim_vit_mandante":20751,"sim_empates":17233,"sim_vit_visitante":12016,"p_mandante":41.5,"p_empate":34.5,"p_visitante":24.0,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":9292,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"30/01/2027","inicio":"2027-01-30T20:30","p_modelo":[42.1,34.0,23.9],"mercado":null},{"rodada":6,"mandante":"Ferroviária","visitante":"Guarani","xg_mandante":1.14,"xg_visitante":0.59,"sim_vit_mandante":24596,"sim_empates":15873,"sim_vit_visitante":9531,"p_mandante":49.2,"p_empate":31.7,"p_visitante":19.1,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":10189,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"31/01/2027","inicio":"2027-01-31T15:00","p_modelo":[49.0,31.9,19.1],"mercado":null},{"rodada":6,"mandante":"Palmeiras","visitante":"Corinthians","xg_mandante":1.02,"xg_visitante":0.57,"sim_vit_mandante":22721,"sim_empates":17240,"sim_vit_visitante":10039,"p_mandante":45.4,"p_empate":34.5,"p_visitante":20.1,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":10293,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"classico_local","vantagem":0.0},"data":"31/01/2027","inicio":"2027-01-31T16:00","p_modelo":[45.9,34.1,20.0],"mercado":null},{"rodada":6,"mandante":"Juventus","visitante":"Mirassol","xg_mandante":0.51,"xg_visitante":1.45,"sim_vit_mandante":6322,"sim_empates":13329,"sim_vit_visitante":30349,"p_mandante":12.6,"p_empate":26.7,"p_visitante":60.7,"resultado":"Visitante","placar_projetado":"0x1","vezes_placar":10244,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"31/01/2027","inicio":"2027-01-31T17:00","p_modelo":[12.9,26.6,60.5],"mercado":null},{"rodada":6,"mandante":"Bragantino","visitante":"Santos","xg_mandante":1.15,"xg_visitante":0.63,"sim_vit_mandante":23993,"sim_empates":15842,"sim_vit_visitante":10165,"p_mandante":48.0,"p_empate":31.7,"p_visitante":20.3,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":9597,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"31/01/2027","inicio":"2027-01-31T20:30","p_modelo":[48.2,31.5,20.3],"mercado":null},{"rodada":7,"mandante":"São Paulo","visitante":"Palmeiras","xg_mandante":0.68,"xg_visitante":0.8,"sim_vit_mandante":13886,"sim_empates":18411,"sim_vit_visitante":17703,"p_mandante":27.8,"p_empate":36.8,"p_visitante":35.4,"resultado":"Empate","placar_projetado":"0x0","vezes_placar":11389,"briga_mandante":"Vaga nas quartas","briga_visitante":"Top 4 (mando)","motiv_mandante":"alto","motiv_visitante":"normal","confronto":{"geral":"0V 0E 0D","jogos":0,"casa":null,"recentes":"0V 0E 0D","n_recentes":0,"decisivos":null,"n_decisivos":0,"rivalidade":"classico_local","vantagem":0.0},"data":"06/02/2027","inicio":"2027-02-06T16:00","p_modelo":[27.9,36.9,35.2],"mercado":null},{"rodada":7,"mandante":"Capivariano","visitante":"Noroeste","xg_mandante":0.85,"xg_visitante":0.8,"sim_vit_mandante":16966,"sim_empates":17199,"sim_vit_visitante":15835,"p_mandante":33.9,"p_empate":34.4,"p_visitante":31.7,"resultado":"Empate","placar_projetado":"0x0","vezes_placar":9521,"briga_mandante":"Fugir do Z2","briga_visitante":"Fugir do Z2","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"06/02/2027","inicio":"2027-02-06T17:00","p_modelo":[34.1,34.7,31.2],"mercado":null},{"rodada":7,"mandante":"Guarani","visitante":"Mirassol","xg_mandante":0.62,"xg_visitante":1.04,"sim_vit_mandante":10669,"sim_empates":16755,"sim_vit_visitante":22576,"p_mandante":21.3,"p_empate":33.5,"p_visitante":45.2,"resultado":"Visitante","placar_projetado":"0x1","vezes_placar":9866,"briga_mandante":"Fugir do Z2","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"06/02/2027","inicio":"2027-02-06T19:30","p_modelo":[21.4,33.4,45.2],"mercado":null},{"rodada":7,"mandante":"São Bernardo","visitante":"Botafogo-SP","xg_mandante":1.15,"xg_visitante":0.56,"sim_vit_mandante":25167,"sim_empates":15782,"sim_vit_visitante":9051,"p_mandante":50.3,"p_empate":31.6,"p_visitante":18.1,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":10448,"briga_mandante":"Top 4 (mando)","briga_visitante":"Vaga nas quartas","motiv_mandante":"normal","motiv_visitante":"alto","confronto":null,"data":"06/02/2027","inicio":"2027-02-06T20:30","p_modelo":[50.1,31.8,18.1],"mercado":null},{"rodada":7,"mandante":"Juventus","visitante":"Novorizontino","xg_mandante":0.54,"xg_visitante":1.48,"sim_vit_mandante":6770,"sim_empates":13036,"sim_vit_visitante":30194,"p_mandante":13.5,"p_empate":26.1,"p_visitante":60.4,"resultado":"Visitante","placar_projetado":"0x1","vezes_placar":9889,"briga_mandante":"Fugir do Z2","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"07/02/2027","inicio":"2027-02-07T15:00","p_modelo":[13.3,26.2,60.5],"mercado":null},{"rodada":7,"mandante":"Santos","visitante":"Portuguesa","xg_mandante":1.35,"xg_visitante":0.51,"sim_vit_mandante":28712,"sim_empates":14239,"sim_vit_visitante":7049,"p_mandante":57.4,"p_empate":28.5,"p_visitante":14.1,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":10269,"briga_mandante":"Vaga nas quartas","briga_visitante":"Fugir do Z2","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"07/02/2027","inicio":"2027-02-07T16:00","p_modelo":[57.7,28.2,14.1],"mercado":null},{"rodada":7,"mandante":"Bragantino","visitante":"Ferroviária","xg_mandante":1.15,"xg_visitante":0.45,"sim_vit_mandante":26951,"sim_empates":15868,"sim_vit_visitante":7181,"p_mandante":53.9,"p_empate":31.7,"p_visitante":14.4,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":11562,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"07/02/2027","inicio":"2027-02-07T18:30","p_modelo":[53.6,32.0,14.5],"mercado":null},{"rodada":7,"mandante":"Corinthians","visitante":"Primavera","xg_mandante":1.56,"xg_visitante":0.41,"sim_vit_mandante":33241,"sim_empates":12096,"sim_vit_visitante":4663,"p_mandante":66.5,"p_empate":24.2,"p_visitante":9.3,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":10750,"briga_mandante":"Vaga nas quartas","briga_visitante":"Fugir do Z2","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"07/02/2027","inicio":"2027-02-07T20:30","p_modelo":[66.3,24.3,9.4],"mercado":null},{"rodada":8,"mandante":"Botafogo-SP","visitante":"Corinthians","xg_mandante":0.69,"xg_visitante":0.77,"sim_vit_mandante":14388,"sim_empates":18702,"sim_vit_visitante":16910,"p_mandante":28.8,"p_empate":37.4,"p_visitante":33.8,"resultado":"Empate","placar_projetado":"0x0","vezes_placar":11560,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"14/02/2027","inicio":"2027-02-14T20:30","p_modelo":[28.9,37.3,33.8],"mercado":null},{"rodada":8,"mandante":"Ferroviária","visitante":"São Bernardo","xg_mandante":0.68,"xg_visitante":0.81,"sim_vit_mandante":13808,"sim_empates":18492,"sim_vit_visitante":17700,"p_mandante":27.6,"p_empate":37.0,"p_visitante":35.4,"resultado":"Empate","placar_projetado":"0x0","vezes_placar":11360,"briga_mandante":"Vaga nas quartas","briga_visitante":"1º lugar","motiv_mandante":"alto","motiv_visitante":"normal","confronto":null,"data":"14/02/2027","inicio":"2027-02-14T20:30","p_modelo":[27.7,36.8,35.5],"mercado":null},{"rodada":8,"mandante":"Mirassol","visitante":"Santos","xg_mandante":1.01,"xg_visitante":0.61,"sim_vit_mandante":22138,"sim_empates":16871,"sim_vit_visitante":10991,"p_mandante":44.3,"p_empate":33.7,"p_visitante":22.0,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":10023,"briga_mandante":"Top 4 (mando)","briga_visitante":"Vaga nas quartas","motiv_mandante":"normal","motiv_visitante":"alto","confronto":null,"data":"14/02/2027","inicio":"2027-02-14T20:30","p_modelo":[44.2,34.0,21.8],"mercado":null},{"rodada":8,"mandante":"Noroeste","visitante":"Juventus","xg_mandante":1.17,"xg_visitante":0.54,"sim_vit_mandante":25803,"sim_empates":15631,"sim_vit_visitante":8566,"p_mandante":51.6,"p_empate":31.3,"p_visitante":17.1,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":10496,"briga_mandante":"Fugir do Z2","briga_visitante":"Fugir do Z2","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"14/02/2027","inicio":"2027-02-14T20:30","p_modelo":[51.5,31.5,17.0],"mercado":null},{"rodada":8,"mandante":"Novorizontino","visitante":"São Paulo","xg_mandante":0.96,"xg_visitante":0.63,"sim_vit_mandante":21061,"sim_empates":17225,"sim_vit_visitante":11714,"p_mandante":42.1,"p_empate":34.4,"p_visitante":23.4,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":9743,"briga_mandante":"Vaga nas quartas","briga_visitante":"Vaga nas quartas","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"14/02/2027","inicio":"2027-02-14T20:30","p_modelo":[42.0,34.7,23.3],"mercado":null},{"rodada":8,"mandante":"Palmeiras","visitante":"Bragantino","xg_mandante":0.83,"xg_visitante":0.54,"sim_vit_mandante":20016,"sim_empates":19031,"sim_vit_visitante":10953,"p_mandante":40.0,"p_empate":38.1,"p_visitante":21.9,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":10717,"briga_mandante":"1º lugar","briga_visitante":"Top 4 (mando)","motiv_mandante":"normal","motiv_visitante":"normal","confronto":null,"data":"14/02/2027","inicio":"2027-02-14T20:30","p_modelo":[39.8,38.1,22.1],"mercado":null},{"rodada":8,"mandante":"Portuguesa","visitante":"Capivariano","xg_mandante":1.1,"xg_visitante":0.48,"sim_vit_mandante":25533,"sim_empates":16562,"sim_vit_visitante":7905,"p_mandante":51.1,"p_empate":33.1,"p_visitante":15.8,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":11316,"briga_mandante":"Fugir do Z2","briga_visitante":"Fugir do Z2","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"14/02/2027","inicio":"2027-02-14T20:30","p_modelo":[50.8,33.0,16.2],"mercado":null},{"rodada":8,"mandante":"Primavera","visitante":"Guarani","xg_mandante":0.86,"xg_visitante":0.76,"sim_vit_mandante":17680,"sim_empates":17353,"sim_vit_visitante":14967,"p_mandante":35.4,"p_empate":34.7,"p_visitante":29.9,"resultado":"Mandante","placar_projetado":"1x0","vezes_placar":8578,"briga_mandante":"Fugir do Z2","briga_visitante":"Fugir do Z2","motiv_mandante":"alto","motiv_visitante":"alto","confronto":null,"data":"14/02/2027","inicio":"2027-02-14T20:30","p_modelo":[35.2,35.0,29.7],"mercado":null}],"evol":{"0":[{"pos":1,"clube":"Palmeiras","P":0,"J":0,"V":0,"E":0,"D":0,"GP":0,"GC":0,"SG":0},{"pos":2,"clube":"Bragantino","P":0,"J":0,"V":0,"E":0,"D":0,"GP":0,"GC":0,"SG":0},{"pos":3,"clube":"Novorizontino","P":0,"J":0,"V":0,"E":0,"D":0,"GP":0,"GC":0,"SG":0},{"pos":4,"clube":"São Bernardo","P":0,"J":0,"V":0,"E":0,"D":0,"GP":0,"GC":0,"SG":0},{"pos":5,"clube":"Corinthians","P":0,"J":0,"V":0,"E":0,"D":0,"GP":0,"GC":0,"SG":0},{"pos":6,"clube":"Mirassol","P":0,"J":0,"V":0,"E":0,"D":0,"GP":0,"GC":0,"SG":0},{"pos":7,"clube":"Santos","P":0,"J":0,"V":0,"E":0,"D":0,"GP":0,"GC":0,"SG":0},{"pos":8,"clube":"Botafogo-SP","P":0,"J":0,"V":0,"E":0,"D":0,"GP":0,"GC":0,"SG":0},{"pos":9,"clube":"São Paulo","P":0,"J":0,"V":0,"E":0,"D":0,"GP":0,"GC":0,"SG":0},{"pos":10,"clube":"Ferroviária","P":0,"J":0,"V":0,"E":0,"D":0,"GP":0,"GC":0,"SG":0},{"pos":11,"clube":"Portuguesa","P":0,"J":0,"V":0,"E":0,"D":0,"GP":0,"GC":0,"SG":0},{"pos":12,"clube":"Noroeste","P":0,"J":0,"V":0,"E":0,"D":0,"GP":0,"GC":0,"SG":0},{"pos":13,"clube":"Guarani","P":0,"J":0,"V":0,"E":0,"D":0,"GP":0,"GC":0,"SG":0},{"pos":14,"clube":"Primavera","P":0,"J":0,"V":0,"E":0,"D":0,"GP":0,"GC":0,"SG":0},{"pos":15,"clube":"Capivariano","P":0,"J":0,"V":0,"E":0,"D":0,"GP":0,"GC":0,"SG":0},{"pos":16,"clube":"Juventus","P":0,"J":0,"V":0,"E":0,"D":0,"GP":0,"GC":0,"SG":0}],"1":[{"pos":1,"clube":"Bragantino","P":3,"J":1,"V":1,"E":0,"D":0,"GP":2,"GC":0,"SG":2},{"pos":2,"clube":"Botafogo-SP","P":3,"J":1,"V":1,"E":0,"D":0,"GP":1,"GC":0,"SG":1},{"pos":3,"clube":"Corinthians","P":3,"J":1,"V":1,"E":0,"D":0,"GP":1,"GC":0,"SG":1},{"pos":4,"clube":"Ferroviária","P":3,"J":1,"V":1,"E":0,"D":0,"GP":1,"GC":0,"SG":1},{"pos":5,"clube":"Palmeiras","P":3,"J":1,"V":1,"E":0,"D":0,"GP":1,"GC":0,"SG":1},{"pos":6,"clube":"Santos","P":3,"J":1,"V":1,"E":0,"D":0,"GP":1,"GC":0,"SG":1},{"pos":7,"clube":"São Bernardo","P":3,"J":1,"V":1,"E":0,"D":0,"GP":1,"GC":0,"SG":1},{"pos":8,"clube":"São Paulo","P":3,"J":1,"V":1,"E":0,"D":0,"GP":1,"GC":0,"SG":1},{"pos":9,"clube":"Capivariano","P":0,"J":1,"V":0,"E":0,"D":1,"GP":0,"GC":1,"SG":-1},{"pos":10,"clube":"Guarani","P":0,"J":1,"V":0,"E":0,"D":1,"GP":0,"GC":1,"SG":-1},{"pos":11,"clube":"Juventus","P":0,"J":1,"V":0,"E":0,"D":1,"GP":0,"GC":1,"SG":-1},{"pos":12,"clube":"Mirassol","P":0,"J":1,"V":0,"E":0,"D":1,"GP":0,"GC":1,"SG":-1},{"pos":13,"clube":"Novorizontino","P":0,"J":1,"V":0,"E":0,"D":1,"GP":0,"GC":1,"SG":-1},{"pos":14,"clube":"Portuguesa","P":0,"J":1,"V":0,"E":0,"D":1,"GP":0,"GC":1,"SG":-1},{"pos":15,"clube":"Primavera","P":0,"J":1,"V":0,"E":0,"D":1,"GP":0,"GC":1,"SG":-1},{"pos":16,"clube":"Noroeste","P":0,"J":1,"V":0,"E":0,"D":1,"GP":0,"GC":2,"SG":-2}],"2":[{"pos":1,"clube":"Bragantino","P":6,"J":2,"V":2,"E":0,"D":0,"GP":3,"GC":0,"SG":3},{"pos":2,"clube":"Botafogo-SP","P":6,"J":2,"V":2,"E":0,"D":0,"GP":2,"GC":0,"SG":2},{"pos":3,"clube":"Corinthians","P":6,"J":2,"V":2,"E":0,"D":0,"GP":2,"GC":0,"SG":2},{"pos":4,"clube":"Palmeiras","P":6,"J":2,"V":2,"E":0,"D":0,"GP":2,"GC":0,"SG":2},{"pos":5,"clube":"São Bernardo","P":6,"J":2,"V":2,"E":0,"D":0,"GP":2,"GC":0,"SG":2},{"pos":6,"clube":"São Paulo","P":6,"J":2,"V":2,"E":0,"D":0,"GP":2,"GC":0,"SG":2},{"pos":7,"clube":"Novorizontino","P":3,"J":2,"V":1,"E":0,"D":1,"GP":2,"GC":1,"SG":1},{"pos":8,"clube":"Ferroviária","P":3,"J":2,"V":1,"E":0,"D":1,"GP":1,"GC":1,"SG":0},{"pos":9,"clube":"Mirassol","P":3,"J":2,"V":1,"E":0,"D":1,"GP":1,"GC":1,"SG":0},{"pos":10,"clube":"Santos","P":3,"J":2,"V":1,"E":0,"D":1,"GP":1,"GC":1,"SG":0},{"pos":11,"clube":"Guarani","P":0,"J":2,"V":0,"E":0,"D":2,"GP":0,"GC":2,"SG":-2},{"pos":12,"clube":"Juventus","P":0,"J":2,"V":0,"E":0,"D":2,"GP":0,"GC":2,"SG":-2},{"pos":13,"clube":"Portuguesa","P":0,"J":2,"V":0,"E":0,"D":2,"GP":0,"GC":2,"SG":-2},{"pos":14,"clube":"Primavera","P":0,"J":2,"V":0,"E":0,"D":2,"GP":0,"GC":2,"SG":-2},{"pos":15,"clube":"Capivariano","P":0,"J":2,"V":0,"E":0,"D":2,"GP":0,"GC":3,"SG":-3},{"pos":16,"clube":"Noroeste","P":0,"J":2,"V":0,"E":0,"D":2,"GP":0,"GC":3,"SG":-3}],"3":[{"pos":1,"clube":"Botafogo-SP","P":9,"J":3,"V":3,"E":0,"D":0,"GP":3,"GC":0,"SG":3},{"pos":2,"clube":"Palmeiras","P":9,"J":3,"V":3,"E":0,"D":0,"GP":3,"GC":0,"SG":3},{"pos":3,"clube":"São Bernardo","P":9,"J":3,"V":3,"E":0,"D":0,"GP":3,"GC":0,"SG":3},{"pos":4,"clube":"São Paulo","P":9,"J":3,"V":3,"E":0,"D":0,"GP":3,"GC":0,"SG":3},{"pos":5,"clube":"Bragantino","P":6,"J":3,"V":2,"E":0,"D":1,"GP":3,"GC":1,"SG":2},{"pos":6,"clube":"Novorizontino","P":6,"J":3,"V":2,"E":0,"D":1,"GP":3,"GC":1,"SG":2},{"pos":7,"clube":"Santos","P":6,"J":3,"V":2,"E":0,"D":1,"GP":3,"GC":1,"SG":2},{"pos":8,"clube":"Corinthians","P":6,"J":3,"V":2,"E":0,"D":1,"GP":2,"GC":1,"SG":1},{"pos":9,"clube":"Ferroviária","P":6,"J":3,"V":2,"E":0,"D":1,"GP":2,"GC":1,"SG":1},{"pos":10,"clube":"Mirassol","P":6,"J":3,"V":2,"E":0,"D":1,"GP":2,"GC":1,"SG":1},{"pos":11,"clube":"Guarani","P":0,"J":3,"V":0,"E":0,"D":3,"GP":0,"GC":3,"SG":-3},{"pos":12,"clube":"Portuguesa","P":0,"J":3,"V":0,"E":0,"D":3,"GP":0,"GC":3,"SG":-3},{"pos":13,"clube":"Primavera","P":0,"J":3,"V":0,"E":0,"D":3,"GP":0,"GC":3,"SG":-3},{"pos":14,"clube":"Capivariano","P":0,"J":3,"V":0,"E":0,"D":3,"GP":0,"GC":4,"SG":-4},{"pos":15,"clube":"Juventus","P":0,"J":3,"V":0,"E":0,"D":3,"GP":0,"GC":4,"SG":-4},{"pos":16,"clube":"Noroeste","P":0,"J":3,"V":0,"E":0,"D":3,"GP":0,"GC":4,"SG":-4}],"4":[{"pos":1,"clube":"Palmeiras","P":12,"J":4,"V":4,"E":0,"D":0,"GP":4,"GC":0,"SG":4},{"pos":2,"clube":"São Bernardo","P":12,"J":4,"V":4,"E":0,"D":0,"GP":4,"GC":0,"SG":4},{"pos":3,"clube":"Bragantino","P":9,"J":4,"V":3,"E":0,"D":1,"GP":4,"GC":1,"SG":3},{"pos":4,"clube":"Santos","P":9,"J":4,"V":3,"E":0,"D":1,"GP":4,"GC":1,"SG":3},{"pos":5,"clube":"Botafogo-SP","P":9,"J":4,"V":3,"E":0,"D":1,"GP":3,"GC":1,"SG":2},{"pos":6,"clube":"Corinthians","P":9,"J":4,"V":3,"E":0,"D":1,"GP":3,"GC":1,"SG":2},{"pos":7,"clube":"Ferroviária","P":9,"J":4,"V":3,"E":0,"D":1,"GP":3,"GC":1,"SG":2},{"pos":8,"clube":"Mirassol","P":9,"J":4,"V":3,"E":0,"D":1,"GP":3,"GC":1,"SG":2},{"pos":9,"clube":"São Paulo","P":9,"J":4,"V":3,"E":0,"D":1,"GP":3,"GC":1,"SG":2},{"pos":10,"clube":"Novorizontino","P":6,"J":4,"V":2,"E":0,"D":2,"GP":3,"GC":2,"SG":1},{"pos":11,"clube":"Noroeste","P":3,"J":4,"V":1,"E":0,"D":3,"GP":1,"GC":4,"SG":-3},{"pos":12,"clube":"Guarani","P":0,"J":4,"V":0,"E":0,"D":4,"GP":0,"GC":4,"SG":-4},{"pos":13,"clube":"Portuguesa","P":0,"J":4,"V":0,"E":0,"D":4,"GP":0,"GC":4,"SG":-4},{"pos":14,"clube":"Primavera","P":0,"J":4,"V":0,"E":0,"D":4,"GP":0,"GC":4,"SG":-4},{"pos":15,"clube":"Capivariano","P":0,"J":4,"V":0,"E":0,"D":4,"GP":0,"GC":5,"SG":-5},{"pos":16,"clube":"Juventus","P":0,"J":4,"V":0,"E":0,"D":4,"GP":0,"GC":5,"SG":-5}],"5":[{"pos":1,"clube":"Palmeiras","P":15,"J":5,"V":5,"E":0,"D":0,"GP":5,"GC":0,"SG":5},{"pos":2,"clube":"São Bernardo","P":15,"J":5,"V":5,"E":0,"D":0,"GP":5,"GC":0,"SG":5},{"pos":3,"clube":"Bragantino","P":12,"J":5,"V":4,"E":0,"D":1,"GP":5,"GC":1,"SG":4},{"pos":4,"clube":"Botafogo-SP","P":12,"J":5,"V":4,"E":0,"D":1,"GP":4,"GC":1,"SG":3},{"pos":5,"clube":"Corinthians","P":12,"J":5,"V":4,"E":0,"D":1,"GP":4,"GC":1,"SG":3},{"pos":6,"clube":"Mirassol","P":12,"J":5,"V":4,"E":0,"D":1,"GP":4,"GC":1,"SG":3},{"pos":7,"clube":"Santos","P":9,"J":5,"V":3,"E":0,"D":2,"GP":4,"GC":2,"SG":2},{"pos":8,"clube":"Ferroviária","P":9,"J":5,"V":3,"E":0,"D":2,"GP":3,"GC":2,"SG":1},{"pos":9,"clube":"São Paulo","P":9,"J":5,"V":3,"E":0,"D":2,"GP":3,"GC":2,"SG":1},{"pos":10,"clube":"Novorizontino","P":6,"J":5,"V":2,"E":0,"D":3,"GP":3,"GC":3,"SG":0},{"pos":11,"clube":"Guarani","P":3,"J":5,"V":1,"E":0,"D":4,"GP":1,"GC":4,"SG":-3},{"pos":12,"clube":"Portuguesa","P":3,"J":5,"V":1,"E":0,"D":4,"GP":1,"GC":4,"SG":-3},{"pos":13,"clube":"Noroeste","P":3,"J":5,"V":1,"E":0,"D":4,"GP":1,"GC":5,"SG":-4},{"pos":14,"clube":"Primavera","P":0,"J":5,"V":0,"E":0,"D":5,"GP":0,"GC":5,"SG":-5},{"pos":15,"clube":"Capivariano","P":0,"J":5,"V":0,"E":0,"D":5,"GP":0,"GC":6,"SG":-6},{"pos":16,"clube":"Juventus","P":0,"J":5,"V":0,"E":0,"D":5,"GP":0,"GC":6,"SG":-6}],"6":[{"pos":1,"clube":"Palmeiras","P":18,"J":6,"V":6,"E":0,"D":0,"GP":6,"GC":0,"SG":6},{"pos":2,"clube":"São Bernardo","P":18,"J":6,"V":6,"E":0,"D":0,"GP":6,"GC":0,"SG":6},{"pos":3,"clube":"Bragantino","P":15,"J":6,"V":5,"E":0,"D":1,"GP":6,"GC":1,"SG":5},{"pos":4,"clube":"Mirassol","P":15,"J":6,"V":5,"E":0,"D":1,"GP":5,"GC":1,"SG":4},{"pos":5,"clube":"Botafogo-SP","P":12,"J":6,"V":4,"E":0,"D":2,"GP":4,"GC":2,"SG":2},{"pos":6,"clube":"Corinthians","P":12,"J":6,"V":4,"E":0,"D":2,"GP":4,"GC":2,"SG":2},{"pos":7,"clube":"Ferroviária","P":12,"J":6,"V":4,"E":0,"D":2,"GP":4,"GC":2,"SG":2},{"pos":8,"clube":"São Paulo","P":12,"J":6,"V":4,"E":0,"D":2,"GP":4,"GC":2,"SG":2},{"pos":9,"clube":"Novorizontino","P":9,"J":6,"V":3,"E":0,"D":3,"GP":4,"GC":3,"SG":1},{"pos":10,"clube":"Santos","P":9,"J":6,"V":3,"E":0,"D":3,"GP":4,"GC":3,"SG":1},{"pos":11,"clube":"Guarani","P":3,"J":6,"V":1,"E":0,"D":5,"GP":1,"GC":5,"SG":-4},{"pos":12,"clube":"Portuguesa","P":3,"J":6,"V":1,"E":0,"D":5,"GP":1,"GC":5,"SG":-4},{"pos":13,"clube":"Primavera","P":3,"J":6,"V":1,"E":0,"D":5,"GP":1,"GC":5,"SG":-4},{"pos":14,"clube":"Noroeste","P":3,"J":6,"V":1,"E":0,"D":5,"GP":1,"GC":6,"SG":-5},{"pos":15,"clube":"Capivariano","P":0,"J":6,"V":0,"E":0,"D":6,"GP":0,"GC":7,"SG":-7},{"pos":16,"clube":"Juventus","P":0,"J":6,"V":0,"E":0,"D":6,"GP":0,"GC":7,"SG":-7}],"7":[{"pos":1,"clube":"São Bernardo","P":21,"J":7,"V":7,"E":0,"D":0,"GP":7,"GC":0,"SG":7},{"pos":2,"clube":"Palmeiras","P":19,"J":7,"V":6,"E":1,"D":0,"GP":6,"GC":0,"SG":6},{"pos":3,"clube":"Bragantino","P":18,"J":7,"V":6,"E":0,"D":1,"GP":7,"GC":1,"SG":6},{"pos":4,"clube":"Mirassol","P":18,"J":7,"V":6,"E":0,"D":1,"GP":6,"GC":1,"SG":5},{"pos":5,"clube":"Corinthians","P":15,"J":7,"V":5,"E":0,"D":2,"GP":5,"GC":2,"SG":3},{"pos":6,"clube":"São Paulo","P":13,"J":7,"V":4,"E":1,"D":2,"GP":4,"GC":2,"SG":2},{"pos":7,"clube":"Novorizontino","P":12,"J":7,"V":4,"E":0,"D":3,"GP":5,"GC":3,"SG":2},{"pos":8,"clube":"Santos","P":12,"J":7,"V":4,"E":0,"D":3,"GP":5,"GC":3,"SG":2},{"pos":9,"clube":"Botafogo-SP","P":12,"J":7,"V":4,"E":0,"D":3,"GP":4,"GC":3,"SG":1},{"pos":10,"clube":"Ferroviária","P":12,"J":7,"V":4,"E":0,"D":3,"GP":4,"GC":3,"SG":1},{"pos":11,"clube":"Noroeste","P":4,"J":7,"V":1,"E":1,"D":5,"GP":1,"GC":6,"SG":-5},{"pos":12,"clube":"Guarani","P":3,"J":7,"V":1,"E":0,"D":6,"GP":1,"GC":6,"SG":-5},{"pos":13,"clube":"Portuguesa","P":3,"J":7,"V":1,"E":0,"D":6,"GP":1,"GC":6,"SG":-5},{"pos":14,"clube":"Primavera","P":3,"J":7,"V":1,"E":0,"D":6,"GP":1,"GC":6,"SG":-5},{"pos":15,"clube":"Capivariano","P":1,"J":7,"V":0,"E":1,"D":6,"GP":0,"GC":7,"SG":-7},{"pos":16,"clube":"Juventus","P":0,"J":7,"V":0,"E":0,"D":7,"GP":0,"GC":8,"SG":-8}],"8":[{"pos":1,"clube":"Palmeiras","P":22,"J":8,"V":7,"E":1,"D":0,"GP":7,"GC":0,"SG":7},{"pos":2,"clube":"São Bernardo","P":22,"J":8,"V":7,"E":1,"D":0,"GP":7,"GC":0,"SG":7},{"pos":3,"clube":"Mirassol","P":21,"J":8,"V":7,"E":0,"D":1,"GP":7,"GC":1,"SG":6},{"pos":4,"clube":"Bragantino","P":18,"J":8,"V":6,"E":0,"D":2,"GP":7,"GC":2,"SG":5},{"pos":5,"clube":"Corinthians","P":16,"J":8,"V":5,"E":1,"D":2,"GP":5,"GC":2,"SG":3},{"pos":6,"clube":"Novorizontino","P":15,"J":8,"V":5,"E":0,"D":3,"GP":6,"GC":3,"SG":3},{"pos":7,"clube":"Botafogo-SP","P":13,"J":8,"V":4,"E":1,"D":3,"GP":4,"GC":3,"SG":1},{"pos":8,"clube":"Ferroviária","P":13,"J":8,"V":4,"E":1,"D":3,"GP":4,"GC":3,"SG":1},{"pos":9,"clube":"São Paulo","P":13,"J":8,"V":4,"E":1,"D":3,"GP":4,"GC":3,"SG":1},{"pos":10,"clube":"Santos","P":12,"J":8,"V":4,"E":0,"D":4,"GP":5,"GC":4,"SG":1},{"pos":11,"clube":"Noroeste","P":7,"J":8,"V":2,"E":1,"D":5,"GP":2,"GC":6,"SG":-4},{"pos":12,"clube":"Portuguesa","P":6,"J":8,"V":2,"E":0,"D":6,"GP":2,"GC":6,"SG":-4},{"pos":13,"clube":"Primavera","P":6,"J":8,"V":2,"E":0,"D":6,"GP":2,"GC":6,"SG":-4},{"pos":14,"clube":"Guarani","P":3,"J":8,"V":1,"E":0,"D":7,"GP":1,"GC":7,"SG":-6},{"pos":15,"clube":"Capivariano","P":1,"J":8,"V":0,"E":1,"D":7,"GP":0,"GC":8,"SG":-8},{"pos":16,"clube":"Juventus","P":0,"J":8,"V":0,"E":0,"D":8,"GP":0,"GC":9,"SG":-9}]},"hist":{"Botafogo-SP":{"min":0,"n":[100,349,588,920,1514,2153,2550,3355,3674,3947,4355,4387,3902,3981,3561,2730,2515,1849,1229,1113,535,294,328,0,71]},"Bragantino":{"min":0,"n":[1,29,68,126,254,490,708,1097,1594,2094,2868,3532,3729,4351,4633,4280,4648,4147,3061,3262,1965,1248,1373,0,442]},"Capivariano":{"min":0,"n":[1251,2613,2898,3878,4947,4783,4627,5008,4088,3488,3290,2518,1874,1616,1117,736,555,268,191,159,50,30,13,0,2]},"Corinthians":{"min":0,"n":[19,85,122,267,550,836,1186,1812,2454,2881,3535,4063,4201,4719,4478,3997,4009,3246,2252,2292,1259,730,794,0,213]},"Ferroviária":{"min":0,"n":[107,434,709,1036,1744,2322,2845,3646,4178,4130,4591,4414,3998,3858,3162,2538,2227,1481,951,880,340,189,173,0,47]},"Guarani":{"min":0,"n":[351,1022,1390,1971,3041,3452,3875,4553,4493,4229,4245,3795,3154,2878,2212,1661,1367,896,528,481,183,104,100,0,19]},"Juventus":{"min":0,"n":[1399,3050,3059,3816,4870,4644,4553,4721,4175,3322,3249,2439,1868,1619,1102,718,595,334,173,181,59,27,21,0,6]},"Mirassol":{"min":0,"n":[23,101,197,376,688,1075,1486,2004,2555,2934,3669,4007,3960,4406,4465,3816,3803,3184,2072,2163,1222,734,787,0,273]},"Noroeste":{"min":0,"n":[418,1026,1378,1985,2995,3384,3764,4537,4510,4172,4398,3841,3163,2984,2194,1578,1433,825,554,490,149,120,86,0,16]},"Novorizontino":{"min":0,"n":[20,62,153,278,507,818,1219,1743,2228,2753,3405,3886,3993,4619,4448,4036,4071,3430,2384,2496,1371,885,910,0,285]},"Palmeiras":{"min":0,"n":[2,26,78,141,257,458,703,1054,1590,2010,2530,3216,3568,3993,4502,4266,4475,4402,3211,3439,2329,1243,1846,0,661]},"Portuguesa":{"min":0,"n":[110,358,628,984,1752,2318,2817,3771,4315,4273,4727,4570,3912,3900,3189,2323,2195,1432,882,810,342,183,177,0,32]},"Primavera":{"min":0,"n":[600,1363,1690,2355,3435,3798,4130,4932,4569,4097,4265,3485,2909,2556,1810,1273,1132,642,368,348,99,71,60,0,13]},"Santos":{"min":0,"n":[21,82,174,294,625,1001,1479,2155,2720,3234,4110,4366,4497,4842,4526,3808,3757,2672,1821,1823,848,543,490,0,112]},"São Bernardo":{"min":0,"n":[26,108,215,383,675,1051,1373,1954,2448,2874,3390,3817,3830,4155,4358,3549,3850,3234,2406,2499,1430,899,1063,0,413]},"São Paulo":{"min":0,"n":[81,374,668,1067,1687,2345,2769,3529,4007,4163,4435,4402,3895,3824,3360,2587,2261,1699,1065,837,441,212,232,0,60]}},"brier":{"n":0,"brier":null,"peso_mercado":0.5,"mercado":{"n":0},"n_linhas":0,"linhas_fonte":""},"forca":{"Botafogo-SP":[0.9007,1.0205],"Bragantino":[1.1692,0.7222],"Capivariano":[0.7728,1.2898],"Corinthians":[1.1093,0.8115],"Ferroviária":[0.8374,0.9838],"Guarani":[0.9647,1.1247],"Juventus":[0.776,1.4586],"Mirassol":[1.0431,0.8866],"Noroeste":[0.8089,1.2932],"Novorizontino":[1.2524,0.8813],"Palmeiras":[1.2766,0.6986],"Portuguesa":[0.9368,1.0001],"Primavera":[0.8237,1.3379],"Santos":[1.2367,0.8752],"São Bernardo":[1.0242,1.0434],"São Paulo":[1.0801,0.8633]},"ko":{"reais":[],"proximos":[],"datas":{"quartas":"21/02/2027","semi":"28/02/2027","final":"final prevista para 07/03/2027"},"final":"ida_volta"}}</script>
+<div class="wrap">
+  <header>
+    <a class="app-home" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Tabelas e simuladores</a>
+    <div class="eyebrow">Paulistão Série A1 2027 · simulação jogo a jogo</div>
+    <h1 id="titulo">Paulistão 2027</h1>
+    <p class="sub" id="base-txt"></p>
+  </header>
+
+  <div class="filters" role="search">
+    <label for="f-time">Time<select id="f-time"><option value="">Todos os times</option></select></label>
+    <label for="f-rod">Rodada<select id="f-rod"><option value="">Todas as rodadas</option></select></label>
+    <button type="button" id="f-reset">Limpar filtros</button>
+    <span class="state" id="f-state"></span>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Seções">
+    <button type="button" class="tab" role="tab" id="tab-proj" aria-controls="v-proj" aria-selected="true">Tabela e projeção</button>
+    <button type="button" class="tab" role="tab" id="tab-sim" aria-controls="v-sim" aria-selected="false">Simulador</button>
+    <button type="button" class="tab" role="tab" id="tab-ko" aria-controls="v-ko" aria-selected="false">Mata-mata</button>
+  </div>
+
+  <div class="view" id="v-proj" role="tabpanel" aria-labelledby="tab-proj">
+    <div class="cards" id="cards"></div>
+
+    <section class="panel" id="p-tabela">
+      <h2>Tabela</h2>
+      <p class="sub" id="s-tabela"></p>
+      <div class="legend"><span style="--c:var(--gold)">1º ao 4º: quartas em casa</span><span style="--c:var(--g6)">5º ao 8º: quartas fora</span><span style="--c:var(--z4)">15º e 16º: rebaixados</span></div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>#</th><th class="l">Clube</th><th>Pts</th><th>J</th><th>V-E-D</th><th>SG</th><th>Final proj.</th><th>Quartas</th><th>Título</th><th>Queda</th><th class="l">Briga por</th></tr></thead>
+        <tbody id="tb"></tbody>
+      </table></div>
+      <p class="sub">"Final proj." são os pontos ao fim da 8ª rodada em número cheio, a partir da média de 50.000 temporadas sorteadas, arredondados de forma que a liga feche (vitórias somadas = derrotas somadas); a posição segue esses pontos. Quartas, título e queda (Série A2) são as chances nessas mesmas temporadas, com o mata-mata incluído. Antes do primeiro jogo, com todos zerados, a ordem da tabela é a da projeção. Clique num time para filtrar.</p>
+    </section>
+
+    <section class="panel" id="p-heat">
+      <h2>Chance de cada posição final (%)</h2>
+      <p class="sub">Times na ordem da tabela de hoje. Cada linha mostra a chance de terminar em cada posição, em 50.000 temporadas sorteadas; o contorno marca a posição atual. Clique num time para filtrar.</p>
+      <div class="tbl-wrap" style="border:0"><table class="heat"><thead id="hh"></thead><tbody id="hb"></tbody></table></div>
+    </section>
+
+    <section class="panel" id="p-jogos">
+      <h2 id="t-jogos">Jogos que faltam</h2>
+      <div class="legend"><span style="--c:var(--accent)">Vitória do mandante</span><span style="--c:var(--muted)">Empate</span><span style="--c:var(--g6)">Vitória do visitante</span><span style="--c:transparent">Placar mais provável: o mais frequente em 50.000 sorteios do jogo</span></div>
+      <div id="jogos" class="jlist"></div>
+    </section>
+  </div>
+
+  <div class="view" id="v-sim" role="tabpanel" aria-labelledby="tab-sim" hidden>
+    <section class="panel" id="p-sim-head">
+      <h2>Simulador: escolha os resultados</h2>
+      <p class="sub">Clique no resultado de cada jogo (a porcentagem é a chance na simulação) ou digite o placar, e veja a tabela final mudar na hora. "Sortear resultados" sorteia todos os jogos restantes pelas chances de cada um; a cada clique sai um campeonato diferente. Clique de novo na mesma opção para limpar o palpite. Jogos sem palpite ficam de fora. Sem entrar com um @, o que você preenche some ao recarregar a página; com o @ e o PIN (campo logo abaixo dos botões), fica salvo e aparece em qualquer aparelho.</p>
+      <div class="sim-tools">
+        <button type="button" class="btn pri" id="sim-fill-empty">Completar vazios com a projeção</button>
+        <button type="button" class="btn" id="sim-fill-all" title="Cada clique sorteia de novo todos os jogos restantes, pelas chances de cada jogo">Sortear resultados</button>
+        <button type="button" class="btn" id="sim-clear">Limpar tudo</button>
+        <span class="sub" id="sim-count"></span>
+      </div>
+    </section>
+    <div class="sim-grid">
+      <div class="sim-games" id="sim-games"></div>
+      <div class="sim-side">
+        <div class="mini-cards" id="sim-cards"></div>
+        <section class="panel">
+          <h2>Sua tabela</h2>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>#</th><th class="l">Clube</th><th>Pts</th><th>J</th><th>V-E-D</th><th>SG</th><th>Mov.</th></tr></thead>
+            <tbody id="tb-sim"></tbody>
+          </table></div>
+          <p class="sub">"Mov." compara com a posição na tabela atual. Desempate: pontos, vitórias, saldo, gols pró.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="view" id="v-ko" role="tabpanel" aria-labelledby="tab-ko" hidden>
+    <div class="cards" id="ko-cards"></div>
+    <section class="panel" id="p-ko-prox" hidden>
+      <h2>Próximos jogos do mata-mata</h2>
+      <div class="rod"><ul id="ko-prox"></ul></div>
+    </section>
+    <section class="panel">
+      <h2>Chave do mata-mata</h2>
+      <p class="sub" id="ko-aviso"></p>
+      <div class="sim-tools" id="ko-tools">
+        <button type="button" class="btn pri" id="ko-fill-empty">Completar vazios com a projeção</button>
+        <button type="button" class="btn" id="ko-sorteia" title="Cada toque sorteia de novo todos os confrontos, pelas chances de cada um">Sortear resultados</button>
+        <button type="button" class="btn" id="ko-clear">Limpar tudo</button>
+      </div>
+      <p class="sub">Toque em quem avança ou digite o placar (placar empatado: toque em quem vence nos pênaltis). A porcentagem é a chance de avançar. Quartas e semifinal são em jogo único na casa da melhor campanha. A semifinal junta a melhor campanha com a 4ª e a 2ª com a 3ª, somando os pontos das quartas; sem placar digitado, quem avança conta como vitória por 1 a 0.</p>
+      <div class="bracket ko" id="bracket"></div>
+    </section>
+    <section class="panel">
+      <h2>Chances por fase (%)</h2>
+      <p class="sub">Em 50.000 temporadas completas: 1ª fase e, a partir dela, o mata-mata inteiro.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th class="l">Clube</th><th>Quartas</th><th>Semi</th><th>Final</th><th>Título</th></tr></thead>
+        <tbody id="tb-ko"></tbody>
+      </table></div>
+    </section>
+  </div>
+
+  <details class="method" id="metodo">
+    <summary>Como a simulação funciona</summary>
+    <p id="m1"></p>
+    <p>Tabela final projetada: é a média das 50.000 temporadas. "Final proj." mostra os pontos de cada time em número cheio: vitórias, empates, derrotas e gols médios são arredondados de forma que a conta da liga feche (cada vitória projetada é a derrota de um adversário, empates aos pares, gols marcados = gols sofridos) e os pontos saem de 3 × vitórias + empates. A posição segue esses pontos (empate: vitórias, saldo e depois a média exata). G8 e Z2 projetados seguem essa ordem. O placar de cada jogo é só o mais provável daquele jogo e serve de sugestão no Simulador.</p>
+    <p>Força de cada time: ataque e defesa pesam 45% os últimos 10 jogos e 55% a temporada, puxados 30% para a média da liga. Por cima, um fator de campanha usa os pontos por jogo (50% dos últimos 10, 50% da temporada): quem pontua mais marca mais e sofre menos. Acima de 2,5 gols esperados, só metade do excesso conta.</p>
+    <p>Motivação: antes de cada rodada, o modelo vê pela tabela o que cada time ainda pode ganhar ou perder. Quem briga pelo 1º lugar, pelo top 4 (mando nas quartas), por vaga no G8 ou contra o rebaixamento joga com ataque 6% maior e defesa 6% mais firme. Quem não disputa mais nada (já garantido, já rebaixado ou sem chance de mudar de faixa) joga com ataque 5% menor e defesa 5% mais vulnerável. Isso é recalculado rodada a rodada dentro de cada uma das 50.000 temporadas.</p>
+    <p>Clássicos: nos jogos entre Corinthians, Palmeiras, Santos e São Paulo as forças ficam mais próximas (jogo mais equilibrado), com efeito de no máximo 5% no gol esperado de cada time.</p>
+    <p>Ponto de partida: são só 8 jogos por time, então a força de cada um também usa 10 jogos de referência. Eles misturam a campanha nacional de 2026 (70%, com desconto para quem jogou as Séries B, C ou D) e a 1ª fase do Paulistão 2026 (30%). O Juventus, que veio da A2, usa a campanha de 2026 na A2. O desconto por divisão é uma estimativa. Reforços e saídas de janeiro não entram.</p>
+    <p>Mata-mata: em cada temporada sorteada, os 8 primeiros fazem as quartas (1º x 8º, 2º x 7º, 3º x 6º, 4º x 5º) e depois a semifinal (melhor campanha x 4ª, 2ª x 3ª), sempre em jogo único na casa da melhor campanha. Empate vai para os pênaltis, com 50% para cada lado. <span id="m-final"></span></p>
+    <p id="m-mercado"></p>
+    <p>Desempate (regulamento da FPF): pontos, vitórias, saldo de gols, gols pró, menos cartões vermelhos, menos amarelos e sorteio. Não há confronto direto, porque nem todos se enfrentam. Cartões não entram no modelo: empate total é decidido por sorteio. Datas do mata-mata em 2027: quartas em 21/02, semifinais em 28/02 e final prevista para 07/03 (a confirmar pela FPF).</p>
+    <p id="m-brier"></p>
+    <p>É uma estimativa estatística, não uma previsão: lesões, escalações e calendário não entram no modelo.</p>
+  </details>
+</div>
+<script>
+(function () {
+  const D = JSON.parse(document.getElementById('br-data').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const st = { time: '', rod: '' };
+  const $ = (id) => document.getElementById(id);
+  const ptn = (x) => Number(x).toLocaleString('pt-BR');
+  const pct = (p) => p === 0 ? '—' : p < 0.1 ? '<0,1%' : (p > 99.9 && p < 100) ? '>99,9%' : p.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+  const zona = (p) => p <= 4 ? 'z-tit' : p <= 8 ? 'z-g6' : p >= 15 ? 'z-z4' : '';
+  const zcor = (p) => p <= 4 ? 'var(--gold)' : p <= 8 ? 'var(--g6)' : p >= 15 ? 'var(--z4)' : 'var(--muted)';
+  const final = Object.fromEntries(D.tabela.map((r) => [r.clube, r]));
+  const rodKeys = Object.keys(D.evol).map(Number).sort((a, b) => a - b);
+  const baseR = rodKeys[0], lastR = rodKeys[rodKeys.length - 1];
+  const clubes = D.tabela.map((r) => r.clube).slice().sort((a, b) => a.localeCompare(b, 'pt-BR'));
+
+  function el(tag, attrs, parent, text) {
+    const e = tag === 'svg' || ['g','rect','line','path','text','circle','title'].includes(tag) ? document.createElementNS(NS, tag) : document.createElement(tag);
+    for (const k in (attrs || {})) { if (k === 'style') e.setAttribute('style', attrs[k]); else e.setAttribute(k, attrs[k]); }
+    if (text !== undefined) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function tipper(box) {
+    let t = box.querySelector('.tip'); if (!t) { t = el('div', { class: 'tip' }, box); }
+    t.hidden = true;
+    return {
+      show(ev, txt) { const r = box.getBoundingClientRect(); t.textContent = txt; t.hidden = false;
+        const x = ev.clientX - r.left + 12, y = ev.clientY - r.top + 12;
+        t.style.left = Math.max(0, Math.min(x, r.width - t.offsetWidth)) + 'px'; t.style.top = y + 'px'; },
+      hide() { t.hidden = true; }
+    };
+  }
+  function textW(svg, s) { const t = el('text', {}, svg, s); const w = t.getComputedTextLength(); t.remove(); return w || s.length * 6.5; }
+  function niceTicks(lo, hi, n) {
+    const step0 = (hi - lo) / n, mag = Math.pow(10, Math.floor(Math.log10(step0))), r = step0 / mag;
+    const step = (r >= 5 ? 10 : r >= 2 ? 5 : r >= 1 ? 2 : 1) * mag; const out = [];
+    for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(Math.round(v * 100) / 100);
+    return out;
+  }
+
+
+  // ---- selos dos clubes (padrão da camisa titular e sigla; não são os escudos oficiais)
+  const hoops = (a, b) => `repeating-linear-gradient(180deg,${a} 0 4.33px,${b} 4.33px 8.66px)`;
+  const listras = (a, b) => `repeating-linear-gradient(90deg,${a} 0 4.33px,${b} 4.33px 8.66px)`;
+  const tri = (a, b) => `repeating-linear-gradient(90deg,${a} 0 4px,#fff 4px 5.2px,${b} 5.2px 9.2px,#fff 9.2px 10.4px)`;
+  const faixa = (bg, ...cs) => { let s = `linear-gradient(180deg,${bg} 0 14%`, p = 14; for (const c of cs) { s += `,${c} ${p}% ${p + 12}%`; p += 12; } return s + `,${bg} ${p}%)`; };
+  // [sigla, fundo (padrão da camisa titular), cor da sigla, contorno da sigla]
+  const SELO = {
+    'Palmeiras': ['PAL', '#006437', '#fff', '#00351d'],
+    'Bragantino': ['RBB', '#fff', '#C8102E', '#fff'],
+    'Santos': ['SAN', '#fff', '#111', '#fff'],
+    'São Paulo': ['SAO', faixa('#fff', '#E30613', '#111'), '#111', '#fff', 1],
+    'Mirassol': ['MIR', '#F6D300', '#00843D', '#F6D300'],
+    'Corinthians': ['COR', '#fff', '#111', '#fff'],
+    'Novorizontino': ['NOV', listras('#F6D300', '#111'), '#111', '#F6D300'],
+    'Botafogo-SP': ['BFC', faixa('#fff', '#C8102E', '#111'), '#111', '#fff', 1],
+    'Guarani': ['GUA', '#00693E', '#fff', '#00351d'],
+    'Portuguesa': ['POR', hoops('#C8102E', '#00693E'), '#fff', '#111'],
+    'São Bernardo': ['SBE', '#F6D300', '#111', '#F6D300'],
+    'Ferroviária': ['FER', '#6B1230', '#fff', '#3a0a1a'],
+    'Juventus': ['JUV', '#7A1631', '#fff', '#3d0b18'],
+    'Noroeste': ['NOR', '#D2122E', '#fff', '#7a0000'],
+    'Primavera': ['PRI', listras('#C8102E', '#111'), '#fff', '#111'],
+    'Capivariano': ['CAP', '#C8102E', '#fff', '#7a0000']
+  };
+  function selo(c) {
+    const s = SELO[c] || [c.slice(0, 3).toUpperCase(), '#888', '#fff', '#333'];
+    const sp = el('span', { class: 'badge', 'aria-hidden': 'true', title: c, style: `background:${s[1]};color:${s[2]};--sh:${s[3]}${s[4] ? ';padding-top:7px' : ''}` }, null, s[0]);
+    if (ESC[c]) {                          // escudo oficial (14/12/2026); se a imagem falhar, volta o selo
+      sp.classList.add('esc'); sp.textContent = '';
+      const im = el('img', { src: ESC[c], alt: '', loading: 'lazy', decoding: 'async' }, sp);
+      im.onerror = () => { sp.classList.remove('esc'); sp.textContent = s[0]; };
+    }
+    // clicar no escudo filtra o time (como na NFL e na Champions); dentro de botões vale a ação do botão
+    sp.style.cursor = 'pointer';
+    sp.addEventListener('click', (e) => { if (sp.closest('button, select, a')) return; e.stopPropagation(); const liga = st.time !== c; setTime(c); if (liga) window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    return sp;
+  }
+  let ESC = {};
+  try { fetch('escudos/escudos.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).then((m) => { if (m && Object.keys(m).length) { ESC = m; try { render(); } catch (e) {} } }).catch(() => {}); } catch (e) {}
+  function nome(parent, c, direita) {
+    const w = el('span', { class: 'cl' }, parent);
+    if (!direita) w.appendChild(selo(c));
+    el('span', { class: 'nm' }, w, c);
+    if (direita) w.appendChild(selo(c));
+    return parent;
+  }
+  const cel = (tr, c) => nome(el('td', { class: 'club' }, tr), c);
+  function lista(parent, cs) { const w = el('div', { class: 'clist' }, parent); for (const c of cs) nome(w, c); return w; }
+
+  // ---- estado inicial: filtros
+  for (const c of clubes) el('option', { value: c }, $('f-time'), c);
+  for (const r of [...new Set(D.jogos.map((j) => j.rodada))]) el('option', { value: String(r) }, $('f-rod'), r + 'ª rodada');
+  function lerHash() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    const c = clubes.find((x) => x.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-') === h);
+    st.time = c || '';
+  }
+  const slug = (c) => c.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  try { lerHash(); } catch (e) {}
+  $('f-time').onchange = () => { st.time = $('f-time').value; try { history.replaceState(null, '', st.time ? '#' + slug(st.time) : location.pathname + location.search); } catch (e) {} render(); };
+  $('f-rod').onchange = () => { st.rod = $('f-rod').value; render(); };
+  $('f-reset').onclick = () => { st.time = ''; st.rod = ''; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} render(); };
+  window.addEventListener('hashchange', () => { lerHash(); render(); });
+  const setTime = (c) => { st.time = st.time === c ? '' : c; $('f-time').value = st.time; $('f-time').onchange(); };
+
+  const M = D.meta;
+  $('base-txt').textContent = `Base: classificação de ${M.data_base}, ${/^antes/.test(M.rodada_base) ? M.rodada_base : 'após a ' + M.rodada_base + ' rodada'}${M.nota ? ' (' + M.nota + ')' : ''}. ${D.jogos.length ? `Os ${D.jogos.length} jogos que faltam na 1ª fase e o mata-mata` : 'O mata-mata'} foram sorteados em ${ptn(M.N)} temporadas completas; a tabela final é a média delas. Fonte: ${M.fonte}. Atualizado em ${M.gerado} (Brasília).`;
+  $('m1').textContent = `São sorteadas ${ptn(M.N)} temporadas completas, rodada a rodada, com gols de distribuição de Poisson; dentro de cada temporada a tabela e a forma dos times são atualizadas antes da rodada seguinte. Média da liga: ${M.mu.toLocaleString('pt-BR')} gols por time por jogo (${M.muH.toLocaleString('pt-BR')} do mandante, ${M.muA.toLocaleString('pt-BR')} do visitante).`;
+
+  const f1 = (x) => Number(x).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  { const B = D.brier || {}; const CM = B.mercado || {}; const w = B.peso_mercado ?? 0.5;
+    $('m-mercado').textContent = (B.n_linhas ? `Mercado: nos ${B.n_linhas} jogos com cotação publicada, o gol esperado é ${Math.round(100 - 100 * w)}% do modelo e ${Math.round(100 * w)}% do que as cotações (1, X, 2) indicam. Fonte: ${B.linhas_fonte}. ` : 'Mercado: nenhuma cotação registrada nesta atualização; todos os jogos usam só o modelo. ')
+      + 'O peso do mercado se ajusta sozinho: a cada jogo disputado, o modelo compara quem acertou mais e move o peso aos poucos, entre 25% e 85% (começa em 50%).'
+      + (CM.n ? ` Até agora (${CM.n} jogos com cotação): só o modelo teria Brier ${CM.brier_modelo.toLocaleString('pt-BR')}, só o mercado ${CM.brier_mercado.toLocaleString('pt-BR')}.` : ''); }
+  $('m-brier').textContent = D.brier && D.brier.n ? `Acerto do modelo até agora: ${D.brier.n} jogos, Brier ${D.brier.brier.toLocaleString('pt-BR', { minimumFractionDigits: 3 })} (quanto menor, melhor; chutar 1/3 para tudo dá 0,667).` : 'Acerto do modelo até agora: ainda sem jogos conferidos (as previsões da próxima rodada são guardadas antes dos jogos; chutar 1/3 para tudo dá Brier 0,667).';
+
+  // ---- briga por
+  const CHIP = { '1º lugar': 'tit', 'Top 4 (mando)': 'tit', 'Vaga nas quartas': 'g6', 'Classificado': 'g6', 'Fugir do Z2': 'z4', 'Rebaixado': 'reb', 'Fora das quartas': '' };
+  const chip = (parent, txt) => el('span', { class: 'chip ' + (CHIP[txt] ?? '') }, parent, txt);
+  const baseTab = D.evol[baseR];
+  const posFinal = Object.fromEntries(D.tabela.map((r) => [r.clube, r.pos]));
+
+  // ---- cartões
+  function cards() {
+    const box = $('cards'); box.replaceChildren();
+    const card = (cls, lbl, big, small) => { const c = el('div', { class: 'card ' + cls }, box); el('div', { class: 'lbl' }, c, lbl); if (big !== null) el('div', { class: 'big' }, c, big); if (small) el('div', { class: 'small' }, c, small); return c; };
+    if (!st.time) {
+      const fv = D.tabela.slice().sort((a, b) => b.prob_titulo - a.prob_titulo)[0], lid = D.tabela[0];
+      const c0 = card('gold', 'Favorito ao título', null, `${pct(fv.prob_titulo)} de chance de título`);
+      const bg = el('div', { class: 'big' }); nome(bg, fv.clube); c0.insertBefore(bg, c0.lastChild);
+      const c1 = card('', 'Líder projetado da 1ª fase', null, `${lid.P_final} pontos · ${pct(lid.prob_lider)} de chance de terminar em 1º`);
+      const b1 = el('div', { class: 'big' }); nome(b1, lid.clube); c1.insertBefore(b1, c1.lastChild);
+      lista(card('blue', 'G8 projetado (quartas)', null, null), D.tabela.slice(0, 8).map((r) => r.clube));
+      lista(card('red', 'Z2 projetado (queda)', null, null), D.tabela.slice(14).map((r) => r.clube));
+    } else {
+      const f = final[st.time], b = baseTab.find((x) => x.clube === st.time);
+      if (b.J) card(f.pos === 1 ? 'gold' : '', 'Hoje → fim da 1ª fase', `${b.pos}º → ${f.pos}º`, `${b.P} → ${f.P_final} pontos`);
+      else card('', 'Fim da 1ª fase (projeção)', `${f.pos}º`, `${f.P_final} pontos em 8 jogos`);
+      const c2 = card('', 'Briga por', null, null); const d2 = el('div', { class: 'clist' }, c2); nome(d2, st.time); chip(d2, f.briga);
+      card('blue', 'Chance de quartas', pct(f.prob_g8), `Top 4, com mando: ${pct(f.prob_g4)}`);
+      card('gold', 'Chance de título', pct(f.prob_titulo), `Final: ${pct(f.ko_final)}`);
+      card('red', 'Chance de queda', pct(f.prob_z2), `Posição mais provável: ${f.probs_pos.indexOf(Math.max(...f.probs_pos)) + 1}º`);
+    }
+  }
+
+  // ---- tabela (atual + projeção)
+  function tabelaPrincipal() {
+    $('s-tabela').textContent = `Classificação real de ${M.data_base}, com a projeção até o fim da 1ª fase ao lado.`;
+    const tb = $('tb'); tb.replaceChildren();
+    for (const r of baseTab) {
+      const f = final[r.clube];
+      const tr = el('tr', { class: zona(r.pos) + (st.time === r.clube ? ' sel' : '') }, tb);
+      el('td', { class: 'pos' }, tr, r.pos); cel(tr, r.clube);
+      el('td', { class: 'strong' }, tr, r.P); el('td', {}, tr, r.J); el('td', {}, tr, `${r.V}-${r.E}-${r.D}`);
+      el('td', {}, tr, r.SG > 0 ? '+' + r.SG : r.SG); 
+      const mov = r.pos - f.pos;
+      const tdp = el('td', {}, tr); el('span', { class: 'strong' }, tdp, f.P_final + ' · ' + f.pos + 'º ');
+      el('span', { class: mov > 0 ? 'up' : mov < 0 ? 'down' : 'muted' }, tdp, mov > 0 ? '▲' + mov : mov < 0 ? '▼' + (-mov) : '');
+      el('td', {}, tr, pct(f.prob_g8)); el('td', {}, tr, pct(f.prob_titulo)); el('td', {}, tr, pct(f.prob_z2));
+      chip(el('td', { class: 'l' }, tr), f.briga);
+      tr.addEventListener('click', () => setTime(r.clube));
+    }
+  }
+
+  // ---- chance de cada posição (ordem da tabela de hoje)
+  function heat() {
+    const hh = $('hh'); hh.replaceChildren(); const tr0 = el('tr', {}, hh);
+    el('th', {}, tr0, '#'); el('th', { class: 'l' }, tr0, 'Clube'); el('th', {}, tr0, 'Pts');
+    for (let i = 1; i <= 16; i++) el('th', { style: `color:${i <= 8 || i >= 15 ? zcor(i) : 'var(--muted)'}` }, tr0, i + 'º');
+    const hb = $('hb'); hb.replaceChildren();
+    for (const r of baseTab) {
+      const f = final[r.clube];
+      const tr = el('tr', { class: zona(r.pos) + (st.time === r.clube ? ' sel' : '') }, hb);
+      el('td', { class: 'pos' }, tr, r.pos); cel(tr, r.clube); el('td', { class: 'strong' }, tr, r.P);
+      f.probs_pos.forEach((p, i) => el('td', { class: 'hm' + (i + 1 === r.pos ? ' cur' : ''), style: `--a:${Math.min(p / 60, 1).toFixed(2)}`, title: `${r.clube} em ${i + 1}º: ${pct(p)}` }, tr, p < 0.5 ? '' : Math.round(p)));
+      tr.addEventListener('click', () => setTime(r.clube));
+    }
+  }
+
+  function textoConfronto(j) {
+    const cf = j.confronto; if (!cf) return '';
+    const p = [`Histórico (${j.mandante}): ${cf.jogos} jogos, ${cf.geral}`];
+    if (cf.casa) p.push(`em casa ${cf.casa}`);
+    if (cf.n_recentes) p.push(`últimos ${cf.n_recentes}: ${cf.recentes}`);
+    if (cf.decisivos) p.push(`mata-matas ${cf.decisivos}`);
+    const v = cf.vantagem, quem = v > 0 ? j.mandante : j.visitante;
+    p.push(Math.abs(v) < 1 ? 'peso do confronto: neutro' : `peso do confronto: ${quem} +${Math.abs(v).toLocaleString('pt-BR')}% de gols esperados`);
+    return p.join(' · ');
+  }
+
+  // ---- jogos que faltam (compacto)
+  function jogos() {
+    const box = $('jogos'); box.replaceChildren();
+    const lista = D.jogos.filter((j) => (!st.rod || String(j.rodada) === st.rod) && (!st.time || j.mandante === st.time || j.visitante === st.time));
+    $('t-jogos').textContent = st.time ? `Jogos que faltam: ${st.time}` : 'Jogos que faltam';
+    if (!lista.length) { el('p', { class: 'empty' }, box, 'Nenhum jogo restante para este filtro.'); return; }
+    let rod = null;
+    for (const j of lista) {
+      if (j.rodada !== rod) { rod = j.rodada; el('h3', {}, box, `${rod}ª rodada`); }
+      const me = st.time && (j.mandante === st.time || j.visitante === st.time);
+      const row = el('div', { class: 'jrow' + (me ? ' me' : '') }, box);
+      const a = el('div', { class: 'side' + (j.resultado === 'Mandante' ? ' w' : '') }, row);
+      nome(a, j.mandante); chip(a, j.briga_mandante);
+      const mid = el('div', { class: 'mid' }, row);
+      el('div', { class: 'sc' }, mid, j.placar_projetado.replace('x', ' × '));
+      const b = el('div', { class: 'bar', role: 'img', 'aria-label': `Mandante ${Math.round(j.p_mandante)}%, empate ${Math.round(j.p_empate)}%, visitante ${Math.round(j.p_visitante)}%` }, mid);
+      [['bm', j.p_mandante], ['be', j.p_empate], ['bv', j.p_visitante]].forEach(([c, p]) => el('i', { class: c, style: `width:${p}%` }, b, p >= 12 ? Math.round(p) + '%' : ''));
+      const v = el('div', { class: 'side r' + (j.resultado === 'Visitante' ? ' w' : '') }, row);
+      nome(v, j.visitante, true); chip(v, j.briga_visitante);
+      const cf = j.confronto;
+      if (cf) {
+        const h = el('div', { class: 'h2h' }, row);
+        if (cf.rivalidade !== 'nenhuma') el('span', { class: 'chip riv' }, h, cf.rivalidade === 'classico_local' ? 'Clássico' : 'Rivalidade');
+        el('span', {}, h, textoConfronto(j));
+      }
+    }
+  }
+
+  // ---- abas
+  let aba = 'proj';
+  try { const a0 = localStorage.getItem('pau-aba'); aba = ['sim', 'ko'].includes(a0) ? a0 : 'proj'; } catch (e) {}
+  function setAba(a) {
+    aba = a; try { localStorage.setItem('pau-aba', a); } catch (e) {}
+    for (const k of ['proj', 'sim', 'ko']) { $('v-' + k).hidden = k !== a; $('tab-' + k).setAttribute('aria-selected', String(k === a)); }
+    render();
+  }
+  for (const k of ['proj', 'sim', 'ko']) $('tab-' + k).addEventListener('click', () => setAba(k));
+
+  // ---- simulador
+  const SKEY = 'pau-sim:2027';
+  const gid = (j) => j.rodada + '|' + j.mandante + '|' + j.visitante;
+  let sim = {};
+  try { sim = JSON.parse(localStorage.getItem(SKEY) || '{}') || {}; } catch (e) { sim = {}; }
+  const salvar = () => { try { localStorage.setItem(SKEY, JSON.stringify(sim)); } catch (e) {} };
+  const valido = (v) => v && Number.isInteger(v[0]) && Number.isInteger(v[1]) && v[0] >= 0 && v[1] >= 0;
+  const proj = (j) => j.placar_projetado.split('x').map(Number);
+  $('sim-fill-empty').onclick = () => { for (const j of D.jogos) if (!valido(sim[gid(j)])) sim[gid(j)] = proj(j); salvar(); simJogos(); simTabela(); };
+  // Sorteio: primeiro o resultado pelas chances do jogo (mandante / empate / visitante), depois um placar
+  // compatível com esse resultado, sorteado pelos gols esperados de cada time.
+  const poisR = (l) => { const L = Math.exp(-l); let k = 0, p = 1; do { k++; p *= Math.random(); } while (p > L && k < 12); return k - 1; };
+  function sorteia(j) {
+    const u = Math.random() * (j.p_mandante + j.p_empate + j.p_visitante);
+    const r = u < j.p_mandante ? 'm' : u < j.p_mandante + j.p_empate ? 'e' : 'v';
+    for (let t = 0; t < 500; t++) {
+      const g = [poisR(j.xg_mandante), poisR(j.xg_visitante)];
+      if ((r === 'm' && g[0] > g[1]) || (r === 'v' && g[0] < g[1]) || (r === 'e' && g[0] === g[1])) return g;
+    }
+    return r === 'm' ? [1, 0] : r === 'v' ? [0, 1] : [1, 1];
+  }
+  $('sim-fill-all').onclick = () => { for (const j of D.jogos) sim[gid(j)] = sorteia(j); salvar(); simJogos(); simTabela(); };
+  $('sim-clear').onclick = () => { sim = {}; salvar(); simJogos(); simTabela(); };
+
+  const ordemBase = Object.fromEntries(baseTab.map((r) => [r.clube, r.pos]));
+  function calcSim(completo) {             // completo: jogo sem palpite entra com a projeção
+    const m = {}; for (const r of baseTab) m[r.clube] = { ...r };
+    for (const j of D.jogos) {
+      const v = valido(sim[gid(j)]) ? sim[gid(j)] : completo ? proj(j) : null; if (!v) continue;
+      const h = m[j.mandante], a = m[j.visitante], [gh, ga] = v;
+      h.J++; a.J++; h.GP += gh; h.GC += ga; a.GP += ga; a.GC += gh;
+      if (gh > ga) { h.P += 3; h.V++; a.D++; } else if (gh < ga) { a.P += 3; a.V++; h.D++; } else { h.P++; a.P++; h.E++; a.E++; }
+    }
+    const arr = Object.values(m).map((r) => ({ ...r, SG: r.GP - r.GC }));
+    arr.sort((x, y) => y.P - x.P || y.V - x.V || y.SG - x.SG || y.GP - x.GP || ordemBase[x.clube] - ordemBase[y.clube]);
+    arr.forEach((r, i) => { r.pos = i + 1; });
+    return arr;
+  }
+  function simTabela() {
+    const t = calcSim(); const bpos = Object.fromEntries(baseTab.map((r) => [r.clube, r.pos]));
+    const n = D.jogos.filter((j) => valido(sim[gid(j)])).length;
+    $('sim-count').textContent = `${n} de ${D.jogos.length} jogos preenchidos`;
+    const cb = $('sim-cards'); cb.replaceChildren();
+    const mk = (cls, lbl) => { const c = el('div', { class: 'card ' + cls }, cb); el('div', { class: 'lbl' }, c, lbl); return c; };
+    const cl = mk('gold', n === D.jogos.length ? '1º da 1ª fase' : 'Líder'); const bl = el('div', { class: 'big' }, cl); nome(bl, t[0].clube); el('div', { class: 'small' }, cl, t[0].P + ' pontos');
+    lista(mk('blue', 'G8 (quartas)'), t.slice(0, 8).map((r) => r.clube));
+    lista(mk('red', 'Z2 (queda)'), t.slice(14).map((r) => r.clube));
+    const tb = $('tb-sim'); tb.replaceChildren();
+    for (const r of t) {
+      const tr = el('tr', { class: zona(r.pos) + (st.time === r.clube ? ' sel' : '') }, tb); const mov = bpos[r.clube] - r.pos;
+      el('td', { class: 'pos' }, tr, r.pos); cel(tr, r.clube); el('td', { class: 'strong' }, tr, r.P);
+      el('td', {}, tr, r.J); el('td', {}, tr, `${r.V}-${r.E}-${r.D}`); el('td', {}, tr, r.SG > 0 ? '+' + r.SG : r.SG);
+      el('td', { class: mov > 0 ? 'up' : mov < 0 ? 'down' : 'muted' }, tr, mov > 0 ? '▲' + mov : mov < 0 ? '▼' + (-mov) : '–');
+      tr.addEventListener('click', () => setTime(r.clube));
+    }
+  }
+  function simJogos() {
+    const box = $('sim-games'); box.replaceChildren();
+    const rf = st.rod;
+    const lista = D.jogos.filter((j) => (!rf || String(j.rodada) === rf) && (!st.time || j.mandante === st.time || j.visitante === st.time));
+    if (!lista.length) { el('p', { class: 'empty' }, box, 'Nenhum jogo restante para este filtro.'); return; }
+    let rodAtual = null;
+    for (const j of lista) {
+      if (j.rodada !== rodAtual) { rodAtual = j.rodada; el('h3', {}, box, `${j.rodada}ª rodada`); }
+      const id = gid(j), v = sim[id];
+      const card = el('div', { class: 'game' + (valido(v) ? ' done' : '') + (st.time && (j.mandante === st.time || j.visitante === st.time) ? ' me' : '') }, box);
+      const row = el('div', { class: 'row' }, card);
+      nome(el('span', {}, row), j.mandante);
+      const sc = el('div', { class: 'score' }, row);
+      const mkIn = (k, lbl) => { const i = el('input', { type: 'number', inputmode: 'numeric', min: '0', max: '20', id: 'g-' + k + '-' + id.replace(/[^a-zA-Z0-9]/g, '_'), 'aria-label': lbl }, sc); i.value = v && Number.isInteger(v[k]) ? v[k] : ''; return i; };
+      const ih = mkIn(0, 'Gols do ' + j.mandante); el('span', { class: 'sub' }, sc, '×'); const ia = mkIn(1, 'Gols do ' + j.visitante);
+      nome(el('span', {}, row), j.visitante, true);
+      const upd = () => {
+        const a = ih.value === '' ? null : Math.max(0, Math.min(20, parseInt(ih.value, 10))), b = ia.value === '' ? null : Math.max(0, Math.min(20, parseInt(ia.value, 10)));
+        if (a === null && b === null) delete sim[id]; else sim[id] = [a, b];
+        card.classList.toggle('done', valido(sim[id])); salvar(); simTabela();
+      };
+      ih.addEventListener('input', upd); ia.addEventListener('input', upd);
+      const q = el('div', { class: 'quick' }, card);
+      const pj = proj(j), pjRes = pj[0] > pj[1] ? 'm' : pj[0] < pj[1] ? 'v' : 'e';
+      const placarDe = (r) => r === pjRes ? pj : r === 'm' ? [1, 0] : r === 'v' ? [0, 1] : [1, 1];
+      const resAtual = () => { const v = sim[id]; return valido(v) ? (v[0] > v[1] ? 'm' : v[0] < v[1] ? 'v' : 'e') : null; };
+      const opts = [['m', j.mandante, j.p_mandante], ['e', 'Empate', j.p_empate], ['v', j.visitante, j.p_visitante]];
+      const bts = {};
+      const marca = () => { const r = resAtual(); for (const k in bts) bts[k].setAttribute('aria-pressed', String(k === r)); };
+      for (const [k, nome, p] of opts) {
+        const b = el('button', { type: 'button', class: 'opt', 'aria-pressed': 'false', title: 'Clique de novo para limpar o palpite' }, q);
+        const on = el('span', { class: 'on' }, b); if (k !== 'e') on.appendChild(selo(nome)); el('span', {}, on, nome); el('span', { class: 'pc' }, b, pct(p));
+        b.addEventListener('click', () => {
+          if (resAtual() === k) { ih.value = ''; ia.value = ''; } else { const [a, c] = placarDe(k); ih.value = a; ia.value = c; }
+          upd(); marca();
+        });
+        bts[k] = b;
+      }
+      ih.addEventListener('input', marca); ia.addEventListener('input', marca);
+      marca();
+      el('span', { class: 'hint' }, q, `Projeção: ${j.placar_projetado.replace('x', ' × ')}` + (j.confronto ? ' · ' + textoConfronto(j) : ''));
+    }
+  }
+
+  // ---- mata-mata (01/01/2027): chave no mesmo desenho da Champions e da NBA
+  const K = D.ko, IV = K.final === 'ida_volta';
+  $('m-final').textContent = IV ? 'Final simulada em ida e volta, como em 2026, com a volta na casa da melhor campanha (a FPF ainda vai confirmar o formato de 2027).' : 'Final em jogo único, na casa da melhor campanha.';
+  const hora = (j) => { const m = String(j.inicio || '').match(/T(\d\d):(\d\d)/); return m ? +m[1] + 'h' + (m[2] === '00' ? '' : m[2]) : ''; };
+  const GRANDES = ['Corinthians', 'Palmeiras', 'Santos', 'São Paulo'];
+  const pois = (l) => { const p = []; let v = Math.exp(-l); for (let k = 0; k <= 12; k++) { p.push(v); v = v * l / (k + 1); } return p; };
+  const conv = (a, b) => { const r = new Array(a.length + b.length - 1).fill(0); a.forEach((x, i) => b.forEach((y, j) => { r[i + j] += x * y; })); return r; };
+  const soft = (l) => l > 2.5 ? 2.5 + (l - 2.5) / 2 : l;
+  function lam(h, a) {                     // gols esperados [mandante, visitante]
+    let x = soft(M.muH * D.forca[h][0] * D.forca[a][1]), y = soft(M.muA * D.forca[a][0] * D.forca[h][1]);
+    if (GRANDES.includes(h) && GRANDES.includes(a)) { const g = Math.sqrt(x * y), lim = (v, o) => Math.max(o * .95, Math.min(o * 1.05, v)); [x, y] = [lim(x ** .75 * g ** .25, x), lim(y ** .75 * g ** .25, y)]; }
+    return [x, y];
+  }
+  function ganha(gx, gy) { let w = 0, e = 0; gx.forEach((p, i) => gy.forEach((q, j) => { if (i > j) w += p * q; else if (i === j) e += p * q; })); return w + e / 2; }
+  // chance de hi (melhor campanha) avançar; feitos: jogos reais já disputados do confronto
+  function pAvanca(hi, lo, final, feitos) {
+    const um = (h, a) => { const r = feitos.find((j) => j.mandante === h); const so = (k) => { const v = new Array(k + 1).fill(0); v[k] = 1; return v; };
+      if (r) return [so(r.gm), so(r.gv)]; const [x, y] = lam(h, a); return [pois(x), pois(y)]; };
+    const [v1, v2] = um(hi, lo); if (!final || !IV) return ganha(v1, v2);
+    const [i2, i1] = um(lo, hi); return ganha(conv(i1, v1), conv(i2, v2));
+  }
+  const KKEY = 'pau-ko:2027';
+  let picks = {}; try { picks = JSON.parse(localStorage.getItem(KKEY) || '{}') || {}; } catch (e) {}
+  const salvaK = () => { try { localStorage.setItem(KKEY, JSON.stringify(picks)); } catch (e) {} };
+  let koModo = null;                       // 'proj' = completa vazios com o favorito; 'sorteio' = sorteia tudo
+  $('ko-clear').onclick = () => { picks = {}; salvaK(); koRender(); };
+  $('ko-fill-empty').onclick = () => { koModo = 'proj'; koRender(); };
+  $('ko-sorteia').onclick = () => { picks = {}; koModo = 'sorteio'; koRender(); };
+  const fmtJogo = (j) => j.gm == null ? `${j.data ? j.data.slice(0, 5) + ' ' : ''}${hora(j) ? hora(j) + ' ' : ''}${j.mandante} x ${j.visitante}`
+    : `${j.mandante} ${j.gm} x ${j.gv} ${j.visitante}${j.pen_m != null ? ` (${j.pen_m} x ${j.pen_v} nos pênaltis)` : ''}${j.provisorio ? ' (provisório)' : ''}`;
+  function koRender() {
+    const n = D.jogos.filter((j) => valido(sim[gid(j)])).length;
+    const camp = {};                       // campanha de cada time, somada fase a fase
+    let base;
+    if (!D.jogos.length) { base = baseTab.map((r) => r.clube); $('ko-aviso').textContent = 'Chave real, com a classificação final da 1ª fase.'; for (const r of baseTab) camp[r.clube] = { ...r }; }
+    else if (!n) { base = D.tabela.map((r) => r.clube); $('ko-aviso').textContent = 'Base: tabela projetada da 1ª fase. Preencha jogos na aba Simulador para montar a chave com os seus palpites.'; for (const r of D.tabela) camp[r.clube] = { P: r.P_final, V: r.V, GP: r.GP, GC: r.GC }; }
+    else { const t = calcSim(true); base = t.map((r) => r.clube); $('ko-aviso').textContent = n < D.jogos.length ? `Base: seus ${n} palpites, com a projeção nos outros ${D.jogos.length - n} jogos.` : 'Base: sua tabela do Simulador, com todos os jogos preenchidos.'; for (const r of t) camp[r.clube] = { ...r }; }
+    const pos = Object.fromEntries(base.map((c, i) => [c, i + 1]));
+    const melhor = (x, y) => camp[y].P - camp[x].P || camp[y].V - camp[x].V || (camp[y].GP - camp[y].GC) - (camp[x].GP - camp[x].GC) || camp[y].GP - camp[x].GP || pos[x] - pos[y];
+    const soma = (t, gp, gc) => { const c = camp[t]; c.P += gp > gc ? 3 : gp === gc ? 1 : 0; c.V += gp > gc; c.GP += gp; c.GC += gc; };
+    const box = $('bracket'); box.replaceChildren();
+    const col = (tit) => { const c = el('div', { class: 'bcol' }, box); el('h3', {}, c, tit); return c; };
+    function lado(card, tm, dir, ven, travado, clique) {
+      const bt = el('button', { type: 'button', class: 'lado' + (dir ? ' r' : '') + (ven ? ' ven' : ''), 'aria-pressed': String(!!ven) }, card);
+      if (!tm || travado) bt.setAttribute('disabled', 'true');
+      if (!tm) { el('span', { class: 'vaz' }, bt, 'A definir'); return; }
+      const s = el('span', { class: 'sd' }, null, pos[tm] + 'º'), nw = el('span', {}, null); nome(nw, tm, dir);
+      if (dir) bt.append(nw, s); else bt.append(s, nw);
+      if (!travado) { bt.title = 'Toque para escolher quem avança (toque de novo para desfazer)'; bt.addEventListener('click', clique); }
+    }
+    function tie(pai, id, a, b, fase, tag) {
+      const card = el('div', { class: 'ser' + (st.time && (st.time === a || st.time === b) ? ' sel' : '') }, pai);
+      if (tag) el('div', { class: 'tag' }, card, tag);
+      if (!a || !b) { lado(card, a || b, false, false, true); el('div', { class: 'p' }, card, ''); lado(card, null, true, false, true); return null; }
+      const rs = K.reais.filter((j) => j.fase === fase && [a, b].includes(j.mandante) && [a, b].includes(j.visitante)).sort((x, y) => String(x.inicio).localeCompare(String(y.inicio)));
+      const [hi, lo] = [a, b], fin = fase === 'final', legs = fin && IV ? 2 : 1;      // hi: melhor campanha (decide em casa)
+      const feitos = rs.filter((j) => j.gm != null);
+      const gt = (js, t) => js.reduce((q, j) => q + (j.mandante === t ? j.gm : j.gv), 0);
+      let venc = null;
+      if (feitos.length >= legs) { const x = gt(feitos, hi), y = gt(feitos, lo), u = feitos[feitos.length - 1];
+        venc = x > y ? hi : y > x ? lo : u.pen_m != null && u.pen_m !== u.pen_v ? (u.pen_m > u.pen_v ? u.mandante : u.visitante) : u.vencedor || null; }
+      const ph = pAvanca(hi, lo, fin, feitos);
+      // placares digitados: perna k (na final em ida e volta, a 1ª é na casa de lo)
+      const sc = venc ? [] : (picks[id + '#'] || []);
+      const perna = (k) => { const m = legs === 2 && k === 0 ? lo : hi; const r = feitos.find((j) => j.mandante === m); if (r) return { [r.mandante]: r.gm, [r.visitante]: r.gv, real: true };
+        const g = sc[k] || {}; return g; };
+      const ps = Array.from({ length: legs }, (_, k) => perna(k)); const cheio = ps.every((g) => g[hi] != null && g[lo] != null);
+      const tot = (t) => ps.reduce((q, g) => q + g[t], 0); const digitado = !venc && sc.some((g) => g && (g[hi] != null || g[lo] != null));
+      if (venc) picks[id] = venc; else if (cheio && digitado && tot(hi) !== tot(lo)) picks[id] = tot(hi) > tot(lo) ? hi : lo;
+      let pk = picks[id];
+      if (pk !== hi && pk !== lo) { pk = koModo === 'proj' ? (ph >= 0.5 ? hi : lo) : koModo === 'sorteio' ? (Math.random() < ph ? hi : lo) : null; if (pk) picks[id] = pk; else delete picks[id]; }
+      const clique = (t) => () => { const empate = cheio && digitado && tot(hi) === tot(lo); if (picks[id] === t) delete picks[id]; else picks[id] = t; if (!empate) delete picks[id + '#']; salvaK(); koRender(); };
+      lado(card, hi, false, pk === hi, !!venc, clique(hi));
+      el('div', { class: 'p' }, card, venc ? `${gt(feitos, hi)} x ${gt(feitos, lo)}` : Math.round(ph * 100) + '%');
+      lado(card, lo, true, pk === lo, !!venc, clique(lo));
+      if (!venc) for (let k = 0; k < legs; k++) {
+        if (ps[k].real) continue;
+        const r = el('div', { class: 'scores' }, card), nj = legs === 2 ? (k ? 'volta' : 'ida') : 'placar'; el('span', { class: 'scl' }, r, nj);
+        [hi, lo].forEach((t, i) => {
+          if (i) el('span', {}, r, '×');
+          const inp = el('input', { type: 'number', min: '0', max: '20', inputmode: 'numeric', 'aria-label': `Gols de ${t}, ${nj}` }, r);
+          if (ps[k][t] != null) inp.value = ps[k][t];
+          inp.addEventListener('change', () => {
+            const arr = Array.from({ length: legs }, (_, q) => { const g = (picks[id + '#'] || [])[q] || {}; const o = {}; for (const x of [hi, lo]) if (g[x] != null) o[x] = g[x]; return o; });
+            if (inp.value === '') delete arr[k][t]; else arr[k][t] = Math.max(0, Math.min(20, Math.round(+inp.value)));
+            if (arr.some((g) => Object.keys(g).length)) picks[id + '#'] = arr; else delete picks[id + '#'];
+            if (arr.every((g) => g[hi] != null && g[lo] != null)) { const d = arr.reduce((q, g) => q + g[hi] - g[lo], 0); if (!d) delete picks[id]; }
+            salvaK(); koRender();
+          });
+        });
+      }
+      if (cheio && digitado && tot(hi) === tot(lo)) el('div', { class: 'legs' }, card, pk ? `${pk} vence nos pênaltis` : 'Empate: toque em quem vence nos pênaltis');
+      if (rs.length) el('div', { class: 'legs' }, card, rs.map(fmtJogo).join(' · '));
+      if (!fin && pk) {                    // soma na campanha (define semifinal e mando da final)
+        if (cheio && (venc || digitado)) { soma(hi, tot(hi), tot(lo)); soma(lo, tot(lo), tot(hi)); }
+        else soma(pk, 1, 0);
+      }
+      return pk || null;
+    }
+    const c1 = col('Quartas de final · ' + K.datas.quartas);
+    const reaisDe = (f, n) => { const r = K.reais.filter((j) => j.fase === f); return r.length === n ? r.map((j) => [j.mandante, j.visitante]) : null; };   // confrontos já publicados
+    const pq = (reaisDe('quartas', 4) || []).sort((x, y) => Math.min(pos[x[0]], pos[x[1]]) - Math.min(pos[y[0]], pos[y[1]]));
+    if (!pq.length) pq.push(... [0, 1, 2, 3].map((i) => [base[i], base[7 - i]]));
+    const qf = pq.map(([h, a], i) => tie(c1, 'qf' + (i + 1), h, a, 'quartas', `${pos[h]}º x ${pos[a]}º`));
+    const c2 = col('Semifinais · ' + K.datas.semi); let s = [null, null, null, null];
+    if (qf.every(Boolean)) s = qf.slice().sort(melhor);
+    if (!qf.every(Boolean)) el('p', { class: 'sub' }, c2, 'Os confrontos saem quando os 4 classificados estiverem definidos, pela campanha geral.');
+    const sr = reaisDe('semi', 2), ps = sr || [[s[0], s[3]], [s[1], s[2]]];
+    const sf = ps.map(([h, a], i) => tie(c2, 'sf' + (i + 1), h, a, 'semi', sr ? '' : i ? '2ª melhor campanha x 3ª' : 'Melhor campanha x 4ª'));
+    const c3 = col('Final · ' + K.datas.final.replace('final ', '')); let f = sf.every(Boolean) ? sf.slice().sort(melhor) : sf;
+    const fr = K.reais.filter((j) => j.fase === 'final'); if (fr.length) { const u = fr[fr.length - 1]; f = IV && fr.length === 1 ? [u.visitante, u.mandante] : [u.mandante, u.visitante]; }
+    const campeao = tie(c3, 'final', f[0], f[1], 'final', IV ? 'Ida e volta · volta na casa da melhor campanha' : 'Jogo único');
+    const cc = el('div', { class: 'campeao' }, c3); el('div', { class: 'lbl' }, cc, 'Campeão nesta chave');
+    if (campeao) nome(el('div', { class: 'big' }, cc), campeao); else el('div', { class: 'small' }, cc, 'A definir');
+    if (koModo) { koModo = null; salvaK(); }
+    const NF = { quartas: 'Quartas', semi: 'Semifinal', final: 'Final' };
+    const prox = K.proximos.filter((j) => !st.time || j.mandante === st.time || j.visitante === st.time);
+    $('p-ko-prox').hidden = !prox.length; const ul = $('ko-prox'); ul.replaceChildren();
+    for (const j of prox) {
+      const li = el('li', {}, ul); el('div', { class: 'cnt' }, li, [NF[j.fase], j.data, hora(j)].filter(Boolean).join(' · '));
+      const tm = el('div', { class: 'teams' }, li); nome(el('span', {}, tm), j.mandante); el('span', { class: 'sc' }, tm, 'x'); nome(el('span', {}, tm), j.visitante, true);
+      const bar = el('div', { class: 'bar' }, li);
+      for (const [k, cl] of [['p_mandante', 'bm'], ['p_empate', 'be'], ['p_visitante', 'bv']]) el('i', { class: cl, style: `width:${j[k]}%` }, bar, j[k] >= 9 ? Math.round(j[k]) + '%' : '');
+    }
+    const kc = $('ko-cards'); kc.replaceChildren(); const fav = D.tabela.slice().sort((a, b) => b.prob_titulo - a.prob_titulo);
+    const card = (cls, lbl) => { const c = el('div', { class: 'card ' + cls }, kc); el('div', { class: 'lbl' }, c, lbl); return c; };
+    if (!st.time) {
+      const c = card('gold', 'Favorito ao título'); nome(el('div', { class: 'big' }, c), fav[0].clube); el('div', { class: 'small' }, c, `${pct(fav[0].prob_titulo)} de chance`);
+      lista(card('', 'Próximos favoritos'), fav.slice(1, 5).map((r) => r.clube));
+    } else for (const [l, k] of [['Chance de quartas', 'prob_g8'], ['Chance de semifinal', 'ko_semi'], ['Chance de final', 'ko_final'], ['Chance de título', 'prob_titulo']]) el('div', { class: 'big' }, card(k === 'prob_titulo' ? 'gold' : '', l), pct(final[st.time][k]));
+    const tb = $('tb-ko'); tb.replaceChildren();
+    for (const r of fav) {
+      const tr = el('tr', { class: st.time === r.clube ? 'sel' : '' }, tb); cel(tr, r.clube);
+      for (const k of ['prob_g8', 'ko_semi', 'ko_final', 'prob_titulo']) el('td', { class: k === 'prob_titulo' ? 'strong' : '' }, tr, pct(r[k]));
+      tr.addEventListener('click', () => setTime(r.clube));
+    }
+  }
+
+  function render() {
+    $('f-time').value = st.time; $('f-rod').value = st.rod;
+    $('f-state').textContent = (st.time || 'Todos os times') + ' · ' + (st.rod ? st.rod + 'ª rodada' : 'todas as rodadas');
+    if (aba === 'proj') { cards(); tabelaPrincipal(); heat(); jogos(); }
+    else if (aba === 'sim') { simJogos(); simTabela(); }
+    else koRender();
+  }
+  if (M.fase_encerrada) {                  // 1ª fase encerrada: abre no mata-mata
+    $('titulo').textContent = 'Paulistão 2027: mata-mata';
+    if (aba === 'sim') aba = 'ko'; let s0 = null; try { s0 = localStorage.getItem('pau-aba-mm'); localStorage.setItem('pau-aba-mm', '1'); } catch (e) {} if (!s0) aba = 'ko';
+  }
+  setAba(aba);
+  let rt, lastW = 0; new ResizeObserver((ents) => { const w = Math.round(ents[0].contentRect.width); if (w === lastW) return; lastW = w; clearTimeout(rt); rt = setTimeout(() => {}, 120); }).observe(document.querySelector('.wrap'));
+})();
+</script>
+<script>window.APP_TABS = {"chave": "pau-app-aba", "proximos": true, "tabs": [{"id": "tabela", "rotulo": "Tabela", "aba": "proj", "paineis": ["#p-tabela"]}, {"id": "jogos", "rotulo": "Jogos", "aba": "proj", "paineis": ["#p-proximos"]}, {"id": "chances", "rotulo": "Chances", "aba": "proj", "paineis": ["#cards", "#p-heat"]}, {"id": "simulador", "rotulo": "Simulador", "aba": "sim"}, {"id": "mata", "rotulo": "Mata-mata", "aba": "ko"}]};</script>
+<script>(function () { /* mata-mata em andamento: a aba Simulador some e o login dos palpites vai para a chave */
+  if (!JSON.parse(document.getElementById('br-data').textContent).meta.fase_encerrada) return;
+  window.FASE_KO = true; window.APP_TABS.tabs = window.APP_TABS.tabs.filter(function (t) { return t.id !== 'simulador' && t.id !== 'jogos'; }); })();</script>
+<script src="../comum/app.js?v=13310e63"></script>
+<script>window.PALPITES = {"simulador": "paulistao", "chaves": ["pau-sim:2027", "pau-ko:2027"], "ancora": window.FASE_KO ? "#ko-clear" : "#sim-clear"};</script>
+<script src="../comum/palpites.js?v=a95e27d8"></script>
+<script src="../comum/liga.js?v=ca0242ac"></script>  <!-- liga.js também busca a versão nova da página ao abrir -->

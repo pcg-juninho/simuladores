@@ -1,0 +1,1293 @@
+{
+ "competicao": "Paulistão Série A1 2027",
+ "clubes": [
+  "Botafogo-SP",
+  "Bragantino",
+  "Capivariano",
+  "Corinthians",
+  "Ferroviária",
+  "Guarani",
+  "Juventus",
+  "Mirassol",
+  "Noroeste",
+  "Novorizontino",
+  "Palmeiras",
+  "Portuguesa",
+  "Primavera",
+  "Santos",
+  "São Bernardo",
+  "São Paulo"
+ ],
+ "base_descricao": "10 jogos de referência por clube (01/01/2027): 70% a campanha nacional de 2026 (Séries A, B, C e D, com desconto por divisão) e 30% a 1ª fase do Paulistão 2026; Juventus, que veio da Série A2, usa só a campanha de 2026 na A2",
+ "base": {
+  "Botafogo-SP": {
+   "P": 12.48,
+   "GP": 10.45,
+   "GC": 11.89,
+   "V": 3.2,
+   "J": 10
+  },
+  "Bragantino": {
+   "P": 17.98,
+   "GP": 13.66,
+   "GC": 7.84,
+   "V": 5.06,
+   "J": 10
+  },
+  "Capivariano": {
+   "P": 9.34,
+   "GP": 9.04,
+   "GC": 15.16,
+   "V": 2.25,
+   "J": 10
+  },
+  "Corinthians": {
+   "P": 16.45,
+   "GP": 13.02,
+   "GC": 9.18,
+   "V": 4.54,
+   "J": 10
+  },
+  "Ferroviária": {
+   "P": 12.14,
+   "GP": 9.44,
+   "GC": 11.19,
+   "V": 3.04,
+   "J": 10
+  },
+  "Guarani": {
+   "P": 12.27,
+   "GP": 11.61,
+   "GC": 13.56,
+   "V": 3.2,
+   "J": 10
+  },
+  "Juventus": {
+   "P": 8.44,
+   "GP": 9.39,
+   "GC": 17.35,
+   "V": 2.02,
+   "J": 10
+  },
+  "Mirassol": {
+   "P": 15.07,
+   "GP": 12.24,
+   "GC": 10.23,
+   "V": 4.07,
+   "J": 10
+  },
+  "Noroeste": {
+   "P": 9.66,
+   "GP": 9.6,
+   "GC": 15.35,
+   "V": 2.36,
+   "J": 10
+  },
+  "Novorizontino": {
+   "P": 17.0,
+   "GP": 15.22,
+   "GC": 10.51,
+   "V": 4.81,
+   "J": 10
+  },
+  "Palmeiras": {
+   "P": 19.18,
+   "GP": 15.12,
+   "GC": 7.58,
+   "V": 5.53,
+   "J": 10
+  },
+  "Portuguesa": {
+   "P": 13.01,
+   "GP": 10.94,
+   "GC": 11.69,
+   "V": 3.38,
+   "J": 10
+  },
+  "Primavera": {
+   "P": 9.53,
+   "GP": 9.91,
+   "GC": 16.0,
+   "V": 2.34,
+   "J": 10
+  },
+  "Santos": {
+   "P": 16.94,
+   "GP": 14.98,
+   "GC": 10.39,
+   "V": 4.78,
+   "J": 10
+  },
+  "São Bernardo": {
+   "P": 13.48,
+   "GP": 12.31,
+   "GC": 12.54,
+   "V": 3.59,
+   "J": 10
+  },
+  "São Paulo": {
+   "P": 15.65,
+   "GP": 12.72,
+   "GC": 9.94,
+   "V": 4.28,
+   "J": 10
+  }
+ },
+ "final_formato": "ida_volta",
+ "data_base": "01/01/2027",
+ "rodada_base": "antes da 1ª rodada",
+ "nota_base": "nenhum jogo disputado ainda: força de cada time pelos 10 jogos de referência de 2026",
+ "fonte": "FPF (tabela de 22/12/2026), ESPN e TheSportsDB",
+ "resultados": [],
+ "jogos_restantes": [
+  {
+   "rodada": 1,
+   "mandante": "Corinthians",
+   "visitante": "Novorizontino",
+   "data": "09/01/2027",
+   "inicio": "2027-01-09T16:00"
+  },
+  {
+   "rodada": 1,
+   "mandante": "Ferroviária",
+   "visitante": "Portuguesa",
+   "data": "09/01/2027",
+   "inicio": "2027-01-09T17:00"
+  },
+  {
+   "rodada": 1,
+   "mandante": "Bragantino",
+   "visitante": "Noroeste",
+   "data": "09/01/2027",
+   "inicio": "2027-01-09T18:45"
+  },
+  {
+   "rodada": 1,
+   "mandante": "Capivariano",
+   "visitante": "Palmeiras",
+   "data": "09/01/2027",
+   "inicio": "2027-01-09T20:30"
+  },
+  {
+   "rodada": 1,
+   "mandante": "Juventus",
+   "visitante": "São Bernardo",
+   "data": "10/01/2027",
+   "inicio": "2027-01-10T15:00"
+  },
+  {
+   "rodada": 1,
+   "mandante": "Santos",
+   "visitante": "Guarani",
+   "data": "10/01/2027",
+   "inicio": "2027-01-10T16:00"
+  },
+  {
+   "rodada": 1,
+   "mandante": "Primavera",
+   "visitante": "Botafogo-SP",
+   "data": "10/01/2027",
+   "inicio": "2027-01-10T17:00"
+  },
+  {
+   "rodada": 1,
+   "mandante": "São Paulo",
+   "visitante": "Mirassol",
+   "data": "10/01/2027",
+   "inicio": "2027-01-10T20:30"
+  },
+  {
+   "rodada": 2,
+   "mandante": "Novorizontino",
+   "visitante": "Capivariano",
+   "data": "12/01/2027",
+   "inicio": "2027-01-12T19:00"
+  },
+  {
+   "rodada": 2,
+   "mandante": "Guarani",
+   "visitante": "Bragantino",
+   "data": "13/01/2027",
+   "inicio": "2027-01-13T19:00"
+  },
+  {
+   "rodada": 2,
+   "mandante": "Palmeiras",
+   "visitante": "Santos",
+   "data": "13/01/2027",
+   "inicio": "2027-01-13T19:30"
+  },
+  {
+   "rodada": 2,
+   "mandante": "Botafogo-SP",
+   "visitante": "Juventus",
+   "data": "13/01/2027",
+   "inicio": "2027-01-13T20:00"
+  },
+  {
+   "rodada": 2,
+   "mandante": "São Bernardo",
+   "visitante": "Primavera",
+   "data": "13/01/2027",
+   "inicio": "2027-01-13T21:00"
+  },
+  {
+   "rodada": 2,
+   "mandante": "Mirassol",
+   "visitante": "Ferroviária",
+   "data": "14/01/2027",
+   "inicio": "2027-01-14T19:00"
+  },
+  {
+   "rodada": 2,
+   "mandante": "Noroeste",
+   "visitante": "Corinthians",
+   "data": "14/01/2027",
+   "inicio": "2027-01-14T19:30"
+  },
+  {
+   "rodada": 2,
+   "mandante": "Portuguesa",
+   "visitante": "São Paulo",
+   "data": "14/01/2027",
+   "inicio": "2027-01-14T21:30"
+  },
+  {
+   "rodada": 3,
+   "mandante": "Santos",
+   "visitante": "Juventus",
+   "data": "16/01/2027",
+   "inicio": "2027-01-16T16:00"
+  },
+  {
+   "rodada": 3,
+   "mandante": "Novorizontino",
+   "visitante": "Bragantino",
+   "data": "16/01/2027",
+   "inicio": "2027-01-16T17:00"
+  },
+  {
+   "rodada": 3,
+   "mandante": "Capivariano",
+   "visitante": "São Bernardo",
+   "data": "16/01/2027",
+   "inicio": "2027-01-16T18:30"
+  },
+  {
+   "rodada": 3,
+   "mandante": "Primavera",
+   "visitante": "Palmeiras",
+   "data": "16/01/2027",
+   "inicio": "2027-01-16T20:30"
+  },
+  {
+   "rodada": 3,
+   "mandante": "Portuguesa",
+   "visitante": "Mirassol",
+   "data": "17/01/2027",
+   "inicio": "2027-01-17T15:00"
+  },
+  {
+   "rodada": 3,
+   "mandante": "Ferroviária",
+   "visitante": "Noroeste",
+   "data": "17/01/2027",
+   "inicio": "2027-01-17T17:00"
+  },
+  {
+   "rodada": 3,
+   "mandante": "Botafogo-SP",
+   "visitante": "Guarani",
+   "data": "17/01/2027",
+   "inicio": "2027-01-17T18:30"
+  },
+  {
+   "rodada": 3,
+   "mandante": "São Paulo",
+   "visitante": "Corinthians",
+   "data": "17/01/2027",
+   "inicio": "2027-01-17T20:30"
+  },
+  {
+   "rodada": 4,
+   "mandante": "São Bernardo",
+   "visitante": "Novorizontino",
+   "data": "20/01/2027",
+   "inicio": "2027-01-20T19:00"
+  },
+  {
+   "rodada": 4,
+   "mandante": "Santos",
+   "visitante": "São Paulo",
+   "data": "20/01/2027",
+   "inicio": "2027-01-20T19:45"
+  },
+  {
+   "rodada": 4,
+   "mandante": "Noroeste",
+   "visitante": "Primavera",
+   "data": "20/01/2027",
+   "inicio": "2027-01-20T20:00"
+  },
+  {
+   "rodada": 4,
+   "mandante": "Mirassol",
+   "visitante": "Botafogo-SP",
+   "data": "20/01/2027",
+   "inicio": "2027-01-20T21:00"
+  },
+  {
+   "rodada": 4,
+   "mandante": "Bragantino",
+   "visitante": "Portuguesa",
+   "data": "21/01/2027",
+   "inicio": "2027-01-21T19:00"
+  },
+  {
+   "rodada": 4,
+   "mandante": "Guarani",
+   "visitante": "Palmeiras",
+   "data": "21/01/2027",
+   "inicio": "2027-01-21T19:30"
+  },
+  {
+   "rodada": 4,
+   "mandante": "Juventus",
+   "visitante": "Ferroviária",
+   "data": "21/01/2027",
+   "inicio": "2027-01-21T20:30"
+  },
+  {
+   "rodada": 4,
+   "mandante": "Corinthians",
+   "visitante": "Capivariano",
+   "data": "21/01/2027",
+   "inicio": "2027-01-21T21:30"
+  },
+  {
+   "rodada": 5,
+   "mandante": "Botafogo-SP",
+   "visitante": "Novorizontino",
+   "data": "23/01/2027",
+   "inicio": "2027-01-23T18:30"
+  },
+  {
+   "rodada": 5,
+   "mandante": "São Bernardo",
+   "visitante": "São Paulo",
+   "data": "23/01/2027",
+   "inicio": "2027-01-23T20:30"
+  },
+  {
+   "rodada": 5,
+   "mandante": "Portuguesa",
+   "visitante": "Juventus",
+   "data": "24/01/2027",
+   "inicio": "2027-01-24T11:00"
+  },
+  {
+   "rodada": 5,
+   "mandante": "Mirassol",
+   "visitante": "Primavera",
+   "data": "24/01/2027",
+   "inicio": "2027-01-24T16:00"
+  },
+  {
+   "rodada": 5,
+   "mandante": "Guarani",
+   "visitante": "Noroeste",
+   "data": "24/01/2027",
+   "inicio": "2027-01-24T17:00"
+  },
+  {
+   "rodada": 5,
+   "mandante": "Capivariano",
+   "visitante": "Bragantino",
+   "data": "24/01/2027",
+   "inicio": "2027-01-24T18:30"
+  },
+  {
+   "rodada": 5,
+   "mandante": "Corinthians",
+   "visitante": "Santos",
+   "data": "24/01/2027",
+   "inicio": "2027-01-24T20:30"
+  },
+  {
+   "rodada": 5,
+   "mandante": "Palmeiras",
+   "visitante": "Ferroviária",
+   "data": "24/01/2027",
+   "inicio": ""
+  },
+  {
+   "rodada": 6,
+   "mandante": "Novorizontino",
+   "visitante": "Portuguesa",
+   "data": "30/01/2027",
+   "inicio": "2027-01-30T16:00"
+  },
+  {
+   "rodada": 6,
+   "mandante": "Noroeste",
+   "visitante": "São Bernardo",
+   "data": "30/01/2027",
+   "inicio": "2027-01-30T17:00"
+  },
+  {
+   "rodada": 6,
+   "mandante": "Primavera",
+   "visitante": "Capivariano",
+   "data": "30/01/2027",
+   "inicio": "2027-01-30T18:30"
+  },
+  {
+   "rodada": 6,
+   "mandante": "São Paulo",
+   "visitante": "Botafogo-SP",
+   "data": "30/01/2027",
+   "inicio": "2027-01-30T20:30"
+  },
+  {
+   "rodada": 6,
+   "mandante": "Ferroviária",
+   "visitante": "Guarani",
+   "data": "31/01/2027",
+   "inicio": "2027-01-31T15:00"
+  },
+  {
+   "rodada": 6,
+   "mandante": "Palmeiras",
+   "visitante": "Corinthians",
+   "data": "31/01/2027",
+   "inicio": "2027-01-31T16:00"
+  },
+  {
+   "rodada": 6,
+   "mandante": "Juventus",
+   "visitante": "Mirassol",
+   "data": "31/01/2027",
+   "inicio": "2027-01-31T17:00"
+  },
+  {
+   "rodada": 6,
+   "mandante": "Bragantino",
+   "visitante": "Santos",
+   "data": "31/01/2027",
+   "inicio": "2027-01-31T20:30"
+  },
+  {
+   "rodada": 7,
+   "mandante": "São Paulo",
+   "visitante": "Palmeiras",
+   "data": "06/02/2027",
+   "inicio": "2027-02-06T16:00"
+  },
+  {
+   "rodada": 7,
+   "mandante": "Capivariano",
+   "visitante": "Noroeste",
+   "data": "06/02/2027",
+   "inicio": "2027-02-06T17:00"
+  },
+  {
+   "rodada": 7,
+   "mandante": "Guarani",
+   "visitante": "Mirassol",
+   "data": "06/02/2027",
+   "inicio": "2027-02-06T19:30"
+  },
+  {
+   "rodada": 7,
+   "mandante": "São Bernardo",
+   "visitante": "Botafogo-SP",
+   "data": "06/02/2027",
+   "inicio": "2027-02-06T20:30"
+  },
+  {
+   "rodada": 7,
+   "mandante": "Juventus",
+   "visitante": "Novorizontino",
+   "data": "07/02/2027",
+   "inicio": "2027-02-07T15:00"
+  },
+  {
+   "rodada": 7,
+   "mandante": "Santos",
+   "visitante": "Portuguesa",
+   "data": "07/02/2027",
+   "inicio": "2027-02-07T16:00"
+  },
+  {
+   "rodada": 7,
+   "mandante": "Bragantino",
+   "visitante": "Ferroviária",
+   "data": "07/02/2027",
+   "inicio": "2027-02-07T18:30"
+  },
+  {
+   "rodada": 7,
+   "mandante": "Corinthians",
+   "visitante": "Primavera",
+   "data": "07/02/2027",
+   "inicio": "2027-02-07T20:30"
+  },
+  {
+   "rodada": 8,
+   "mandante": "Botafogo-SP",
+   "visitante": "Corinthians",
+   "data": "14/02/2027",
+   "inicio": "2027-02-14T20:30"
+  },
+  {
+   "rodada": 8,
+   "mandante": "Ferroviária",
+   "visitante": "São Bernardo",
+   "data": "14/02/2027",
+   "inicio": "2027-02-14T20:30"
+  },
+  {
+   "rodada": 8,
+   "mandante": "Mirassol",
+   "visitante": "Santos",
+   "data": "14/02/2027",
+   "inicio": "2027-02-14T20:30"
+  },
+  {
+   "rodada": 8,
+   "mandante": "Noroeste",
+   "visitante": "Juventus",
+   "data": "14/02/2027",
+   "inicio": "2027-02-14T20:30"
+  },
+  {
+   "rodada": 8,
+   "mandante": "Novorizontino",
+   "visitante": "São Paulo",
+   "data": "14/02/2027",
+   "inicio": "2027-02-14T20:30"
+  },
+  {
+   "rodada": 8,
+   "mandante": "Palmeiras",
+   "visitante": "Bragantino",
+   "data": "14/02/2027",
+   "inicio": "2027-02-14T20:30"
+  },
+  {
+   "rodada": 8,
+   "mandante": "Portuguesa",
+   "visitante": "Capivariano",
+   "data": "14/02/2027",
+   "inicio": "2027-02-14T20:30"
+  },
+  {
+   "rodada": 8,
+   "mandante": "Primavera",
+   "visitante": "Guarani",
+   "data": "14/02/2027",
+   "inicio": "2027-02-14T20:30"
+  }
+ ],
+ "mata_mata": {
+  "jogos": []
+ },
+ "historico_previsoes": [
+  {
+   "rodada": 1,
+   "mandante": "Corinthians",
+   "visitante": "Novorizontino",
+   "p_mandante": 45.1,
+   "p_empate": 27.1,
+   "p_visitante": 27.8,
+   "p_modelo": [
+    44.9,
+    27.3,
+    27.9
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "01/01/2027",
+   "placar": null
+  },
+  {
+   "rodada": 1,
+   "mandante": "Ferroviária",
+   "visitante": "Portuguesa",
+   "p_mandante": 41.7,
+   "p_empate": 29.5,
+   "p_visitante": 28.7,
+   "p_modelo": [
+    41.6,
+    29.7,
+    28.7
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "01/01/2027",
+   "placar": null
+  },
+  {
+   "rodada": 1,
+   "mandante": "Bragantino",
+   "visitante": "Noroeste",
+   "p_mandante": 72.9,
+   "p_empate": 18.2,
+   "p_visitante": 8.9,
+   "p_modelo": [
+    73.0,
+    18.0,
+    9.0
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "01/01/2027",
+   "placar": null
+  },
+  {
+   "rodada": 1,
+   "mandante": "Capivariano",
+   "visitante": "Palmeiras",
+   "p_mandante": 17.0,
+   "p_empate": 24.4,
+   "p_visitante": 58.6,
+   "p_modelo": [
+    17.0,
+    24.4,
+    58.6
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "01/01/2027",
+   "placar": null
+  },
+  {
+   "rodada": 1,
+   "mandante": "Juventus",
+   "visitante": "São Bernardo",
+   "p_mandante": 28.9,
+   "p_empate": 25.6,
+   "p_visitante": 45.5,
+   "p_modelo": [
+    28.8,
+    25.8,
+    45.5
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "01/01/2027",
+   "placar": null
+  },
+  {
+   "rodada": 1,
+   "mandante": "Santos",
+   "visitante": "Guarani",
+   "p_mandante": 62.8,
+   "p_empate": 21.3,
+   "p_visitante": 15.9,
+   "p_modelo": [
+    63.2,
+    21.2,
+    15.6
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "01/01/2027",
+   "placar": null
+  },
+  {
+   "rodada": 1,
+   "mandante": "Primavera",
+   "visitante": "Botafogo-SP",
+   "p_mandante": 35.6,
+   "p_empate": 27.5,
+   "p_visitante": 36.9,
+   "p_modelo": [
+    35.4,
+    27.8,
+    36.8
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "01/01/2027",
+   "placar": null
+  },
+  {
+   "rodada": 1,
+   "mandante": "São Paulo",
+   "visitante": "Mirassol",
+   "p_mandante": 47.1,
+   "p_empate": 27.8,
+   "p_visitante": 25.1,
+   "p_modelo": [
+    46.9,
+    27.9,
+    25.1
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "01/01/2027",
+   "placar": null
+  },
+  {
+   "rodada": 2,
+   "mandante": "Novorizontino",
+   "visitante": "Capivariano",
+   "p_mandante": 70.7,
+   "p_empate": 18.9,
+   "p_visitante": 10.4,
+   "p_modelo": [
+    70.5,
+    19.1,
+    10.4
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "01/01/2027",
+   "placar": null
+  },
+  {
+   "rodada": 2,
+   "mandante": "Guarani",
+   "visitante": "Bragantino",
+   "p_mandante": 22.6,
+   "p_empate": 27.5,
+   "p_visitante": 49.9,
+   "p_modelo": [
+    22.6,
+    27.7,
+    49.7
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "01/01/2027",
+   "placar": null
+  },
+  {
+   "rodada": 2,
+   "mandante": "Palmeiras",
+   "visitante": "Santos",
+   "p_mandante": 48.7,
+   "p_empate": 28.1,
+   "p_visitante": 23.2,
+   "p_modelo": [
+    48.8,
+    28.0,
+    23.2
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "01/01/2027",
+   "placar": null
+  },
+  {
+   "rodada": 2,
+   "mandante": "Botafogo-SP",
+   "visitante": "Juventus",
+   "p_mandante": 66.3,
+   "p_empate": 21.2,
+   "p_visitante": 12.5,
+   "p_modelo": [
+    66.0,
+    21.5,
+    12.6
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "01/01/2027",
+   "placar": null
+  },
+  {
+   "rodada": 2,
+   "mandante": "São Bernardo",
+   "visitante": "Primavera",
+   "p_mandante": 66.2,
+   "p_empate": 21.0,
+   "p_visitante": 12.8,
+   "p_modelo": [
+    65.8,
+    21.0,
+    13.2
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "01/01/2027",
+   "placar": null
+  },
+  {
+   "rodada": 2,
+   "mandante": "Mirassol",
+   "visitante": "Ferroviária",
+   "p_mandante": 45.5,
+   "p_empate": 30.3,
+   "p_visitante": 24.2,
+   "p_modelo": [
+    45.8,
+    30.2,
+    24.1
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "01/01/2027",
+   "placar": null
+  },
+  {
+   "rodada": 2,
+   "mandante": "Noroeste",
+   "visitante": "Corinthians",
+   "p_mandante": 19.5,
+   "p_empate": 25.9,
+   "p_visitante": 54.7,
+   "p_modelo": [
+    19.6,
+    26.3,
+    54.1
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "01/01/2027",
+   "placar": null
+  },
+  {
+   "rodada": 2,
+   "mandante": "Portuguesa",
+   "visitante": "São Paulo",
+   "p_mandante": 31.1,
+   "p_empate": 30.6,
+   "p_visitante": 38.3,
+   "p_modelo": [
+    31.3,
+    30.3,
+    38.4
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "01/01/2027",
+   "placar": null
+  }
+ ],
+ "classificacao": {
+  "Botafogo-SP": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Bragantino": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Capivariano": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Corinthians": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Ferroviária": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Guarani": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Juventus": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Mirassol": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Noroeste": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Novorizontino": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Palmeiras": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Portuguesa": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Primavera": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Santos": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "São Bernardo": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "São Paulo": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  }
+ },
+ "casa": {
+  "Botafogo-SP": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Bragantino": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Capivariano": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Corinthians": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Ferroviária": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Guarani": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Juventus": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Mirassol": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Noroeste": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Novorizontino": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Palmeiras": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Portuguesa": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Primavera": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Santos": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "São Bernardo": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "São Paulo": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  }
+ },
+ "fora": {
+  "Botafogo-SP": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Bragantino": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Capivariano": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Corinthians": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Ferroviária": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Guarani": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Juventus": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Mirassol": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Noroeste": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Novorizontino": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Palmeiras": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Portuguesa": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Primavera": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Santos": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "São Bernardo": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "São Paulo": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  }
+ },
+ "ultimos10": {
+  "Botafogo-SP": {
+   "P": 12.48,
+   "GP": 10.45,
+   "GC": 11.89
+  },
+  "Bragantino": {
+   "P": 17.98,
+   "GP": 13.66,
+   "GC": 7.84
+  },
+  "Capivariano": {
+   "P": 9.34,
+   "GP": 9.04,
+   "GC": 15.16
+  },
+  "Corinthians": {
+   "P": 16.45,
+   "GP": 13.02,
+   "GC": 9.18
+  },
+  "Ferroviária": {
+   "P": 12.14,
+   "GP": 9.44,
+   "GC": 11.19
+  },
+  "Guarani": {
+   "P": 12.27,
+   "GP": 11.61,
+   "GC": 13.56
+  },
+  "Juventus": {
+   "P": 8.44,
+   "GP": 9.39,
+   "GC": 17.35
+  },
+  "Mirassol": {
+   "P": 15.07,
+   "GP": 12.24,
+   "GC": 10.23
+  },
+  "Noroeste": {
+   "P": 9.66,
+   "GP": 9.6,
+   "GC": 15.35
+  },
+  "Novorizontino": {
+   "P": 17.0,
+   "GP": 15.22,
+   "GC": 10.51
+  },
+  "Palmeiras": {
+   "P": 19.18,
+   "GP": 15.12,
+   "GC": 7.58
+  },
+  "Portuguesa": {
+   "P": 13.01,
+   "GP": 10.94,
+   "GC": 11.69
+  },
+  "Primavera": {
+   "P": 9.53,
+   "GP": 9.91,
+   "GC": 16.0
+  },
+  "Santos": {
+   "P": 16.94,
+   "GP": 14.98,
+   "GC": 10.39
+  },
+  "São Bernardo": {
+   "P": 13.48,
+   "GP": 12.31,
+   "GC": 12.54
+  },
+  "São Paulo": {
+   "P": 15.65,
+   "GP": 12.72,
+   "GC": 9.94
+  }
+ }
+}

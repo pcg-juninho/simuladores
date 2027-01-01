@@ -10,7 +10,7 @@ As automações acordam de hora em hora, mas só buscam dados e rodam a simulaç
 6. toda segunda às 09h -> roda de qualquer jeito (conferência geral).
 Fora disso, não roda (sem gasto e sem commit à toa).
 
-    python3 scripts/agenda.py champions|nfl|brasileirao|nba
+    python3 scripts/agenda.py champions|nfl|brasileirao|nba|paulistao
 Escreve rodar=true/false em $GITHUB_OUTPUT (no GitHub Actions) e explica o motivo.
 """
 import json
@@ -63,6 +63,12 @@ def inicios_brasileirao(d):
     return out
 
 
+def inicios_paulistao(d):
+    out = inicios_brasileirao(d)
+    return out + [(datetime.fromisoformat(j["inicio"]).replace(tzinfo=BRT), j.get("gm") is not None and not j.get("provisorio"))
+                  for j in (d.get("mata_mata") or {}).get("jogos", []) if j.get("inicio")]
+
+
 def esperando_rodada(sim, d):
     """Mata-mata/playoffs: fase de liga/temporada encerrada e nenhum jogo futuro marcado ainda."""
     if sim == "nba":                                      # sem jogos ou playoffs esperando a próxima rodada ser marcada
@@ -74,6 +80,9 @@ def esperando_rodada(sim, d):
         return not any(j.get("pm") is None for j in po)
     if sim == "brasileirao":                              # tabela de 2027 ainda não publicada
         return not d.get("encerrado") and not d.get("jogos_restantes") and not d.get("resultados")
+    if sim == "paulistao":                                # 1ª fase acabou e a próxima fase ainda não foi marcada
+        return (not d.get("encerrado") and not d.get("jogos_restantes")
+                and all(j.get("gm") is not None for j in (d.get("mata_mata") or {}).get("jogos", [])))
     if sim == "champions":
         if d.get("jogos_restantes"):
             return False
@@ -100,7 +109,8 @@ def decide(sim, agora, evento):
         return True, "placar esperando a segunda fonte"
     if d.get("encerrado"):
         return False, "campeonato encerrado"
-    ini = {"champions": inicios_champions, "nfl": inicios_nfl, "brasileirao": inicios_brasileirao, "nba": inicios_nba}[sim](d)
+    ini = {"champions": inicios_champions, "nfl": inicios_nfl, "brasileirao": inicios_brasileirao, "nba": inicios_nba,
+           "paulistao": inicios_paulistao}[sim](d)
     for t, feito in ini:
         if not feito and t + timedelta(hours=2, minutes=30) <= agora <= t + timedelta(hours=72):
             return True, f"jogo de {t:%d/%m %H:%M} provavelmente encerrado e ainda sem placar"

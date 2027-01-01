@@ -64,6 +64,11 @@
   <div class="res" id="nba-res"></div>
   <span class="vai">Abrir o simulador da NBA →</span>
 </a>
+<a class="card" href="paulistao/" id="c-pau">
+  <div class="top"><b class="lg"><img src="estudos/logos/competicoes/paulistao.png" alt="" onerror="this.replaceWith('⚽')"></b><span>Paulistão 2027<small id="pau-at">1ª fase e mata-mata</small></span></div>
+  <div class="res" id="pau-res"></div>
+  <span class="vai">Abrir o simulador do Paulistão →</span>
+</a>
 <a class="card" href="brasileirao/" id="c-bra">
   <div class="top"><b class="lg"><img src="estudos/logos/competicoes/brasileirao.png" alt="" onerror="this.replaceWith('⚽')"></b><span>Brasileirão 2027<small id="bra-at">Classificação e projeção até a 38ª rodada</small></span></div>
   <div class="res" id="bra-res"></div>
@@ -111,6 +116,18 @@
     for (const cf of ['East', 'West']) {
       const l = D.tabela.filter((r) => r.conf === cf).sort((a, b) => a.seed_atual - b.seed_atual)[0];
       bloco(box, `Líder do ${cf === 'East' ? 'Leste' : 'Oeste'}`, `<span><strong>${esc(l.time)}</strong> ${l.V}-${l.D}</span>`);
+    }
+  }).catch(() => {});
+  ler('paulistao/index.html').then((D) => {
+    if (!D) return; const box = document.getElementById('pau-res'), M = D.meta;
+    document.getElementById('pau-at').textContent = `Atualizado em ${M.gerado} · ${M.fase_encerrada ? 'mata-mata' : /^antes/.test(M.rodada_base) ? 'começa em 09/01/2027' : 'após a ' + M.rodada_base + ' rodada'}`;
+    const c = D.tabela.slice().sort((a, b) => b.prob_titulo - a.prob_titulo)[0];
+    bloco(box, 'Favorito ao título', `<span><strong>${esc(c.clube)}</strong></span><span class="p">${pct(c.prob_titulo)}</span>`);
+    if (!M.fase_encerrada) {
+      const l = D.tabela.slice().sort((a, b) => b.prob_lider - a.prob_lider)[0];
+      bloco(box, 'Favorito ao 1º lugar', `<span><strong>${esc(l.clube)}</strong></span><span class="p">${pct(l.prob_lider)}</span>`);
+      const z = D.tabela.slice().sort((a, b) => b.prob_z2 - a.prob_z2)[0];
+      bloco(box, 'Mais ameaçado de queda', `<span><strong>${esc(z.clube)}</strong></span><span class="p">${pct(z.prob_z2)}</span>`);
     }
   }).catch(() => {});
   ler('brasileirao/index.html').then((D) => {

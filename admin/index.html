@@ -63,7 +63,7 @@ a { color:inherit }
   const CHAVE = 'sb_publishable_HptFVk_Luhw5vOIGnfLPow_D7UnEkSq';
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, txt, pai) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; if (pai) pai.appendChild(e); return e; };
-  const NOMES = { nfl: 'NFL', champions: 'Champions', nba: 'NBA', brasileirao: 'Brasileirão', f1: 'Fórmula 1' };
+  const NOMES = { nfl: 'NFL', champions: 'Champions', nba: 'NBA', brasileirao: 'Brasileirão', paulistao: 'Paulistão', f1: 'Fórmula 1' };
   let senha = ''; try { senha = sessionStorage.getItem('adm-senha') || ''; } catch (e) {}
   let usuarios = [];
   async function rpc(fn, corpo) {

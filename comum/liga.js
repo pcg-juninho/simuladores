@@ -1,11 +1,12 @@
 /* Cabeçalho no estilo do site de cada liga (25/12/2026): faixa, logo, abas e próximos jogos.
    Só monta o visual: as abas são as mesmas da página (movidas para a barra), com todas as funções de antes.
-   Usa <html data-liga="nfl|champions|nba|brasileirao">. Cores e fontes em liga.css. */
+   Usa <html data-liga="nfl|champions|nba|brasileirao|paulistao">. Cores e fontes em liga.css. */
 (function () {
   const liga = document.documentElement.dataset.liga; const wrap = document.querySelector('.wrap');
   const abas = document.querySelector('.app-tabs'); if (!liga || !wrap || !abas) return;
   const L = { nfl: { nome: 'NFL', logo: '../logos/nfl.png', dono: 'a NFL' }, champions: { nome: 'Champions League', logo: '../logos/champions.png', dono: 'a UEFA' },
-    nba: { nome: 'NBA', logo: '../logos/nba.png', dono: 'a NBA' }, brasileirao: { nome: 'Brasileirão', logo: '../estudos/logos/competicoes/brasileirao.png', dono: 'a CBF' } }[liga];
+    nba: { nome: 'NBA', logo: '../logos/nba.png', dono: 'a NBA' }, brasileirao: { nome: 'Brasileirão', logo: '../estudos/logos/competicoes/brasileirao.png', dono: 'a CBF' },
+    paulistao: { nome: 'Paulistão', logo: '../estudos/logos/competicoes/paulistao.png', dono: 'a FPF' } }[liga];
   const mk = (tag, cls, txt, pai) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; if (pai) pai.appendChild(e); return e; };
   let D = {}; try { D = JSON.parse(document.getElementById('br-data').textContent); } catch (e) {}
 
@@ -13,7 +14,7 @@
   const topo = mk('div', 'lg-topo');
   const volta = document.querySelector('.app-home');
   if (volta) { volta.lastChild.textContent = 'Tabelas e simuladores'; volta.classList.add('lg-volta'); topo.appendChild(volta); }
-  mk('span', 'lg-temp', liga === 'nfl' ? 'Temporada 2026' : liga === 'brasileirao' ? 'Série A 2027' : 'Temporada 2026/27', topo);
+  mk('span', 'lg-temp', liga === 'nfl' ? 'Temporada 2026' : liga === 'brasileirao' ? 'Série A 2027' : liga === 'paulistao' ? 'Série A1 2027' : 'Temporada 2026/27', topo);
 
   // barra com o logo e as abas (fica presa no topo)
   const barra = mk('div', 'lg-barra'); const marca = mk('span', 'lg-marca', null, barra);
@@ -56,7 +57,7 @@
     }).catch(() => {});
   }
 
-  const ordem = { nfl: [topo, placar, barra], champions: [topo, barra, placar], nba: [topo, barra, placar], brasileirao: [topo, barra, placar] }[liga];
+  const ordem = { nfl: [topo, placar, barra], champions: [topo, barra, placar], nba: [topo, barra, placar], brasileirao: [topo, barra, placar], paulistao: [topo, barra, placar] }[liga];
   for (const e of ordem) if (e !== placar || js.length) document.body.insertBefore(e, wrap);
   const mede = () => document.documentElement.style.setProperty('--lg-barra', barra.offsetHeight + 'px'); mede(); window.addEventListener('resize', mede);
   setTimeout(centra, 0);

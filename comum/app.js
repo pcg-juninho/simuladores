@@ -37,6 +37,11 @@
       const r0 = Object.keys(D.evol || {}).map(Number).sort((a, b) => a - b)[0];
       for (const r of (D.evol || {})[r0] || []) camp[r.clube] = `${r.P} pts · ${r.pos}º`;
     }
+    // Paulistão: pontos e posição atuais, depois do primeiro jogo (01/01/2027)
+    if (C.chave === 'pau-app-aba') {
+      const r0 = Object.keys(D.evol || {}).map(Number).sort((a, b) => a - b)[0];
+      const tb = (D.evol || {})[r0] || []; if (tb.some((r) => r.J)) for (const r of tb) camp[r.clube] = `${r.P} pts · ${r.pos}º`;
+    }
     function lado(c, dir) {
       const t = mk('div', 't' + (dir ? ' r' : ''));
       let nm = mk('span', '', C.apelido ? c.split(' ').pop() : c); nm.title = c;

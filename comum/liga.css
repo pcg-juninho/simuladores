@@ -1,5 +1,5 @@
 /* Visual inspirado no site de cada liga (25/12/2026). Carregado por último, por cima de app.css.
-   Bloco 1: estrutura do cabeçalho; bloco 2: NFL; 3: Champions; 4: NBA; 5: Brasileirão. */
+   Bloco 1: estrutura do cabeçalho; bloco 2: NFL; 3: Champions; 4: NBA; 5: Brasileirão; 6: Paulistão. */
 @font-face{font-family:LBar;font-weight:800;font-style:italic;font-display:swap;src:url(fontes/barlow-800i.woff2)}
 @font-face{font-family:LBar;font-weight:900;font-style:italic;font-display:swap;src:url(fontes/barlow-900i.woff2)}
 @font-face{font-family:LArc;font-weight:400;font-display:swap;src:url(fontes/archivo-400.woff2)}
@@ -171,3 +171,45 @@ html[data-liga=brasileirao][data-theme=dark] :is(h1,#titulo){color:var(--accent)
 html[data-liga=brasileirao][data-theme=dark] tbody tr:nth-child(odd):not(.sel) td:not(.hm){background:#1c1940}
 html[data-liga=brasileirao][data-theme=dark] :is(.btn.pri,.bar i){color:#0b0d12 !important}
 html[data-liga=brasileirao][data-theme=dark] img[src*="escudos/"]{filter:drop-shadow(0 0 .6px #ffffffd9) drop-shadow(0 0 .6px #ffffff80)}
+
+/* ---------- 6. Paulistão: preto, vermelho e branco da FPF, com fio dourado do escudo */
+:root[data-liga=paulistao][data-theme]{--app-bg:#f4f4f3;--app-card:#fff;--app-line:#e3e2e0;--app-mut:#62605d;--app-fg:#141414;--accent:#b80f1f;--g6:#3a3a3a;--gold:#a87900;--z4:#b80f1f;--heat:184,15,31;--sel:#fbe9ea;--bg:#f4f4f3;--surface:#fff;--fg:#141414;--muted:#62605d;--line:#e3e2e0;--faint:#cfcdca;--fc:LArc;--ft:LBar;--fn:LBar;--display:LBar}
+html[data-liga=paulistao] .lg-topo{background:#b80f1f;color:#fff}
+html[data-liga=paulistao] .lg-barra{background:#111;color:#fff;box-shadow:inset 0 -2px 0 #e9b93a}
+html[data-liga=paulistao] .lg-barra .app-tabs button{font-style:italic;font-weight:800;font-size:1.08rem;text-transform:uppercase}
+html[data-liga=paulistao] .lg-barra .app-tabs button[aria-selected=true]{border-color:#e9b93a;color:#f4cb5c}
+html[data-liga=paulistao] .lg-jogos{padding-block:10px;background:#fff;border-bottom:1px solid var(--app-line)}
+html[data-liga=paulistao] .lg-rot{background:#b80f1f;color:#fff;border-radius:6px;font:italic 900 1rem/1.05 LBar;text-transform:uppercase}
+html[data-liga=paulistao] .lg-jogo{background:#fff;border:1px solid var(--app-line);border-radius:6px}
+html[data-liga=paulistao] .lg-jogo:hover{border-color:#b80f1f}
+html[data-liga=paulistao] .lg-jogo .q{color:#b80f1f}
+html[data-liga=paulistao] :is(h1,#titulo){font-style:italic;font-weight:900 !important;text-transform:uppercase}
+html[data-liga=paulistao] .panel h2{font-style:italic;font-weight:900 !important;font-size:1.3rem !important;text-transform:uppercase !important}
+html[data-liga=paulistao] :is(.panel,.card,.tbl-wrap){border-radius:8px !important}
+html[data-liga=paulistao] .jg-dia{font-style:italic;font-weight:800;font-size:.95rem;color:var(--app-fg)}
+html[data-liga=paulistao] :is(.btn,.sim-tools button){border-radius:6px !important;font-weight:700}
+html[data-liga=paulistao] .sim-side .card .big{font-size:1.05rem !important}
+html[data-liga=paulistao] .ser .lado.ven{color:#fff}
+html[data-liga=paulistao] .badge:has(img){border:0 !important;background:none !important;box-shadow:none !important;outline:0 !important;padding:0 !important}
+@media(max-width:520px){
+ html[data-liga=paulistao] :is(#p-tabela,#v-ko) :is(td,th){padding-inline:4px !important}
+ html[data-liga=paulistao] :is(#p-tabela,#v-ko) td{font-size:.8rem}
+ html[data-liga=paulistao] :is(#p-tabela,#v-ko) th{font-size:.6rem !important;letter-spacing:.02em}
+ html[data-liga=paulistao] #p-tabela :is(th,td):nth-child(5){display:none}
+ html[data-liga=paulistao] :is(#p-tabela,#v-ko) td.club .cl{gap:5px}
+ html[data-liga=paulistao] :is(#p-tabela,#v-ko) td.club .badge{width:22px;height:22px;font-size:7px}
+ html[data-liga=paulistao] #p-tabela td.pos{width:auto}
+ html[data-liga=paulistao] .jg{grid-template-columns:minmax(0,1fr) 78px minmax(0,1fr)}
+ html[data-liga=paulistao] .jg .t{font-size:.77rem;gap:5px}
+}
+@media(max-width:620px){html[data-liga=paulistao] .lg-barra .app-tabs button{padding-inline:9px;font-size:1rem}}
+
+/* Paulistão, modo noturno (data-theme=dark, segue o sistema) */
+:root[data-liga=paulistao][data-theme=dark]{--app-bg:#0e0d0d;--app-card:#1a1818;--app-line:#332f2f;--app-mut:#aca6a4;--app-fg:#f6f4f3;--accent:#ff7480;--g6:#b9b4b2;--gold:#e9b93a;--z4:#ff7480;--heat:214,44,60;--sel:#3a1b1f;--bg:#0e0d0d;--surface:#1a1818;--fg:#f6f4f3;--muted:#aca6a4;--line:#332f2f;--faint:#4a4544;color-scheme:dark}
+html[data-liga=paulistao][data-theme=dark] .lg-jogos{background:#141212}
+html[data-liga=paulistao][data-theme=dark] .lg-jogo{background:#1a1818}
+html[data-liga=paulistao][data-theme=dark] .lg-jogo:hover{border-color:var(--accent)}
+html[data-liga=paulistao][data-theme=dark] .lg-jogo .q{color:var(--accent)}
+html[data-liga=paulistao][data-theme=dark] :is(.btn.pri,.bar i,.ser .lado.ven){color:#140506 !important}
+html[data-liga=paulistao][data-theme=dark] .bar .be{background:#807a78}
+html[data-liga=paulistao][data-theme=dark] img[src*="escudos/"]{filter:drop-shadow(0 0 .6px #ffffffd9) drop-shadow(0 0 .6px #ffffff80)}
