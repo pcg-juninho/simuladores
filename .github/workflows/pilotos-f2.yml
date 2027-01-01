@@ -1,0 +1,31 @@
+name: Ficha dos pilotos da F2
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: [scripts/dados_pilotos_f2.py]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pilotos-f2
+  cancel-in-progress: false
+
+jobs:
+  pilotos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow numpy imagequant pyoxipng
+      - run: python3 scripts/dados_pilotos_f2.py
+      - name: Publicar se mudou
+        run: |
+          git add f2/pilotos.json
+          if git diff --cached --quiet; then echo "Sem mudanças."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git commit -m "F2: ficha dos pilotos"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin main && exit 0; sleep 5; done
+          exit 1
