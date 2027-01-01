@@ -351,6 +351,7 @@
     document.getElementById('anos').innerHTML = ['classificacao', 'pilotos', 'resultados'].includes(v) ? [D.anterior.ano, D.ano].map((a) => `<button type="button" data-ano="${a}" aria-pressed="${a === (v === 'pilotos' ? ANOP : v === 'resultados' ? anoR : ANO)}">${a}</button>`).join('') : '';
     document.title = `${v === 'piloto' && (P[arg] || V[arg]) ? (P[arg] || V[arg]).sob : MENU.find((m) => m[0] === at)[1]} · Fórmula 2 · Tabelas e simuladores`;
     if (!primeira) { window.scrollTo(0, 0); tela.focus({ preventScroll: true }); } primeira = false; simula(); fluxo();
+    const ch = tela.querySelector('.ctl .chips [aria-current]'); if (ch) { const q = ch.parentElement; q.scrollLeft = ch.offsetLeft - q.offsetLeft - (q.clientWidth - ch.offsetWidth) / 2; }
   }
   document.getElementById('anos').addEventListener('click', (e) => { const b = e.target.closest('[data-ano]'); if (b) { if (location.hash.startsWith('#resultados')) { location.hash = `#resultados/${b.dataset.ano}`; return; } if (location.hash.startsWith('#pilotos')) ANOP = +b.dataset.ano; else ANO = +b.dataset.ano; desenha(); } });
   tela.addEventListener('click', (e) => {
