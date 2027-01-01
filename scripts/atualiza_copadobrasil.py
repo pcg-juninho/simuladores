@@ -111,7 +111,8 @@ def main():
         except Exception as e:  # noqa: BLE001
             print(f"AVISO: TheSportsDB indisponível em {dia} ({e}).")
     for j, placar, pen, venc in achados.values():
-        h, v = j["mandante"], j["visitante"]; seg = next((p for (x, y, _), p in ts.items() if (x, y) == (h, v)), None)
+        h, v = j["mandante"], j["visitante"]; seg = next((p for (x, y, q), p in ts.items() if ((x, y) == (h, v) or (x == h and y is None) or (x is None and y == v))   # um nome só basta: cada clube joga uma vez por dia
+                                                         and abs((q - dt(j)).days) <= 1), None)
         sit, p, obs = decide(d, f"{j['fase']}|{j['perna']}|{h}|{v}", {"ESPN": placar, "TheSportsDB": seg}, agora); j.pop("provisorio", None)
         print(f"{h} {placar[0]} x {placar[1]} {v}: {sit} {obs}")
         if sit == "conflito":
