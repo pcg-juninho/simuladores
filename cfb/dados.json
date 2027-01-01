@@ -2,8 +2,8 @@
  "competicao": "College football 2026 (FBS) — College Football Playoff e bowls",
  "temporada": 2026,
  "data_base": "01/01/2027",
- "nota_base": "placares e linhas conferidos em 01/01/2027 às 16h07",
- "fonte": "placares, campanhas e linhas: ESPN (linhas da DraftKings), com conferência no TheSportsDB; ranking do comitê: ESPN; força: SP+, SRS e FPI (cfb.thesportswire.net, semana 16)",
+ "nota_base": "placares e linhas conferidos em 01/01/2027 às 16h08",
+ "fonte": "placares e campanhas: ESPN, com conferência no TheSportsDB; ranking do comitê: ESPN; força: SP+, SRS e FPI (cfb.thesportswire.net, semana 16); linhas: DraftKings via ESPN e FanDuel via CBS Sports",
  "seeds": [
   "Georgia",
   "Utah",
@@ -1383,7 +1383,7 @@
    "pm": null,
    "pv": null,
    "spread": -17.5,
-   "fonte_linha": "FanDuel via CBS Sports, 01/01/2027"
+   "fonte_linha": "DraftKings via ESPN, 01/01/2027"
   },
   {
    "id": "qfb",
@@ -1396,7 +1396,7 @@
    "pm": null,
    "pv": null,
    "spread": 3.5,
-   "fonte_linha": "FanDuel via CBS Sports, 01/01/2027"
+   "fonte_linha": "DraftKings via ESPN, 01/01/2027"
   },
   {
    "id": "qfc",
@@ -1468,7 +1468,7 @@
    "pm": null,
    "pv": null,
    "spread": 1.5,
-   "fonte_linha": "FanDuel via CBS Sports, 01/01/2027"
+   "fonte_linha": "DraftKings via ESPN, 01/01/2027"
   },
   {
    "id": "First Responder Bowl",
@@ -1481,7 +1481,7 @@
    "pm": null,
    "pv": null,
    "spread": 11.5,
-   "fonte_linha": "FanDuel via CBS Sports, 01/01/2027"
+   "fonte_linha": "DraftKings via ESPN, 01/01/2027"
   },
   {
    "id": "Arizona Bowl",
@@ -1494,7 +1494,7 @@
    "pm": null,
    "pv": null,
    "spread": -10.0,
-   "fonte_linha": "FanDuel via CBS Sports, 01/01/2027"
+   "fonte_linha": "DraftKings via ESPN, 01/01/2027"
   },
   {
    "id": "Liberty Bowl",
@@ -1507,7 +1507,7 @@
    "pm": null,
    "pv": null,
    "spread": -7.0,
-   "fonte_linha": "FanDuel via CBS Sports, 01/01/2027"
+   "fonte_linha": "DraftKings via ESPN, 01/01/2027"
   },
   {
    "id": "New Orleans Bowl",
