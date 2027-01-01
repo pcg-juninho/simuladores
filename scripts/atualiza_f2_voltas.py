@@ -43,8 +43,14 @@ def pdf(nome):
     raise Calma(nome)
 
 
+def seg(t):
+    s = 0.0
+    for p in t.split(":"): s = s * 60 + float(p)
+    return s
+
+
 def le_voltas(txt):
-    """{volta: [números na ordem]}. Cada bloco "LAP n" é uma coluna; a fatia de cada linha segue o começo do título."""
+    """{volta do líder: [(número, diferença ou None, tempo da volta)]} na ordem em que passaram na linha. Cada bloco "LAP n" é uma coluna."""
     V, cols = {}, []
     for ln in txt.replace("\f", "\n").split("\n"):
         tit = [(m.start(), int(m[1])) for m in re.finditer(r"LAP\s+(\d+)\s+GAP", ln)]
@@ -52,12 +58,24 @@ def le_voltas(txt):
             cols = tit
             for _, n in tit: V.setdefault(n, [])
             continue
-        if not cols or "Page" in ln or "©" in ln: cols = [] if "©" in ln else cols; continue
+        if not cols or "©" in ln or "Page" in ln: cols = [] if "©" in ln else cols; continue
         for k, (x, n) in enumerate(cols):
             fim = cols[k + 1][0] - 1 if k + 1 < len(cols) else len(ln)
-            m = re.match(r"\s*(\d{1,2})\s+(?:\S.*)?\d:\d\d\.\d{3}", ln[max(0, x - 1):fim])
-            if m: V[n].append(int(m[1]))
+            m = re.match(r"\s*(\d{1,2})\s+(?:(\S+)\s+)?((?:\d+:)?\d+:\d\d\.\d{3})\s*$", ln[max(0, x - 1):fim])
+            if m: V[n].append((int(m[1]), float(m[2]) if re.fullmatch(r"\d+\.\d{3}", m[2] or "") else None, seg(m[3])))
     return {n: v for n, v in V.items() if v}
+
+
+def ordem(V):
+    """Posição de corrida ao fim de cada volta do líder: quem deu mais voltas, depois quem levou menos tempo. O gráfico da FIA
+    mostra o retardatário no lugar em que passou na linha, no meio dos líderes. Devolve (pos, colunas de cada volta do carro, erros)."""
+    N = max(V); ult = {c: n for n in V for c, *_ in V[n]}; vt, tt, col, pos, err = {}, {}, {}, {}, 0
+    for n in range(1, N + 1):
+        for c, _, t in V[n]: vt[c] = vt.get(c, 0) + 1; tt[c] = tt.get(c, 0) + t; col.setdefault(c, []).append(n)
+        lid = V[n][0][0]
+        err += sum(1 for c, g, _ in V[n] if g is not None and abs(tt[c] - tt[lid] - g) > .02)      # a soma dos tempos tem de dar a diferença impressa
+        for p, c in enumerate(sorted((c for c in vt if ult[c] >= n), key=lambda c: (-vt[c], tt[c])), 1): pos.setdefault(c, []).append(p)
+    return pos, col, err
 
 
 def le_paradas(txt, P):
@@ -65,9 +83,7 @@ def le_paradas(txt, P):
     for ln in txt.split("\n"):
         m = re.match(r"\s*(\d{1,2})\s+\S.*?\s(\d{1,3})\s+\d\d:\d\d:\d\d\s+(\d+)\s+([\d:.]+)\s+[\d:.]+\s*$", ln); i = acha = m and F.acha(ln, P)
         if acha:
-            s = 0.0
-            for p in m[4].split(":"): s = s * 60 + float(p)
-            out.setdefault(i, []).append([int(m[2]), round(s, 1)])
+            out.setdefault(i, []).append([int(m[2]), round(seg(m[4]), 1)])
     return out
 
 
@@ -91,18 +107,18 @@ def monta(ano, r, k, base, nums, P):
     if not t: print(f"  {k}: sem gráfico de voltas em {base}"); return False
     V = le_voltas(t); N = max(V) if V else 0
     if sorted(V) != list(range(1, N + 1)) or N < 5: print(f"  {k}: voltas incompletas {sorted(V)[:5]}..{N}"); return False
-    fora = sorted({n for v in V.values() for n in v if n not in nums})
+    fora = sorted({c for v in V.values() for c, *_ in v if c not in nums})
     if fora: print(f"  {k}: números sem piloto {fora}"); return False
-    pos = {}
-    for n in range(1, N + 1):
-        if len(set(V[n])) != len(V[n]): print(f"  {k}: carro repetido na volta {n}"); return False
-        for p, c in enumerate(V[n], 1):
-            if len(pos.setdefault(nums[c], [])) != n - 1: print(f"  AVISO {k}: {nums[c]} pulou volta antes da {n}"); pos[nums[c]] += [None] * (n - 1 - len(pos[nums[c]]))
-            pos[nums[c]].append(p)
-    pt = pdf(base + "pitstopsummary_v01")
+    pos, col, err = ordem(V)
+    if any(len(p) != col[c][-1] for c, p in pos.items()): print(f"  {k}: carro que só entrou depois da volta 1")      # o gráfico começa na 1ª passagem dele
+    pos = {c: [None] * (col[c][-1] - len(p)) + p for c, p in pos.items()}
+    if err > 3: print(f"  {k}: {err} diferenças não batem com a soma dos tempos"); return False
+    pt = pdf(base + "pitstopsummary_v01"); pit = le_paradas(pt, P) if pt else {}
+    num = {i: c for c, i in nums.items()}
+    pit = {i: [[col[num[i]][v - 1], t] for v, t in L if v <= len(col[num[i]])] for i, L in pit.items() if num.get(i) in col}      # volta do carro -> volta do líder
     os.makedirs(DEST, exist_ok=True)
-    json.dump(dict(voltas=N, pos=pos, pit=le_paradas(pt, P) if pt else {}), open(arq, "w"), separators=(",", ":"))
-    print(f"  {k}: {N} voltas, {len(pos)} pilotos; última volta: {' '.join(nums[c] for c in V[N][:6])}")
+    json.dump(dict(voltas=N, pos={nums[c]: p for c, p in pos.items()}, pit=pit), open(arq, "w"), separators=(",", ":"))
+    print(f"  {k}: {N} voltas, {len(pos)} pilotos, {err} diferenças; última volta: {' '.join(nums[c] for c in sorted((c for c in pos if len(pos[c]) == N), key=lambda c: pos[c][-1])[:6])}")
     return True
 
 
@@ -124,14 +140,6 @@ def grupos(B):
 
 
 def main():
-    if os.environ.get("BRUTO"):
-        for nome, vs in (("2026_05_can_f2_r2_timing_featurerace", (26, 27, 30, 31, 32)), ("2026_06_mon_f2_r1_timing_sprintrace", (25, 26, 27, 28, 29, 30)), ("2026_11_hun_f2_r2_timing_featurerace", (4, 5, 6)), ("2026_14_esp_f2_r1_timing_sprintrace", (2, 3, 4, 16, 17))):
-            t = pdf(nome + "historychart_v01"); print("=====", nome); on = False
-            for ln in t.replace("\f", "\n").split("\n"):
-                l = [int(x) for x in re.findall(r"LAP\s+(\d+)\s+GAP", ln)]
-                if l: on = bool(set(l) & set(vs))
-                if on and ln.strip() and "©" not in ln and len(re.findall(r"\d", ln)) > 5: print(ln[:230])
-        return
     d = json.load(open(F.DADOS, encoding="utf-8")); Q = json.load(open(QUALI, encoding="utf-8")) if os.path.exists(QUALI) else {}
     try:
         if "--2026" in sys.argv:
