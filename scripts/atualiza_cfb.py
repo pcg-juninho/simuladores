@@ -101,7 +101,7 @@ def main():
                     sp, prov = spread_mandante(c.get("odds"))
                     if sp is not None:
                         sp = -sp if inv and sp else sp
-                        if sp != j.get("spread"):
+                        if sp != j.get("spread") or "ESPN" not in (j.get("fonte_linha") or ""):
                             j["spread"] = sp; j["fonte_linha"] = f"{prov} via ESPN, {agora:%d/%m/%Y}"
         cache, novos, prov = {}, 0, {}
         for j in pend:
@@ -142,8 +142,9 @@ def main():
     if json.dumps(d, sort_keys=True, ensure_ascii=False) == antes and os.environ.get("GITHUB_EVENT_NAME") not in ("push", "workflow_dispatch"):
         print("Nada novo."); return
     d["data_base"] = f"{agora:%d/%m/%Y}"; d["nota_base"] = f"placares e linhas conferidos em {agora:%d/%m/%Y às %Hh%M}"
-    d["fonte"] = ("placares, campanhas e linhas: ESPN (linhas da DraftKings), com conferência no TheSportsDB; ranking do comitê: ESPN; "
-                  "força: SP+, SRS e FPI (cfb.thesportswire.net, semana 16)")
+    lf = sorted({re.sub(r", \d\d/\d\d/\d{4}$", "", j["fonte_linha"]) for j in jogos if j.get("pm") is None and j.get("fonte_linha")})
+    d["fonte"] = (f"placares e campanhas: ESPN, com conferência no TheSportsDB; ranking do comitê: ESPN; "
+                  "força: SP+, SRS e FPI (cfb.thesportswire.net, semana 16)" + ("; linhas: " + " e ".join(lf) if lf else ""))
     with tempfile.TemporaryDirectory() as out:
         t = json.loads(json.dumps(d))                    # provisórios só na cópia usada na página
         for j in t["chave"] + t["bowls"]:
