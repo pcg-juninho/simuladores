@@ -1,5 +1,5 @@
 /* Visual inspirado no site de cada liga (25/12/2026). Carregado por último, por cima de app.css.
-   Bloco 1: estrutura do cabeçalho; bloco 2: NFL; 3: Champions; 4: NBA; 5: Brasileirão; 6: Paulistão. */
+   Bloco 1: estrutura do cabeçalho; bloco 2: NFL; 3: Champions; 4: NBA; 5: Brasileirão; 6: Paulistão; 7: College football. */
 @font-face{font-family:LBar;font-weight:800;font-style:italic;font-display:swap;src:url(fontes/barlow-800i.woff2)}
 @font-face{font-family:LBar;font-weight:900;font-style:italic;font-display:swap;src:url(fontes/barlow-900i.woff2)}
 @font-face{font-family:LArc;font-weight:400;font-display:swap;src:url(fontes/archivo-400.woff2)}
@@ -65,8 +65,8 @@ html[data-liga] .evol .tog button[aria-pressed=true]{background:var(--accent) !i
 html[data-liga] #series .panel{align-content:start}
 html[data-liga] .sim-tools{align-items:center}
 /* barra de chances: cor só em quem é favorito (NFL e NBA) */
-html:is([data-liga=nfl],[data-liga=nba]) .jg .pb b{background:#c3c7cf}
-html:is([data-liga=nfl],[data-liga=nba]) :is(.jg.fav-a .pb .a,.jg.fav-c .pb .c){background:var(--accent)}
+html:is([data-liga=nfl],[data-liga=nba],[data-liga=cfb]) .jg .pb b{background:#c3c7cf}
+html:is([data-liga=nfl],[data-liga=nba],[data-liga=cfb]) :is(.jg.fav-a .pb .a,.jg.fav-c .pb .c){background:var(--accent)}
 
 /* ---------- 2. NFL: faixa azul, placar claro, menu branco com letra preta inclinada */
 :root[data-liga=nfl][data-theme]{--app-bg:#f3f4f6;--app-card:#fff;--app-line:#e1e4e9;--app-mut:#5c6370;--app-fg:#0b0d12;--accent:#0b45c9;--g6:#0b45c9;--gold:#b98900;--z4:#d50a0a;--heat:11,69,201;--sel:#e6edfd;--bg:#f3f4f6;--surface:#fff;--fg:#0b0d12;--muted:#5c6370;--line:#e1e4e9;--fc:LArc;--ft:LBar;--fn:LBar;--display:LBar}
@@ -217,3 +217,37 @@ html[data-liga=paulistao][data-theme=dark] .lg-jogo .q{color:var(--accent)}
 html[data-liga=paulistao][data-theme=dark] :is(.btn.pri,.bar i,.ser .lado.ven){color:#140506 !important}
 html[data-liga=paulistao][data-theme=dark] .bar .be{background:#807a78}
 html[data-liga=paulistao][data-theme=dark] img[src*="escudos/"]{filter:drop-shadow(0 0 .6px #ffffffd9) drop-shadow(0 0 .6px #ffffff80)}
+
+/* ---------- 7. College football: preto e dourado do playoff, títulos largos */
+:root[data-liga=cfb][data-theme]{--app-bg:#f5f4f1;--app-card:#fff;--app-line:#e4e2dc;--app-mut:#625f58;--app-fg:#12110f;--accent:#7d5a0b;--g6:#3a3a3a;--gold:#a87900;--z4:#b3261e;--heat:150,110,20;--sel:#f6eed9;--bg:#f5f4f1;--surface:#fff;--fg:#12110f;--muted:#625f58;--line:#e4e2dc;--faint:#cfccc4;--fc:LArc;--ft:LRoc;--fn:LRoc;--display:LRoc}
+html[data-liga=cfb] .lg-topo{background:#d9b04a;color:#12110f}
+html[data-liga=cfb] .lg-barra{background:#12110f;color:#fff}
+html[data-liga=cfb] .lg-marca img{max-width:none}
+html[data-liga=cfb] .lg-barra .app-tabs button{font-weight:700;font-size:1.1rem;text-transform:uppercase}
+html[data-liga=cfb] .lg-barra .app-tabs button[aria-selected=true]{border-color:#d9b04a;color:#f0cd72}
+html[data-liga=cfb] .lg-jogos{background:#fff;border-bottom:1px solid var(--app-line);padding-block:10px}
+html[data-liga=cfb] .lg-rot{width:58px;background:#12110f;color:#f0cd72;border-radius:6px;text-transform:uppercase}
+html[data-liga=cfb] .lg-jogo{background:#fff;border:1px solid var(--app-line);border-radius:6px}
+html[data-liga=cfb] .lg-jogo:hover{border-color:var(--accent)}
+html[data-liga=cfb] .lg-jogo .q{color:var(--accent)}
+html[data-liga=cfb] :is(h1,#titulo,.panel h2){font-weight:700 !important;text-transform:uppercase !important}
+html[data-liga=cfb] .panel h2{font-size:1.35rem !important}
+html[data-liga=cfb] :is(.panel,.card,.tbl-wrap){border-radius:8px !important}
+html[data-liga=cfb] .jg-dia{font-weight:700;font-size:.95rem;color:var(--app-fg)}
+html[data-liga=cfb] :is(.btn,.sim-tools button){border-radius:6px !important;font-weight:700;min-height:44px}
+html[data-liga=cfb] .btn[aria-pressed=true]{background:var(--sel) !important;border-color:var(--accent) !important}
+html[data-liga=cfb] .ser .lado.ven{color:#fff}
+/* nome de universidade inteiro, em duas linhas se precisar */
+html[data-liga=cfb] .jg .t .n>span{white-space:normal;line-height:1.15}
+
+/* College football, modo noturno */
+:root[data-liga=cfb][data-theme=dark]{--app-bg:#0d0c0b;--app-card:#1a1917;--app-line:#33312c;--app-mut:#aca89e;--app-fg:#f6f4ee;--accent:#e8c05a;--g6:#bdb9ae;--gold:#e8c05a;--z4:#ff8078;--heat:200,155,50;--sel:#37301c;--bg:#0d0c0b;--surface:#1a1917;--fg:#f6f4ee;--muted:#aca89e;--line:#33312c;--faint:#4a4740;color-scheme:dark}
+html[data-liga=cfb][data-theme=dark] .lg-barra{box-shadow:0 1px 0 var(--app-line)}
+html[data-liga=cfb][data-theme=dark] .lg-jogos{background:#131210}
+html[data-liga=cfb][data-theme=dark] .lg-rot{background:#2a2823}
+html[data-liga=cfb][data-theme=dark] .lg-jogo{background:#1a1917}
+html[data-liga=cfb][data-theme=dark] :is(.btn.pri,.ser .lado.ven){color:#12110f !important}
+html[data-liga=cfb][data-theme=dark] .jg .pb b{background:#55524a}
+html[data-liga=cfb][data-theme=dark] :is(.jg.fav-a .pb .a,.jg.fav-c .pb .c){background:var(--accent)}
+html[data-liga=cfb][data-theme=dark] .badge.esc img,html[data-liga=cfb][data-theme=dark] :is(.lg-jogo,.jg) img{filter:drop-shadow(0 0 .6px #ffffffd9) drop-shadow(0 0 .6px #ffffff80)}
+@media(max-width:620px){html[data-liga=cfb] .lg-barra{gap:4px;padding-left:10px}html[data-liga=cfb] .lg-barra .app-tabs{padding-right:4px}html[data-liga=cfb] .lg-barra .app-tabs button{padding-inline:8px;font-size:1.02rem}}

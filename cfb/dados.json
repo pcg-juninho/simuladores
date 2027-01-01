@@ -1,0 +1,1755 @@
+{
+ "competicao": "College football 2026 (FBS) — College Football Playoff e bowls",
+ "temporada": 2026,
+ "data_base": "01/01/2027",
+ "nota_base": "campanhas e placares até os jogos de 31/12/2026",
+ "fonte": "placares e campanhas: Sportradar; ranking do comitê: ESPN; força: SP+, SRS e FPI (cfb.thesportswire.net, semana 16); linhas: FanDuel via CBS Sports",
+ "seeds": [
+  "Georgia",
+  "Utah",
+  "Notre Dame",
+  "Wake Forest",
+  "Texas",
+  "Tennessee",
+  "Miami",
+  "BYU",
+  "Indiana",
+  "Texas Tech",
+  "Iowa",
+  "Boise State"
+ ],
+ "ranking": [
+  {
+   "time": "Georgia",
+   "rec": "12-1"
+  },
+  {
+   "time": "Utah",
+   "rec": "13-0"
+  },
+  {
+   "time": "Notre Dame",
+   "rec": "11-1"
+  },
+  {
+   "time": "Wake Forest",
+   "rec": "12-1"
+  },
+  {
+   "time": "Texas",
+   "rec": "10-3"
+  },
+  {
+   "time": "Tennessee",
+   "rec": "10-2"
+  },
+  {
+   "time": "Miami",
+   "rec": "11-2"
+  },
+  {
+   "time": "BYU",
+   "rec": "10-2"
+  },
+  {
+   "time": "Indiana",
+   "rec": "11-2"
+  },
+  {
+   "time": "Texas Tech",
+   "rec": "11-2"
+  },
+  {
+   "time": "Iowa",
+   "rec": "10-2"
+  },
+  {
+   "time": "USC",
+   "rec": "9-3"
+  },
+  {
+   "time": "Alabama",
+   "rec": "9-3"
+  },
+  {
+   "time": "Oklahoma",
+   "rec": "8-4"
+  },
+  {
+   "time": "UCLA",
+   "rec": "10-3"
+  },
+  {
+   "time": "Arizona",
+   "rec": "9-3"
+  },
+  {
+   "time": "Oregon",
+   "rec": "8-4"
+  },
+  {
+   "time": "Houston",
+   "rec": "9-3"
+  },
+  {
+   "time": "Florida",
+   "rec": "8-4"
+  },
+  {
+   "time": "Ohio State",
+   "rec": "8-4"
+  },
+  {
+   "time": "Ole Miss",
+   "rec": "8-4"
+  },
+  {
+   "time": "Washington",
+   "rec": "8-4"
+  },
+  {
+   "time": "Auburn",
+   "rec": "8-4"
+  },
+  {
+   "time": "Kentucky",
+   "rec": "8-4"
+  },
+  {
+   "time": "Wisconsin",
+   "rec": "8-4"
+  }
+ ],
+ "times": {
+  "Georgia": {
+   "conf": "SEC",
+   "sigla": "UGA",
+   "W": 12,
+   "L": 1,
+   "conf_rec": "8-1",
+   "espn_id": 61,
+   "forca": {
+    "sp": 36.1,
+    "srs": 27.9,
+    "fpi": 30.7
+   }
+  },
+  "Texas": {
+   "conf": "SEC",
+   "sigla": "TEX",
+   "W": 11,
+   "L": 3,
+   "conf_rec": "7-2",
+   "espn_id": 251,
+   "forca": {
+    "sp": 24.4,
+    "srs": 22.1,
+    "fpi": 24.8
+   }
+  },
+  "Tennessee": {
+   "conf": "SEC",
+   "sigla": "TENN",
+   "W": 10,
+   "L": 3,
+   "conf_rec": "7-2",
+   "espn_id": 2633,
+   "forca": {
+    "sp": 22.8,
+    "srs": 20.4,
+    "fpi": 18.6
+   }
+  },
+  "Alabama": {
+   "conf": "SEC",
+   "sigla": "ALA",
+   "W": 10,
+   "L": 3,
+   "conf_rec": "6-3",
+   "espn_id": 333
+  },
+  "Oklahoma": {
+   "conf": "SEC",
+   "sigla": "OKLA",
+   "W": 8,
+   "L": 4,
+   "conf_rec": "6-3",
+   "espn_id": 201,
+   "forca": {
+    "sp": 10.0,
+    "srs": 11.4,
+    "fpi": 14.9
+   }
+  },
+  "Florida": {
+   "conf": "SEC",
+   "sigla": "FLA",
+   "W": 8,
+   "L": 5,
+   "conf_rec": "5-4",
+   "espn_id": 57
+  },
+  "Ole Miss": {
+   "conf": "SEC",
+   "sigla": "MISS",
+   "W": 9,
+   "L": 4,
+   "conf_rec": "5-4",
+   "espn_id": 145
+  },
+  "Auburn": {
+   "conf": "SEC",
+   "sigla": "AUB",
+   "W": 9,
+   "L": 4,
+   "conf_rec": "5-4",
+   "espn_id": 2
+  },
+  "Kentucky": {
+   "conf": "SEC",
+   "sigla": "UK",
+   "W": 8,
+   "L": 5,
+   "conf_rec": "5-4",
+   "espn_id": 96
+  },
+  "LSU": {
+   "conf": "SEC",
+   "sigla": "LSU",
+   "W": 7,
+   "L": 5,
+   "conf_rec": "4-5",
+   "espn_id": 99,
+   "forca": {
+    "sp": 20.0,
+    "srs": 20.3,
+    "fpi": 20.4
+   }
+  },
+  "Missouri": {
+   "conf": "SEC",
+   "sigla": "MIZ",
+   "W": 8,
+   "L": 5,
+   "conf_rec": "4-5",
+   "espn_id": 142
+  },
+  "South Carolina": {
+   "conf": "SEC",
+   "sigla": "SCAR",
+   "W": 7,
+   "L": 6,
+   "conf_rec": "4-5",
+   "espn_id": 2579
+  },
+  "Mississippi State": {
+   "conf": "SEC",
+   "sigla": "MSST",
+   "W": 5,
+   "L": 7,
+   "conf_rec": "2-7",
+   "espn_id": 344
+  },
+  "Arkansas": {
+   "conf": "SEC",
+   "sigla": "ARK",
+   "W": 4,
+   "L": 8,
+   "conf_rec": "2-7",
+   "espn_id": 8
+  },
+  "Texas A&M": {
+   "conf": "SEC",
+   "sigla": "TAMU",
+   "W": 4,
+   "L": 8,
+   "conf_rec": "1-8",
+   "espn_id": 245
+  },
+  "Vanderbilt": {
+   "conf": "SEC",
+   "sigla": "VAN",
+   "W": 4,
+   "L": 8,
+   "conf_rec": "1-8",
+   "espn_id": 238
+  },
+  "Indiana": {
+   "conf": "Big Ten",
+   "sigla": "IND",
+   "W": 11,
+   "L": 3,
+   "conf_rec": "7-2",
+   "espn_id": 84,
+   "forca": {
+    "sp": 21.4,
+    "srs": 16.0,
+    "fpi": 20.2
+   }
+  },
+  "UCLA": {
+   "conf": "Big Ten",
+   "sigla": "UCLA",
+   "W": 11,
+   "L": 3,
+   "conf_rec": "7-2",
+   "espn_id": 26
+  },
+  "Iowa": {
+   "conf": "Big Ten",
+   "sigla": "IOWA",
+   "W": 11,
+   "L": 2,
+   "conf_rec": "7-2",
+   "espn_id": 2294,
+   "forca": {
+    "sp": 19.1,
+    "srs": 18.7,
+    "fpi": 17.6
+   }
+  },
+  "Oregon": {
+   "conf": "Big Ten",
+   "sigla": "ORE",
+   "W": 9,
+   "L": 4,
+   "conf_rec": "6-3",
+   "espn_id": 2483
+  },
+  "Wisconsin": {
+   "conf": "Big Ten",
+   "sigla": "WIS",
+   "W": 8,
+   "L": 4,
+   "conf_rec": "6-3",
+   "espn_id": 275,
+   "forca": {
+    "sp": 14.0,
+    "srs": 10.6,
+    "fpi": 10.9
+   }
+  },
+  "USC": {
+   "conf": "Big Ten",
+   "sigla": "USC",
+   "W": 9,
+   "L": 4,
+   "conf_rec": "6-3",
+   "espn_id": 30
+  },
+  "Ohio State": {
+   "conf": "Big Ten",
+   "sigla": "OSU",
+   "W": 8,
+   "L": 4,
+   "conf_rec": "6-3",
+   "espn_id": 194
+  },
+  "Washington": {
+   "conf": "Big Ten",
+   "sigla": "WASH",
+   "W": 9,
+   "L": 4,
+   "conf_rec": "5-4",
+   "espn_id": 264
+  },
+  "Northwestern": {
+   "conf": "Big Ten",
+   "sigla": "NW",
+   "W": 8,
+   "L": 5,
+   "conf_rec": "4-5",
+   "espn_id": 77
+  },
+  "Penn State": {
+   "conf": "Big Ten",
+   "sigla": "PSU",
+   "W": 8,
+   "L": 5,
+   "conf_rec": "4-5",
+   "espn_id": 213
+  },
+  "Illinois": {
+   "conf": "Big Ten",
+   "sigla": "ILL",
+   "W": 7,
+   "L": 6,
+   "conf_rec": "4-5",
+   "espn_id": 356
+  },
+  "Minnesota": {
+   "conf": "Big Ten",
+   "sigla": "MINN",
+   "W": 6,
+   "L": 7,
+   "conf_rec": "4-5",
+   "espn_id": 135
+  },
+  "Nebraska": {
+   "conf": "Big Ten",
+   "sigla": "NEB",
+   "W": 8,
+   "L": 5,
+   "conf_rec": "4-5",
+   "espn_id": 158
+  },
+  "Michigan": {
+   "conf": "Big Ten",
+   "sigla": "MICH",
+   "W": 6,
+   "L": 6,
+   "conf_rec": "3-6",
+   "espn_id": 130
+  },
+  "Michigan State": {
+   "conf": "Big Ten",
+   "sigla": "MSU",
+   "W": 4,
+   "L": 8,
+   "conf_rec": "2-7",
+   "espn_id": 127
+  },
+  "Rutgers": {
+   "conf": "Big Ten",
+   "sigla": "RUTG",
+   "W": 3,
+   "L": 9,
+   "conf_rec": "2-7",
+   "espn_id": 164
+  },
+  "Maryland": {
+   "conf": "Big Ten",
+   "sigla": "MD",
+   "W": 4,
+   "L": 8,
+   "conf_rec": "2-7",
+   "espn_id": 120
+  },
+  "Purdue": {
+   "conf": "Big Ten",
+   "sigla": "PUR",
+   "W": 3,
+   "L": 9,
+   "conf_rec": "2-7",
+   "espn_id": 2509
+  },
+  "Utah": {
+   "conf": "Big 12",
+   "sigla": "UTAH",
+   "W": 14,
+   "L": 0,
+   "conf_rec": "9-0",
+   "espn_id": 254,
+   "forca": {
+    "sp": 24.1,
+    "srs": 23.4,
+    "fpi": 20.0
+   }
+  },
+  "Texas Tech": {
+   "conf": "Big 12",
+   "sigla": "TTU",
+   "W": 11,
+   "L": 3,
+   "conf_rec": "8-1",
+   "espn_id": 2641,
+   "forca": {
+    "sp": 20.5,
+    "srs": 17.5,
+    "fpi": 18.1
+   }
+  },
+  "BYU": {
+   "conf": "Big 12",
+   "sigla": "BYU",
+   "W": 11,
+   "L": 2,
+   "conf_rec": "7-2",
+   "espn_id": 252,
+   "forca": {
+    "sp": 20.6,
+    "srs": 18.1,
+    "fpi": 17.6
+   }
+  },
+  "Houston": {
+   "conf": "Big 12",
+   "sigla": "HOU",
+   "W": 9,
+   "L": 4,
+   "conf_rec": "6-3",
+   "espn_id": 248
+  },
+  "Arizona": {
+   "conf": "Big 12",
+   "sigla": "ARIZ",
+   "W": 10,
+   "L": 3,
+   "conf_rec": "6-3",
+   "espn_id": 12
+  },
+  "Oklahoma State": {
+   "conf": "Big 12",
+   "sigla": "OKST",
+   "W": 9,
+   "L": 4,
+   "conf_rec": "6-3",
+   "espn_id": 197
+  },
+  "Baylor": {
+   "conf": "Big 12",
+   "sigla": "BAY",
+   "W": 6,
+   "L": 7,
+   "conf_rec": "4-5",
+   "espn_id": 239
+  },
+  "Arizona State": {
+   "conf": "Big 12",
+   "sigla": "ASU",
+   "W": 6,
+   "L": 7,
+   "conf_rec": "4-5",
+   "espn_id": 9
+  },
+  "UCF": {
+   "conf": "Big 12",
+   "sigla": "UCF",
+   "W": 7,
+   "L": 6,
+   "conf_rec": "4-5",
+   "espn_id": 2116
+  },
+  "Iowa State": {
+   "conf": "Big 12",
+   "sigla": "ISU",
+   "W": 6,
+   "L": 6,
+   "conf_rec": "4-5",
+   "espn_id": 66,
+   "forca": {
+    "sp": -0.9,
+    "srs": 6.4,
+    "fpi": 3.7
+   }
+  },
+  "Cincinnati": {
+   "conf": "Big 12",
+   "sigla": "CIN",
+   "W": 6,
+   "L": 7,
+   "conf_rec": "3-6",
+   "espn_id": 2132
+  },
+  "Colorado": {
+   "conf": "Big 12",
+   "sigla": "COLO",
+   "W": 5,
+   "L": 7,
+   "conf_rec": "3-6",
+   "espn_id": 38
+  },
+  "TCU": {
+   "conf": "Big 12",
+   "sigla": "TCU",
+   "W": 5,
+   "L": 7,
+   "conf_rec": "3-6",
+   "espn_id": 2628
+  },
+  "Kansas": {
+   "conf": "Big 12",
+   "sigla": "KU",
+   "W": 4,
+   "L": 8,
+   "conf_rec": "2-7",
+   "espn_id": 2305
+  },
+  "West Virginia": {
+   "conf": "Big 12",
+   "sigla": "WVU",
+   "W": 5,
+   "L": 7,
+   "conf_rec": "2-7",
+   "espn_id": 277
+  },
+  "Kansas State": {
+   "conf": "Big 12",
+   "sigla": "KSU",
+   "W": 4,
+   "L": 8,
+   "conf_rec": "1-8",
+   "espn_id": 2306
+  },
+  "Miami": {
+   "conf": "ACC",
+   "sigla": "MIA",
+   "W": 12,
+   "L": 3,
+   "conf_rec": "9-0",
+   "espn_id": 2390,
+   "forca": {
+    "sp": 23.6,
+    "srs": 16.2,
+    "fpi": 23.5
+   }
+  },
+  "Wake Forest": {
+   "conf": "ACC",
+   "sigla": "WAKE",
+   "W": 12,
+   "L": 1,
+   "conf_rec": "8-1",
+   "espn_id": 154,
+   "forca": {
+    "sp": 25.5,
+    "srs": 16.9,
+    "fpi": 21.4
+   }
+  },
+  "Louisville": {
+   "conf": "ACC",
+   "sigla": "LOU",
+   "W": 8,
+   "L": 5,
+   "conf_rec": "7-2",
+   "espn_id": 97
+  },
+  "Clemson": {
+   "conf": "ACC",
+   "sigla": "CLEM",
+   "W": 8,
+   "L": 5,
+   "conf_rec": "5-3",
+   "espn_id": 228
+  },
+  "Stanford": {
+   "conf": "ACC",
+   "sigla": "STAN",
+   "W": 8,
+   "L": 5,
+   "conf_rec": "5-4",
+   "espn_id": 24
+  },
+  "SMU": {
+   "conf": "ACC",
+   "sigla": "SMU",
+   "W": 7,
+   "L": 6,
+   "conf_rec": "5-4",
+   "espn_id": 2567
+  },
+  "Virginia": {
+   "conf": "ACC",
+   "sigla": "UVA",
+   "W": 7,
+   "L": 6,
+   "conf_rec": "5-4",
+   "espn_id": 258
+  },
+  "Duke": {
+   "conf": "ACC",
+   "sigla": "DUKE",
+   "W": 7,
+   "L": 6,
+   "conf_rec": "4-5",
+   "espn_id": 150
+  },
+  "Florida State": {
+   "conf": "ACC",
+   "sigla": "FSU",
+   "W": 5,
+   "L": 7,
+   "conf_rec": "3-5",
+   "espn_id": 52
+  },
+  "North Carolina": {
+   "conf": "ACC",
+   "sigla": "UNC",
+   "W": 6,
+   "L": 7,
+   "conf_rec": "3-5",
+   "espn_id": 153
+  },
+  "Boston College": {
+   "conf": "ACC",
+   "sigla": "BC",
+   "W": 5,
+   "L": 7,
+   "conf_rec": "3-5",
+   "espn_id": 103
+  },
+  "California": {
+   "conf": "ACC",
+   "sigla": "CAL",
+   "W": 4,
+   "L": 8,
+   "conf_rec": "3-6",
+   "espn_id": 25
+  },
+  "Pittsburgh": {
+   "conf": "ACC",
+   "sigla": "PITT",
+   "W": 6,
+   "L": 7,
+   "conf_rec": "3-6",
+   "espn_id": 221
+  },
+  "Syracuse": {
+   "conf": "ACC",
+   "sigla": "SYR",
+   "W": 5,
+   "L": 7,
+   "conf_rec": "3-6",
+   "espn_id": 183
+  },
+  "NC State": {
+   "conf": "ACC",
+   "sigla": "NCST",
+   "W": 5,
+   "L": 7,
+   "conf_rec": "3-6",
+   "espn_id": 152
+  },
+  "Virginia Tech": {
+   "conf": "ACC",
+   "sigla": "VT",
+   "W": 6,
+   "L": 7,
+   "conf_rec": "3-6",
+   "espn_id": 259
+  },
+  "Georgia Tech": {
+   "conf": "ACC",
+   "sigla": "GT",
+   "W": 3,
+   "L": 9,
+   "conf_rec": "2-6",
+   "espn_id": 59
+  },
+  "Notre Dame": {
+   "conf": "Independentes",
+   "sigla": "ND",
+   "W": 11,
+   "L": 1,
+   "conf_rec": "0-0",
+   "espn_id": 87,
+   "forca": {
+    "sp": 25.5,
+    "srs": 22.2,
+    "fpi": 27.9
+   }
+  },
+  "UConn": {
+   "conf": "Independentes",
+   "sigla": "CONN",
+   "W": 8,
+   "L": 5,
+   "conf_rec": "0-0",
+   "espn_id": 41
+  },
+  "Boise State": {
+   "conf": "Pac-12",
+   "sigla": "BSU",
+   "W": 11,
+   "L": 3,
+   "conf_rec": "6-1",
+   "espn_id": 68,
+   "forca": {
+    "sp": 11.3,
+    "srs": 9.7,
+    "fpi": 8.4
+   }
+  },
+  "San Diego State": {
+   "conf": "Pac-12",
+   "sigla": "SDSU",
+   "W": 6,
+   "L": 8,
+   "conf_rec": "5-2",
+   "espn_id": 21
+  },
+  "Texas State": {
+   "conf": "Pac-12",
+   "sigla": "TXST",
+   "W": 8,
+   "L": 5,
+   "conf_rec": "5-2",
+   "espn_id": 326
+  },
+  "Oregon State": {
+   "conf": "Pac-12",
+   "sigla": "ORST",
+   "W": 7,
+   "L": 6,
+   "conf_rec": "4-3",
+   "espn_id": 204
+  },
+  "Utah State": {
+   "conf": "Pac-12",
+   "sigla": "USU",
+   "W": 5,
+   "L": 7,
+   "conf_rec": "3-4",
+   "espn_id": 328
+  },
+  "Fresno State": {
+   "conf": "Pac-12",
+   "sigla": "FRES",
+   "W": 7,
+   "L": 6,
+   "conf_rec": "3-4",
+   "espn_id": 278
+  },
+  "Washington State": {
+   "conf": "Pac-12",
+   "sigla": "WSU",
+   "W": 3,
+   "L": 9,
+   "conf_rec": "1-6",
+   "espn_id": 265
+  },
+  "Colorado State": {
+   "conf": "Pac-12",
+   "sigla": "CSU",
+   "W": 3,
+   "L": 9,
+   "conf_rec": "1-6",
+   "espn_id": 36
+  },
+  "UTSA": {
+   "conf": "American",
+   "sigla": "UTSA",
+   "W": 11,
+   "L": 3,
+   "conf_rec": "7-1",
+   "espn_id": 2636
+  },
+  "North Texas": {
+   "conf": "American",
+   "sigla": "UNT",
+   "W": 9,
+   "L": 5,
+   "conf_rec": "6-2",
+   "espn_id": 249
+  },
+  "Army": {
+   "conf": "American",
+   "sigla": "ARMY",
+   "W": 8,
+   "L": 5,
+   "conf_rec": "6-3",
+   "espn_id": 349
+  },
+  "Memphis": {
+   "conf": "American",
+   "sigla": "MEM",
+   "W": 8,
+   "L": 4,
+   "conf_rec": "5-3",
+   "espn_id": 235,
+   "forca": {
+    "sp": 8.7,
+    "srs": -0.7,
+    "fpi": 1.0
+   }
+  },
+  "Florida Atlantic": {
+   "conf": "American",
+   "sigla": "FAU",
+   "W": 8,
+   "L": 5,
+   "conf_rec": "5-3",
+   "espn_id": 2226
+  },
+  "East Carolina": {
+   "conf": "American",
+   "sigla": "ECU",
+   "W": 7,
+   "L": 6,
+   "conf_rec": "5-3",
+   "espn_id": 151
+  },
+  "UAB": {
+   "conf": "American",
+   "sigla": "UAB",
+   "W": 6,
+   "L": 6,
+   "conf_rec": "4-4",
+   "espn_id": 5
+  },
+  "Tulsa": {
+   "conf": "American",
+   "sigla": "TLSA",
+   "W": 8,
+   "L": 5,
+   "conf_rec": "4-4",
+   "espn_id": 202
+  },
+  "Tulane": {
+   "conf": "American",
+   "sigla": "TULN",
+   "W": 6,
+   "L": 7,
+   "conf_rec": "4-4",
+   "espn_id": 2655
+  },
+  "Navy": {
+   "conf": "American",
+   "sigla": "NAVY",
+   "W": 5,
+   "L": 7,
+   "conf_rec": "4-5",
+   "espn_id": 2426
+  },
+  "South Florida": {
+   "conf": "American",
+   "sigla": "USF",
+   "W": 7,
+   "L": 5,
+   "conf_rec": "3-5",
+   "espn_id": 58
+  },
+  "Temple": {
+   "conf": "American",
+   "sigla": "TEM",
+   "W": 3,
+   "L": 9,
+   "conf_rec": "2-6",
+   "espn_id": 218
+  },
+  "Rice": {
+   "conf": "American",
+   "sigla": "RICE",
+   "W": 2,
+   "L": 10,
+   "conf_rec": "1-7",
+   "espn_id": 242
+  },
+  "Charlotte": {
+   "conf": "American",
+   "sigla": "CLT",
+   "W": 1,
+   "L": 11,
+   "conf_rec": "1-7",
+   "espn_id": 2429
+  },
+  "New Mexico": {
+   "conf": "Mountain West",
+   "sigla": "UNM",
+   "W": 12,
+   "L": 2,
+   "conf_rec": "7-1",
+   "espn_id": 167
+  },
+  "North Dakota State": {
+   "conf": "Mountain West",
+   "sigla": "NDSU",
+   "W": 10,
+   "L": 3,
+   "conf_rec": "7-2",
+   "espn_id": 2449,
+   "forca": {
+    "sp": 10.4,
+    "srs": 1.5,
+    "fpi": 0.5
+   }
+  },
+  "UNLV": {
+   "conf": "Mountain West",
+   "sigla": "UNLV",
+   "W": 9,
+   "L": 4,
+   "conf_rec": "6-2",
+   "espn_id": 2439
+  },
+  "Wyoming": {
+   "conf": "Mountain West",
+   "sigla": "WYO",
+   "W": 8,
+   "L": 5,
+   "conf_rec": "6-2",
+   "espn_id": 2751
+  },
+  "Air Force": {
+   "conf": "Mountain West",
+   "sigla": "AFA",
+   "W": 10,
+   "L": 3,
+   "conf_rec": "5-3",
+   "espn_id": 2005
+  },
+  "Nevada": {
+   "conf": "Mountain West",
+   "sigla": "NEV",
+   "W": 5,
+   "L": 7,
+   "conf_rec": "4-4",
+   "espn_id": 2440
+  },
+  "San José State": {
+   "conf": "Mountain West",
+   "sigla": "SJSU",
+   "W": 5,
+   "L": 8,
+   "conf_rec": "3-6",
+   "espn_id": 23
+  },
+  "Hawai'i": {
+   "conf": "Mountain West",
+   "sigla": "HAW",
+   "W": 4,
+   "L": 8,
+   "conf_rec": "2-6",
+   "espn_id": 62
+  },
+  "Northern Illinois": {
+   "conf": "Mountain West",
+   "sigla": "NIU",
+   "W": 1,
+   "L": 11,
+   "conf_rec": "1-7",
+   "espn_id": 2459
+  },
+  "UTEP": {
+   "conf": "Mountain West",
+   "sigla": "UTEP",
+   "W": 1,
+   "L": 11,
+   "conf_rec": "0-8",
+   "espn_id": 2638
+  },
+  "Georgia Southern": {
+   "conf": "Sun Belt",
+   "sigla": "GASO",
+   "W": 10,
+   "L": 4,
+   "conf_rec": "7-1",
+   "espn_id": 290
+  },
+  "Louisiana Tech": {
+   "conf": "Sun Belt",
+   "sigla": "LT",
+   "W": 9,
+   "L": 4,
+   "conf_rec": "7-1",
+   "espn_id": 2348,
+   "forca": {
+    "sp": 1.1,
+    "srs": 0.6,
+    "fpi": -1.3
+   }
+  },
+  "James Madison": {
+   "conf": "Sun Belt",
+   "sigla": "JMU",
+   "W": 10,
+   "L": 3,
+   "conf_rec": "6-2",
+   "espn_id": 256
+  },
+  "Louisiana": {
+   "conf": "Sun Belt",
+   "sigla": "ULL",
+   "W": 10,
+   "L": 3,
+   "conf_rec": "6-2",
+   "espn_id": 309
+  },
+  "South Alabama": {
+   "conf": "Sun Belt",
+   "sigla": "USA",
+   "W": 7,
+   "L": 6,
+   "conf_rec": "5-3",
+   "espn_id": 6
+  },
+  "App State": {
+   "conf": "Sun Belt",
+   "sigla": "APP",
+   "W": 8,
+   "L": 5,
+   "conf_rec": "4-4",
+   "espn_id": 2026
+  },
+  "Marshall": {
+   "conf": "Sun Belt",
+   "sigla": "MRSH",
+   "W": 8,
+   "L": 5,
+   "conf_rec": "4-4",
+   "espn_id": 276
+  },
+  "Arkansas State": {
+   "conf": "Sun Belt",
+   "sigla": "ARST",
+   "W": 5,
+   "L": 7,
+   "conf_rec": "3-5",
+   "espn_id": 2032
+  },
+  "Coastal Carolina": {
+   "conf": "Sun Belt",
+   "sigla": "CCU",
+   "W": 4,
+   "L": 8,
+   "conf_rec": "3-5",
+   "espn_id": 324
+  },
+  "Southern Miss": {
+   "conf": "Sun Belt",
+   "sigla": "USM",
+   "W": 4,
+   "L": 8,
+   "conf_rec": "3-5",
+   "espn_id": 2572
+  },
+  "Georgia State": {
+   "conf": "Sun Belt",
+   "sigla": "GAST",
+   "W": 5,
+   "L": 7,
+   "conf_rec": "2-6",
+   "espn_id": 2247
+  },
+  "UL Monroe": {
+   "conf": "Sun Belt",
+   "sigla": "ULM",
+   "W": 2,
+   "L": 10,
+   "conf_rec": "2-6",
+   "espn_id": 2433
+  },
+  "Old Dominion": {
+   "conf": "Sun Belt",
+   "sigla": "ODU",
+   "W": 3,
+   "L": 9,
+   "conf_rec": "2-6",
+   "espn_id": 295
+  },
+  "Troy": {
+   "conf": "Sun Belt",
+   "sigla": "TROY",
+   "W": 4,
+   "L": 8,
+   "conf_rec": "2-6",
+   "espn_id": 2653
+  },
+  "Buffalo": {
+   "conf": "MAC",
+   "sigla": "BUFF",
+   "W": 9,
+   "L": 5,
+   "conf_rec": "7-1",
+   "espn_id": 2084
+  },
+  "Toledo": {
+   "conf": "MAC",
+   "sigla": "TOL",
+   "W": 11,
+   "L": 3,
+   "conf_rec": "7-1",
+   "espn_id": 2649
+  },
+  "Miami (Ohio)": {
+   "conf": "MAC",
+   "sigla": "M-OH",
+   "W": 9,
+   "L": 4,
+   "conf_rec": "6-2",
+   "espn_id": 193
+  },
+  "Ohio": {
+   "conf": "MAC",
+   "sigla": "OHIO",
+   "W": 8,
+   "L": 4,
+   "conf_rec": "6-2",
+   "espn_id": 195,
+   "forca": {
+    "sp": -1.6,
+    "srs": -10.2,
+    "fpi": -10.0
+   }
+  },
+  "Western Michigan": {
+   "conf": "MAC",
+   "sigla": "WMU",
+   "W": 8,
+   "L": 5,
+   "conf_rec": "6-2",
+   "espn_id": 2711
+  },
+  "Central Michigan": {
+   "conf": "MAC",
+   "sigla": "CMU",
+   "W": 6,
+   "L": 7,
+   "conf_rec": "4-4",
+   "espn_id": 2117
+  },
+  "Eastern Michigan": {
+   "conf": "MAC",
+   "sigla": "EMU",
+   "W": 5,
+   "L": 7,
+   "conf_rec": "4-4",
+   "espn_id": 2199
+  },
+  "UMass": {
+   "conf": "MAC",
+   "sigla": "MASS",
+   "W": 6,
+   "L": 6,
+   "conf_rec": "3-5",
+   "espn_id": 113
+  },
+  "Bowling Green": {
+   "conf": "MAC",
+   "sigla": "BGSU",
+   "W": 3,
+   "L": 9,
+   "conf_rec": "3-5",
+   "espn_id": 189
+  },
+  "Kent State": {
+   "conf": "MAC",
+   "sigla": "KENT",
+   "W": 3,
+   "L": 9,
+   "conf_rec": "2-6",
+   "espn_id": 2309
+  },
+  "Ball State": {
+   "conf": "MAC",
+   "sigla": "BALL",
+   "W": 3,
+   "L": 9,
+   "conf_rec": "2-6",
+   "espn_id": 2050
+  },
+  "Akron": {
+   "conf": "MAC",
+   "sigla": "AKR",
+   "W": 2,
+   "L": 10,
+   "conf_rec": "1-7",
+   "espn_id": 2006
+  },
+  "Sacramento State": {
+   "conf": "MAC",
+   "sigla": "SAC",
+   "W": 2,
+   "L": 10,
+   "conf_rec": "1-7",
+   "espn_id": 16
+  },
+  "Liberty": {
+   "conf": "Conference USA",
+   "sigla": "LIB",
+   "W": 11,
+   "L": 3,
+   "conf_rec": "8-0",
+   "espn_id": 2335
+  },
+  "Jacksonville State": {
+   "conf": "Conference USA",
+   "sigla": "JVST",
+   "W": 10,
+   "L": 4,
+   "conf_rec": "7-1",
+   "espn_id": 55
+  },
+  "Kennesaw State": {
+   "conf": "Conference USA",
+   "sigla": "KENN",
+   "W": 6,
+   "L": 7,
+   "conf_rec": "5-3",
+   "espn_id": 338
+  },
+  "Middle Tennessee": {
+   "conf": "Conference USA",
+   "sigla": "MTSU",
+   "W": 7,
+   "L": 6,
+   "conf_rec": "5-3",
+   "espn_id": 2393
+  },
+  "Delaware": {
+   "conf": "Conference USA",
+   "sigla": "DEL",
+   "W": 6,
+   "L": 7,
+   "conf_rec": "4-4",
+   "espn_id": 48
+  },
+  "FIU": {
+   "conf": "Conference USA",
+   "sigla": "FIU",
+   "W": 5,
+   "L": 7,
+   "conf_rec": "3-5",
+   "espn_id": 2229
+  },
+  "Western Kentucky": {
+   "conf": "Conference USA",
+   "sigla": "WKU",
+   "W": 4,
+   "L": 8,
+   "conf_rec": "3-5",
+   "espn_id": 98
+  },
+  "Missouri State": {
+   "conf": "Conference USA",
+   "sigla": "MOST",
+   "W": 4,
+   "L": 8,
+   "conf_rec": "3-5",
+   "espn_id": 2623
+  },
+  "New Mexico State": {
+   "conf": "Conference USA",
+   "sigla": "NMSU",
+   "W": 3,
+   "L": 9,
+   "conf_rec": "2-6",
+   "espn_id": 166
+  },
+  "Sam Houston": {
+   "conf": "Conference USA",
+   "sigla": "SHSU",
+   "W": 1,
+   "L": 11,
+   "conf_rec": "0-8",
+   "espn_id": 2534
+  }
+ },
+ "chave": [
+  {
+   "id": "r1a",
+   "rodada": "1ª rodada",
+   "nome": "1ª rodada",
+   "inicio": "2026-12-18T22:00",
+   "local": "Provo, Utah",
+   "mandante": "BYU",
+   "visitante": "Indiana",
+   "pm": 31,
+   "pv": 21
+  },
+  {
+   "id": "r1b",
+   "rodada": "1ª rodada",
+   "nome": "1ª rodada",
+   "inicio": "2026-12-19T17:30",
+   "local": "Austin, Texas",
+   "mandante": "Texas",
+   "visitante": "Boise State",
+   "pm": 44,
+   "pv": 18
+  },
+  {
+   "id": "r1c",
+   "rodada": "1ª rodada",
+   "nome": "1ª rodada",
+   "inicio": "2026-12-19T14:00",
+   "local": "Knoxville, Tennessee",
+   "mandante": "Tennessee",
+   "visitante": "Iowa",
+   "pm": 24,
+   "pv": 25
+  },
+  {
+   "id": "r1d",
+   "rodada": "1ª rodada",
+   "nome": "1ª rodada",
+   "inicio": "2026-12-19T21:30",
+   "local": "Miami Gardens, Flórida",
+   "mandante": "Miami",
+   "visitante": "Texas Tech",
+   "pm": 35,
+   "pv": 33,
+   "obs": "2ª prorrogação"
+  },
+  {
+   "id": "qfa",
+   "rodada": "Quartas",
+   "nome": "Peach Bowl",
+   "inicio": "2027-01-01T18:00",
+   "local": "Atlanta",
+   "mandante": "Georgia",
+   "visitante": "BYU",
+   "pm": null,
+   "pv": null,
+   "spread": -17.5,
+   "fonte_linha": "FanDuel via CBS Sports, 01/01/2027"
+  },
+  {
+   "id": "qfb",
+   "rodada": "Quartas",
+   "nome": "Rose Bowl",
+   "inicio": "2027-01-01T22:00",
+   "local": "Pasadena",
+   "mandante": "Wake Forest",
+   "visitante": "Texas",
+   "pm": null,
+   "pv": null,
+   "spread": 3.5,
+   "fonte_linha": "FanDuel via CBS Sports, 01/01/2027"
+  },
+  {
+   "id": "qfc",
+   "rodada": "Quartas",
+   "nome": "Cotton Bowl",
+   "inicio": "2027-01-01T14:00",
+   "local": "Arlington, Texas",
+   "mandante": "Notre Dame",
+   "visitante": "Iowa",
+   "pm": null,
+   "pv": null,
+   "spread": -10.5,
+   "fonte_linha": "FanDuel via CBS Sports, 01/01/2027"
+  },
+  {
+   "id": "qfd",
+   "rodada": "Quartas",
+   "nome": "Fiesta Bowl",
+   "inicio": "2026-12-30T21:30",
+   "local": "Glendale, Arizona",
+   "mandante": "Utah",
+   "visitante": "Miami",
+   "pm": 35,
+   "pv": 18
+  },
+  {
+   "id": "sfa",
+   "rodada": "Semifinal",
+   "nome": "Orange Bowl",
+   "inicio": "2027-01-14T21:30",
+   "local": "Miami Gardens, Flórida",
+   "mandante": null,
+   "visitante": null,
+   "pm": null,
+   "pv": null
+  },
+  {
+   "id": "sfb",
+   "rodada": "Semifinal",
+   "nome": "Sugar Bowl",
+   "inicio": "2027-01-15T21:30",
+   "local": "Nova Orleans",
+   "mandante": null,
+   "visitante": null,
+   "pm": null,
+   "pv": null
+  },
+  {
+   "id": "fin",
+   "rodada": "Final",
+   "nome": "Final nacional",
+   "inicio": "2027-01-25T21:30",
+   "local": "Las Vegas",
+   "mandante": null,
+   "visitante": null,
+   "pm": null,
+   "pv": null
+  }
+ ],
+ "bowls": [
+  {
+   "id": "Citrus Bowl",
+   "rodada": "Bowl",
+   "nome": "Citrus Bowl",
+   "inicio": "2027-01-02T14:00",
+   "local": "",
+   "mandante": "Wisconsin",
+   "visitante": "Oklahoma",
+   "pm": null,
+   "pv": null,
+   "spread": 1.5,
+   "fonte_linha": "FanDuel via CBS Sports, 01/01/2027"
+  },
+  {
+   "id": "First Responder Bowl",
+   "rodada": "Bowl",
+   "nome": "First Responder Bowl",
+   "inicio": "2027-01-02T17:30",
+   "local": "",
+   "mandante": "Louisiana Tech",
+   "visitante": "Memphis",
+   "pm": null,
+   "pv": null,
+   "spread": 11.5,
+   "fonte_linha": "FanDuel via CBS Sports, 01/01/2027"
+  },
+  {
+   "id": "Arizona Bowl",
+   "rodada": "Bowl",
+   "nome": "Arizona Bowl",
+   "inicio": "2027-01-02T18:30",
+   "local": "",
+   "mandante": "North Dakota State",
+   "visitante": "Ohio",
+   "pm": null,
+   "pv": null,
+   "spread": -10.0,
+   "fonte_linha": "FanDuel via CBS Sports, 01/01/2027"
+  },
+  {
+   "id": "Liberty Bowl",
+   "rodada": "Bowl",
+   "nome": "Liberty Bowl",
+   "inicio": "2027-01-02T21:30",
+   "local": "",
+   "mandante": "LSU",
+   "visitante": "Iowa State",
+   "pm": null,
+   "pv": null,
+   "spread": -7.0,
+   "fonte_linha": "FanDuel via CBS Sports, 01/01/2027"
+  },
+  {
+   "id": "New Orleans Bowl",
+   "rodada": "Bowl",
+   "nome": "New Orleans Bowl",
+   "inicio": "2026-12-23T16:00",
+   "local": "",
+   "mandante": "Louisiana",
+   "visitante": "Jacksonville State",
+   "pm": 31,
+   "pv": 25
+  },
+  {
+   "id": "Armed Forces Bowl",
+   "rodada": "Bowl",
+   "nome": "Armed Forces Bowl",
+   "inicio": "2026-12-23T19:30",
+   "local": "",
+   "mandante": "UTSA",
+   "visitante": "Air Force",
+   "pm": 7,
+   "pv": 31
+  },
+  {
+   "id": "Poinsettia Bowl",
+   "rodada": "Bowl",
+   "nome": "Poinsettia Bowl",
+   "inicio": "2026-12-23T21:30",
+   "local": "",
+   "mandante": "Stanford",
+   "visitante": "Oregon State",
+   "pm": 50,
+   "pv": 35
+  },
+  {
+   "id": "Frisco Bowl",
+   "rodada": "Bowl",
+   "nome": "Frisco Bowl",
+   "inicio": "2026-12-23T23:00",
+   "local": "",
+   "mandante": "New Mexico",
+   "visitante": "Liberty",
+   "pm": 34,
+   "pv": 20
+  },
+  {
+   "id": "New Mexico Bowl",
+   "rodada": "Bowl",
+   "nome": "New Mexico Bowl",
+   "inicio": "2026-12-24T16:30",
+   "local": "",
+   "mandante": "Tulane",
+   "visitante": "Wyoming",
+   "pm": 26,
+   "pv": 34
+  },
+  {
+   "id": "Hawai'i Bowl",
+   "rodada": "Bowl",
+   "nome": "Hawai'i Bowl",
+   "inicio": "2026-12-24T21:00",
+   "local": "",
+   "mandante": "UNLV",
+   "visitante": "San Diego State",
+   "pm": 47,
+   "pv": 25
+  },
+  {
+   "id": "Pinstripe Bowl",
+   "rodada": "Bowl",
+   "nome": "Pinstripe Bowl",
+   "inicio": "2026-12-26T14:00",
+   "local": "",
+   "mandante": "Northwestern",
+   "visitante": "Virginia",
+   "pm": 20,
+   "pv": 14
+  },
+  {
+   "id": "Fenway Bowl",
+   "rodada": "Bowl",
+   "nome": "Fenway Bowl",
+   "inicio": "2026-12-26T16:00",
+   "local": "",
+   "mandante": "Pittsburgh",
+   "visitante": "James Madison",
+   "pm": 17,
+   "pv": 31
+  },
+  {
+   "id": "Duke's Mayo Bowl",
+   "rodada": "Bowl",
+   "nome": "Duke's Mayo Bowl",
+   "inicio": "2026-12-26T17:30",
+   "local": "",
+   "mandante": "North Carolina",
+   "visitante": "Illinois",
+   "pm": 14,
+   "pv": 35
+  },
+  {
+   "id": "68 Ventures Bowl",
+   "rodada": "Bowl",
+   "nome": "68 Ventures Bowl",
+   "inicio": "2026-12-26T19:30",
+   "local": "",
+   "mandante": "Central Michigan",
+   "visitante": "Marshall",
+   "pm": 24,
+   "pv": 41
+  },
+  {
+   "id": "Cactus Bowl",
+   "rodada": "Bowl",
+   "nome": "Cactus Bowl",
+   "inicio": "2026-12-26T21:30",
+   "local": "",
+   "mandante": "UCF",
+   "visitante": "Minnesota",
+   "pm": 24,
+   "pv": 3
+  },
+  {
+   "id": "Military Bowl",
+   "rodada": "Bowl",
+   "nome": "Military Bowl",
+   "inicio": "2026-12-28T16:00",
+   "local": "",
+   "mandante": "Virginia Tech",
+   "visitante": "Army",
+   "pm": 18,
+   "pv": 34
+  },
+  {
+   "id": "Holiday Bowl",
+   "rodada": "Bowl",
+   "nome": "Holiday Bowl",
+   "inicio": "2026-12-28T19:00",
+   "local": "",
+   "mandante": "Arizona",
+   "visitante": "Duke",
+   "pm": 24,
+   "pv": 14
+  },
+  {
+   "id": "Birmingham Bowl",
+   "rodada": "Bowl",
+   "nome": "Birmingham Bowl",
+   "inicio": "2026-12-29T16:00",
+   "local": "",
+   "mandante": "South Carolina",
+   "visitante": "East Carolina",
+   "pm": 35,
+   "pv": 27
+  },
+  {
+   "id": "Pop-Tarts Bowl",
+   "rodada": "Bowl",
+   "nome": "Pop-Tarts Bowl",
+   "inicio": "2026-12-29T19:30",
+   "local": "",
+   "mandante": "Clemson",
+   "visitante": "Oklahoma State",
+   "pm": 21,
+   "pv": 44
+  },
+  {
+   "id": "Alamo Bowl",
+   "rodada": "Bowl",
+   "nome": "Alamo Bowl",
+   "inicio": "2026-12-29T23:00",
+   "local": "",
+   "mandante": "Oregon",
+   "visitante": "Houston",
+   "pm": 38,
+   "pv": 16
+  },
+  {
+   "id": "Gator Bowl",
+   "rodada": "Bowl",
+   "nome": "Gator Bowl",
+   "inicio": "2026-12-30T13:30",
+   "local": "",
+   "mandante": "Auburn",
+   "visitante": "Louisville",
+   "pm": 61,
+   "pv": 17
+  },
+  {
+   "id": "Music City Bowl",
+   "rodada": "Bowl",
+   "nome": "Music City Bowl",
+   "inicio": "2026-12-30T17:00",
+   "local": "",
+   "mandante": "Kentucky",
+   "visitante": "Penn State",
+   "pm": 20,
+   "pv": 27
+  },
+  {
+   "id": "ReliaQuest Bowl",
+   "rodada": "Bowl",
+   "nome": "ReliaQuest Bowl",
+   "inicio": "2026-12-31T14:00",
+   "local": "",
+   "mandante": "Nebraska",
+   "visitante": "Florida",
+   "pm": 22,
+   "pv": 18
+  },
+  {
+   "id": "Sun Bowl",
+   "rodada": "Bowl",
+   "nome": "Sun Bowl",
+   "inicio": "2026-12-31T16:00",
+   "local": "",
+   "mandante": "UCLA",
+   "visitante": "SMU",
+   "pm": 30,
+   "pv": 0
+  },
+  {
+   "id": "Las Vegas Bowl",
+   "rodada": "Bowl",
+   "nome": "Las Vegas Bowl",
+   "inicio": "2026-12-31T17:45",
+   "local": "",
+   "mandante": "Ole Miss",
+   "visitante": "USC",
+   "pm": 35,
+   "pv": 24
+  },
+  {
+   "id": "Texas Bowl",
+   "rodada": "Bowl",
+   "nome": "Texas Bowl",
+   "inicio": "2026-12-31T21:30",
+   "local": "",
+   "mandante": "Missouri",
+   "visitante": "Baylor",
+   "pm": 31,
+   "pv": 28
+  }
+ ]
+}

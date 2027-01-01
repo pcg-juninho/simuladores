@@ -60,7 +60,7 @@
 
 <nav id="grupos" aria-label="Esportes">
 <a class="gbt" href="#futebol"><span class="gt">Futebol<small>Champions, Paulistão e Brasileirão</small></span><span class="gl"><img src="logos/champions.png" alt=""><img src="estudos/logos/competicoes/paulistao.png" alt=""><img src="estudos/logos/competicoes/brasileirao.png" alt=""></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
-<a class="gbt" href="#americanos"><span class="gt">Esportes americanos<small>NFL e NBA</small></span><span class="gl"><img src="logos/nfl.png" alt=""><img src="logos/nba.png" alt=""></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+<a class="gbt" href="#americanos"><span class="gt">Esportes americanos<small>NFL, College Football e NBA</small></span><span class="gl"><img src="logos/nfl.png" alt=""><img src="logos/icones/cfb.png" alt=""><img src="logos/nba.png" alt=""></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
 <a class="gbt" href="#automobilismo"><span class="gt">Automobilismo<small>Fórmula 1</small></span><span class="gl"><img src="f1/logos/f1.png" alt=""></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
 </nav>
 <a class="volta" id="volta" href="#" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Todos os esportes</a>
@@ -88,6 +88,11 @@
   <div class="top"><b class="lg"><img src="logos/nfl.png" alt="" onerror="this.replaceWith('🏈')"></b><span>NFL 2026<small id="nfl-at">Classificação, projeção e playoffs</small></span></div>
   <div class="res" id="nfl-res"></div>
   <span class="vai">Abrir o simulador da NFL →</span>
+</a>
+<a class="card" href="cfb/" id="c-cfb">
+  <div class="top"><b class="lg"><img src="logos/icones/cfb.png" alt="" onerror="this.replaceWith('🏈')"></b><span>College Football 2026<small id="cfb-at">Playoff, bowls e conferências</small></span></div>
+  <div class="res" id="cfb-res"></div>
+  <span class="vai">Abrir o simulador do College Football →</span>
 </a>
 <a class="card" href="nba/" id="c-nba">
   <div class="top"><b class="lg"><img src="logos/nba.png" alt="" onerror="this.replaceWith('🏀')"></b><span>NBA 2026-27<small id="nba-at">Classificação, play-in e playoffs</small></span></div>
@@ -149,6 +154,14 @@
     bloco(box, 'Favorito ao Super Bowl', `<span><strong>${esc(sb.time)}</strong></span><span class="p">${pct(sb.po_campeao)}</span>`);
     const g = (D.impactos || [])[0];
     if (g) bloco(box, `Jogo que mais mexe · S${g.semana}`, `<span>${esc(g.visitante.split(' ').pop())} @ ${esc(g.mandante.split(' ').pop())}</span>`);
+  }).catch(() => {});
+  ler('cfb/index.html').then((D) => {
+    if (!D) return; const box = document.getElementById('cfb-res'), o = D.playoff.slice().sort((a, b) => b.po_c - a.po_c);
+    document.getElementById('cfb-at').textContent = `Atualizado em ${D.meta.gerado} · playoff`;
+    if (D.meta.campeao) return bloco(box, 'Campeão nacional', `<span><strong>${esc(D.meta.campeao)}</strong></span>`);
+    bloco(box, 'Favorito ao título', `<span><strong>${esc(o[0].time)}</strong></span><span class="p">${pct(o[0].po_c)}</span>`);
+    bloco(box, 'Ainda na briga', `<span class="p">${o.filter((r) => !r.fora).length} times</span>`);
+    const g = D.impactos[0]; if (g) bloco(box, `Jogo que mais mexe · ${esc(g.nome)}`, `<span>${esc(g.mandante)} × ${esc(g.visitante)}</span>`);
   }).catch(() => {});
   ler('nba/index.html').then((D) => {
     if (!D) return; const box = document.getElementById('nba-res');
