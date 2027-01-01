@@ -319,6 +319,7 @@ span.gig,.cp span.gig,.perfil span.gig{color:#fff;-webkit-text-stroke:0!importan
 #sim .fp button[aria-pressed=false] .nr{opacity:1}
 #sim .fp button[aria-pressed=true]{background:#fff;color:#15151e}
 #sim .fp button:disabled{opacity:.35;cursor:default}
+.ferr{max-width:560px}.ferr .mut{margin:10px 0 14px}
 .acoes{display:flex;flex-wrap:wrap;gap:8px}
 .btn{border:0;border-radius:8px;background:var(--placa2);font-weight:700;padding:0 14px;min-height:44px;cursor:pointer}
 .btn.pri{background:var(--verm);color:#fff}

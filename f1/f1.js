@@ -339,7 +339,7 @@
   try { if (!localStorage.getItem('palpites-usuario') || !/^[0-9]{4}$/.test(localStorage.getItem('palpites-pin') || '')) localStorage.removeItem(LSF); } catch (e) {}
   const ANOSIM = PROX ? PROX.ano : ANOS[ANOS.length - 1];
   const LOGIN = document.getElementById('entrar');
-  const SIM = { prova: null, tipo: 'pil', com: false };
+  const SIM = { prova: null, tipo: 'pil', com: false, sorteado: false };   // sorteado = os palpites de agora vieram só do sorteio
   const nomeProva = (p) => `${p.k === 's' ? 'Sprint: ' : ''}${p.c.nome}`;
   const lePal = () => { try { const x = JSON.parse(localStorage.getItem(LSF)) || {}; return x[ANOSIM] || {}; } catch (e) { return {}; } };
   function gravaPal(o) {
@@ -350,6 +350,8 @@
   }
   const noGrid = new Set(T[ANOSIM].pilotos.filter((p) => p.titular).map((p) => p.id));
   const ordemDe = (pal, p) => { const v = Array.isArray(pal[p.id]) ? pal[p.id] : []; return K.PTS[p.k].map((_, i) => (noGrid.has(v[i]) ? v[i] : null)); };
+  // sorteio puro, sem favoritos, enquanto não existe a projeção (01/01/2027): embaralha os titulares e pega quem pontua
+  const sorteiaProva = (p) => { const v = [...noGrid]; for (let i = v.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [v[i], v[j]] = [v[j], v[i]]; } return v.slice(0, K.PTS[p.k].length); };
   const cheia = (o) => o.every(Boolean);
   const chipsS = (m) => `<div class="chips">${[['palpites', 'Meus palpites'], ['titulo', 'Quem pode ser campeão']].map((x) => `<a href="#simulador/${x[0]}"${x[0] === m ? ' aria-current="true"' : ''}>${x[1]}</a>`).join('')}</div>`;
   const abaTipo = `<div class="chips" role="group" aria-label="Campeonato">${[['pil', 'Pilotos'], ['eq', 'Construtores']].map((x) => `<button type="button" data-tipo="${x[0]}">${x[1]}</button>`).join('')}</div>`;
@@ -382,7 +384,10 @@
       return `<div class="lin${eq ? ' e' : ''} eq eq-${esc(eq ? x.id : x.eq)}"><span class="p">${max ? k + 1 : '–'}</span>${eq ? simbL(x.id) : nr(x.id, q.num, x.eq)}
         <span class="nm"><b>${eq ? esc(nomeEq(ANOSIM, x.id)) : `${esc(pil(x.id).nome)} ${esc(pil(x.id).sobrenome)}`}</b><span>${eq ? eqDe(ANOSIM, x.id).pilotos.map((d) => esc(pil(d).sobrenome)).join(' · ') : esc(nomeEq(ANOSIM, x.eq))}</span><i style="--w:${max ? Math.max(x.pts / max * 100, x.pts ? 1 : 0) : 0}%"></i></span>
         <span class="pt">${n(x.pts)}<span>${g && t.feitas ? `<b class="sobe">+${n(g)}</b>` : 'pts'}</span></span></div>`; };
-    return `<section class="sec"><div class="sp"><button type="button" data-ir="-1" aria-label="Prova anterior"${i ? '' : ' disabled'}>‹</button>
+    return `<section class="sec ferr"><div class="acoes"><button type="button" class="btn pri" data-faz="sorteia">Sortear resultados</button>${tem ? '<button type="button" class="btn" data-faz="tudo">Limpar tudo</button>' : ''}</div>
+      <p class="mut">O sorteio preenche todas as provas que faltam, com a mesma chance para todos os pilotos.</p>
+      <div id="vaga-login"></div></section>
+      <section class="sec"><div class="sp"><button type="button" data-ir="-1" aria-label="Prova anterior"${i ? '' : ' disabled'}>‹</button>
         <select id="prova" aria-label="Prova">${ab.map((x) => `<option value="${esc(x.id)}"${x === p ? ' selected' : ''}>${cheia(ordemDe(pal, x)) ? '✓ ' : ''}${x.c.r}. ${esc(nomeProva(x))}</option>`).join('')}</select>
         <button type="button" data-ir="1" aria-label="Próxima prova"${i < ab.length - 1 ? '' : ' disabled'}>›</button></div>
       <p class="mut">${p.k === 's' ? 'Sprint' : 'Corrida'} em ${dia(p.k === 's' ? p.c.sessoes.sprint || p.c.corrida : p.c.corrida)}/${ANOSIM}. Toque nos pilotos na ordem de chegada. Toque de novo para tirar.</p>
@@ -390,9 +395,8 @@
       <div class="fp" role="group" aria-label="Pilotos">${t.pilotos.filter((q) => q.titular).map((q) => `<button type="button" class="eq eq-${esc(q.eq)}" data-pil="${esc(q.id)}" aria-pressed="${ord.includes(q.id)}"${cheio && !ord.includes(q.id) ? ' disabled' : ''} title="${esc(pil(q.id).nome)} ${esc(pil(q.id).sobrenome)}">${nr(q.id, q.num, q.eq)}${esc(pil(q.id).sigla)}</button>`).join('')}</div>
       <div class="acoes">${cheio && i < ab.length - 1 ? '<button type="button" class="btn pri" data-ir="1">Próxima prova</button>' : ''}
         ${cheio && (p.k === 's' ? ab.some((x) => x.k === 's' && !ordemDe(pal, x).some(Boolean)) : resto) ? `<button type="button" class="btn" data-faz="repete">${p.k === 's' ? 'Repetir nas outras Sprints' : 'Repetir nas que faltam'}</button>` : ''}
-        ${ord.some(Boolean) ? '<button type="button" class="btn" data-faz="limpa">Limpar esta prova</button>' : ''}${tem ? '<button type="button" class="btn" data-faz="tudo">Limpar tudo</button>' : ''}</div></section>
+        ${ord.some(Boolean) ? '<button type="button" class="btn" data-faz="limpa">Limpar esta prova</button>' : ''}</div></section>
       <section class="sec">${cab('Classificação com os seus palpites')}<p class="mut">${n(feitos)} de ${pl(ab.length, 'prova', 'provas')} com palpite completo (corridas e Sprints).${t.feitas ? ' Em verde, os pontos que vêm dos palpites.' : ''}</p>${abaTipo}<div>${L.map(linha).join('')}</div></section>
-      <section class="sec">${cab('Salvar os palpites')}<div id="vaga-login"></div></section>
       <p class="mut">Pontuação de ${ANOSIM}: corrida 25-18-15-12-10-8-6-4-2-1 e Sprint 8-7-6-5-4-3-2-1. Empate: mais vitórias aos domingos, depois mais segundos lugares, e assim por diante. Quando a prova acontece, o resultado real entra no lugar do palpite.</p>`;
   }
 
@@ -433,7 +437,7 @@
   }
   tela.addEventListener('click', (e) => {
     const b = e.target.closest('#sim button'); if (!b || b.closest('#entrar')) return;
-    const d = b.dataset, ab = K.abertas(T[ANOSIM], agora()), i = ab.findIndex((x) => x.id === SIM.prova), p = ab[i], foco = d.pil ? `.fp [data-pil="${d.pil}"]` : d.tipo ? `[data-tipo="${d.tipo}"]` : d.com ? `[data-com="${d.com}"]` : d.ir ? `.sp [data-ir="${d.ir}"]` : '#prova';
+    const d = b.dataset, ab = K.abertas(T[ANOSIM], agora()), i = ab.findIndex((x) => x.id === SIM.prova), p = ab[i], foco = d.pil ? `.fp [data-pil="${d.pil}"]` : d.tipo ? `[data-tipo="${d.tipo}"]` : d.com ? `[data-com="${d.com}"]` : d.ir ? `.sp [data-ir="${d.ir}"]` : d.faz === 'sorteia' ? '[data-faz="sorteia"]' : '#prova';
     if (d.tipo) SIM.tipo = d.tipo;
     else if (d.com) SIM.com = d.com === '1';
     else if (d.ir) SIM.prova = (ab[i + +d.ir] || p).id;
@@ -442,8 +446,13 @@
       if (d.pil) { const k = o.indexOf(d.pil), v = o.indexOf(null); if (k >= 0) o[k] = null; else if (v >= 0) o[v] = d.pil; pal[p.id] = o; }
       else if (d.faz === 'limpa') delete pal[p.id];
       else if (d.faz === 'tudo') { if (!confirm(`Apagar todos os seus palpites de ${ANOSIM}?`)) return; for (const k of Object.keys(pal)) delete pal[k]; }
+      else if (d.faz === 'sorteia') {
+        if (!SIM.sorteado && Object.values(pal).some((v) => Array.isArray(v) && v.some(Boolean)) && !confirm('O sorteio troca os palpites que você já fez. Continuar?')) return;
+        for (const x of ab) pal[x.id] = sorteiaProva(x);
+      }
       else if (d.faz === 'repete') for (const x of ab) { if ((p.k === 's' && x.k === 'c') || ordemDe(pal, x).some(Boolean)) continue; pal[x.id] = o.slice(0, K.PTS[x.k].length); }
       else return;
+      SIM.sorteado = d.faz === 'sorteia';
       gravaPal(pal);
     }
     simula();
