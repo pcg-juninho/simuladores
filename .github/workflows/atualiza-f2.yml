@@ -1,0 +1,55 @@
+name: Atualiza resultados da F2
+
+on:
+  schedule:
+    - cron: "47 */2 * * *"   # a cada 2 horas; só busca dados do sábado da etapa até 10 dias depois
+  workflow_dispatch:
+    inputs:
+      teste:
+        description: "Só testar o leitor com etapas de 2026 (não grava nada)"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: [scripts/atualiza_f2.py]   # mudou o leitor: confere com 2026, sem gravar
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: atualiza-f2
+  cancel-in-progress: false
+
+jobs:
+  f2:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Precisa rodar agora?
+        id: agenda
+        run: python3 scripts/atualiza_f2.py --precisa
+      - name: Leitor de PDF
+        if: steps.agenda.outputs.rodar == 'true' || github.event_name == 'push'
+        run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
+      - name: Teste com 2026
+        if: github.event_name == 'push' || inputs.teste
+        run: python3 scripts/atualiza_f2.py --teste-2026
+      - name: Buscar resultados
+        if: steps.agenda.outputs.rodar == 'true' && github.event_name != 'push' && !inputs.teste
+        run: python3 scripts/atualiza_f2.py
+      - name: Publicar se mudou
+        if: steps.agenda.outputs.rodar == 'true' && github.event_name != 'push'
+        run: |
+          git add f2
+          if git diff --cached --quiet; then echo "Sem mudanças."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git commit -m "F2: atualização automática de $(TZ=America/Sao_Paulo date '+%d/%m/%Y %Hh%M')"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin main && exit 0; sleep 5; done
+          exit 1
+      - name: Issue de alerta (abre se deu problema, fecha quando voltar ao normal)
+        if: always() && (steps.agenda.outputs.rodar == 'true' || job.status != 'success')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/aviso_issue.sh "resultados da F2" "${{ job.status }}"
