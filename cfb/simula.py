@@ -603,7 +603,8 @@ details.base #base-txt { margin-top:6px; display:block !important; -webkit-line-
 @media (max-width:520px) { #tb-po td, #v-po .tbl-wrap th { padding-inline:5px !important } #tb-po td.club .badge { width:22px; height:22px } #v-po .tbl-wrap th { letter-spacing:0; white-space:normal }
   .bw { grid-template-columns:minmax(0,1fr) 78px minmax(0,1fr); font-size:.8rem } .card .big { font-size:1.2rem !important } }
 #v-po .ser .badge { width:26px; height:26px; overflow:hidden }
-.ser .lado { min-height:44px } .scores input { min-height:36px; width:60px }
+.ser .lado { min-height:44px } .ser .lado > span:not(.sd) { display:inline-flex; align-items:center }
+.bracket.ko .feitos { margin-top:10px; border-top:1px solid var(--app-line) } .scores input { min-height:36px; width:60px }
 tr.fora td { color:var(--app-mut) } tr.fora .badge { opacity:.5 }
 </style>
 <script>/* sem @ com PIN, o palpite não fica guardado: a página recarregada começa em branco */
@@ -645,12 +646,11 @@ try { if (!localStorage.getItem('palpites-usuario') || !/^[0-9]{4}$/.test(localS
     <div class="cards" id="po-cards"></div>
     <section class="panel">
       <h2>Simulador do playoff</h2>
-      <p class="sub">Toque em quem vence cada jogo (toque de novo para desfazer) ou digite o placar. Os jogos já disputados ficam com o resultado real. A chave é fixa: não muda a ordem depois de cada rodada. "Refazer desde a 1ª rodada" libera também os jogos já disputados, para você montar os 12 times do seu jeito; nesse modo, a porcentagem dos jogos disputados é só a do modelo.</p>
+      <p class="sub">Toque em quem vence cada jogo (toque de novo para desfazer) ou digite o placar. Só entram os jogos que faltam: os já disputados ficam travados com o resultado real. A chave é fixa: não muda a ordem depois de cada rodada.</p>
       <div class="sim-tools">
         <button type="button" class="btn pri" id="po-fill-empty">Completar vazios com a projeção</button>
         <button type="button" class="btn" id="po-sorteia" title="Cada toque sorteia de novo todos os jogos em aberto, pelas chances de cada um">Sortear resultados</button>
         <button type="button" class="btn" id="po-clear">Limpar tudo</button>
-        <button type="button" class="btn" id="po-livre" aria-pressed="false">Refazer desde a 1ª rodada</button>
       </div>
       <div id="sim-share"></div>
     </section>
@@ -805,7 +805,7 @@ try { if (!localStorage.getItem('palpites-usuario') || !/^[0-9]{4}$/.test(localS
   const Phi = (z) => 0.5 * (1 + erf(z / Math.SQRT2)), KEY = 'cfb-po:2026';
   let pk = {}; try { pk = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
   const salva = () => { try { if (Object.keys(pk).length) localStorage.setItem(KEY, JSON.stringify(pk)); else localStorage.removeItem(KEY); } catch (e) {} };
-  const feito = (id) => J[id].pm != null, fixo = (id) => feito(id) && !pk._livre;
+  const feito = (id) => J[id].pm != null, fixo = feito;                 // resultado real fica travado: só se simula o que falta (pedido de 01/01/2027)
   const real = (id) => (J[id].pm > J[id].pv ? J[id].mandante : J[id].visitante);
   function chance(id, a, b) {                     // chance de `a` vencer `b` no jogo id
     const j = J[id], igual = j.mandante === a && j.visitante === b, inv = j.mandante === b && j.visitante === a;
@@ -831,14 +831,13 @@ try { if (!localStorage.getItem('palpites-usuario') || !/^[0-9]{4}$/.test(localS
     }
     return R;
   }
-  function zera() { const l = pk._livre; pk = {}; if (l) pk._livre = true; }
+  delete pk._livre; const zera = () => { pk = {}; };
   $('po-clear').onclick = () => { zera(); salva(); chave(); };
   $('po-fill-empty').onclick = () => { resolve('proj'); salva(); chave(); };
   $('po-sorteia').onclick = () => { zera(); resolve('sorteio'); salva(); chave(); };
-  $('po-livre').onclick = () => { pk = pk._livre ? {} : { _livre: true }; salva(); chave(); };
+  const feitosAbertos = new Set();
   function chave() {
-    const R = resolve(null); $('po-livre').setAttribute('aria-pressed', String(!!pk._livre)); $('po-livre').textContent = pk._livre ? 'Voltar aos resultados reais' : 'Refazer desde a 1ª rodada';
-    $('po-livre').hidden = !ORDEM.some(feito);
+    const R = resolve(null);
     function lado(card, id, t, dir) {
       const v = R[id].v, trava = fixo(id) || !R[id].a || !R[id].b, b = el('button', { type: 'button', class: 'lado' + (dir ? ' r' : '') + (t && v === t ? ' ven' : '') }, card);
       if (!trava) b.setAttribute('aria-pressed', String(v === t)); else b.disabled = true;
@@ -866,10 +865,14 @@ try { if (!localStorage.getItem('palpites-usuario') || !/^[0-9]{4}$/.test(localS
     }
     for (const [box, qs, sf] of [['br-a', [['1ª rodada', ['r1a', 'r1b']], ['Quartas de final', ['qfa', 'qfb']]], 'sfa'], ['br-b', [['1ª rodada', ['r1d', 'r1c']], ['Quartas de final', ['qfd', 'qfc']]], 'sfb']]) {
       const e = $(box); e.replaceChildren();
-      for (const [tit, ids] of [...qs, ['Semifinal', [sf]]]) { const col = el('div', { class: 'bcol' }, e); el('h3', {}, col, tit); ids.forEach((i) => jogo(col, i)); }
+      const rods = [...qs, ['Semifinal', [sf]]], monta = (alvo, filtro) => { for (const [tit, ids] of rods) { const L = ids.filter(filtro); if (!L.length) continue; const col = el('div', { class: 'bcol' }, alvo); el('h3', {}, col, tit); L.forEach((i) => jogo(col, i)); } };
+      monta(e, (i) => !feito(i));
+      const n = rods.flatMap((x) => x[1]).filter(feito).length;
+      if (n) { const d = el('details', { class: 'conf feitos' }, e); d.open = feitosAbertos.has(box) || n === rods.flatMap((x) => x[1]).length; const su = el('summary', {}, d, 'Já disputados'); el('small', {}, su, `${n} ${n === 1 ? 'jogo' : 'jogos'}`);
+        d.addEventListener('toggle', () => feitosAbertos[d.open ? 'add' : 'delete'](box)); monta(d, feito); }
     }
     const f = $('br-f'); f.replaceChildren(); jogo(el('div', { class: 'bcol' }, f), 'fin');
-    const cc = el('div', { class: 'campeao' }, f); el('div', { class: 'lbl' }, cc, feito('fin') && !pk._livre ? 'Campeão nacional' : 'Campeão nesta chave');
+    const cc = el('div', { class: 'campeao' }, f); el('div', { class: 'lbl' }, cc, feito('fin') ? 'Campeão nacional' : 'Campeão nesta chave');
     if (R.fin.v) nome(el('div', { class: 'big' }, cc), R.fin.v); else el('div', { class: 'small' }, cc, 'A definir');
     const tb = $('tb-po'); tb.replaceChildren();
     for (const r of D.playoff.slice().sort((a, b) => b.po_c - a.po_c || b.po_f - a.po_f || a.fora - b.fora || a.seed - b.seed)) { if (st.time && P[st.time] && r.time !== st.time) continue;
