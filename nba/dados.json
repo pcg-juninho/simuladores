@@ -5158,7 +5158,7 @@
    "visitante": "Dallas Mavericks",
    "pm": 104,
    "pv": 114,
-   "provisorio": "só ESPN desde 02/01 01:30"
+   "conferido": "uma fonte só (ESPN)"
   },
   {
    "id": "401910240",
@@ -13474,7 +13474,7 @@
    "spread": null,
    "peso_mercado": 0,
    "gravado_em": "30/12/2026 23:33",
-   "resultado": null
+   "resultado": 0
   },
   {
    "id": "401910240",
@@ -13726,14 +13726,6 @@
  ],
  "conferencia": {
   "aguardando": {
-   "NBA|401910239": {
-    "placar": [
-     104,
-     114
-    ],
-    "fonte": "ESPN",
-    "desde": "2027-01-02T01:30-03:00"
-   },
    "NBA|401910240": {
     "placar": [
      107,
@@ -13746,13 +13738,6 @@
  },
  "provisorios": [
   {
-   "id": "401910239",
-   "mandante": "Houston Rockets",
-   "visitante": "Dallas Mavericks",
-   "pm": 104,
-   "pv": 114
-  },
-  {
    "id": "401910240",
    "mandante": "Utah Jazz",
    "visitante": "Boston Celtics",
@@ -13761,13 +13746,13 @@
   }
  ],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 02/01/2027 06:22 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 02/01/2027 08:16 (Brasília)",
   "jogos": [
    {
     "mandante": "Charlotte Hornets",
     "visitante": "Cleveland Cavaliers",
     "inicio": "2027-01-02T15:00",
-    "spread_mandante": 3.5,
+    "spread_mandante": 2.5,
     "fonte": "Draft Kings via ESPN, 02/01"
    },
    {
@@ -13816,7 +13801,7 @@
     "mandante": "Golden State Warriors",
     "visitante": "Brooklyn Nets",
     "inicio": "2027-01-02T22:30",
-    "spread_mandante": -8.5,
+    "spread_mandante": -7.5,
     "fonte": "Draft Kings via ESPN, 02/01"
    },
    {
@@ -13836,6 +13821,6 @@
   ]
  },
  "data_base": "02/01/2027",
- "nota_base": "2 placar(es) provisório(s), aguardando a 2ª fonte",
- "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 509 jogos gravados"
+ "nota_base": "1 placar(es) provisório(s), aguardando a 2ª fonte",
+ "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 510 jogos gravados"
 }
