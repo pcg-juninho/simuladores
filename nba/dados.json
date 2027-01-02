@@ -13761,77 +13761,77 @@
   }
  ],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 02/01/2027 04:39 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 02/01/2027 06:22 (Brasília)",
   "jogos": [
    {
     "mandante": "Charlotte Hornets",
     "visitante": "Cleveland Cavaliers",
     "inicio": "2027-01-02T15:00",
     "spread_mandante": 3.5,
-    "fonte": "DraftKings via ESPN, 02/01"
+    "fonte": "Draft Kings via ESPN, 02/01"
    },
    {
     "mandante": "Denver Nuggets",
     "visitante": "New York Knicks",
     "inicio": "2027-01-02T19:00",
     "spread_mandante": -4.5,
-    "fonte": "DraftKings via ESPN, 02/01"
+    "fonte": "Draft Kings via ESPN, 02/01"
    },
    {
     "mandante": "Indiana Pacers",
     "visitante": "Minnesota Timberwolves",
     "inicio": "2027-01-02T21:00",
-    "spread_mandante": 2.5,
-    "fonte": "DraftKings via ESPN, 02/01"
+    "spread_mandante": 3.5,
+    "fonte": "Draft Kings via ESPN, 02/01"
    },
    {
     "mandante": "New Orleans Pelicans",
     "visitante": "Miami Heat",
     "inicio": "2027-01-02T21:00",
     "spread_mandante": 6.5,
-    "fonte": "DraftKings via ESPN, 02/01"
+    "fonte": "Draft Kings via ESPN, 02/01"
    },
    {
     "mandante": "Atlanta Hawks",
     "visitante": "Dallas Mavericks",
     "inicio": "2027-01-02T21:30",
     "spread_mandante": -6.5,
-    "fonte": "DraftKings via ESPN, 02/01"
+    "fonte": "Draft Kings via ESPN, 02/01"
    },
    {
     "mandante": "Chicago Bulls",
     "visitante": "Los Angeles Lakers",
     "inicio": "2027-01-02T22:00",
     "spread_mandante": 7.5,
-    "fonte": "DraftKings via ESPN, 02/01"
+    "fonte": "Draft Kings via ESPN, 02/01"
    },
    {
     "mandante": "Oklahoma City Thunder",
     "visitante": "Utah Jazz",
     "inicio": "2027-01-02T22:00",
     "spread_mandante": -11.5,
-    "fonte": "DraftKings via ESPN, 02/01"
+    "fonte": "Draft Kings via ESPN, 02/01"
    },
    {
     "mandante": "Golden State Warriors",
     "visitante": "Brooklyn Nets",
     "inicio": "2027-01-02T22:30",
     "spread_mandante": -8.5,
-    "fonte": "DraftKings via ESPN, 02/01"
+    "fonte": "Draft Kings via ESPN, 02/01"
    },
    {
     "mandante": "Phoenix Suns",
     "visitante": "Sacramento Kings",
     "inicio": "2027-01-02T23:00",
     "spread_mandante": -13.5,
-    "fonte": "DraftKings via ESPN, 02/01"
+    "fonte": "Draft Kings via ESPN, 02/01"
    },
    {
     "mandante": "Portland Trail Blazers",
     "visitante": "Boston Celtics",
     "inicio": "2027-01-03T00:00",
     "spread_mandante": 1.5,
-    "fonte": "DraftKings via ESPN, 02/01"
+    "fonte": "Draft Kings via ESPN, 02/01"
    }
   ]
  },
