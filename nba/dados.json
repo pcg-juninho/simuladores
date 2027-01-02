@@ -5129,8 +5129,9 @@
    "inicio": "2027-01-01T21:30",
    "mandante": "Detroit Pistons",
    "visitante": "Orlando Magic",
-   "pm": null,
-   "pv": null
+   "pm": 119,
+   "pv": 104,
+   "provisorio": "só ESPN por enquanto"
   },
   {
    "id": "401910237",
@@ -5138,8 +5139,9 @@
    "inicio": "2027-01-01T21:30",
    "mandante": "Toronto Raptors",
    "visitante": "LA Clippers",
-   "pm": null,
-   "pv": null
+   "pm": 130,
+   "pv": 95,
+   "provisorio": "só ESPN por enquanto"
   },
   {
    "id": "401910238",
@@ -5147,8 +5149,9 @@
    "inicio": "2027-01-01T22:00",
    "mandante": "Milwaukee Bucks",
    "visitante": "Philadelphia 76ers",
-   "pm": null,
-   "pv": null
+   "pm": 101,
+   "pv": 113,
+   "provisorio": "só ESPN por enquanto"
   },
   {
    "id": "401910239",
@@ -13731,6 +13734,30 @@
     ],
     "fonte": "ESPN",
     "desde": "2027-01-01T22:43-03:00"
+   },
+   "NBA|401910236": {
+    "placar": [
+     119,
+     104
+    ],
+    "fonte": "ESPN",
+    "desde": "2027-01-02T00:29-03:00"
+   },
+   "NBA|401910237": {
+    "placar": [
+     130,
+     95
+    ],
+    "fonte": "ESPN",
+    "desde": "2027-01-02T00:29-03:00"
+   },
+   "NBA|401910238": {
+    "placar": [
+     101,
+     113
+    ],
+    "fonte": "ESPN",
+    "desde": "2027-01-02T00:29-03:00"
    }
   }
  },
@@ -13741,70 +13768,84 @@
    "visitante": "San Antonio Spurs",
    "pm": 101,
    "pv": 120
+  },
+  {
+   "id": "401910236",
+   "mandante": "Detroit Pistons",
+   "visitante": "Orlando Magic",
+   "pm": 119,
+   "pv": 104
+  },
+  {
+   "id": "401910237",
+   "mandante": "Toronto Raptors",
+   "visitante": "LA Clippers",
+   "pm": 130,
+   "pv": 95
+  },
+  {
+   "id": "401910238",
+   "mandante": "Milwaukee Bucks",
+   "visitante": "Philadelphia 76ers",
+   "pm": 101,
+   "pv": 113
   }
  ],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 01/01/2027 23:30 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 02/01/2027 00:29 (Brasília)",
   "jogos": [
-   {
-    "mandante": "Utah Jazz",
-    "visitante": "Boston Celtics",
-    "inicio": "2027-01-01T23:30",
-    "spread_mandante": 8.5,
-    "fonte": "DraftKings via ESPN, 01/01"
-   },
    {
     "mandante": "Charlotte Hornets",
     "visitante": "Cleveland Cavaliers",
     "inicio": "2027-01-02T15:00",
     "spread_mandante": 2.5,
-    "fonte": "DraftKings via ESPN, 01/01"
+    "fonte": "Draft Kings via ESPN, 02/01"
    },
    {
     "mandante": "Denver Nuggets",
     "visitante": "New York Knicks",
     "inicio": "2027-01-02T19:00",
     "spread_mandante": -4.5,
-    "fonte": "DraftKings via ESPN, 01/01"
+    "fonte": "Draft Kings via ESPN, 02/01"
    },
    {
     "mandante": "Indiana Pacers",
     "visitante": "Minnesota Timberwolves",
     "inicio": "2027-01-02T21:00",
-    "spread_mandante": 2.5,
-    "fonte": "DraftKings via ESPN, 01/01"
+    "spread_mandante": 3.5,
+    "fonte": "Draft Kings via ESPN, 02/01"
    },
    {
     "mandante": "New Orleans Pelicans",
     "visitante": "Miami Heat",
     "inicio": "2027-01-02T21:00",
     "spread_mandante": 6.5,
-    "fonte": "DraftKings via ESPN, 01/01"
+    "fonte": "Draft Kings via ESPN, 02/01"
    },
    {
     "mandante": "Chicago Bulls",
     "visitante": "Los Angeles Lakers",
     "inicio": "2027-01-02T22:00",
     "spread_mandante": 7.5,
-    "fonte": "DraftKings via ESPN, 01/01"
+    "fonte": "Draft Kings via ESPN, 02/01"
    },
    {
     "mandante": "Golden State Warriors",
     "visitante": "Brooklyn Nets",
     "inicio": "2027-01-02T22:30",
     "spread_mandante": -8.5,
-    "fonte": "DraftKings via ESPN, 01/01"
+    "fonte": "Draft Kings via ESPN, 02/01"
    },
    {
     "mandante": "Phoenix Suns",
     "visitante": "Sacramento Kings",
     "inicio": "2027-01-02T23:00",
     "spread_mandante": -13.5,
-    "fonte": "DraftKings via ESPN, 01/01"
+    "fonte": "Draft Kings via ESPN, 02/01"
    }
   ]
  },
- "data_base": "01/01/2027",
- "nota_base": "1 placar(es) provisório(s), aguardando a 2ª fonte",
+ "data_base": "02/01/2027",
+ "nota_base": "4 placar(es) provisório(s), aguardando a 2ª fonte",
  "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 505 jogos gravados"
 }
