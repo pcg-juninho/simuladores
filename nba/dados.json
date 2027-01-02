@@ -5121,7 +5121,7 @@
    "visitante": "San Antonio Spurs",
    "pm": 101,
    "pv": 120,
-   "provisorio": "só ESPN por enquanto"
+   "provisorio": "só ESPN desde 01/01 22:43"
   },
   {
    "id": "401910236",
@@ -13744,7 +13744,7 @@
   }
  ],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 01/01/2027 22:43 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 01/01/2027 23:30 (Brasília)",
   "jogos": [
    {
     "mandante": "Utah Jazz",
@@ -13778,28 +13778,28 @@
     "mandante": "New Orleans Pelicans",
     "visitante": "Miami Heat",
     "inicio": "2027-01-02T21:00",
-    "spread_mandante": 5.5,
+    "spread_mandante": 6.5,
     "fonte": "DraftKings via ESPN, 01/01"
    },
    {
     "mandante": "Chicago Bulls",
     "visitante": "Los Angeles Lakers",
     "inicio": "2027-01-02T22:00",
-    "spread_mandante": 6.5,
+    "spread_mandante": 7.5,
     "fonte": "DraftKings via ESPN, 01/01"
    },
    {
     "mandante": "Golden State Warriors",
     "visitante": "Brooklyn Nets",
     "inicio": "2027-01-02T22:30",
-    "spread_mandante": -9.5,
+    "spread_mandante": -8.5,
     "fonte": "DraftKings via ESPN, 01/01"
    },
    {
     "mandante": "Phoenix Suns",
     "visitante": "Sacramento Kings",
     "inicio": "2027-01-02T23:00",
-    "spread_mandante": -12.5,
+    "spread_mandante": -13.5,
     "fonte": "DraftKings via ESPN, 01/01"
    }
   ]
