@@ -165,11 +165,3542 @@
    "GC": 14.5
   }
  },
- "data_base": "",
+ "data_base": "02/01/2027",
  "rodada_base": "antes da 1ª rodada",
- "nota_base": "aguardando a tabela de 2027 no football-data.org",
- "fonte": "football-data.org e ESPN",
+ "nota_base": "nenhum jogo disputado ainda: força de cada time pelos 10 jogos de referência de 2026",
+ "fonte": "football-data.org e ESPN (atualização automática no GitHub)",
  "resultados": [],
- "jogos_restantes": [],
- "historico_previsoes": []
+ "jogos_restantes": [
+  {
+   "rodada": 1,
+   "mandante": "Athletico-PR",
+   "visitante": "Santos",
+   "data": "26/01/2027",
+   "inicio": "2027-01-26T21:00"
+  },
+  {
+   "rodada": 1,
+   "mandante": "Atlético-MG",
+   "visitante": "Juventude",
+   "data": "26/01/2027",
+   "inicio": "2027-01-26T21:00"
+  },
+  {
+   "rodada": 1,
+   "mandante": "Fluminense",
+   "visitante": "Mirassol",
+   "data": "26/01/2027",
+   "inicio": "2027-01-26T21:00"
+  },
+  {
+   "rodada": 1,
+   "mandante": "Grêmio",
+   "visitante": "Bragantino",
+   "data": "26/01/2027",
+   "inicio": "2027-01-26T21:00"
+  },
+  {
+   "rodada": 1,
+   "mandante": "Novorizontino",
+   "visitante": "Coritiba",
+   "data": "26/01/2027",
+   "inicio": "2027-01-26T21:00"
+  },
+  {
+   "rodada": 1,
+   "mandante": "Palmeiras",
+   "visitante": "Fortaleza",
+   "data": "26/01/2027",
+   "inicio": "2027-01-26T21:00"
+  },
+  {
+   "rodada": 1,
+   "mandante": "São Paulo",
+   "visitante": "Bahia",
+   "data": "26/01/2027",
+   "inicio": "2027-01-26T21:00"
+  },
+  {
+   "rodada": 1,
+   "mandante": "Vasco",
+   "visitante": "Corinthians",
+   "data": "26/01/2027",
+   "inicio": "2027-01-26T21:00"
+  },
+  {
+   "rodada": 1,
+   "mandante": "Vila Nova",
+   "visitante": "Flamengo",
+   "data": "26/01/2027",
+   "inicio": "2027-01-26T21:00"
+  },
+  {
+   "rodada": 1,
+   "mandante": "Vitória",
+   "visitante": "Cruzeiro",
+   "data": "26/01/2027",
+   "inicio": "2027-01-26T21:00"
+  },
+  {
+   "rodada": 2,
+   "mandante": "Bahia",
+   "visitante": "Novorizontino",
+   "data": "02/02/2027",
+   "inicio": "2027-02-02T21:00"
+  },
+  {
+   "rodada": 2,
+   "mandante": "Bragantino",
+   "visitante": "Vitória",
+   "data": "02/02/2027",
+   "inicio": "2027-02-02T21:00"
+  },
+  {
+   "rodada": 2,
+   "mandante": "Corinthians",
+   "visitante": "Fluminense",
+   "data": "02/02/2027",
+   "inicio": "2027-02-02T21:00"
+  },
+  {
+   "rodada": 2,
+   "mandante": "Coritiba",
+   "visitante": "Vasco",
+   "data": "02/02/2027",
+   "inicio": "2027-02-02T21:00"
+  },
+  {
+   "rodada": 2,
+   "mandante": "Cruzeiro",
+   "visitante": "Palmeiras",
+   "data": "02/02/2027",
+   "inicio": "2027-02-02T21:00"
+  },
+  {
+   "rodada": 2,
+   "mandante": "Flamengo",
+   "visitante": "Athletico-PR",
+   "data": "02/02/2027",
+   "inicio": "2027-02-02T21:00"
+  },
+  {
+   "rodada": 2,
+   "mandante": "Fortaleza",
+   "visitante": "Vila Nova",
+   "data": "02/02/2027",
+   "inicio": "2027-02-02T21:00"
+  },
+  {
+   "rodada": 2,
+   "mandante": "Juventude",
+   "visitante": "São Paulo",
+   "data": "02/02/2027",
+   "inicio": "2027-02-02T21:00"
+  },
+  {
+   "rodada": 2,
+   "mandante": "Mirassol",
+   "visitante": "Grêmio",
+   "data": "02/02/2027",
+   "inicio": "2027-02-02T21:00"
+  },
+  {
+   "rodada": 2,
+   "mandante": "Santos",
+   "visitante": "Atlético-MG",
+   "data": "02/02/2027",
+   "inicio": "2027-02-02T21:00"
+  },
+  {
+   "rodada": 3,
+   "mandante": "Athletico-PR",
+   "visitante": "Juventude",
+   "data": "09/02/2027",
+   "inicio": "2027-02-09T21:00"
+  },
+  {
+   "rodada": 3,
+   "mandante": "Atlético-MG",
+   "visitante": "Corinthians",
+   "data": "09/02/2027",
+   "inicio": "2027-02-09T21:00"
+  },
+  {
+   "rodada": 3,
+   "mandante": "Bragantino",
+   "visitante": "Mirassol",
+   "data": "09/02/2027",
+   "inicio": "2027-02-09T21:00"
+  },
+  {
+   "rodada": 3,
+   "mandante": "Fluminense",
+   "visitante": "Bahia",
+   "data": "09/02/2027",
+   "inicio": "2027-02-09T21:00"
+  },
+  {
+   "rodada": 3,
+   "mandante": "Fortaleza",
+   "visitante": "Coritiba",
+   "data": "09/02/2027",
+   "inicio": "2027-02-09T21:00"
+  },
+  {
+   "rodada": 3,
+   "mandante": "Grêmio",
+   "visitante": "Flamengo",
+   "data": "09/02/2027",
+   "inicio": "2027-02-09T21:00"
+  },
+  {
+   "rodada": 3,
+   "mandante": "Novorizontino",
+   "visitante": "Santos",
+   "data": "09/02/2027",
+   "inicio": "2027-02-09T21:00"
+  },
+  {
+   "rodada": 3,
+   "mandante": "Palmeiras",
+   "visitante": "Vasco",
+   "data": "09/02/2027",
+   "inicio": "2027-02-09T21:00"
+  },
+  {
+   "rodada": 3,
+   "mandante": "São Paulo",
+   "visitante": "Cruzeiro",
+   "data": "09/02/2027",
+   "inicio": "2027-02-09T21:00"
+  },
+  {
+   "rodada": 3,
+   "mandante": "Vitória",
+   "visitante": "Vila Nova",
+   "data": "09/02/2027",
+   "inicio": "2027-02-09T21:00"
+  },
+  {
+   "rodada": 4,
+   "mandante": "Bahia",
+   "visitante": "Atlético-MG",
+   "data": "16/02/2027",
+   "inicio": "2027-02-16T21:00"
+  },
+  {
+   "rodada": 4,
+   "mandante": "Corinthians",
+   "visitante": "Bragantino",
+   "data": "16/02/2027",
+   "inicio": "2027-02-16T21:00"
+  },
+  {
+   "rodada": 4,
+   "mandante": "Coritiba",
+   "visitante": "Grêmio",
+   "data": "16/02/2027",
+   "inicio": "2027-02-16T21:00"
+  },
+  {
+   "rodada": 4,
+   "mandante": "Cruzeiro",
+   "visitante": "Fluminense",
+   "data": "16/02/2027",
+   "inicio": "2027-02-16T21:00"
+  },
+  {
+   "rodada": 4,
+   "mandante": "Flamengo",
+   "visitante": "Fortaleza",
+   "data": "16/02/2027",
+   "inicio": "2027-02-16T21:00"
+  },
+  {
+   "rodada": 4,
+   "mandante": "Juventude",
+   "visitante": "Palmeiras",
+   "data": "16/02/2027",
+   "inicio": "2027-02-16T21:00"
+  },
+  {
+   "rodada": 4,
+   "mandante": "Mirassol",
+   "visitante": "São Paulo",
+   "data": "16/02/2027",
+   "inicio": "2027-02-16T21:00"
+  },
+  {
+   "rodada": 4,
+   "mandante": "Santos",
+   "visitante": "Vitória",
+   "data": "16/02/2027",
+   "inicio": "2027-02-16T21:00"
+  },
+  {
+   "rodada": 4,
+   "mandante": "Vasco",
+   "visitante": "Novorizontino",
+   "data": "16/02/2027",
+   "inicio": "2027-02-16T21:00"
+  },
+  {
+   "rodada": 4,
+   "mandante": "Vila Nova",
+   "visitante": "Athletico-PR",
+   "data": "16/02/2027",
+   "inicio": "2027-02-16T21:00"
+  },
+  {
+   "rodada": 5,
+   "mandante": "Athletico-PR",
+   "visitante": "Coritiba",
+   "data": "09/03/2027",
+   "inicio": "2027-03-09T21:00"
+  },
+  {
+   "rodada": 5,
+   "mandante": "Atlético-MG",
+   "visitante": "Cruzeiro",
+   "data": "09/03/2027",
+   "inicio": "2027-03-09T21:00"
+  },
+  {
+   "rodada": 5,
+   "mandante": "Bahia",
+   "visitante": "Vitória",
+   "data": "09/03/2027",
+   "inicio": "2027-03-09T21:00"
+  },
+  {
+   "rodada": 5,
+   "mandante": "Fluminense",
+   "visitante": "Grêmio",
+   "data": "09/03/2027",
+   "inicio": "2027-03-09T21:00"
+  },
+  {
+   "rodada": 5,
+   "mandante": "Fortaleza",
+   "visitante": "Santos",
+   "data": "09/03/2027",
+   "inicio": "2027-03-09T21:00"
+  },
+  {
+   "rodada": 5,
+   "mandante": "Juventude",
+   "visitante": "Vila Nova",
+   "data": "09/03/2027",
+   "inicio": "2027-03-09T21:00"
+  },
+  {
+   "rodada": 5,
+   "mandante": "Novorizontino",
+   "visitante": "Bragantino",
+   "data": "09/03/2027",
+   "inicio": "2027-03-09T21:00"
+  },
+  {
+   "rodada": 5,
+   "mandante": "Palmeiras",
+   "visitante": "Mirassol",
+   "data": "09/03/2027",
+   "inicio": "2027-03-09T21:00"
+  },
+  {
+   "rodada": 5,
+   "mandante": "São Paulo",
+   "visitante": "Corinthians",
+   "data": "09/03/2027",
+   "inicio": "2027-03-09T21:00"
+  },
+  {
+   "rodada": 5,
+   "mandante": "Vasco",
+   "visitante": "Flamengo",
+   "data": "09/03/2027",
+   "inicio": "2027-03-09T21:00"
+  },
+  {
+   "rodada": 6,
+   "mandante": "Athletico-PR",
+   "visitante": "Fluminense",
+   "data": "12/03/2027",
+   "inicio": "2027-03-12T21:00"
+  },
+  {
+   "rodada": 6,
+   "mandante": "Bragantino",
+   "visitante": "Coritiba",
+   "data": "12/03/2027",
+   "inicio": "2027-03-12T21:00"
+  },
+  {
+   "rodada": 6,
+   "mandante": "Corinthians",
+   "visitante": "Novorizontino",
+   "data": "12/03/2027",
+   "inicio": "2027-03-12T21:00"
+  },
+  {
+   "rodada": 6,
+   "mandante": "Cruzeiro",
+   "visitante": "Bahia",
+   "data": "12/03/2027",
+   "inicio": "2027-03-12T21:00"
+  },
+  {
+   "rodada": 6,
+   "mandante": "Flamengo",
+   "visitante": "Juventude",
+   "data": "12/03/2027",
+   "inicio": "2027-03-12T21:00"
+  },
+  {
+   "rodada": 6,
+   "mandante": "Grêmio",
+   "visitante": "Atlético-MG",
+   "data": "12/03/2027",
+   "inicio": "2027-03-12T21:00"
+  },
+  {
+   "rodada": 6,
+   "mandante": "Mirassol",
+   "visitante": "Fortaleza",
+   "data": "12/03/2027",
+   "inicio": "2027-03-12T21:00"
+  },
+  {
+   "rodada": 6,
+   "mandante": "Santos",
+   "visitante": "Palmeiras",
+   "data": "12/03/2027",
+   "inicio": "2027-03-12T21:00"
+  },
+  {
+   "rodada": 6,
+   "mandante": "Vila Nova",
+   "visitante": "Vasco",
+   "data": "12/03/2027",
+   "inicio": "2027-03-12T21:00"
+  },
+  {
+   "rodada": 6,
+   "mandante": "Vitória",
+   "visitante": "São Paulo",
+   "data": "12/03/2027",
+   "inicio": "2027-03-12T21:00"
+  },
+  {
+   "rodada": 7,
+   "mandante": "Atlético-MG",
+   "visitante": "Bragantino",
+   "data": "19/03/2027",
+   "inicio": "2027-03-19T21:00"
+  },
+  {
+   "rodada": 7,
+   "mandante": "Bahia",
+   "visitante": "Santos",
+   "data": "19/03/2027",
+   "inicio": "2027-03-19T21:00"
+  },
+  {
+   "rodada": 7,
+   "mandante": "Coritiba",
+   "visitante": "Mirassol",
+   "data": "19/03/2027",
+   "inicio": "2027-03-19T21:00"
+  },
+  {
+   "rodada": 7,
+   "mandante": "Fluminense",
+   "visitante": "Vila Nova",
+   "data": "19/03/2027",
+   "inicio": "2027-03-19T21:00"
+  },
+  {
+   "rodada": 7,
+   "mandante": "Fortaleza",
+   "visitante": "Corinthians",
+   "data": "19/03/2027",
+   "inicio": "2027-03-19T21:00"
+  },
+  {
+   "rodada": 7,
+   "mandante": "Juventude",
+   "visitante": "Cruzeiro",
+   "data": "19/03/2027",
+   "inicio": "2027-03-19T21:00"
+  },
+  {
+   "rodada": 7,
+   "mandante": "Novorizontino",
+   "visitante": "Vitória",
+   "data": "19/03/2027",
+   "inicio": "2027-03-19T21:00"
+  },
+  {
+   "rodada": 7,
+   "mandante": "Palmeiras",
+   "visitante": "Flamengo",
+   "data": "19/03/2027",
+   "inicio": "2027-03-19T21:00"
+  },
+  {
+   "rodada": 7,
+   "mandante": "São Paulo",
+   "visitante": "Grêmio",
+   "data": "19/03/2027",
+   "inicio": "2027-03-19T21:00"
+  },
+  {
+   "rodada": 7,
+   "mandante": "Vasco",
+   "visitante": "Athletico-PR",
+   "data": "19/03/2027",
+   "inicio": "2027-03-19T21:00"
+  },
+  {
+   "rodada": 8,
+   "mandante": "Athletico-PR",
+   "visitante": "Novorizontino",
+   "data": "30/03/2027",
+   "inicio": "2027-03-30T21:00"
+  },
+  {
+   "rodada": 8,
+   "mandante": "Bragantino",
+   "visitante": "São Paulo",
+   "data": "30/03/2027",
+   "inicio": "2027-03-30T21:00"
+  },
+  {
+   "rodada": 8,
+   "mandante": "Corinthians",
+   "visitante": "Coritiba",
+   "data": "30/03/2027",
+   "inicio": "2027-03-30T21:00"
+  },
+  {
+   "rodada": 8,
+   "mandante": "Cruzeiro",
+   "visitante": "Vasco",
+   "data": "30/03/2027",
+   "inicio": "2027-03-30T21:00"
+  },
+  {
+   "rodada": 8,
+   "mandante": "Fluminense",
+   "visitante": "Atlético-MG",
+   "data": "30/03/2027",
+   "inicio": "2027-03-30T21:00"
+  },
+  {
+   "rodada": 8,
+   "mandante": "Grêmio",
+   "visitante": "Fortaleza",
+   "data": "30/03/2027",
+   "inicio": "2027-03-30T21:00"
+  },
+  {
+   "rodada": 8,
+   "mandante": "Mirassol",
+   "visitante": "Bahia",
+   "data": "30/03/2027",
+   "inicio": "2027-03-30T21:00"
+  },
+  {
+   "rodada": 8,
+   "mandante": "Santos",
+   "visitante": "Flamengo",
+   "data": "30/03/2027",
+   "inicio": "2027-03-30T21:00"
+  },
+  {
+   "rodada": 8,
+   "mandante": "Vila Nova",
+   "visitante": "Palmeiras",
+   "data": "30/03/2027",
+   "inicio": "2027-03-30T21:00"
+  },
+  {
+   "rodada": 8,
+   "mandante": "Vitória",
+   "visitante": "Juventude",
+   "data": "30/03/2027",
+   "inicio": "2027-03-30T21:00"
+  },
+  {
+   "rodada": 9,
+   "mandante": "Atlético-MG",
+   "visitante": "Vitória",
+   "data": "02/04/2027",
+   "inicio": "2027-04-02T21:00"
+  },
+  {
+   "rodada": 9,
+   "mandante": "Bahia",
+   "visitante": "Corinthians",
+   "data": "02/04/2027",
+   "inicio": "2027-04-02T21:00"
+  },
+  {
+   "rodada": 9,
+   "mandante": "Coritiba",
+   "visitante": "Vila Nova",
+   "data": "02/04/2027",
+   "inicio": "2027-04-02T21:00"
+  },
+  {
+   "rodada": 9,
+   "mandante": "Flamengo",
+   "visitante": "Cruzeiro",
+   "data": "02/04/2027",
+   "inicio": "2027-04-02T21:00"
+  },
+  {
+   "rodada": 9,
+   "mandante": "Fortaleza",
+   "visitante": "Bragantino",
+   "data": "02/04/2027",
+   "inicio": "2027-04-02T21:00"
+  },
+  {
+   "rodada": 9,
+   "mandante": "Juventude",
+   "visitante": "Fluminense",
+   "data": "02/04/2027",
+   "inicio": "2027-04-02T21:00"
+  },
+  {
+   "rodada": 9,
+   "mandante": "Novorizontino",
+   "visitante": "Mirassol",
+   "data": "02/04/2027",
+   "inicio": "2027-04-02T21:00"
+  },
+  {
+   "rodada": 9,
+   "mandante": "Palmeiras",
+   "visitante": "Athletico-PR",
+   "data": "02/04/2027",
+   "inicio": "2027-04-02T21:00"
+  },
+  {
+   "rodada": 9,
+   "mandante": "Santos",
+   "visitante": "São Paulo",
+   "data": "02/04/2027",
+   "inicio": "2027-04-02T21:00"
+  },
+  {
+   "rodada": 9,
+   "mandante": "Vasco",
+   "visitante": "Grêmio",
+   "data": "02/04/2027",
+   "inicio": "2027-04-02T21:00"
+  },
+  {
+   "rodada": 10,
+   "mandante": "Athletico-PR",
+   "visitante": "Fortaleza",
+   "data": "09/04/2027",
+   "inicio": "2027-04-09T21:00"
+  },
+  {
+   "rodada": 10,
+   "mandante": "Atlético-MG",
+   "visitante": "Coritiba",
+   "data": "09/04/2027",
+   "inicio": "2027-04-09T21:00"
+  },
+  {
+   "rodada": 10,
+   "mandante": "Bragantino",
+   "visitante": "Juventude",
+   "data": "09/04/2027",
+   "inicio": "2027-04-09T21:00"
+  },
+  {
+   "rodada": 10,
+   "mandante": "Fluminense",
+   "visitante": "Flamengo",
+   "data": "09/04/2027",
+   "inicio": "2027-04-09T21:00"
+  },
+  {
+   "rodada": 10,
+   "mandante": "Grêmio",
+   "visitante": "Santos",
+   "data": "09/04/2027",
+   "inicio": "2027-04-09T21:00"
+  },
+  {
+   "rodada": 10,
+   "mandante": "Mirassol",
+   "visitante": "Cruzeiro",
+   "data": "09/04/2027",
+   "inicio": "2027-04-09T21:00"
+  },
+  {
+   "rodada": 10,
+   "mandante": "Palmeiras",
+   "visitante": "Corinthians",
+   "data": "09/04/2027",
+   "inicio": "2027-04-09T21:00"
+  },
+  {
+   "rodada": 10,
+   "mandante": "São Paulo",
+   "visitante": "Novorizontino",
+   "data": "09/04/2027",
+   "inicio": "2027-04-09T21:00"
+  },
+  {
+   "rodada": 10,
+   "mandante": "Vila Nova",
+   "visitante": "Bahia",
+   "data": "09/04/2027",
+   "inicio": "2027-04-09T21:00"
+  },
+  {
+   "rodada": 10,
+   "mandante": "Vitória",
+   "visitante": "Vasco",
+   "data": "09/04/2027",
+   "inicio": "2027-04-09T21:00"
+  },
+  {
+   "rodada": 11,
+   "mandante": "Bahia",
+   "visitante": "Bragantino",
+   "data": "16/04/2027",
+   "inicio": "2027-04-16T21:00"
+  },
+  {
+   "rodada": 11,
+   "mandante": "Corinthians",
+   "visitante": "Vila Nova",
+   "data": "16/04/2027",
+   "inicio": "2027-04-16T21:00"
+  },
+  {
+   "rodada": 11,
+   "mandante": "Coritiba",
+   "visitante": "São Paulo",
+   "data": "16/04/2027",
+   "inicio": "2027-04-16T21:00"
+  },
+  {
+   "rodada": 11,
+   "mandante": "Cruzeiro",
+   "visitante": "Athletico-PR",
+   "data": "16/04/2027",
+   "inicio": "2027-04-16T21:00"
+  },
+  {
+   "rodada": 11,
+   "mandante": "Flamengo",
+   "visitante": "Vitória",
+   "data": "16/04/2027",
+   "inicio": "2027-04-16T21:00"
+  },
+  {
+   "rodada": 11,
+   "mandante": "Fortaleza",
+   "visitante": "Fluminense",
+   "data": "16/04/2027",
+   "inicio": "2027-04-16T21:00"
+  },
+  {
+   "rodada": 11,
+   "mandante": "Juventude",
+   "visitante": "Grêmio",
+   "data": "16/04/2027",
+   "inicio": "2027-04-16T21:00"
+  },
+  {
+   "rodada": 11,
+   "mandante": "Novorizontino",
+   "visitante": "Palmeiras",
+   "data": "16/04/2027",
+   "inicio": "2027-04-16T21:00"
+  },
+  {
+   "rodada": 11,
+   "mandante": "Santos",
+   "visitante": "Mirassol",
+   "data": "16/04/2027",
+   "inicio": "2027-04-16T21:00"
+  },
+  {
+   "rodada": 11,
+   "mandante": "Vasco",
+   "visitante": "Atlético-MG",
+   "data": "16/04/2027",
+   "inicio": "2027-04-16T21:00"
+  },
+  {
+   "rodada": 12,
+   "mandante": "Atlético-MG",
+   "visitante": "Vila Nova",
+   "data": "23/04/2027",
+   "inicio": "2027-04-23T21:00"
+  },
+  {
+   "rodada": 12,
+   "mandante": "Bragantino",
+   "visitante": "Cruzeiro",
+   "data": "23/04/2027",
+   "inicio": "2027-04-23T21:00"
+  },
+  {
+   "rodada": 12,
+   "mandante": "Corinthians",
+   "visitante": "Juventude",
+   "data": "23/04/2027",
+   "inicio": "2027-04-23T21:00"
+  },
+  {
+   "rodada": 12,
+   "mandante": "Coritiba",
+   "visitante": "Bahia",
+   "data": "23/04/2027",
+   "inicio": "2027-04-23T21:00"
+  },
+  {
+   "rodada": 12,
+   "mandante": "Fluminense",
+   "visitante": "Santos",
+   "data": "23/04/2027",
+   "inicio": "2027-04-23T21:00"
+  },
+  {
+   "rodada": 12,
+   "mandante": "Fortaleza",
+   "visitante": "Novorizontino",
+   "data": "23/04/2027",
+   "inicio": "2027-04-23T21:00"
+  },
+  {
+   "rodada": 12,
+   "mandante": "Grêmio",
+   "visitante": "Athletico-PR",
+   "data": "23/04/2027",
+   "inicio": "2027-04-23T21:00"
+  },
+  {
+   "rodada": 12,
+   "mandante": "Mirassol",
+   "visitante": "Flamengo",
+   "data": "23/04/2027",
+   "inicio": "2027-04-23T21:00"
+  },
+  {
+   "rodada": 12,
+   "mandante": "São Paulo",
+   "visitante": "Vasco",
+   "data": "23/04/2027",
+   "inicio": "2027-04-23T21:00"
+  },
+  {
+   "rodada": 12,
+   "mandante": "Vitória",
+   "visitante": "Palmeiras",
+   "data": "23/04/2027",
+   "inicio": "2027-04-23T21:00"
+  },
+  {
+   "rodada": 13,
+   "mandante": "Athletico-PR",
+   "visitante": "Vitória",
+   "data": "30/04/2027",
+   "inicio": "2027-04-30T21:00"
+  },
+  {
+   "rodada": 13,
+   "mandante": "Bahia",
+   "visitante": "Fortaleza",
+   "data": "30/04/2027",
+   "inicio": "2027-04-30T21:00"
+  },
+  {
+   "rodada": 13,
+   "mandante": "Cruzeiro",
+   "visitante": "Grêmio",
+   "data": "30/04/2027",
+   "inicio": "2027-04-30T21:00"
+  },
+  {
+   "rodada": 13,
+   "mandante": "Flamengo",
+   "visitante": "Corinthians",
+   "data": "30/04/2027",
+   "inicio": "2027-04-30T21:00"
+  },
+  {
+   "rodada": 13,
+   "mandante": "Juventude",
+   "visitante": "Mirassol",
+   "data": "30/04/2027",
+   "inicio": "2027-04-30T21:00"
+  },
+  {
+   "rodada": 13,
+   "mandante": "Novorizontino",
+   "visitante": "Fluminense",
+   "data": "30/04/2027",
+   "inicio": "2027-04-30T21:00"
+  },
+  {
+   "rodada": 13,
+   "mandante": "Palmeiras",
+   "visitante": "Atlético-MG",
+   "data": "30/04/2027",
+   "inicio": "2027-04-30T21:00"
+  },
+  {
+   "rodada": 13,
+   "mandante": "Santos",
+   "visitante": "Coritiba",
+   "data": "30/04/2027",
+   "inicio": "2027-04-30T21:00"
+  },
+  {
+   "rodada": 13,
+   "mandante": "Vasco",
+   "visitante": "Bragantino",
+   "data": "30/04/2027",
+   "inicio": "2027-04-30T21:00"
+  },
+  {
+   "rodada": 13,
+   "mandante": "Vila Nova",
+   "visitante": "São Paulo",
+   "data": "30/04/2027",
+   "inicio": "2027-04-30T21:00"
+  },
+  {
+   "rodada": 14,
+   "mandante": "Atlético-MG",
+   "visitante": "Mirassol",
+   "data": "07/05/2027",
+   "inicio": "2027-05-07T21:00"
+  },
+  {
+   "rodada": 14,
+   "mandante": "Bahia",
+   "visitante": "Flamengo",
+   "data": "07/05/2027",
+   "inicio": "2027-05-07T21:00"
+  },
+  {
+   "rodada": 14,
+   "mandante": "Bragantino",
+   "visitante": "Palmeiras",
+   "data": "07/05/2027",
+   "inicio": "2027-05-07T21:00"
+  },
+  {
+   "rodada": 14,
+   "mandante": "Corinthians",
+   "visitante": "Santos",
+   "data": "07/05/2027",
+   "inicio": "2027-05-07T21:00"
+  },
+  {
+   "rodada": 14,
+   "mandante": "Coritiba",
+   "visitante": "Cruzeiro",
+   "data": "07/05/2027",
+   "inicio": "2027-05-07T21:00"
+  },
+  {
+   "rodada": 14,
+   "mandante": "Fluminense",
+   "visitante": "Vasco",
+   "data": "07/05/2027",
+   "inicio": "2027-05-07T21:00"
+  },
+  {
+   "rodada": 14,
+   "mandante": "Fortaleza",
+   "visitante": "Juventude",
+   "data": "07/05/2027",
+   "inicio": "2027-05-07T21:00"
+  },
+  {
+   "rodada": 14,
+   "mandante": "Grêmio",
+   "visitante": "Vitória",
+   "data": "07/05/2027",
+   "inicio": "2027-05-07T21:00"
+  },
+  {
+   "rodada": 14,
+   "mandante": "Novorizontino",
+   "visitante": "Vila Nova",
+   "data": "07/05/2027",
+   "inicio": "2027-05-07T21:00"
+  },
+  {
+   "rodada": 14,
+   "mandante": "São Paulo",
+   "visitante": "Athletico-PR",
+   "data": "07/05/2027",
+   "inicio": "2027-05-07T21:00"
+  },
+  {
+   "rodada": 15,
+   "mandante": "Athletico-PR",
+   "visitante": "Atlético-MG",
+   "data": "14/05/2027",
+   "inicio": "2027-05-14T21:00"
+  },
+  {
+   "rodada": 15,
+   "mandante": "Cruzeiro",
+   "visitante": "Fortaleza",
+   "data": "14/05/2027",
+   "inicio": "2027-05-14T21:00"
+  },
+  {
+   "rodada": 15,
+   "mandante": "Flamengo",
+   "visitante": "Novorizontino",
+   "data": "14/05/2027",
+   "inicio": "2027-05-14T21:00"
+  },
+  {
+   "rodada": 15,
+   "mandante": "Juventude",
+   "visitante": "Coritiba",
+   "data": "14/05/2027",
+   "inicio": "2027-05-14T21:00"
+  },
+  {
+   "rodada": 15,
+   "mandante": "Mirassol",
+   "visitante": "Corinthians",
+   "data": "14/05/2027",
+   "inicio": "2027-05-14T21:00"
+  },
+  {
+   "rodada": 15,
+   "mandante": "Palmeiras",
+   "visitante": "São Paulo",
+   "data": "14/05/2027",
+   "inicio": "2027-05-14T21:00"
+  },
+  {
+   "rodada": 15,
+   "mandante": "Santos",
+   "visitante": "Bragantino",
+   "data": "14/05/2027",
+   "inicio": "2027-05-14T21:00"
+  },
+  {
+   "rodada": 15,
+   "mandante": "Vasco",
+   "visitante": "Bahia",
+   "data": "14/05/2027",
+   "inicio": "2027-05-14T21:00"
+  },
+  {
+   "rodada": 15,
+   "mandante": "Vila Nova",
+   "visitante": "Grêmio",
+   "data": "14/05/2027",
+   "inicio": "2027-05-14T21:00"
+  },
+  {
+   "rodada": 15,
+   "mandante": "Vitória",
+   "visitante": "Fluminense",
+   "data": "14/05/2027",
+   "inicio": "2027-05-14T21:00"
+  },
+  {
+   "rodada": 16,
+   "mandante": "Atlético-MG",
+   "visitante": "São Paulo",
+   "data": "21/05/2027",
+   "inicio": "2027-05-21T21:00"
+  },
+  {
+   "rodada": 16,
+   "mandante": "Bahia",
+   "visitante": "Athletico-PR",
+   "data": "21/05/2027",
+   "inicio": "2027-05-21T21:00"
+  },
+  {
+   "rodada": 16,
+   "mandante": "Bragantino",
+   "visitante": "Vila Nova",
+   "data": "21/05/2027",
+   "inicio": "2027-05-21T21:00"
+  },
+  {
+   "rodada": 16,
+   "mandante": "Corinthians",
+   "visitante": "Cruzeiro",
+   "data": "21/05/2027",
+   "inicio": "2027-05-21T21:00"
+  },
+  {
+   "rodada": 16,
+   "mandante": "Coritiba",
+   "visitante": "Flamengo",
+   "data": "21/05/2027",
+   "inicio": "2027-05-21T21:00"
+  },
+  {
+   "rodada": 16,
+   "mandante": "Fluminense",
+   "visitante": "Palmeiras",
+   "data": "21/05/2027",
+   "inicio": "2027-05-21T21:00"
+  },
+  {
+   "rodada": 16,
+   "mandante": "Fortaleza",
+   "visitante": "Vitória",
+   "data": "21/05/2027",
+   "inicio": "2027-05-21T21:00"
+  },
+  {
+   "rodada": 16,
+   "mandante": "Grêmio",
+   "visitante": "Novorizontino",
+   "data": "21/05/2027",
+   "inicio": "2027-05-21T21:00"
+  },
+  {
+   "rodada": 16,
+   "mandante": "Mirassol",
+   "visitante": "Vasco",
+   "data": "21/05/2027",
+   "inicio": "2027-05-21T21:00"
+  },
+  {
+   "rodada": 16,
+   "mandante": "Santos",
+   "visitante": "Juventude",
+   "data": "21/05/2027",
+   "inicio": "2027-05-21T21:00"
+  },
+  {
+   "rodada": 17,
+   "mandante": "Athletico-PR",
+   "visitante": "Corinthians",
+   "data": "28/05/2027",
+   "inicio": "2027-05-28T21:00"
+  },
+  {
+   "rodada": 17,
+   "mandante": "Cruzeiro",
+   "visitante": "Santos",
+   "data": "28/05/2027",
+   "inicio": "2027-05-28T21:00"
+  },
+  {
+   "rodada": 17,
+   "mandante": "Flamengo",
+   "visitante": "Bragantino",
+   "data": "28/05/2027",
+   "inicio": "2027-05-28T21:00"
+  },
+  {
+   "rodada": 17,
+   "mandante": "Juventude",
+   "visitante": "Bahia",
+   "data": "28/05/2027",
+   "inicio": "2027-05-28T21:00"
+  },
+  {
+   "rodada": 17,
+   "mandante": "Novorizontino",
+   "visitante": "Atlético-MG",
+   "data": "28/05/2027",
+   "inicio": "2027-05-28T21:00"
+  },
+  {
+   "rodada": 17,
+   "mandante": "Palmeiras",
+   "visitante": "Grêmio",
+   "data": "28/05/2027",
+   "inicio": "2027-05-28T21:00"
+  },
+  {
+   "rodada": 17,
+   "mandante": "São Paulo",
+   "visitante": "Fluminense",
+   "data": "28/05/2027",
+   "inicio": "2027-05-28T21:00"
+  },
+  {
+   "rodada": 17,
+   "mandante": "Vasco",
+   "visitante": "Fortaleza",
+   "data": "28/05/2027",
+   "inicio": "2027-05-28T21:00"
+  },
+  {
+   "rodada": 17,
+   "mandante": "Vila Nova",
+   "visitante": "Mirassol",
+   "data": "28/05/2027",
+   "inicio": "2027-05-28T21:00"
+  },
+  {
+   "rodada": 17,
+   "mandante": "Vitória",
+   "visitante": "Coritiba",
+   "data": "28/05/2027",
+   "inicio": "2027-05-28T21:00"
+  },
+  {
+   "rodada": 18,
+   "mandante": "Bahia",
+   "visitante": "Grêmio",
+   "data": "04/06/2027",
+   "inicio": "2027-06-04T21:00"
+  },
+  {
+   "rodada": 18,
+   "mandante": "Bragantino",
+   "visitante": "Fluminense",
+   "data": "04/06/2027",
+   "inicio": "2027-06-04T21:00"
+  },
+  {
+   "rodada": 18,
+   "mandante": "Corinthians",
+   "visitante": "Vitória",
+   "data": "04/06/2027",
+   "inicio": "2027-06-04T21:00"
+  },
+  {
+   "rodada": 18,
+   "mandante": "Coritiba",
+   "visitante": "Palmeiras",
+   "data": "04/06/2027",
+   "inicio": "2027-06-04T21:00"
+  },
+  {
+   "rodada": 18,
+   "mandante": "Cruzeiro",
+   "visitante": "Novorizontino",
+   "data": "04/06/2027",
+   "inicio": "2027-06-04T21:00"
+  },
+  {
+   "rodada": 18,
+   "mandante": "Flamengo",
+   "visitante": "São Paulo",
+   "data": "04/06/2027",
+   "inicio": "2027-06-04T21:00"
+  },
+  {
+   "rodada": 18,
+   "mandante": "Fortaleza",
+   "visitante": "Atlético-MG",
+   "data": "04/06/2027",
+   "inicio": "2027-06-04T21:00"
+  },
+  {
+   "rodada": 18,
+   "mandante": "Juventude",
+   "visitante": "Vasco",
+   "data": "04/06/2027",
+   "inicio": "2027-06-04T21:00"
+  },
+  {
+   "rodada": 18,
+   "mandante": "Mirassol",
+   "visitante": "Athletico-PR",
+   "data": "04/06/2027",
+   "inicio": "2027-06-04T21:00"
+  },
+  {
+   "rodada": 18,
+   "mandante": "Santos",
+   "visitante": "Vila Nova",
+   "data": "04/06/2027",
+   "inicio": "2027-06-04T21:00"
+  },
+  {
+   "rodada": 19,
+   "mandante": "Athletico-PR",
+   "visitante": "Bragantino",
+   "data": "15/06/2027",
+   "inicio": "2027-06-15T21:00"
+  },
+  {
+   "rodada": 19,
+   "mandante": "Atlético-MG",
+   "visitante": "Flamengo",
+   "data": "15/06/2027",
+   "inicio": "2027-06-15T21:00"
+  },
+  {
+   "rodada": 19,
+   "mandante": "Fluminense",
+   "visitante": "Coritiba",
+   "data": "15/06/2027",
+   "inicio": "2027-06-15T21:00"
+  },
+  {
+   "rodada": 19,
+   "mandante": "Grêmio",
+   "visitante": "Corinthians",
+   "data": "15/06/2027",
+   "inicio": "2027-06-15T21:00"
+  },
+  {
+   "rodada": 19,
+   "mandante": "Novorizontino",
+   "visitante": "Juventude",
+   "data": "15/06/2027",
+   "inicio": "2027-06-15T21:00"
+  },
+  {
+   "rodada": 19,
+   "mandante": "Palmeiras",
+   "visitante": "Bahia",
+   "data": "15/06/2027",
+   "inicio": "2027-06-15T21:00"
+  },
+  {
+   "rodada": 19,
+   "mandante": "São Paulo",
+   "visitante": "Fortaleza",
+   "data": "15/06/2027",
+   "inicio": "2027-06-15T21:00"
+  },
+  {
+   "rodada": 19,
+   "mandante": "Vasco",
+   "visitante": "Santos",
+   "data": "15/06/2027",
+   "inicio": "2027-06-15T21:00"
+  },
+  {
+   "rodada": 19,
+   "mandante": "Vila Nova",
+   "visitante": "Cruzeiro",
+   "data": "15/06/2027",
+   "inicio": "2027-06-15T21:00"
+  },
+  {
+   "rodada": 19,
+   "mandante": "Vitória",
+   "visitante": "Mirassol",
+   "data": "15/06/2027",
+   "inicio": "2027-06-15T21:00"
+  },
+  {
+   "rodada": 20,
+   "mandante": "Bahia",
+   "visitante": "São Paulo",
+   "data": "27/07/2027",
+   "inicio": "2027-07-27T21:00"
+  },
+  {
+   "rodada": 20,
+   "mandante": "Bragantino",
+   "visitante": "Grêmio",
+   "data": "27/07/2027",
+   "inicio": "2027-07-27T21:00"
+  },
+  {
+   "rodada": 20,
+   "mandante": "Corinthians",
+   "visitante": "Vasco",
+   "data": "27/07/2027",
+   "inicio": "2027-07-27T21:00"
+  },
+  {
+   "rodada": 20,
+   "mandante": "Coritiba",
+   "visitante": "Novorizontino",
+   "data": "27/07/2027",
+   "inicio": "2027-07-27T21:00"
+  },
+  {
+   "rodada": 20,
+   "mandante": "Cruzeiro",
+   "visitante": "Vitória",
+   "data": "27/07/2027",
+   "inicio": "2027-07-27T21:00"
+  },
+  {
+   "rodada": 20,
+   "mandante": "Flamengo",
+   "visitante": "Vila Nova",
+   "data": "27/07/2027",
+   "inicio": "2027-07-27T21:00"
+  },
+  {
+   "rodada": 20,
+   "mandante": "Fortaleza",
+   "visitante": "Palmeiras",
+   "data": "27/07/2027",
+   "inicio": "2027-07-27T21:00"
+  },
+  {
+   "rodada": 20,
+   "mandante": "Juventude",
+   "visitante": "Atlético-MG",
+   "data": "27/07/2027",
+   "inicio": "2027-07-27T21:00"
+  },
+  {
+   "rodada": 20,
+   "mandante": "Mirassol",
+   "visitante": "Fluminense",
+   "data": "27/07/2027",
+   "inicio": "2027-07-27T21:00"
+  },
+  {
+   "rodada": 20,
+   "mandante": "Santos",
+   "visitante": "Athletico-PR",
+   "data": "27/07/2027",
+   "inicio": "2027-07-27T21:00"
+  },
+  {
+   "rodada": 21,
+   "mandante": "Athletico-PR",
+   "visitante": "Flamengo",
+   "data": "30/07/2027",
+   "inicio": "2027-07-30T21:00"
+  },
+  {
+   "rodada": 21,
+   "mandante": "Atlético-MG",
+   "visitante": "Santos",
+   "data": "30/07/2027",
+   "inicio": "2027-07-30T21:00"
+  },
+  {
+   "rodada": 21,
+   "mandante": "Fluminense",
+   "visitante": "Corinthians",
+   "data": "30/07/2027",
+   "inicio": "2027-07-30T21:00"
+  },
+  {
+   "rodada": 21,
+   "mandante": "Grêmio",
+   "visitante": "Mirassol",
+   "data": "30/07/2027",
+   "inicio": "2027-07-30T21:00"
+  },
+  {
+   "rodada": 21,
+   "mandante": "Novorizontino",
+   "visitante": "Bahia",
+   "data": "30/07/2027",
+   "inicio": "2027-07-30T21:00"
+  },
+  {
+   "rodada": 21,
+   "mandante": "Palmeiras",
+   "visitante": "Cruzeiro",
+   "data": "30/07/2027",
+   "inicio": "2027-07-30T21:00"
+  },
+  {
+   "rodada": 21,
+   "mandante": "São Paulo",
+   "visitante": "Juventude",
+   "data": "30/07/2027",
+   "inicio": "2027-07-30T21:00"
+  },
+  {
+   "rodada": 21,
+   "mandante": "Vasco",
+   "visitante": "Coritiba",
+   "data": "30/07/2027",
+   "inicio": "2027-07-30T21:00"
+  },
+  {
+   "rodada": 21,
+   "mandante": "Vila Nova",
+   "visitante": "Fortaleza",
+   "data": "30/07/2027",
+   "inicio": "2027-07-30T21:00"
+  },
+  {
+   "rodada": 21,
+   "mandante": "Vitória",
+   "visitante": "Bragantino",
+   "data": "30/07/2027",
+   "inicio": "2027-07-30T21:00"
+  },
+  {
+   "rodada": 22,
+   "mandante": "Bahia",
+   "visitante": "Fluminense",
+   "data": "03/08/2027",
+   "inicio": "2027-08-03T21:00"
+  },
+  {
+   "rodada": 22,
+   "mandante": "Corinthians",
+   "visitante": "Atlético-MG",
+   "data": "03/08/2027",
+   "inicio": "2027-08-03T21:00"
+  },
+  {
+   "rodada": 22,
+   "mandante": "Coritiba",
+   "visitante": "Fortaleza",
+   "data": "03/08/2027",
+   "inicio": "2027-08-03T21:00"
+  },
+  {
+   "rodada": 22,
+   "mandante": "Cruzeiro",
+   "visitante": "São Paulo",
+   "data": "03/08/2027",
+   "inicio": "2027-08-03T21:00"
+  },
+  {
+   "rodada": 22,
+   "mandante": "Flamengo",
+   "visitante": "Grêmio",
+   "data": "03/08/2027",
+   "inicio": "2027-08-03T21:00"
+  },
+  {
+   "rodada": 22,
+   "mandante": "Juventude",
+   "visitante": "Athletico-PR",
+   "data": "03/08/2027",
+   "inicio": "2027-08-03T21:00"
+  },
+  {
+   "rodada": 22,
+   "mandante": "Mirassol",
+   "visitante": "Bragantino",
+   "data": "03/08/2027",
+   "inicio": "2027-08-03T21:00"
+  },
+  {
+   "rodada": 22,
+   "mandante": "Santos",
+   "visitante": "Novorizontino",
+   "data": "03/08/2027",
+   "inicio": "2027-08-03T21:00"
+  },
+  {
+   "rodada": 22,
+   "mandante": "Vasco",
+   "visitante": "Palmeiras",
+   "data": "03/08/2027",
+   "inicio": "2027-08-03T21:00"
+  },
+  {
+   "rodada": 22,
+   "mandante": "Vila Nova",
+   "visitante": "Vitória",
+   "data": "03/08/2027",
+   "inicio": "2027-08-03T21:00"
+  },
+  {
+   "rodada": 23,
+   "mandante": "Athletico-PR",
+   "visitante": "Vila Nova",
+   "data": "06/08/2027",
+   "inicio": "2027-08-06T21:00"
+  },
+  {
+   "rodada": 23,
+   "mandante": "Atlético-MG",
+   "visitante": "Bahia",
+   "data": "06/08/2027",
+   "inicio": "2027-08-06T21:00"
+  },
+  {
+   "rodada": 23,
+   "mandante": "Bragantino",
+   "visitante": "Corinthians",
+   "data": "06/08/2027",
+   "inicio": "2027-08-06T21:00"
+  },
+  {
+   "rodada": 23,
+   "mandante": "Fluminense",
+   "visitante": "Cruzeiro",
+   "data": "06/08/2027",
+   "inicio": "2027-08-06T21:00"
+  },
+  {
+   "rodada": 23,
+   "mandante": "Fortaleza",
+   "visitante": "Flamengo",
+   "data": "06/08/2027",
+   "inicio": "2027-08-06T21:00"
+  },
+  {
+   "rodada": 23,
+   "mandante": "Grêmio",
+   "visitante": "Coritiba",
+   "data": "06/08/2027",
+   "inicio": "2027-08-06T21:00"
+  },
+  {
+   "rodada": 23,
+   "mandante": "Novorizontino",
+   "visitante": "Vasco",
+   "data": "06/08/2027",
+   "inicio": "2027-08-06T21:00"
+  },
+  {
+   "rodada": 23,
+   "mandante": "Palmeiras",
+   "visitante": "Juventude",
+   "data": "06/08/2027",
+   "inicio": "2027-08-06T21:00"
+  },
+  {
+   "rodada": 23,
+   "mandante": "São Paulo",
+   "visitante": "Mirassol",
+   "data": "06/08/2027",
+   "inicio": "2027-08-06T21:00"
+  },
+  {
+   "rodada": 23,
+   "mandante": "Vitória",
+   "visitante": "Santos",
+   "data": "06/08/2027",
+   "inicio": "2027-08-06T21:00"
+  },
+  {
+   "rodada": 24,
+   "mandante": "Bragantino",
+   "visitante": "Novorizontino",
+   "data": "13/08/2027",
+   "inicio": "2027-08-13T21:00"
+  },
+  {
+   "rodada": 24,
+   "mandante": "Corinthians",
+   "visitante": "São Paulo",
+   "data": "13/08/2027",
+   "inicio": "2027-08-13T21:00"
+  },
+  {
+   "rodada": 24,
+   "mandante": "Coritiba",
+   "visitante": "Athletico-PR",
+   "data": "13/08/2027",
+   "inicio": "2027-08-13T21:00"
+  },
+  {
+   "rodada": 24,
+   "mandante": "Cruzeiro",
+   "visitante": "Atlético-MG",
+   "data": "13/08/2027",
+   "inicio": "2027-08-13T21:00"
+  },
+  {
+   "rodada": 24,
+   "mandante": "Flamengo",
+   "visitante": "Vasco",
+   "data": "13/08/2027",
+   "inicio": "2027-08-13T21:00"
+  },
+  {
+   "rodada": 24,
+   "mandante": "Grêmio",
+   "visitante": "Fluminense",
+   "data": "13/08/2027",
+   "inicio": "2027-08-13T21:00"
+  },
+  {
+   "rodada": 24,
+   "mandante": "Mirassol",
+   "visitante": "Palmeiras",
+   "data": "13/08/2027",
+   "inicio": "2027-08-13T21:00"
+  },
+  {
+   "rodada": 24,
+   "mandante": "Santos",
+   "visitante": "Fortaleza",
+   "data": "13/08/2027",
+   "inicio": "2027-08-13T21:00"
+  },
+  {
+   "rodada": 24,
+   "mandante": "Vila Nova",
+   "visitante": "Juventude",
+   "data": "13/08/2027",
+   "inicio": "2027-08-13T21:00"
+  },
+  {
+   "rodada": 24,
+   "mandante": "Vitória",
+   "visitante": "Bahia",
+   "data": "13/08/2027",
+   "inicio": "2027-08-13T21:00"
+  },
+  {
+   "rodada": 25,
+   "mandante": "Atlético-MG",
+   "visitante": "Grêmio",
+   "data": "24/08/2027",
+   "inicio": "2027-08-24T21:00"
+  },
+  {
+   "rodada": 25,
+   "mandante": "Bahia",
+   "visitante": "Cruzeiro",
+   "data": "24/08/2027",
+   "inicio": "2027-08-24T21:00"
+  },
+  {
+   "rodada": 25,
+   "mandante": "Coritiba",
+   "visitante": "Bragantino",
+   "data": "24/08/2027",
+   "inicio": "2027-08-24T21:00"
+  },
+  {
+   "rodada": 25,
+   "mandante": "Fluminense",
+   "visitante": "Athletico-PR",
+   "data": "24/08/2027",
+   "inicio": "2027-08-24T21:00"
+  },
+  {
+   "rodada": 25,
+   "mandante": "Fortaleza",
+   "visitante": "Mirassol",
+   "data": "24/08/2027",
+   "inicio": "2027-08-24T21:00"
+  },
+  {
+   "rodada": 25,
+   "mandante": "Juventude",
+   "visitante": "Flamengo",
+   "data": "24/08/2027",
+   "inicio": "2027-08-24T21:00"
+  },
+  {
+   "rodada": 25,
+   "mandante": "Novorizontino",
+   "visitante": "Corinthians",
+   "data": "24/08/2027",
+   "inicio": "2027-08-24T21:00"
+  },
+  {
+   "rodada": 25,
+   "mandante": "Palmeiras",
+   "visitante": "Santos",
+   "data": "24/08/2027",
+   "inicio": "2027-08-24T21:00"
+  },
+  {
+   "rodada": 25,
+   "mandante": "São Paulo",
+   "visitante": "Vitória",
+   "data": "24/08/2027",
+   "inicio": "2027-08-24T21:00"
+  },
+  {
+   "rodada": 25,
+   "mandante": "Vasco",
+   "visitante": "Vila Nova",
+   "data": "24/08/2027",
+   "inicio": "2027-08-24T21:00"
+  },
+  {
+   "rodada": 26,
+   "mandante": "Athletico-PR",
+   "visitante": "Vasco",
+   "data": "31/08/2027",
+   "inicio": "2027-08-31T21:00"
+  },
+  {
+   "rodada": 26,
+   "mandante": "Bragantino",
+   "visitante": "Atlético-MG",
+   "data": "31/08/2027",
+   "inicio": "2027-08-31T21:00"
+  },
+  {
+   "rodada": 26,
+   "mandante": "Corinthians",
+   "visitante": "Fortaleza",
+   "data": "31/08/2027",
+   "inicio": "2027-08-31T21:00"
+  },
+  {
+   "rodada": 26,
+   "mandante": "Cruzeiro",
+   "visitante": "Juventude",
+   "data": "31/08/2027",
+   "inicio": "2027-08-31T21:00"
+  },
+  {
+   "rodada": 26,
+   "mandante": "Flamengo",
+   "visitante": "Palmeiras",
+   "data": "31/08/2027",
+   "inicio": "2027-08-31T21:00"
+  },
+  {
+   "rodada": 26,
+   "mandante": "Grêmio",
+   "visitante": "São Paulo",
+   "data": "31/08/2027",
+   "inicio": "2027-08-31T21:00"
+  },
+  {
+   "rodada": 26,
+   "mandante": "Mirassol",
+   "visitante": "Coritiba",
+   "data": "31/08/2027",
+   "inicio": "2027-08-31T21:00"
+  },
+  {
+   "rodada": 26,
+   "mandante": "Santos",
+   "visitante": "Bahia",
+   "data": "31/08/2027",
+   "inicio": "2027-08-31T21:00"
+  },
+  {
+   "rodada": 26,
+   "mandante": "Vila Nova",
+   "visitante": "Fluminense",
+   "data": "31/08/2027",
+   "inicio": "2027-08-31T21:00"
+  },
+  {
+   "rodada": 26,
+   "mandante": "Vitória",
+   "visitante": "Novorizontino",
+   "data": "31/08/2027",
+   "inicio": "2027-08-31T21:00"
+  },
+  {
+   "rodada": 27,
+   "mandante": "Atlético-MG",
+   "visitante": "Fluminense",
+   "data": "03/09/2027",
+   "inicio": "2027-09-03T21:00"
+  },
+  {
+   "rodada": 27,
+   "mandante": "Bahia",
+   "visitante": "Mirassol",
+   "data": "03/09/2027",
+   "inicio": "2027-09-03T21:00"
+  },
+  {
+   "rodada": 27,
+   "mandante": "Coritiba",
+   "visitante": "Corinthians",
+   "data": "03/09/2027",
+   "inicio": "2027-09-03T21:00"
+  },
+  {
+   "rodada": 27,
+   "mandante": "Flamengo",
+   "visitante": "Santos",
+   "data": "03/09/2027",
+   "inicio": "2027-09-03T21:00"
+  },
+  {
+   "rodada": 27,
+   "mandante": "Fortaleza",
+   "visitante": "Grêmio",
+   "data": "03/09/2027",
+   "inicio": "2027-09-03T21:00"
+  },
+  {
+   "rodada": 27,
+   "mandante": "Juventude",
+   "visitante": "Vitória",
+   "data": "03/09/2027",
+   "inicio": "2027-09-03T21:00"
+  },
+  {
+   "rodada": 27,
+   "mandante": "Novorizontino",
+   "visitante": "Athletico-PR",
+   "data": "03/09/2027",
+   "inicio": "2027-09-03T21:00"
+  },
+  {
+   "rodada": 27,
+   "mandante": "Palmeiras",
+   "visitante": "Vila Nova",
+   "data": "03/09/2027",
+   "inicio": "2027-09-03T21:00"
+  },
+  {
+   "rodada": 27,
+   "mandante": "São Paulo",
+   "visitante": "Bragantino",
+   "data": "03/09/2027",
+   "inicio": "2027-09-03T21:00"
+  },
+  {
+   "rodada": 27,
+   "mandante": "Vasco",
+   "visitante": "Cruzeiro",
+   "data": "03/09/2027",
+   "inicio": "2027-09-03T21:00"
+  },
+  {
+   "rodada": 28,
+   "mandante": "Athletico-PR",
+   "visitante": "Palmeiras",
+   "data": "10/09/2027",
+   "inicio": "2027-09-10T21:00"
+  },
+  {
+   "rodada": 28,
+   "mandante": "Bragantino",
+   "visitante": "Fortaleza",
+   "data": "10/09/2027",
+   "inicio": "2027-09-10T21:00"
+  },
+  {
+   "rodada": 28,
+   "mandante": "Corinthians",
+   "visitante": "Bahia",
+   "data": "10/09/2027",
+   "inicio": "2027-09-10T21:00"
+  },
+  {
+   "rodada": 28,
+   "mandante": "Cruzeiro",
+   "visitante": "Flamengo",
+   "data": "10/09/2027",
+   "inicio": "2027-09-10T21:00"
+  },
+  {
+   "rodada": 28,
+   "mandante": "Fluminense",
+   "visitante": "Juventude",
+   "data": "10/09/2027",
+   "inicio": "2027-09-10T21:00"
+  },
+  {
+   "rodada": 28,
+   "mandante": "Grêmio",
+   "visitante": "Vasco",
+   "data": "10/09/2027",
+   "inicio": "2027-09-10T21:00"
+  },
+  {
+   "rodada": 28,
+   "mandante": "Mirassol",
+   "visitante": "Novorizontino",
+   "data": "10/09/2027",
+   "inicio": "2027-09-10T21:00"
+  },
+  {
+   "rodada": 28,
+   "mandante": "São Paulo",
+   "visitante": "Santos",
+   "data": "10/09/2027",
+   "inicio": "2027-09-10T21:00"
+  },
+  {
+   "rodada": 28,
+   "mandante": "Vila Nova",
+   "visitante": "Coritiba",
+   "data": "10/09/2027",
+   "inicio": "2027-09-10T21:00"
+  },
+  {
+   "rodada": 28,
+   "mandante": "Vitória",
+   "visitante": "Atlético-MG",
+   "data": "10/09/2027",
+   "inicio": "2027-09-10T21:00"
+  },
+  {
+   "rodada": 29,
+   "mandante": "Bahia",
+   "visitante": "Vila Nova",
+   "data": "17/09/2027",
+   "inicio": "2027-09-17T21:00"
+  },
+  {
+   "rodada": 29,
+   "mandante": "Corinthians",
+   "visitante": "Palmeiras",
+   "data": "17/09/2027",
+   "inicio": "2027-09-17T21:00"
+  },
+  {
+   "rodada": 29,
+   "mandante": "Coritiba",
+   "visitante": "Atlético-MG",
+   "data": "17/09/2027",
+   "inicio": "2027-09-17T21:00"
+  },
+  {
+   "rodada": 29,
+   "mandante": "Cruzeiro",
+   "visitante": "Mirassol",
+   "data": "17/09/2027",
+   "inicio": "2027-09-17T21:00"
+  },
+  {
+   "rodada": 29,
+   "mandante": "Flamengo",
+   "visitante": "Fluminense",
+   "data": "17/09/2027",
+   "inicio": "2027-09-17T21:00"
+  },
+  {
+   "rodada": 29,
+   "mandante": "Fortaleza",
+   "visitante": "Athletico-PR",
+   "data": "17/09/2027",
+   "inicio": "2027-09-17T21:00"
+  },
+  {
+   "rodada": 29,
+   "mandante": "Juventude",
+   "visitante": "Bragantino",
+   "data": "17/09/2027",
+   "inicio": "2027-09-17T21:00"
+  },
+  {
+   "rodada": 29,
+   "mandante": "Novorizontino",
+   "visitante": "São Paulo",
+   "data": "17/09/2027",
+   "inicio": "2027-09-17T21:00"
+  },
+  {
+   "rodada": 29,
+   "mandante": "Santos",
+   "visitante": "Grêmio",
+   "data": "17/09/2027",
+   "inicio": "2027-09-17T21:00"
+  },
+  {
+   "rodada": 29,
+   "mandante": "Vasco",
+   "visitante": "Vitória",
+   "data": "17/09/2027",
+   "inicio": "2027-09-17T21:00"
+  },
+  {
+   "rodada": 30,
+   "mandante": "Athletico-PR",
+   "visitante": "Cruzeiro",
+   "data": "05/10/2027",
+   "inicio": "2027-10-05T21:00"
+  },
+  {
+   "rodada": 30,
+   "mandante": "Atlético-MG",
+   "visitante": "Vasco",
+   "data": "05/10/2027",
+   "inicio": "2027-10-05T21:00"
+  },
+  {
+   "rodada": 30,
+   "mandante": "Bragantino",
+   "visitante": "Bahia",
+   "data": "05/10/2027",
+   "inicio": "2027-10-05T21:00"
+  },
+  {
+   "rodada": 30,
+   "mandante": "Fluminense",
+   "visitante": "Fortaleza",
+   "data": "05/10/2027",
+   "inicio": "2027-10-05T21:00"
+  },
+  {
+   "rodada": 30,
+   "mandante": "Grêmio",
+   "visitante": "Juventude",
+   "data": "05/10/2027",
+   "inicio": "2027-10-05T21:00"
+  },
+  {
+   "rodada": 30,
+   "mandante": "Mirassol",
+   "visitante": "Santos",
+   "data": "05/10/2027",
+   "inicio": "2027-10-05T21:00"
+  },
+  {
+   "rodada": 30,
+   "mandante": "Palmeiras",
+   "visitante": "Novorizontino",
+   "data": "05/10/2027",
+   "inicio": "2027-10-05T21:00"
+  },
+  {
+   "rodada": 30,
+   "mandante": "São Paulo",
+   "visitante": "Coritiba",
+   "data": "05/10/2027",
+   "inicio": "2027-10-05T21:00"
+  },
+  {
+   "rodada": 30,
+   "mandante": "Vila Nova",
+   "visitante": "Corinthians",
+   "data": "05/10/2027",
+   "inicio": "2027-10-05T21:00"
+  },
+  {
+   "rodada": 30,
+   "mandante": "Vitória",
+   "visitante": "Flamengo",
+   "data": "05/10/2027",
+   "inicio": "2027-10-05T21:00"
+  },
+  {
+   "rodada": 31,
+   "mandante": "Athletico-PR",
+   "visitante": "Grêmio",
+   "data": "08/10/2027",
+   "inicio": "2027-10-08T21:00"
+  },
+  {
+   "rodada": 31,
+   "mandante": "Bahia",
+   "visitante": "Coritiba",
+   "data": "08/10/2027",
+   "inicio": "2027-10-08T21:00"
+  },
+  {
+   "rodada": 31,
+   "mandante": "Cruzeiro",
+   "visitante": "Bragantino",
+   "data": "08/10/2027",
+   "inicio": "2027-10-08T21:00"
+  },
+  {
+   "rodada": 31,
+   "mandante": "Flamengo",
+   "visitante": "Mirassol",
+   "data": "08/10/2027",
+   "inicio": "2027-10-08T21:00"
+  },
+  {
+   "rodada": 31,
+   "mandante": "Juventude",
+   "visitante": "Corinthians",
+   "data": "08/10/2027",
+   "inicio": "2027-10-08T21:00"
+  },
+  {
+   "rodada": 31,
+   "mandante": "Novorizontino",
+   "visitante": "Fortaleza",
+   "data": "08/10/2027",
+   "inicio": "2027-10-08T21:00"
+  },
+  {
+   "rodada": 31,
+   "mandante": "Palmeiras",
+   "visitante": "Vitória",
+   "data": "08/10/2027",
+   "inicio": "2027-10-08T21:00"
+  },
+  {
+   "rodada": 31,
+   "mandante": "Santos",
+   "visitante": "Fluminense",
+   "data": "08/10/2027",
+   "inicio": "2027-10-08T21:00"
+  },
+  {
+   "rodada": 31,
+   "mandante": "Vasco",
+   "visitante": "São Paulo",
+   "data": "08/10/2027",
+   "inicio": "2027-10-08T21:00"
+  },
+  {
+   "rodada": 31,
+   "mandante": "Vila Nova",
+   "visitante": "Atlético-MG",
+   "data": "08/10/2027",
+   "inicio": "2027-10-08T21:00"
+  },
+  {
+   "rodada": 32,
+   "mandante": "Atlético-MG",
+   "visitante": "Palmeiras",
+   "data": "15/10/2027",
+   "inicio": "2027-10-15T21:00"
+  },
+  {
+   "rodada": 32,
+   "mandante": "Bragantino",
+   "visitante": "Vasco",
+   "data": "15/10/2027",
+   "inicio": "2027-10-15T21:00"
+  },
+  {
+   "rodada": 32,
+   "mandante": "Corinthians",
+   "visitante": "Flamengo",
+   "data": "15/10/2027",
+   "inicio": "2027-10-15T21:00"
+  },
+  {
+   "rodada": 32,
+   "mandante": "Coritiba",
+   "visitante": "Santos",
+   "data": "15/10/2027",
+   "inicio": "2027-10-15T21:00"
+  },
+  {
+   "rodada": 32,
+   "mandante": "Fluminense",
+   "visitante": "Novorizontino",
+   "data": "15/10/2027",
+   "inicio": "2027-10-15T21:00"
+  },
+  {
+   "rodada": 32,
+   "mandante": "Fortaleza",
+   "visitante": "Bahia",
+   "data": "15/10/2027",
+   "inicio": "2027-10-15T21:00"
+  },
+  {
+   "rodada": 32,
+   "mandante": "Grêmio",
+   "visitante": "Cruzeiro",
+   "data": "15/10/2027",
+   "inicio": "2027-10-15T21:00"
+  },
+  {
+   "rodada": 32,
+   "mandante": "Mirassol",
+   "visitante": "Juventude",
+   "data": "15/10/2027",
+   "inicio": "2027-10-15T21:00"
+  },
+  {
+   "rodada": 32,
+   "mandante": "São Paulo",
+   "visitante": "Vila Nova",
+   "data": "15/10/2027",
+   "inicio": "2027-10-15T21:00"
+  },
+  {
+   "rodada": 32,
+   "mandante": "Vitória",
+   "visitante": "Athletico-PR",
+   "data": "15/10/2027",
+   "inicio": "2027-10-15T21:00"
+  },
+  {
+   "rodada": 33,
+   "mandante": "Athletico-PR",
+   "visitante": "São Paulo",
+   "data": "22/10/2027",
+   "inicio": "2027-10-22T21:00"
+  },
+  {
+   "rodada": 33,
+   "mandante": "Cruzeiro",
+   "visitante": "Coritiba",
+   "data": "22/10/2027",
+   "inicio": "2027-10-22T21:00"
+  },
+  {
+   "rodada": 33,
+   "mandante": "Flamengo",
+   "visitante": "Bahia",
+   "data": "22/10/2027",
+   "inicio": "2027-10-22T21:00"
+  },
+  {
+   "rodada": 33,
+   "mandante": "Juventude",
+   "visitante": "Fortaleza",
+   "data": "22/10/2027",
+   "inicio": "2027-10-22T21:00"
+  },
+  {
+   "rodada": 33,
+   "mandante": "Mirassol",
+   "visitante": "Atlético-MG",
+   "data": "22/10/2027",
+   "inicio": "2027-10-22T21:00"
+  },
+  {
+   "rodada": 33,
+   "mandante": "Palmeiras",
+   "visitante": "Bragantino",
+   "data": "22/10/2027",
+   "inicio": "2027-10-22T21:00"
+  },
+  {
+   "rodada": 33,
+   "mandante": "Santos",
+   "visitante": "Corinthians",
+   "data": "22/10/2027",
+   "inicio": "2027-10-22T21:00"
+  },
+  {
+   "rodada": 33,
+   "mandante": "Vasco",
+   "visitante": "Fluminense",
+   "data": "22/10/2027",
+   "inicio": "2027-10-22T21:00"
+  },
+  {
+   "rodada": 33,
+   "mandante": "Vila Nova",
+   "visitante": "Novorizontino",
+   "data": "22/10/2027",
+   "inicio": "2027-10-22T21:00"
+  },
+  {
+   "rodada": 33,
+   "mandante": "Vitória",
+   "visitante": "Grêmio",
+   "data": "22/10/2027",
+   "inicio": "2027-10-22T21:00"
+  },
+  {
+   "rodada": 34,
+   "mandante": "Atlético-MG",
+   "visitante": "Athletico-PR",
+   "data": "26/10/2027",
+   "inicio": "2027-10-26T21:00"
+  },
+  {
+   "rodada": 34,
+   "mandante": "Bahia",
+   "visitante": "Vasco",
+   "data": "26/10/2027",
+   "inicio": "2027-10-26T21:00"
+  },
+  {
+   "rodada": 34,
+   "mandante": "Bragantino",
+   "visitante": "Santos",
+   "data": "26/10/2027",
+   "inicio": "2027-10-26T21:00"
+  },
+  {
+   "rodada": 34,
+   "mandante": "Corinthians",
+   "visitante": "Mirassol",
+   "data": "26/10/2027",
+   "inicio": "2027-10-26T21:00"
+  },
+  {
+   "rodada": 34,
+   "mandante": "Coritiba",
+   "visitante": "Juventude",
+   "data": "26/10/2027",
+   "inicio": "2027-10-26T21:00"
+  },
+  {
+   "rodada": 34,
+   "mandante": "Fluminense",
+   "visitante": "Vitória",
+   "data": "26/10/2027",
+   "inicio": "2027-10-26T21:00"
+  },
+  {
+   "rodada": 34,
+   "mandante": "Fortaleza",
+   "visitante": "Cruzeiro",
+   "data": "26/10/2027",
+   "inicio": "2027-10-26T21:00"
+  },
+  {
+   "rodada": 34,
+   "mandante": "Grêmio",
+   "visitante": "Vila Nova",
+   "data": "26/10/2027",
+   "inicio": "2027-10-26T21:00"
+  },
+  {
+   "rodada": 34,
+   "mandante": "Novorizontino",
+   "visitante": "Flamengo",
+   "data": "26/10/2027",
+   "inicio": "2027-10-26T21:00"
+  },
+  {
+   "rodada": 34,
+   "mandante": "São Paulo",
+   "visitante": "Palmeiras",
+   "data": "26/10/2027",
+   "inicio": "2027-10-26T21:00"
+  },
+  {
+   "rodada": 35,
+   "mandante": "Athletico-PR",
+   "visitante": "Bahia",
+   "data": "02/11/2027",
+   "inicio": "2027-11-02T21:00"
+  },
+  {
+   "rodada": 35,
+   "mandante": "Cruzeiro",
+   "visitante": "Corinthians",
+   "data": "02/11/2027",
+   "inicio": "2027-11-02T21:00"
+  },
+  {
+   "rodada": 35,
+   "mandante": "Flamengo",
+   "visitante": "Coritiba",
+   "data": "02/11/2027",
+   "inicio": "2027-11-02T21:00"
+  },
+  {
+   "rodada": 35,
+   "mandante": "Juventude",
+   "visitante": "Santos",
+   "data": "02/11/2027",
+   "inicio": "2027-11-02T21:00"
+  },
+  {
+   "rodada": 35,
+   "mandante": "Novorizontino",
+   "visitante": "Grêmio",
+   "data": "02/11/2027",
+   "inicio": "2027-11-02T21:00"
+  },
+  {
+   "rodada": 35,
+   "mandante": "Palmeiras",
+   "visitante": "Fluminense",
+   "data": "02/11/2027",
+   "inicio": "2027-11-02T21:00"
+  },
+  {
+   "rodada": 35,
+   "mandante": "São Paulo",
+   "visitante": "Atlético-MG",
+   "data": "02/11/2027",
+   "inicio": "2027-11-02T21:00"
+  },
+  {
+   "rodada": 35,
+   "mandante": "Vasco",
+   "visitante": "Mirassol",
+   "data": "02/11/2027",
+   "inicio": "2027-11-02T21:00"
+  },
+  {
+   "rodada": 35,
+   "mandante": "Vila Nova",
+   "visitante": "Bragantino",
+   "data": "02/11/2027",
+   "inicio": "2027-11-02T21:00"
+  },
+  {
+   "rodada": 35,
+   "mandante": "Vitória",
+   "visitante": "Fortaleza",
+   "data": "02/11/2027",
+   "inicio": "2027-11-02T21:00"
+  },
+  {
+   "rodada": 36,
+   "mandante": "Atlético-MG",
+   "visitante": "Novorizontino",
+   "data": "19/11/2027",
+   "inicio": "2027-11-19T21:00"
+  },
+  {
+   "rodada": 36,
+   "mandante": "Bahia",
+   "visitante": "Juventude",
+   "data": "19/11/2027",
+   "inicio": "2027-11-19T21:00"
+  },
+  {
+   "rodada": 36,
+   "mandante": "Bragantino",
+   "visitante": "Flamengo",
+   "data": "19/11/2027",
+   "inicio": "2027-11-19T21:00"
+  },
+  {
+   "rodada": 36,
+   "mandante": "Corinthians",
+   "visitante": "Athletico-PR",
+   "data": "19/11/2027",
+   "inicio": "2027-11-19T21:00"
+  },
+  {
+   "rodada": 36,
+   "mandante": "Coritiba",
+   "visitante": "Vitória",
+   "data": "19/11/2027",
+   "inicio": "2027-11-19T21:00"
+  },
+  {
+   "rodada": 36,
+   "mandante": "Fluminense",
+   "visitante": "São Paulo",
+   "data": "19/11/2027",
+   "inicio": "2027-11-19T21:00"
+  },
+  {
+   "rodada": 36,
+   "mandante": "Fortaleza",
+   "visitante": "Vasco",
+   "data": "19/11/2027",
+   "inicio": "2027-11-19T21:00"
+  },
+  {
+   "rodada": 36,
+   "mandante": "Grêmio",
+   "visitante": "Palmeiras",
+   "data": "19/11/2027",
+   "inicio": "2027-11-19T21:00"
+  },
+  {
+   "rodada": 36,
+   "mandante": "Mirassol",
+   "visitante": "Vila Nova",
+   "data": "19/11/2027",
+   "inicio": "2027-11-19T21:00"
+  },
+  {
+   "rodada": 36,
+   "mandante": "Santos",
+   "visitante": "Cruzeiro",
+   "data": "19/11/2027",
+   "inicio": "2027-11-19T21:00"
+  },
+  {
+   "rodada": 37,
+   "mandante": "Athletico-PR",
+   "visitante": "Mirassol",
+   "data": "26/11/2027",
+   "inicio": "2027-11-26T21:00"
+  },
+  {
+   "rodada": 37,
+   "mandante": "Atlético-MG",
+   "visitante": "Fortaleza",
+   "data": "26/11/2027",
+   "inicio": "2027-11-26T21:00"
+  },
+  {
+   "rodada": 37,
+   "mandante": "Fluminense",
+   "visitante": "Bragantino",
+   "data": "26/11/2027",
+   "inicio": "2027-11-26T21:00"
+  },
+  {
+   "rodada": 37,
+   "mandante": "Grêmio",
+   "visitante": "Bahia",
+   "data": "26/11/2027",
+   "inicio": "2027-11-26T21:00"
+  },
+  {
+   "rodada": 37,
+   "mandante": "Novorizontino",
+   "visitante": "Cruzeiro",
+   "data": "26/11/2027",
+   "inicio": "2027-11-26T21:00"
+  },
+  {
+   "rodada": 37,
+   "mandante": "Palmeiras",
+   "visitante": "Coritiba",
+   "data": "26/11/2027",
+   "inicio": "2027-11-26T21:00"
+  },
+  {
+   "rodada": 37,
+   "mandante": "São Paulo",
+   "visitante": "Flamengo",
+   "data": "26/11/2027",
+   "inicio": "2027-11-26T21:00"
+  },
+  {
+   "rodada": 37,
+   "mandante": "Vasco",
+   "visitante": "Juventude",
+   "data": "26/11/2027",
+   "inicio": "2027-11-26T21:00"
+  },
+  {
+   "rodada": 37,
+   "mandante": "Vila Nova",
+   "visitante": "Santos",
+   "data": "26/11/2027",
+   "inicio": "2027-11-26T21:00"
+  },
+  {
+   "rodada": 37,
+   "mandante": "Vitória",
+   "visitante": "Corinthians",
+   "data": "26/11/2027",
+   "inicio": "2027-11-26T21:00"
+  },
+  {
+   "rodada": 38,
+   "mandante": "Bahia",
+   "visitante": "Palmeiras",
+   "data": "30/11/2027",
+   "inicio": "2027-11-30T21:00"
+  },
+  {
+   "rodada": 38,
+   "mandante": "Bragantino",
+   "visitante": "Athletico-PR",
+   "data": "30/11/2027",
+   "inicio": "2027-11-30T21:00"
+  },
+  {
+   "rodada": 38,
+   "mandante": "Corinthians",
+   "visitante": "Grêmio",
+   "data": "30/11/2027",
+   "inicio": "2027-11-30T21:00"
+  },
+  {
+   "rodada": 38,
+   "mandante": "Coritiba",
+   "visitante": "Fluminense",
+   "data": "30/11/2027",
+   "inicio": "2027-11-30T21:00"
+  },
+  {
+   "rodada": 38,
+   "mandante": "Cruzeiro",
+   "visitante": "Vila Nova",
+   "data": "30/11/2027",
+   "inicio": "2027-11-30T21:00"
+  },
+  {
+   "rodada": 38,
+   "mandante": "Flamengo",
+   "visitante": "Atlético-MG",
+   "data": "30/11/2027",
+   "inicio": "2027-11-30T21:00"
+  },
+  {
+   "rodada": 38,
+   "mandante": "Fortaleza",
+   "visitante": "São Paulo",
+   "data": "30/11/2027",
+   "inicio": "2027-11-30T21:00"
+  },
+  {
+   "rodada": 38,
+   "mandante": "Juventude",
+   "visitante": "Novorizontino",
+   "data": "30/11/2027",
+   "inicio": "2027-11-30T21:00"
+  },
+  {
+   "rodada": 38,
+   "mandante": "Mirassol",
+   "visitante": "Vitória",
+   "data": "30/11/2027",
+   "inicio": "2027-11-30T21:00"
+  },
+  {
+   "rodada": 38,
+   "mandante": "Santos",
+   "visitante": "Vasco",
+   "data": "30/11/2027",
+   "inicio": "2027-11-30T21:00"
+  }
+ ],
+ "historico_previsoes": [
+  {
+   "rodada": 1,
+   "mandante": "Athletico-PR",
+   "visitante": "Santos",
+   "p_mandante": 49.5,
+   "p_empate": 23.8,
+   "p_visitante": 26.7,
+   "p_modelo": [
+    49.5,
+    23.7,
+    26.8
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "02/01/2027",
+   "placar": null
+  },
+  {
+   "rodada": 1,
+   "mandante": "Atlético-MG",
+   "visitante": "Juventude",
+   "p_mandante": 57.8,
+   "p_empate": 23.6,
+   "p_visitante": 18.6,
+   "p_modelo": [
+    57.6,
+    23.7,
+    18.7
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "02/01/2027",
+   "placar": null
+  },
+  {
+   "rodada": 1,
+   "mandante": "Fluminense",
+   "visitante": "Mirassol",
+   "p_mandante": 57.7,
+   "p_empate": 23.0,
+   "p_visitante": 19.2,
+   "p_modelo": [
+    57.4,
+    23.1,
+    19.4
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "02/01/2027",
+   "placar": null
+  },
+  {
+   "rodada": 1,
+   "mandante": "Grêmio",
+   "visitante": "Bragantino",
+   "p_mandante": 41.8,
+   "p_empate": 27.0,
+   "p_visitante": 31.2,
+   "p_modelo": [
+    41.6,
+    27.2,
+    31.2
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "02/01/2027",
+   "placar": null
+  },
+  {
+   "rodada": 1,
+   "mandante": "Novorizontino",
+   "visitante": "Coritiba",
+   "p_mandante": 41.1,
+   "p_empate": 26.6,
+   "p_visitante": 32.3,
+   "p_modelo": [
+    40.8,
+    26.7,
+    32.5
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "02/01/2027",
+   "placar": null
+  },
+  {
+   "rodada": 1,
+   "mandante": "Palmeiras",
+   "visitante": "Fortaleza",
+   "p_mandante": 70.0,
+   "p_empate": 18.8,
+   "p_visitante": 11.3,
+   "p_modelo": [
+    70.2,
+    18.7,
+    11.1
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "02/01/2027",
+   "placar": null
+  },
+  {
+   "rodada": 1,
+   "mandante": "São Paulo",
+   "visitante": "Bahia",
+   "p_mandante": 44.5,
+   "p_empate": 26.5,
+   "p_visitante": 29.0,
+   "p_modelo": [
+    44.4,
+    26.3,
+    29.2
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "02/01/2027",
+   "placar": null
+  },
+  {
+   "rodada": 1,
+   "mandante": "Vasco",
+   "visitante": "Corinthians",
+   "p_mandante": 47.3,
+   "p_empate": 25.7,
+   "p_visitante": 27.0,
+   "p_modelo": [
+    47.4,
+    25.5,
+    27.0
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "02/01/2027",
+   "placar": null
+  },
+  {
+   "rodada": 1,
+   "mandante": "Vila Nova",
+   "visitante": "Flamengo",
+   "p_mandante": 22.6,
+   "p_empate": 24.6,
+   "p_visitante": 52.8,
+   "p_modelo": [
+    22.6,
+    24.3,
+    53.1
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "02/01/2027",
+   "placar": null
+  },
+  {
+   "rodada": 1,
+   "mandante": "Vitória",
+   "visitante": "Cruzeiro",
+   "p_mandante": 36.0,
+   "p_empate": 25.0,
+   "p_visitante": 38.9,
+   "p_modelo": [
+    36.2,
+    24.9,
+    38.9
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "02/01/2027",
+   "placar": null
+  },
+  {
+   "rodada": 2,
+   "mandante": "Bahia",
+   "visitante": "Novorizontino",
+   "p_mandante": 51.8,
+   "p_empate": 25.7,
+   "p_visitante": 22.6,
+   "p_modelo": [
+    51.6,
+    25.8,
+    22.6
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "02/01/2027",
+   "placar": null
+  },
+  {
+   "rodada": 2,
+   "mandante": "Bragantino",
+   "visitante": "Vitória",
+   "p_mandante": 53.4,
+   "p_empate": 24.6,
+   "p_visitante": 21.9,
+   "p_modelo": [
+    53.3,
+    24.8,
+    22.0
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "02/01/2027",
+   "placar": null
+  },
+  {
+   "rodada": 2,
+   "mandante": "Corinthians",
+   "visitante": "Fluminense",
+   "p_mandante": 35.1,
+   "p_empate": 28.4,
+   "p_visitante": 36.5,
+   "p_modelo": [
+    35.2,
+    28.0,
+    36.8
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "02/01/2027",
+   "placar": null
+  },
+  {
+   "rodada": 2,
+   "mandante": "Coritiba",
+   "visitante": "Vasco",
+   "p_mandante": 36.9,
+   "p_empate": 27.3,
+   "p_visitante": 35.8,
+   "p_modelo": [
+    37.0,
+    27.3,
+    35.8
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "02/01/2027",
+   "placar": null
+  },
+  {
+   "rodada": 2,
+   "mandante": "Cruzeiro",
+   "visitante": "Palmeiras",
+   "p_mandante": 38.4,
+   "p_empate": 25.9,
+   "p_visitante": 35.7,
+   "p_modelo": [
+    38.1,
+    26.0,
+    35.9
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "02/01/2027",
+   "placar": null
+  },
+  {
+   "rodada": 2,
+   "mandante": "Flamengo",
+   "visitante": "Athletico-PR",
+   "p_mandante": 61.4,
+   "p_empate": 21.5,
+   "p_visitante": 17.1,
+   "p_modelo": [
+    61.3,
+    21.4,
+    17.3
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "02/01/2027",
+   "placar": null
+  },
+  {
+   "rodada": 2,
+   "mandante": "Fortaleza",
+   "visitante": "Vila Nova",
+   "p_mandante": 44.3,
+   "p_empate": 28.1,
+   "p_visitante": 27.6,
+   "p_modelo": [
+    44.2,
+    27.9,
+    27.9
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "02/01/2027",
+   "placar": null
+  },
+  {
+   "rodada": 2,
+   "mandante": "Juventude",
+   "visitante": "São Paulo",
+   "p_mandante": 30.9,
+   "p_empate": 28.8,
+   "p_visitante": 40.2,
+   "p_modelo": [
+    30.8,
+    29.0,
+    40.2
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "02/01/2027",
+   "placar": null
+  },
+  {
+   "rodada": 2,
+   "mandante": "Mirassol",
+   "visitante": "Grêmio",
+   "p_mandante": 39.5,
+   "p_empate": 28.7,
+   "p_visitante": 31.8,
+   "p_modelo": [
+    39.5,
+    28.5,
+    31.9
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "02/01/2027",
+   "placar": null
+  },
+  {
+   "rodada": 2,
+   "mandante": "Santos",
+   "visitante": "Atlético-MG",
+   "p_mandante": 42.8,
+   "p_empate": 26.2,
+   "p_visitante": 31.0,
+   "p_modelo": [
+    42.6,
+    26.2,
+    31.2
+   ],
+   "p_mercado": null,
+   "peso_mercado": 0,
+   "registrado_em": "02/01/2027",
+   "placar": null
+  }
+ ],
+ "provisorios": [],
+ "classificacao": {
+  "Athletico-PR": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Atlético-MG": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Bahia": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Bragantino": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Corinthians": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Coritiba": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Cruzeiro": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Flamengo": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Fluminense": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Fortaleza": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Grêmio": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Juventude": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Mirassol": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Novorizontino": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Palmeiras": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Santos": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "São Paulo": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Vasco": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Vila Nova": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Vitória": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  }
+ },
+ "casa": {
+  "Athletico-PR": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Atlético-MG": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Bahia": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Bragantino": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Corinthians": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Coritiba": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Cruzeiro": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Flamengo": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Fluminense": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Fortaleza": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Grêmio": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Juventude": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Mirassol": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Novorizontino": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Palmeiras": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Santos": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "São Paulo": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Vasco": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Vila Nova": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Vitória": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  }
+ },
+ "fora": {
+  "Athletico-PR": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Atlético-MG": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Bahia": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Bragantino": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Corinthians": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Coritiba": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Cruzeiro": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Flamengo": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Fluminense": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Fortaleza": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Grêmio": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Juventude": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Mirassol": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Novorizontino": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Palmeiras": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Santos": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "São Paulo": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Vasco": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Vila Nova": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  },
+  "Vitória": {
+   "P": 0,
+   "J": 0,
+   "V": 0,
+   "GP": 0,
+   "GC": 0
+  }
+ },
+ "ultimos10": {
+  "Athletico-PR": {
+   "P": 14.73,
+   "GP": 14.44,
+   "GC": 13.38
+  },
+  "Atlético-MG": {
+   "P": 13.85,
+   "GP": 12.68,
+   "GC": 12.33
+  },
+  "Bahia": {
+   "P": 14.73,
+   "GP": 13.91,
+   "GC": 13.03
+  },
+  "Bragantino": {
+   "P": 13.56,
+   "GP": 12.73,
+   "GC": 12.0
+  },
+  "Corinthians": {
+   "P": 12.8,
+   "GP": 12.68,
+   "GC": 12.16
+  },
+  "Coritiba": {
+   "P": 12.8,
+   "GP": 12.16,
+   "GC": 14.09
+  },
+  "Cruzeiro": {
+   "P": 17.19,
+   "GP": 15.49,
+   "GC": 13.56
+  },
+  "Flamengo": {
+   "P": 18.94,
+   "GP": 17.77,
+   "GC": 10.23
+  },
+  "Fluminense": {
+   "P": 15.91,
+   "GP": 14.71,
+   "GC": 12.18
+  },
+  "Fortaleza": {
+   "P": 10.5,
+   "GP": 10.5,
+   "GC": 14.5
+  },
+  "Grêmio": {
+   "P": 12.28,
+   "GP": 11.81,
+   "GC": 13.21
+  },
+  "Juventude": {
+   "P": 10.5,
+   "GP": 10.5,
+   "GC": 14.5
+  },
+  "Mirassol": {
+   "P": 12.28,
+   "GP": 11.81,
+   "GC": 13.21
+  },
+  "Novorizontino": {
+   "P": 10.5,
+   "GP": 10.5,
+   "GC": 14.5
+  },
+  "Palmeiras": {
+   "P": 17.71,
+   "GP": 15.84,
+   "GC": 9.7
+  },
+  "Santos": {
+   "P": 14.38,
+   "GP": 14.61,
+   "GC": 13.74
+  },
+  "São Paulo": {
+   "P": 13.15,
+   "GP": 12.16,
+   "GC": 11.98
+  },
+  "Vasco": {
+   "P": 13.85,
+   "GP": 13.56,
+   "GC": 13.56
+  },
+  "Vila Nova": {
+   "P": 10.5,
+   "GP": 10.5,
+   "GC": 14.5
+  },
+  "Vitória": {
+   "P": 12.28,
+   "GP": 12.16,
+   "GC": 14.96
+  }
+ }
 }
