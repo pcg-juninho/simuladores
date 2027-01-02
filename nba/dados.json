@@ -5168,7 +5168,7 @@
    "visitante": "Boston Celtics",
    "pm": 107,
    "pv": 121,
-   "provisorio": "só ESPN por enquanto"
+   "provisorio": "só ESPN desde 02/01 02:27"
   },
   {
    "id": "401910241",
@@ -13776,13 +13776,13 @@
   }
  ],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 02/01/2027 02:27 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 02/01/2027 03:22 (Brasília)",
   "jogos": [
    {
     "mandante": "Charlotte Hornets",
     "visitante": "Cleveland Cavaliers",
     "inicio": "2027-01-02T15:00",
-    "spread_mandante": 2.5,
+    "spread_mandante": 3.5,
     "fonte": "DraftKings via ESPN, 02/01"
    },
    {
@@ -13839,6 +13839,13 @@
     "visitante": "Sacramento Kings",
     "inicio": "2027-01-02T23:00",
     "spread_mandante": -13.5,
+    "fonte": "DraftKings via ESPN, 02/01"
+   },
+   {
+    "mandante": "Portland Trail Blazers",
+    "visitante": "Boston Celtics",
+    "inicio": "2027-01-03T00:00",
+    "spread_mandante": 1.5,
     "fonte": "DraftKings via ESPN, 02/01"
    }
   ]
