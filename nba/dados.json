@@ -5119,8 +5119,9 @@
    "inicio": "2027-01-01T19:00",
    "mandante": "Washington Wizards",
    "visitante": "San Antonio Spurs",
-   "pm": null,
-   "pv": null
+   "pm": 101,
+   "pv": 120,
+   "provisorio": "só ESPN por enquanto"
   },
   {
    "id": "401910236",
@@ -13615,60 +13616,195 @@
    "peso_mercado": 0,
    "gravado_em": "01/01/2027 00:39",
    "resultado": null
+  },
+  {
+   "id": "401910251",
+   "inicio": "2027-01-03T19:00",
+   "mandante": "Denver Nuggets",
+   "visitante": "Detroit Pistons",
+   "p_mandante": 52.9,
+   "margem": 0.9,
+   "margem_modelo": 0.9,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "01/01/2027 22:43",
+   "resultado": null
+  },
+  {
+   "id": "401910252",
+   "inicio": "2027-01-03T19:30",
+   "mandante": "Milwaukee Bucks",
+   "visitante": "Charlotte Hornets",
+   "p_mandante": 36.4,
+   "margem": -4.4,
+   "margem_modelo": -4.4,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "01/01/2027 22:43",
+   "resultado": null
+  },
+  {
+   "id": "401910253",
+   "inicio": "2027-01-03T20:00",
+   "mandante": "Orlando Magic",
+   "visitante": "Memphis Grizzlies",
+   "p_mandante": 45.3,
+   "margem": -1.5,
+   "margem_modelo": -1.5,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "01/01/2027 22:43",
+   "resultado": null
+  },
+  {
+   "id": "401910256",
+   "inicio": "2027-01-03T21:00",
+   "mandante": "Houston Rockets",
+   "visitante": "Cleveland Cavaliers",
+   "p_mandante": 76.1,
+   "margem": 8.9,
+   "margem_modelo": 8.9,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "01/01/2027 22:43",
+   "resultado": null
+  },
+  {
+   "id": "401910255",
+   "inicio": "2027-01-03T21:00",
+   "mandante": "Washington Wizards",
+   "visitante": "LA Clippers",
+   "p_mandante": 59.9,
+   "margem": 3.1,
+   "margem_modelo": 3.1,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "01/01/2027 22:43",
+   "resultado": null
+  },
+  {
+   "id": "401910254",
+   "inicio": "2027-01-03T21:00",
+   "mandante": "Toronto Raptors",
+   "visitante": "Los Angeles Lakers",
+   "p_mandante": 44.3,
+   "margem": -1.8,
+   "margem_modelo": -1.8,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "01/01/2027 22:43",
+   "resultado": null
+  },
+  {
+   "id": "401910257",
+   "inicio": "2027-01-03T21:00",
+   "mandante": "Minnesota Timberwolves",
+   "visitante": "San Antonio Spurs",
+   "p_mandante": 43.9,
+   "margem": -1.9,
+   "margem_modelo": -1.9,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "01/01/2027 22:43",
+   "resultado": null
+  },
+  {
+   "id": "401910258",
+   "inicio": "2027-01-03T22:00",
+   "mandante": "Oklahoma City Thunder",
+   "visitante": "Sacramento Kings",
+   "p_mandante": 89.2,
+   "margem": 15.4,
+   "margem_modelo": 15.4,
+   "spread": null,
+   "peso_mercado": 0,
+   "gravado_em": "01/01/2027 22:43",
+   "resultado": null
   }
  ],
  "conferencia": {
-  "aguardando": {}
+  "aguardando": {
+   "NBA|401910235": {
+    "placar": [
+     101,
+     120
+    ],
+    "fonte": "ESPN",
+    "desde": "2027-01-01T22:43-03:00"
+   }
+  }
  },
- "provisorios": [],
+ "provisorios": [
+  {
+   "id": "401910235",
+   "mandante": "Washington Wizards",
+   "visitante": "San Antonio Spurs",
+   "pm": 101,
+   "pv": 120
+  }
+ ],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 01/01/2027 14:59 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 01/01/2027 22:43 (Brasília)",
   "jogos": [
-   {
-    "mandante": "Washington Wizards",
-    "visitante": "San Antonio Spurs",
-    "inicio": "2027-01-01T19:00",
-    "spread_mandante": 11.5,
-    "fonte": "DraftKings via ESPN, 01/01"
-   },
-   {
-    "mandante": "Detroit Pistons",
-    "visitante": "Orlando Magic",
-    "inicio": "2027-01-01T21:30",
-    "spread_mandante": -6.5,
-    "fonte": "DraftKings via ESPN, 01/01"
-   },
-   {
-    "mandante": "Toronto Raptors",
-    "visitante": "LA Clippers",
-    "inicio": "2027-01-01T21:30",
-    "spread_mandante": -9.5,
-    "fonte": "DraftKings via ESPN, 01/01"
-   },
-   {
-    "mandante": "Milwaukee Bucks",
-    "visitante": "Philadelphia 76ers",
-    "inicio": "2027-01-01T22:00",
-    "spread_mandante": 13.5,
-    "fonte": "DraftKings via ESPN, 01/01"
-   },
-   {
-    "mandante": "Houston Rockets",
-    "visitante": "Dallas Mavericks",
-    "inicio": "2027-01-01T22:30",
-    "spread_mandante": -13.5,
-    "fonte": "DraftKings via ESPN, 01/01"
-   },
    {
     "mandante": "Utah Jazz",
     "visitante": "Boston Celtics",
     "inicio": "2027-01-01T23:30",
     "spread_mandante": 8.5,
     "fonte": "DraftKings via ESPN, 01/01"
+   },
+   {
+    "mandante": "Charlotte Hornets",
+    "visitante": "Cleveland Cavaliers",
+    "inicio": "2027-01-02T15:00",
+    "spread_mandante": 2.5,
+    "fonte": "DraftKings via ESPN, 01/01"
+   },
+   {
+    "mandante": "Denver Nuggets",
+    "visitante": "New York Knicks",
+    "inicio": "2027-01-02T19:00",
+    "spread_mandante": -4.5,
+    "fonte": "DraftKings via ESPN, 01/01"
+   },
+   {
+    "mandante": "Indiana Pacers",
+    "visitante": "Minnesota Timberwolves",
+    "inicio": "2027-01-02T21:00",
+    "spread_mandante": 2.5,
+    "fonte": "DraftKings via ESPN, 01/01"
+   },
+   {
+    "mandante": "New Orleans Pelicans",
+    "visitante": "Miami Heat",
+    "inicio": "2027-01-02T21:00",
+    "spread_mandante": 5.5,
+    "fonte": "DraftKings via ESPN, 01/01"
+   },
+   {
+    "mandante": "Chicago Bulls",
+    "visitante": "Los Angeles Lakers",
+    "inicio": "2027-01-02T22:00",
+    "spread_mandante": 6.5,
+    "fonte": "DraftKings via ESPN, 01/01"
+   },
+   {
+    "mandante": "Golden State Warriors",
+    "visitante": "Brooklyn Nets",
+    "inicio": "2027-01-02T22:30",
+    "spread_mandante": -9.5,
+    "fonte": "DraftKings via ESPN, 01/01"
+   },
+   {
+    "mandante": "Phoenix Suns",
+    "visitante": "Sacramento Kings",
+    "inicio": "2027-01-02T23:00",
+    "spread_mandante": -12.5,
+    "fonte": "DraftKings via ESPN, 01/01"
    }
   ]
  },
  "data_base": "01/01/2027",
- "nota_base": "",
+ "nota_base": "1 placar(es) provisório(s), aguardando a 2ª fonte",
  "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 505 jogos gravados"
 }
