@@ -5158,7 +5158,7 @@
    "visitante": "Dallas Mavericks",
    "pm": 104,
    "pv": 114,
-   "provisorio": "só ESPN por enquanto"
+   "provisorio": "só ESPN desde 02/01 01:30"
   },
   {
    "id": "401910240",
@@ -5166,8 +5166,9 @@
    "inicio": "2027-01-01T23:30",
    "mandante": "Utah Jazz",
    "visitante": "Boston Celtics",
-   "pm": null,
-   "pv": null
+   "pm": 107,
+   "pv": 121,
+   "provisorio": "só ESPN por enquanto"
   },
   {
    "id": "401910241",
@@ -13740,6 +13741,14 @@
     ],
     "fonte": "ESPN",
     "desde": "2027-01-02T01:30-03:00"
+   },
+   "NBA|401910240": {
+    "placar": [
+     107,
+     121
+    ],
+    "fonte": "ESPN",
+    "desde": "2027-01-02T02:27-03:00"
    }
   }
  },
@@ -13757,77 +13766,84 @@
    "visitante": "Dallas Mavericks",
    "pm": 104,
    "pv": 114
+  },
+  {
+   "id": "401910240",
+   "mandante": "Utah Jazz",
+   "visitante": "Boston Celtics",
+   "pm": 107,
+   "pv": 121
   }
  ],
  "linhas_mercado": {
-  "fonte": "DraftKings via ESPN, consultado em 02/01/2027 01:30 (Brasília)",
+  "fonte": "DraftKings via ESPN, consultado em 02/01/2027 02:27 (Brasília)",
   "jogos": [
    {
     "mandante": "Charlotte Hornets",
     "visitante": "Cleveland Cavaliers",
     "inicio": "2027-01-02T15:00",
     "spread_mandante": 2.5,
-    "fonte": "Draft Kings via ESPN, 02/01"
+    "fonte": "DraftKings via ESPN, 02/01"
    },
    {
     "mandante": "Denver Nuggets",
     "visitante": "New York Knicks",
     "inicio": "2027-01-02T19:00",
     "spread_mandante": -4.5,
-    "fonte": "Draft Kings via ESPN, 02/01"
+    "fonte": "DraftKings via ESPN, 02/01"
    },
    {
     "mandante": "Indiana Pacers",
     "visitante": "Minnesota Timberwolves",
     "inicio": "2027-01-02T21:00",
     "spread_mandante": 3.5,
-    "fonte": "Draft Kings via ESPN, 02/01"
+    "fonte": "DraftKings via ESPN, 02/01"
    },
    {
     "mandante": "New Orleans Pelicans",
     "visitante": "Miami Heat",
     "inicio": "2027-01-02T21:00",
-    "spread_mandante": 5.5,
-    "fonte": "Draft Kings via ESPN, 02/01"
+    "spread_mandante": 6.5,
+    "fonte": "DraftKings via ESPN, 02/01"
    },
    {
     "mandante": "Atlanta Hawks",
     "visitante": "Dallas Mavericks",
     "inicio": "2027-01-02T21:30",
     "spread_mandante": -6.5,
-    "fonte": "Draft Kings via ESPN, 02/01"
+    "fonte": "DraftKings via ESPN, 02/01"
    },
    {
     "mandante": "Chicago Bulls",
     "visitante": "Los Angeles Lakers",
     "inicio": "2027-01-02T22:00",
     "spread_mandante": 7.5,
-    "fonte": "Draft Kings via ESPN, 02/01"
+    "fonte": "DraftKings via ESPN, 02/01"
    },
    {
     "mandante": "Oklahoma City Thunder",
     "visitante": "Utah Jazz",
     "inicio": "2027-01-02T22:00",
     "spread_mandante": -11.5,
-    "fonte": "Draft Kings via ESPN, 02/01"
+    "fonte": "DraftKings via ESPN, 02/01"
    },
    {
     "mandante": "Golden State Warriors",
     "visitante": "Brooklyn Nets",
     "inicio": "2027-01-02T22:30",
     "spread_mandante": -8.5,
-    "fonte": "Draft Kings via ESPN, 02/01"
+    "fonte": "DraftKings via ESPN, 02/01"
    },
    {
     "mandante": "Phoenix Suns",
     "visitante": "Sacramento Kings",
     "inicio": "2027-01-02T23:00",
     "spread_mandante": -13.5,
-    "fonte": "Draft Kings via ESPN, 02/01"
+    "fonte": "DraftKings via ESPN, 02/01"
    }
   ]
  },
  "data_base": "02/01/2027",
- "nota_base": "2 placar(es) provisório(s), aguardando a 2ª fonte",
+ "nota_base": "3 placar(es) provisório(s), aguardando a 2ª fonte",
  "fonte": "ESPN e TheSportsDB (placares conferidos nas duas fontes); 508 jogos gravados"
 }
